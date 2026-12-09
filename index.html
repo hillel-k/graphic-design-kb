@@ -6,39 +6,494 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="description" content="Modular Graphic Design Knowledge Base — Print, Packaging, InDesign & Multi-Channel Workflows">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
   <style>
+    /* =========================================================
+       shadcn/ui inspired Docsify theme (Zinc Light & Dark)
+       ========================================================= */
     :root {
-      --theme-color: #1f2937;
+      --bg: #ffffff;
+      --fg: #09090b;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --card: #ffffff;
+      --border: #e4e4e7;
+      --input-border: #d4d4d8;
+      --accent: #f4f4f5;
+      --accent-fg: #09090b;
+      --code-bg: #f4f4f5;
+      --pre-bg: #fafafa;
+      --ring: rgba(9, 9, 11, 0.14);
+      --radius: 8px;
+      --theme-color: #09090b;
     }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --muted: #18181b;
+      --muted-fg: #a1a1aa;
+      --card: #09090b;
+      --border: #27272a;
+      --input-border: #3f3f46;
+      --accent: #27272a;
+      --accent-fg: #fafafa;
+      --code-bg: #18181b;
+      --pre-bg: #111113;
+      --ring: rgba(250, 250, 250, 0.18);
+      --theme-color: #fafafa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---------- Theme Toggle Button ---------- */
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      background-color: var(--bg);
+      border-right: 1px solid var(--border);
+      color: var(--fg);
+      padding: 0;
+      width: 280px;
+    }
+
+    .sidebar .app-name {
+      margin: 18px 18px 8px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar .app-name a {
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    /* Search Input (shadcn <Input />) */
+    .search {
+      border-bottom: 1px solid var(--border) !important;
+      padding: 10px 16px 14px !important;
+      margin-bottom: 8px !important;
+    }
+
+    .search .input-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search .input-wrap:focus-within {
+      border-color: var(--fg);
+      box-shadow: 0 0 0 2px var(--ring);
+    }
+
+    .search input {
+      background: transparent !important;
+      color: var(--fg) !important;
+      font-family: inherit;
+      font-size: 13px !important;
+      padding: 7px 10px !important;
+      line-height: 1.4 !important;
+    }
+
+    .search input::placeholder {
+      color: var(--muted-fg);
+    }
+
+    .search .results-panel {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .search .matching-post {
+      border-bottom: 1px solid var(--border) !important;
+      padding: 8px 4px;
+    }
+
+    .search .matching-post h2 {
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .search .matching-post p {
+      color: var(--muted-fg);
+      font-size: 12px;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-nav {
+      padding: 4px 12px 32px;
+    }
+
+    .sidebar ul {
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 2px 0;
+    }
+
+    .sidebar-nav > ul > li > p {
+      margin: 18px 8px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-fg);
+    }
+
+    .sidebar-nav > ul > li > p strong {
+      font-weight: 600;
+      color: var(--muted-fg);
+    }
+
+    .sidebar ul li a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--muted-fg);
+      text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .sidebar ul li a:hover {
+      background: var(--accent);
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .sidebar ul li.active > a {
+      background: var(--accent);
+      color: var(--fg);
+      font-weight: 500;
+      border-right: none;
+    }
+
+    .sidebar ul ul {
+      padding-left: 8px;
+    }
+
+    .sidebar-toggle {
+      background-color: transparent !important;
+      width: auto;
+      padding: 12px;
+    }
+
+    .sidebar-toggle span {
+      background-color: var(--fg);
+    }
+
+    /* ---------- Main Content ---------- */
+    .content {
+      left: 280px;
+      padding-top: 24px;
+    }
+
+    @media screen and (max-width: 768px) {
+      .content {
+        left: 0;
+      }
+      .sidebar {
+        width: 280px;
+      }
+    }
+
     .markdown-section {
-      max-width: 860px;
-      padding: 32px 24px 64px;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 36px 80px;
+      color: var(--fg);
     }
+
+    /* Headings */
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3,
+    .markdown-section h4 {
+      color: var(--fg);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .markdown-section h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem;
+    }
+
+    .markdown-section h2 {
+      font-size: 1.35rem;
+      margin: 2.4rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-section h3 {
+      font-size: 1.08rem;
+      margin: 1.7rem 0 0.6rem;
+    }
+
+    .markdown-section h1 a span,
+    .markdown-section h2 a span,
+    .markdown-section h3 a span,
+    .markdown-section h4 a span {
+      color: var(--fg);
+    }
+
+    .markdown-section p,
+    .markdown-section ul,
+    .markdown-section ol {
+      color: var(--fg);
+    }
+
+    .markdown-section strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .markdown-section hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Links (shadcn underline style) */
+    .markdown-section a {
+      color: var(--fg);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--input-border);
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .markdown-section a:hover {
+      text-decoration-color: var(--fg);
+    }
+
+    .markdown-section h1 a,
+    .markdown-section h2 a,
+    .markdown-section h3 a,
+    .markdown-section h4 a {
+      text-decoration: none;
+    }
+
+    /* Blockquotes (shadcn Callout / Alert) */
+    .markdown-section blockquote {
+      border-left: 3px solid var(--fg);
+      background: var(--muted);
+      color: var(--fg);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 18px;
+      margin: 1.4rem 0;
+    }
+
+    .markdown-section blockquote p {
+      margin: 0;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--fg);
+    }
+
+    /* Tables (shadcn <Table />) */
     .markdown-section table {
       display: table;
       width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 1.4rem 0;
+      font-size: 13.5px;
     }
-    .sidebar-nav > ul > li > p {
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      color: #6b7280;
-      margin-top: 1.2rem;
+
+    .markdown-section thead tr {
+      background: var(--muted);
+    }
+
+    .markdown-section th {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .markdown-section td {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      vertical-align: top;
+      color: var(--fg);
+    }
+
+    .markdown-section tr:nth-child(2n) {
+      background-color: transparent;
+    }
+
+    .markdown-section tbody tr:hover {
+      background-color: var(--muted);
+    }
+
+    .markdown-section tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Inline Code & Code Blocks */
+    .markdown-section code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+      background-color: var(--code-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+    }
+
+    .markdown-section pre {
+      background-color: var(--pre-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0 18px;
+      margin: 1.4rem 0;
+    }
+
+    .markdown-section pre > code {
+      background-color: transparent;
+      border: none;
+      color: var(--fg);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 16px 0;
+    }
+
+    .docsify-copy-code-button {
+      background: var(--bg) !important;
+      color: var(--muted-fg) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 6px !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 11.5px !important;
+      margin: 8px !important;
+      padding: 4px 10px !important;
+    }
+
+    .docsify-copy-code-button:hover {
+      color: var(--fg) !important;
+      background: var(--accent) !important;
+    }
+
+    /* Task List Checkboxes */
+    .markdown-section input[type="checkbox"] {
+      accent-color: var(--fg);
+      width: 15px;
+      height: 15px;
+      vertical-align: middle;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress {
+      background-color: var(--fg) !important;
+      height: 2px !important;
     }
   </style>
 </head>
 <body>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+    <span id="themeIcon">◐</span>
+    <span id="themeLabel">Dark</span>
+  </button>
+
   <div id="app">Loading knowledge base...</div>
+
   <script>
+    // Persisted Light / Dark mode toggle
+    (function () {
+      var saved = localStorage.getItem('kb-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var initial = saved || (prefersDark ? 'dark' : 'light');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        var label = document.getElementById('themeLabel');
+        var icon = document.getElementById('themeIcon');
+        if (label && icon) {
+          label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+          icon.textContent = theme === 'dark' ? '☀' : '☾';
+        }
+      }
+
+      applyTheme(initial);
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('kb-theme', next);
+        applyTheme(next);
+      });
+    })();
+
     window.$docsify = {
       name: 'Graphic Design KB',
       loadSidebar: true,
       subMaxLevel: 2,
       auto2top: true,
       search: {
-        placeholder: 'Search (e.g. FOGRA51, INCI, GREP, bleed)...',
+        placeholder: 'Search docs...',
         noData: 'No results found.',
         depth: 3
       }
