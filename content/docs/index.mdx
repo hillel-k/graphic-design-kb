@@ -1,0 +1,25 @@
+---
+title: Graphic Design Knowledge Base
+description: Modular, evergreen reference library for print production, packaging, Adobe InDesign, and multi-channel design systems.
+---
+
+Welcome to your modular **Graphic Design Knowledge Base** — written in **English with French industry terminology** (*termes métiers*) for fast, reliable, production-grade reference.
+
+## Quick Navigation
+
+<Cards>
+  <Card title="01 · Foundations" description="RGB/CMYK/Pantone, FOGRA51/52 ICC profiles, Rich Black, Overprint, and Effective PPI." href="/docs/01-foundations/color-management-print-digital" />
+  <Card title="02 · Print Production" description="Brochures, folds, bindings, cosmetic packaging dielines, luxury finishes, EU regulations, and printer proofs." href="/docs/02-print-production/prepress-and-brochures" />
+  <Card title="03 · Adobe InDesign" description="Parent Pages, Grids, Styles, GREP automation, Conditional Text, Data Merge, Preflight, and PDF/X export." href="/docs/03-tools-indesign/workspace-and-layout" />
+  <Card title="04 · Workflows & Systems" description="Bridging Print & Digital (InDesign/AI/PS/Figma), brand redesign audits, Master Templates, and SKU naming." href="/docs/04-workflows-and-systems/print-digital-bridge" />
+  <Card title="Desk-Ready Checklists" description="Step-by-step pre-export checklists for Brochures & Catalogs and Cosmetic Packaging." href="/docs/checklists/pre-export-brochure" />
+  <Card title="Curated References" description="Official Adobe docs, ECI ICC profiles, EU Regulation 1223/2009, Citeo Info-tri, and GS1 barcodes." href="/docs/resources/curated-references" />
+</Cards>
+
+## How to Expand This Knowledge Base
+
+Everything lives inside `content/docs/` as standard Markdown/MDX files:
+
+1. Create a new `.mdx` file inside any folder (e.g., `content/docs/01-foundations/typography.mdx`) with a `title` in frontmatter.
+2. Or add a new topic folder (e.g., `03-tools-illustrator/`, `03-tools-figma/`, `05-digital-design/`) with a `meta.json` file.
+3. Push to `main` — GitHub Actions automatically rebuilds and publishes the site.
