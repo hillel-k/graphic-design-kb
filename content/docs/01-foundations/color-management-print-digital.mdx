@@ -61,13 +61,15 @@ One of the most common mistakes when coming from digital design is using Photosh
   - **Cool Rich Black (popular in cosmetics/luxury):** `C50 M20 Y20 K100` or `C60 M40 Y40 K100` (check printer's max ink limit).
 - **Never** use `[Registration]` (*Repérage*, `C100 M100 Y100 K100` = 400% ink) for artwork—it is strictly for printer crop/registration marks and will cause ink smudging (*maculage*).
 
+<ColorSwatchPalette />
+
 ---
 
 ## 4. Total Ink Coverage (*Taux d'encrage max / TAC*)
 
 - **Definition:** The sum of `C + M + Y + K` percentages at any single pixel.
 - **Typical limits:**
-  - Coated paper (*couché*): **300% max** (some modern FOGRA51 profiles allow up to 300%; older FOGRA39 allowed 300–330%).
+  - Coated paper (*couché*): **300% max** (standard in FOGRA51; some high-end sheetfed offset/packaging presses allow up to **320%** depending on paper drying capacity, and legacy FOGRA39 allowed 300–330%).
   - Uncoated paper (*non couché*): **260%–280% max** (absorbent paper smudges easily).
 - **How to check:** Use **Separations Preview** (*Aperçu des séparations → Limite d'encrage*) in InDesign, or **Output Preview** (*Aperçu de la sortie*) in Adobe Acrobat Pro.
 
@@ -83,4 +85,6 @@ One of the most common mistakes when coming from digital design is using Photosh
   - **Dangerous for:** **White elements!** Never set a white object or white text to *Overprint Fill/Stroke*—white ink doesn't exist in CMYK, so "overprinting white" makes the object **completely disappear** on press.
 
 > **Habit to build:** Always toggle **View → Overprint Preview** (*Affichage → Aperçu de la surimpression*, `Ctrl+Alt+Shift+Y`) before exporting any print file.
+
+<OverprintDiagram />
 

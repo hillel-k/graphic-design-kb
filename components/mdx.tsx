@@ -1,6 +1,14 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import type { ImgHTMLAttributes } from 'react';
+import {
+  ColorSwatchPalette,
+  OverprintDiagram,
+  BleedTrimDiagram,
+  FoldMathDiagram,
+  PackagingDielineDiagram,
+  InDesignGridDiagram,
+} from './diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -58,6 +66,12 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     img: MdxImage,
     DocFigure,
+    ColorSwatchPalette,
+    OverprintDiagram,
+    BleedTrimDiagram,
+    FoldMathDiagram,
+    PackagingDielineDiagram,
+    InDesignGridDiagram,
     ...components,
   } satisfies MDXComponents;
 }
