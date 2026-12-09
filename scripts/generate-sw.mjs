@@ -1,0 +1,166 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const OUT_DIR = path.resolve(process.cwd(), 'out');
+const BASE_PATH = '/graphic-design-kb';
+
+function walk(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walk(full));
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+if (!fs.existsSync(OUT_DIR)) {
+  console.error('out/ directory not found — run next build first.');
+  process.exit(1);
+}
+
+const files = walk(OUT_DIR);
+const urlSet = new Set();
+
+for (const file of files) {
+  const rel = path.relative(OUT_DIR, file).replace(/\\/g, '/');
+
+  // Skip social OG images, llms dumps, 404, and sw.js itself
+  if (
+    rel.startsWith('og/') ||
+    rel.startsWith('llms') ||
+    rel === '404.html' ||
+    rel === '404/index.html' ||
+    rel === 'sw.js' ||
+    rel === '.nojekyll' ||
+    rel.endsWith('.map')
+  ) {
+    continue;
+  }
+
+  if (rel === 'index.html') {
+    urlSet.add(`${BASE_PATH}/`);
+  } else if (rel.endsWith('/index.html')) {
+    urlSet.add(`${BASE_PATH}/${rel.slice(0, -'index.html'.length)}`);
+  } else {
+    urlSet.add(`${BASE_PATH}/${rel}`);
+  }
+}
+
+const precacheUrls = Array.from(urlSet).sort();
+const hash = crypto
+  .createHash('sha256')
+  .update(JSON.stringify(precacheUrls) + Date.now())
+  .digest('hex')
+  .slice(0, 10);
+
+const swSource = `// Auto-generated offline Service Worker for Graphic Design KB
+const CACHE_NAME = 'gd-kb-${hash}';
+const PRECACHE_URLS = ${JSON.stringify(precacheUrls, null, 2)};
+
+async function precacheAll() {
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.allSettled(
+    PRECACHE_URLS.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (res.ok) await cache.put(url, res);
+      } catch {
+        // Ignore transient individual failures during background precache
+      }
+    })
+  );
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precacheAll().then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith('gd-kb-') && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'CACHE_ALL') {
+    event.waitUntil(
+      precacheAll().then(() => {
+        event.ports[0]?.postMessage({ ok: true, count: PRECACHE_URLS.length });
+      })
+    );
+  }
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isStaticAsset =
+    url.pathname.includes('/_next/static/') ||
+    url.pathname.includes('/images/') ||
+    url.pathname.includes('/icons/');
+
+  if (isStaticAsset) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first with cache fallback for HTML, RSC payloads, and static search index
+  event.respondWith(
+    fetch(request)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+        }
+        return res;
+      })
+      .catch(async () => {
+        const direct = await caches.match(request);
+        if (direct) return direct;
+        // Handle missing trailing slash when offline
+        if (!url.pathname.endsWith('/')) {
+          const withSlash = await caches.match(url.pathname + '/');
+          if (withSlash) return withSlash;
+        }
+        // Fallback to cached docs index if navigating offline
+        if (request.mode === 'navigate') {
+          return (await caches.match('${BASE_PATH}/docs/')) || (await caches.match('${BASE_PATH}/'));
+        }
+        return new Response('Offline', { status: 503 });
+      })
+  );
+});
+`;
+
+fs.writeFileSync(path.join(OUT_DIR, 'sw.js'), swSource, 'utf8');
+console.log(`Generated out/sw.js with ${precacheUrls.length} precached URLs (${CACHE_NAME_LOG()})`);
+
+function CACHE_NAME_LOG() {
+  return `gd-kb-${hash}`;
+}
