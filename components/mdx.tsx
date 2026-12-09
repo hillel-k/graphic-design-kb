@@ -1,6 +1,8 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
+import { Callout } from 'fumadocs-ui/components/callout';
 import type { MDXComponents } from 'mdx/types';
 import type { ImgHTMLAttributes } from 'react';
+import { InteractiveChecklist } from './interactive-checklist';
 import {
   ColorSwatchPalette,
   OverprintDiagram,
@@ -64,6 +66,8 @@ export function DocFigure({
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    Callout,
+    InteractiveChecklist,
     img: MdxImage,
     DocFigure,
     ColorSwatchPalette,

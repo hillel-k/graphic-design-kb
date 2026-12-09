@@ -181,7 +181,7 @@ export function BleedTrimDiagram() {
         <text x="210" y="146" fontSize="11" fill="#52525b">inside this blue dashed box.</text>
 
         {/* Crop Marks */}
-        <g stroke="#18181b" strokeWidth="1.2">
+        <g stroke="currentColor" strokeWidth="1.2">
           <line x1="82" y1="6" x2="82" y2="16" />
           <line x1="398" y1="6" x2="398" y2="16" />
           <line x1="46" y1="42" x2="56" y2="42" />
@@ -302,7 +302,7 @@ export function PackagingDielineDiagram() {
           <text x="349" y="129" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#047857">BATCH RESERVE</text>
 
           {/* Legend */}
-          <line x1="0" y1="198" x2="22" y2="198" stroke="#18181b" strokeWidth="1.5" />
+          <line x1="0" y1="198" x2="22" y2="198" stroke="currentColor" strokeWidth="1.5" />
           <text x="28" y="201" fontSize="9.5" fill="#71717a">Cut (Coupe)</text>
           <line x1="108" y1="198" x2="130" y2="198" stroke="#2563eb" strokeWidth="1.5" strokeDasharray="4 3" />
           <text x="136" y="201" fontSize="9.5" fill="#71717a">Crease (Rainage)</text>

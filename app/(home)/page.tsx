@@ -3,14 +3,14 @@ import Link from 'next/link';
 const sections = [
   {
     tag: '01 · Foundations',
-    title: 'Color & Asset Hygiene',
-    description: 'RGB/CMYK/Pantone, FOGRA51/52 ICC profiles, Rich Black, Overprint, and Effective PPI.',
+    title: 'Color, Assets & Print Type',
+    description: 'RGB/CMYK/Pantone, FOGRA51/52, Rich Black, Effective PPI, reverse type, and French typography.',
     href: '/docs/01-foundations/color-management-print-digital',
   },
   {
     tag: '02 · Print Production',
     title: 'Brochures & Packaging',
-    description: 'Folds, bindings, cosmetic dielines, hot foil, Spot UV, EU 1223/2009, Triman, and EAN-13.',
+    description: 'Folds, cartons, tubes, glass silkscreen, White Underprint, EU 1223/2009, Triman, and EAN-13.',
     href: '/docs/02-print-production/prepress-and-brochures',
   },
   {
@@ -20,22 +20,22 @@ const sections = [
     href: '/docs/03-tools-indesign/workspace-and-layout',
   },
   {
+    tag: '03 · Tools',
+    title: 'Adobe Illustrator',
+    description: 'CAD dielines, Offset Path bleeds, post-Adobe Pantone Spot workaround, and safe outlining.',
+    href: '/docs/03-tools-illustrator/packaging-and-prepress',
+  },
+  {
     tag: '04 · Workflows',
-    title: 'Print & Digital Systems',
-    description: 'Hybrid InDesign/AI/PS/Figma pipelines, brand redesign audits, and high-SKU templates.',
+    title: 'Systems & Proofing',
+    description: 'Print/Digital bridge, brand redesign templates, D50/Color Bridge, and PDF/X troubleshooting.',
     href: '/docs/04-workflows-and-systems/print-digital-bridge',
   },
   {
-    tag: 'Checklists',
-    title: 'Pre-Export Verification',
-    description: 'Desk-ready step-by-step checklists for Brochures & Catalogs and Cosmetic Packaging.',
+    tag: 'Daily Tools',
+    title: 'Checklists & EN/FR Glossary',
+    description: 'Interactive offline checklists for brochures & packaging plus a 50+ term EN/FR glossary.',
     href: '/docs/checklists/pre-export-brochure',
-  },
-  {
-    tag: 'Resources',
-    title: 'Curated References',
-    description: 'Official Adobe HelpX docs, ECI ICC downloads, Citeo Info-tri, and GS1 barcode specs.',
-    href: '/docs/resources/curated-references',
   },
 ];
 
@@ -44,14 +44,14 @@ export default function HomePage() {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-16 md:py-24">
       <div className="max-w-2xl">
         <p className="mb-3 inline-flex items-center rounded-full border border-fd-border bg-fd-muted px-3 py-1 text-xs font-medium text-fd-muted-foreground">
-          Modular Graphic Design Reference · EN / FR Terminology
+          Modular Graphic Design Reference · EN / FR · Offline PWA
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-fd-foreground sm:text-5xl">
           Graphic Design Knowledge Base
         </h1>
         <p className="mt-4 text-base leading-relaxed text-fd-muted-foreground sm:text-lg">
           A clean, expandable reference library for print production, cosmetic packaging,
-          everyday Adobe InDesign workflows, and multi-channel brand systems.
+          Adobe InDesign &amp; Illustrator prepress, and multi-channel brand systems.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -64,7 +64,13 @@ export default function HomePage() {
             href="/docs/checklists/pre-export-brochure"
             className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
           >
-            Pre-Export Checklists
+            Interactive Checklists
+          </Link>
+          <Link
+            href="/docs/resources/glossary-en-fr"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-fd-border bg-fd-background px-5 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
+          >
+            EN/FR Glossary
           </Link>
         </div>
       </div>
