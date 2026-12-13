@@ -1,0 +1,51 @@
+---
+title: "Perception: Contrast & Irradiation"
+description: "How retinal lateral inhibition creates simultaneous contrast illusions, why Helmholtz's irradiation illusion bloats bright shapes on dark grounds, and how optical halation behaves."
+---
+
+Camera sensors and 3D render engines measure **objective scene radiance**. Human eyes do not. Between the retina and the visual cortex, neural and optical filters actively distort perceived brightness, size, and edge sharpness. Understanding three classical perceptual phenomena prevents major studio errors in packshot lighting and packaging typography.
+
+---
+
+## 1. Simultaneous Contrast & Lateral Inhibition
+
+**Simultaneous contrast (*contraste simultané*)** describes how the perceived lightness of a region shifts depending on the luminance of its immediate surround.
+
+In 19th-century physiological optics, **Hermann von Helmholtz** framed this through *unconscious inference*—the brain assumes a patch surrounded by shadow must be intrinsically lighter than it looks. Modern neurobiology pairs this top-down inference with a concrete bottom-up retinal mechanism: **lateral inhibition (*inhibition latérale*)**.
+
+- Retinal photoreceptors excite bipolar/ganglion pathways while simultaneously inhibiting adjacent neurons via horizontal and amacrine cells.
+- A **mid-gray patch (`#808080`) on a bright `Zone IX` background** receives heavy lateral inhibition from its bright neighbors, suppressing its neural firing rate so it looks **darker (`~Zone III–IV`)**.
+- That exact same **`#808080` patch on a dark `Zone I` background** receives almost no lateral inhibition, firing more strongly so it looks **brighter (`~Zone VI–VII`)**.
+
+<SimultaneousContrastDiagram />
+
+### Studio Consequences of Simultaneous Contrast
+1. **Frosted Glass on Dark Backdrops:** A neutral `Zone V` frosted bottle placed against a `Zone I` obsidian sweep perceptually brightens to read as luminous `Zone VII` silver—without needing blown-out strobe power.
+2. **Label Paper Stock Distortion:** An ivory cream paper label (`Zone VIII`) on an amber or dark charcoal bottle reads dramatically whiter than the exact same paper swatch photographed on a white sweep. Always calibrate label brightness relative to the bottle body, not in isolation.
+
+---
+
+## 2. The Helmholtz Irradiation Illusion (1867)
+
+In his *Treatise on Physiological Optics* (1867), **Hermann von Helmholtz** analyzed the **irradiation illusion (*illusion d'irradiation*)**: a bright shape on a dark field appears **physically larger (~8–12%)** than an identical dark shape on a bright field.
+
+This occurs for two compounding reasons:
+- **Ocular Optical Scatter:** Light from bright regions scatters slightly through the cornea, lens, and vitreous humor, spilling faint energy onto adjacent unstimulated photoreceptors.
+- **Non-Linear Retinal Compression:** Retinal response compresses logarithmically near high intensities, widening the perceived edge inflection outward into the dark surround.
+
+<Callout type="warn" title="Reverse Typography & Rim Line Compensation">
+  Because of Helmholtz irradiation:
+  - **Light text on a dark bottle/label** swells visually and clogs tight letter counters. Open tracking by **`+10` to `+25` units** and prefer slightly lighter weights than dark-on-light print.
+  - **Surgical rim brackets** on matte-black caps look twice as wide as their actual pixel width; keep crisp rim highlights to **1.5–3 px** at final delivery scale so the cap doesn't look wrapped in thick white tape.
+</Callout>
+
+---
+
+## 3. Optical Halation & Veiling Glare
+
+In real glass optics—and disciplined post-production—extreme highlights (`Zone IX–X` speculars or backlit liquid edges) interact with the lens and sensor/emulsion stack through two physical phenomena:
+
+- **Veiling Glare (*Voile optique*):** Low-frequency internal lens reflections that gently lift the deepest shadows immediately adjacent to a bright specular edge, softening harsh digital contrast.
+- **Micro-Halation (*Halation*):** Tight, physically subtle glow (`radius 2–8 px`, `< 4%` opacity) bleeding around extreme `> 1.0` scene-linear highlights. In analog film, light bounces off the backing layer; in studio glass photography, internal refraction inside thick borosilicate bases creates a natural luminous cradle.
+
+**Rule of Restraint:** Keep halation subtle enough that viewers perceive *luminous realism* rather than noticing a "bloom filter." If you can clearly see a soft halo ring in a 150 px thumbnail, cut its intensity by `70%`.

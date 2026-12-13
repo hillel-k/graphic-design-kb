@@ -1,0 +1,50 @@
+---
+title: "Pre-Render Visual Audit Checklist"
+description: "Interactive offline pre-render and post-lookdev audit verifying 2D Notan architecture, tangent elimination, L1–L4 depth stacking, ACES 2.0 rolloff, and saliency dominance."
+---
+
+Tick each gate below during lookdev and final lighting review before committing to a full-resolution studio capture or 4K/8K path-traced render. Progress saves automatically in your browser and works 100% offline.
+
+<InteractiveChecklist
+  storageKey="pre-render-visual-audit"
+  groups={[
+    {
+      heading: "1. 2D Notan & Silhouette Gate (150 px Thumbnail Test)",
+      items: [
+        "Viewed in Rec. 709 Monochrome (Y' = 0.2126R + 0.7152G + 0.0722B) — hero silhouette reads cleanly without relying on hue separation.",
+        "3-Value Notan blur + posterization shows one dominant area mass (55–65%) and an unmistakable hero anchor.",
+        "Zero figure-ground mergers: matte/piano-black cap separated from dark backdrop via directional rim bracket or subtle spill.",
+        "Counterchange (chiaroscuro) or clear polarity maintained — avoid uniform 100% sticker-like perimeter haloing.",
+        "Zero visual tangents: plinth horizon clears bottle neck/label border cleanly; no prop kisses the outer frame edge."
+      ]
+    },
+    {
+      heading: "2. 4-Layer Depth & Gaze Choreography (L1–L4)",
+      items: [
+        "Depth stack (L1 Foreground Frame, L2 Hero Plane, L3 Midground Plinth, L4 Backdrop) occupies distinct luminance and spatial frequency tiers.",
+        "Primary focal anchor (label / shoulder) commands highest local contrast; supporting geological props stay compressed (1.5–2.5 stops).",
+        "Saccadic dwell loop confirmed: primary anchor → secondary accent/cap rim → return vector along cast shadow.",
+        "Zero edge or corner exit traps: outer 12–15% perimeter stays calm with no bright specular flares or sharp horizon cuts."
+      ]
+    },
+    {
+      heading: "3. Semiotics, Materiality & Optical Perception",
+      items: [
+        "Material tension verified: machined precision (glass bevels, brushed collar, crisp typography) balanced against restrained natural/geological texture.",
+        "Chromatic restraint respected: max 1–2 muted architectural hue families plus neutral anchor; shadow/highlight chroma rolled off.",
+        "Simultaneous contrast checked: label stock and frosted glass value calibrated against actual bottle/backdrop surround, not in isolation.",
+        "Helmholtz irradiation compensated: reverse light-on-dark label typography tracking opened (+10 to +25 units) and cap rim widths kept razor-thin (1.5–3 px)."
+      ]
+    },
+    {
+      heading: "4. Tonal Physics, ACES 2.0 & Automated QC",
+      items: [
+        "ACES 2.0 SDR Output Transform active (sigmoidal shoulder rolloff + CAM16/JMh hue preservation); no naive linear 1.0 hard clipping.",
+        "Zone X pixels (Y ≥ 0.98) stay below 0.5% of frame (pinpoint glints only; paper labels & frosted glass peak in Zone VII–VIII).",
+        "Grounded contact occlusion (Zone 0–I seam) + directional cast shadow physically anchor product mass to plinth.",
+        "Quiet label legibility cradle verified: zero specular glare bar crossing brand wordmark or variant typography.",
+        "Edge-energy & saliency pass: Hero ROI edge density ≥ 3× surrounding backdrop; primary Itti–Koch saliency peak lands on product/label."
+      ]
+    }
+  ]}
+/>

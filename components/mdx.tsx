@@ -11,6 +11,12 @@ import {
   PackagingDielineDiagram,
   InDesignGridDiagram,
 } from './diagrams';
+import {
+  NotanSquintDiagram,
+  SimultaneousContrastDiagram,
+  AcesRolloffDiagram,
+  DepthAndGazeDiagram,
+} from './visual-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -76,6 +82,10 @@ export function getMDXComponents(components?: MDXComponents) {
     FoldMathDiagram,
     PackagingDielineDiagram,
     InDesignGridDiagram,
+    NotanSquintDiagram,
+    SimultaneousContrastDiagram,
+    AcesRolloffDiagram,
+    DepthAndGazeDiagram,
     ...components,
   } satisfies MDXComponents;
 }

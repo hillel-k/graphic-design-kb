@@ -1,0 +1,57 @@
+---
+title: "Value Keys & Contrast Budgets"
+description: "Mastering Low-Key, Mid-Key, and High-Key tonal architectures alongside Weber and Michelson local contrast budgeting."
+---
+
+Every photograph or 3D render establishes its emotional register before a single word on the label is read through its **Value Key (*clé tonale*)** and **Local Contrast Budget (*contraste local*)**. Confusing "contrast" with "key" leads to muddy low-key renders or washed-out high-key blowouts.
+
+---
+
+## 1. The Three Value Keys (*Clés tonales*)
+
+A scene's **key** describes *where the majority of frame area sits along the luminance scale*—independent of whether sharp contrast accents exist inside it:
+
+| Value Key | Dominant Pixel Mass | Accent Range | Semiological Register |
+| :--- | :--- | :--- | :--- |
+| **Low-Key** (*Clé basse*) | **65–80%** in `Zones I–III` | `Zones VI–IX` confined to hero core + surgical rim | Nocturnal luxury, potency, mystery, sculpted weight |
+| **Mid-Key** (*Clé médiane*) | **60–75%** in `Zones IV–VI` | `Zone II` shadow anchor + `Zone VIII` specular wrap | Editorial naturalism, architectural stone/linen calm |
+| **High-Key** (*Clé haute*) | **65–80%** in `Zones VII–IX` | `Zones II–IV` crisp cap, typography, and contact occlusion | Clinical purity, dermatological clarity, airy lightness |
+
+<Callout type="info" title="Key ≠ Dynamic Range">
+  A **High-Key** clinical image still requires **true Zone I–II contact shadows** beneath the bottle base and crisp dark label ink—otherwise the bottle floats weightlessly like an ungrounded cutout. Likewise, a **Low-Key** image still requires a bright `Zone VII–IX` focal highlight so the silhouette doesn't vanish into mud.
+</Callout>
+
+---
+
+## 2. Weber vs. Michelson Contrast Mechanics
+
+Vision science quantifies luminance differences with two complementary formulas depending on scene geometry:
+
+### Weber Contrast (Feature Against Uniform Surround)
+Best for evaluating a discrete hero object, label, or micro-text against a large backdrop field:
+
+`C_Weber = (I_target - I_background) / I_background`
+
+- Grounded in the **Weber–Fechner Law**: human brightness sensitivity is **logarithmic / proportional**, not linear. Adding `+0.05` linear light to a `Zone II` dark stone creates a massive perceived jump (`+50%` relative increase), whereas adding `+0.05` to a `Zone VIII` white sweep is barely perceptible (`+6%`).
+- **Studio implication:** Shadow gradients (`Zones I–III`) require extreme precision in studio flagging because the eye detects tiny luminance errors in dark fields far more easily than in bright fields.
+
+### Michelson Contrast (Modulation / Periodic Edge Patterns)
+Best for evaluating alternating patterns, ribbed glass fluting, linen weave, or typography strokes:
+
+`C_Michelson = (I_max - I_min) / (I_max + I_min)` (ranges `0.0` to `1.0`)
+
+- **Hero Typography / Label Target:** `C_Michelson ≥ 0.65` (`~5:1` to `10:1` luminance ratio) for effortless readability at thumbnail scale.
+- **Background Stone / Plinth Texture Target:** Keep `C_Michelson ≤ 0.12–0.18` so stone grain reads tactilely without pulling pre-attentive focus away from the product.
+
+---
+
+## 3. Practical Studio Contrast Budgeting
+
+Before committing to a final lighting setup, assign explicit **stop budgets** across your four depth layers:
+
+| Zone / Element | Target Stop Band | Budget Rule |
+| :--- | :--- | :--- |
+| **Backdrop (`L4`)** | `1.5–2.0 stops` total falloff | Smooth vignette; zero hard contrast transitions |
+| **Plinth / Surface (`L3`)** | `1.5–2.5 stops` local span | Grazing texture only; must stay 1.5+ stops separated from hero face |
+| **Hero Silhouette (`L2`)** | `4.0–6.0 stops` core-to-rim | Hosts the single steepest edge gradient in the entire image |
+| **Contact Occlusion** | `Zone 0–I` (`< 2%` reflectance) | Tight `2–6 mm` ambient occlusion crease anchoring mass to plinth |

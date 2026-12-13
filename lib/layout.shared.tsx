@@ -7,6 +7,18 @@ export function baseOptions(): BaseLayoutProps {
       // JSX supported
       title: appName,
     },
+    links: [
+      {
+        text: 'Print & Prepress',
+        url: '/docs',
+        active: 'nested-url',
+      },
+      {
+        text: 'Visual Direction',
+        url: '/visual',
+        active: 'nested-url',
+      },
+    ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

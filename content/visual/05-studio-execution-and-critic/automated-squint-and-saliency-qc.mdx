@@ -1,0 +1,61 @@
+---
+title: "Automated Squint & Saliency QC"
+description: "Building and interpreting 3-band squint reads, Zone histograms, edge-contrast diagnostics, and Itti-Koch saliency heatmaps before final render sign-off."
+---
+
+Artistic intuition spots *that* an image feels off; **automated diagnostic passes** reveal *exactly which pixel region* broke the hierarchy and by how many stops. Whether scripted in Python/OpenCV, Nuke/Fusion, or inspected manually in Photoshop/DaVinci Resolve, run every hero frame through a four-pass QC pipeline before sign-off.
+
+---
+
+## 1. Pass 1 — The 3-Band & 4-Band Squint Read
+
+Simulate foveal blur + value quantization mathematically:
+
+1. Compute **Rec. 709 luminance**: `Y = 0.2126 R + 0.7152 G + 0.0722 B` (in display-referred `[0, 1]` after the ACES 2.0 SDR transform).
+2. Apply Gaussian blur with `σ ≈ 0.015 × min(width, height)` (removes micro-texture, noise, and small text).
+3. Quantize into **3 bands** (`< 0.25` Dark, `0.25–0.65` Mid, `> 0.65` Light) and **4 bands** (`0–0.18`, `0.18–0.42`, `0.42–0.72`, `> 0.72`).
+
+### Diagnostic Acceptance Criteria
+- **Hero Silhouette Integrity:** The bottle + cap forms a single unmistakable connected silhouette—not fragmented islands broken by an overly bright studio reflection.
+- **Area Dominance:** One band occupies **50–68%** of total frame pixels (establishing unambiguous Low-, Mid-, or High-Key authority).
+- **No Border Blobbing:** Zero `Light` band patches touch the outer `10%` frame perimeter (unless intentionally shooting a high-key white seamless sweep).
+
+---
+
+## 2. Pass 2 — Zone Histogram & Clipping Audit
+
+Bin display-referred Rec. 709 luma into 11 Zone buckets (approximating perceptual stops under sRGB/2.4 display gamma):
+
+| Diagnostic Metric | Healthy Luxury Target | Red-Flag Failure Mode |
+| :--- | :--- | :--- |
+| **Zone X Pixels (`Y ≥ 0.98`)** | **`< 0.5%`** of image (pinpoint glints only) | **`> 2–3%`** flat white patches on label, glass face, or backdrop |
+| **Zone 0 Pixels (`Y ≤ 0.02`)** | **`< 8%`** (contact creases & deep vignette edges) | **`> 25%`** crushed shadow blocks losing cap/plinth form |
+| **Backdrop (`L4`) Spread** | Interquartile range (IQR) **`≤ 1.5–2.0 stops`** | Wide bimodal backdrop spread competing with hero silhouette |
+| **Hero-to-Surround `ΔL`** | **`≥ 15–25%`** mean luminance gap along hero contour | `< 8%` gap causing figure-ground merger at thumbnail scale |
+
+---
+
+## 3. Pass 3 — Edge-Contrast & Frequency Audit
+
+Compute gradient magnitude (`Sobel` or `Scharr` on `Y`) inside two spatial masks:
+
+1. **Hero ROI Mask** (tight bounding region around product + contact shadow).
+2. **Surround / Perimeter Mask** (everything outside the Hero ROI).
+
+Compare the **95th-percentile edge magnitude** and **mean edge energy density** between the two masks:
+- **Pass:** Hero ROI edge energy density is **≥ 3×–5× higher** than the Surround mask, and zero perimeter pixels exceed `40%` of the Hero peak edge strength.
+- **Fail:** Background stone cracks, linen weave, or sharp plinth horizon lines register edge energy equal to or stronger than the product label. Fix by lowering plinth grazing contrast, softening depth of field, or flagging the backdrop.
+
+---
+
+## 4. Pass 4 — Bottom-Up Saliency Heatmap (Itti–Koch Model)
+
+Following **Itti, Koch & Niebur (1998)** (*"A Model of Saliency-Based Visual Attention for Rapid Scene Analysis"*), compute multi-scale center-surround differences across three feature channels—**Intensity (Luminance)**, **Color Opponency (R–G, B–Y)**, and **Orientation (0°, 45°, 90°, 135°)**—and combine them into a normalized **2D Visual Saliency Heatmap**:
+
+- **Primary Peak (First 1–2 Fixations):** Must land cleanly inside the **Hero Product / Label Zone** (never on a plinth corner, background prop, or bright ceiling reflection).
+- **Saliency Mass Ratio:** At least **65–75%** of top-decile saliency mass should reside within the hero and its immediate secondary prop cluster.
+- **Corner Saliency Check:** The outer `12%` frame border should remain cool (`< 0.15` normalized saliency), confirming zero pre-attentive exit traps.
+
+<Callout type="tip" title="Combine Bottom-Up Saliency with Task Intent">
+  Remember **Yarbus (1967)**: viewers looking at a cosmetic bottle *already have a top-down task* ("What is this product?"). Bottom-up saliency simply ensures their eyes reach the label effortlessly in the first `200 ms` without fighting stray visual noise along the way.
+</Callout>

@@ -148,8 +148,14 @@ self.addEventListener('fetch', (event) => {
           const withSlash = await caches.match(url.pathname + '/');
           if (withSlash) return withSlash;
         }
-        // Fallback to cached docs index if navigating offline
+        // Fallback to cached track index if navigating offline
         if (request.mode === 'navigate') {
+          if (url.pathname.includes('/visual')) {
+            return (
+              (await caches.match('${BASE_PATH}/visual/')) ||
+              (await caches.match('${BASE_PATH}/'))
+            );
+          }
           return (await caches.match('${BASE_PATH}/docs/')) || (await caches.match('${BASE_PATH}/'));
         }
         return new Response('Offline', { status: 503 });

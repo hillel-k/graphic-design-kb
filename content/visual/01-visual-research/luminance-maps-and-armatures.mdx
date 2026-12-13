@@ -1,0 +1,71 @@
+---
+title: "Luminance Maps & Armatures"
+description: "Extracting perceptual Rec. 709 luminance, generating 3-value Notan blur maps, auditing Zone histograms, edge-energy diagnostics, and compositional armatures."
+---
+
+To turn subjective art-direction critique into repeatable engineering, inspect every reference and work-in-progress render through four stripped-down analytical lenses: **Rec. 709 Luminance**, **Notan Blur + Posterization**, **Zone Histograms**, and **Compositional Armatures**.
+
+---
+
+## 1. Perceptual Luminance Extraction (Rec. 709)
+
+A standard RGB "Desaturate" (`(R + G + B) / 3` or HSL Lightness) is perceptually wrong because human cone cells are far more sensitive to green (~555 nm) than to red or blue. An electric blue bottle and a bright yellow cap with identical HSL lightness look wildly different in brightness to the human eye.
+
+Always extract luminance using the **ITU-R BT.709** perceptual luma weights:
+
+`Y' = 0.2126 R + 0.7152 G + 0.0722 B`
+
+| Channel | Rec. 709 Weight | Perceptual Consequence |
+| :--- | :--- | :--- |
+| **Green (`G`)** | **71.52%** | Dominates perceived brightness, foliage separation, and glass tint legibility |
+| **Red (`R`)** | **21.26%** | Warm amber serums and terracotta props hold moderate luminance weight |
+| **Blue (`B`)** | **7.22%** | Deep cobalt/slate backdrops can carry rich chromaticity while remaining Zone II dark |
+
+<Callout type="info" title="Studio Tip: Never Judge Value in Color">
+  Keep a **Rec. 709 Monochrome LUT** or viewer toggle active on a secondary display (or hotkey inside your compositor/viewport). If a composition fails in Rec. 709 grayscale, color grading will never rescue it.
+</Callout>
+
+---
+
+## 2. Notan Blur + 3-Value Posterization
+
+Simulating human peripheral vision and squinting (*plisser les yeux*) removes high-frequency noise so only macro graphic masses remain:
+
+1. Convert the image to **Rec. 709 luminance**.
+2. Apply a strong **Gaussian blur** (`radius ≈ 1.5%–2.5%` of image short edge, e.g., 16–24 px on a 1080p frame) to erase typography, pores, and surface grain.
+3. Quantize (**posterize**) the blurred field into **3 or 4 discrete tonal bands** (Dark Shadow, Mid-Tone Body, Bright Highlight).
+
+If the resulting 3-value silhouette still immediately identifies the hero object, its grounding shadow, and a clear focal anchor, the underlying graphic architecture is sound.
+
+<NotanSquintDiagram />
+
+---
+
+## 3. Zone Histograms & Value Distribution
+
+Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**—where each Zone represents a 1-stop exposure step and **Zone V = 18% middle gray**—gives an objective footprint of any visual mood:
+
+| Zone | Perceptual Anchor | Typical Luxury Studio Function |
+| :--- | :--- | :--- |
+| **Zone 0–I** | Pure black / near-black floor | Absolute occlusion crevices under plinths; deep vignette anchor |
+| **Zone II** | Textured darks | Matte charcoal backdrops, obsidian stone, dark glass shadow side |
+| **Zone III–IV** | Rich dark-mid values | Basalt surfaces, brushed gunmetal, deep botanical shadows |
+| **Zone V** | 18% Middle Gray (~38% Rec. 709 IRE) | Neutral studio limestone, mid-gray paper sweeps, shadow-lit frosted glass |
+| **Zone VI–VII** | Luminous light-mids | Primary paper label stock, lit travertine, soft translucent serum glow |
+| **Zone VIII** | Textured whites | Key-lit frosted glass shoulders, matte cream ceramics |
+| **Zone IX–X** | Glint / Pure white ceiling | Surgical rim highlights (`Zone IX`), never large flat white planes (`Zone X`) |
+
+---
+
+## 4. Edge-Energy Maps & Compositional Armatures
+
+### Edge-Energy Maps (Sobel / Scharr Magnitude)
+Running a high-pass or **Sobel gradient magnitude filter** reveals every pixel where brightness changes abruptly. In a clean packshot:
+- The **highest edge energy** clusters tightly around the product silhouette, cap-to-neck bevel, and label typography.
+- The **background and outer corners** show near-zero edge energy. If stone pores or linen weave light up brightly in an edge-energy map, reduce background micro-contrast or shallow the depth of field (*profondeur de champ*).
+
+### Compositional Armatures (*Armatures de composition*)
+Overlay structural geometry onto references before lighting:
+- **Rule of Thirds / Phi Grid (`1 : 1.618`):** Places the primary label anchor off-center while counterbalancing with directional light falloff or a secondary prop.
+- **Dynamic Symmetry & Baroques:** Diagonal light beams (*diagonale baroque*) sweeping across static verticals create vitality without tilting the bottle itself.
+- **Golden Triangle / L-Anchor:** A tall vertical hero flacon anchored against a low horizontal plinth stabilizes the frame via clean orthogonal tension.
