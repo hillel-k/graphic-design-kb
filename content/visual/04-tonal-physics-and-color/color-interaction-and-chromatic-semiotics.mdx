@@ -1,0 +1,48 @@
+---
+title: "Color Interaction, Area Proportions & Chromatic Semiotics"
+description: "Josef Albers' simultaneous color induction, Johannes Itten & Goethe luminance area ratios, high-chroma territorial hue ownership, and Color-Vision Deficiency (CVD) resilience."
+---
+
+Color in visual direction is never an absolute RGB or Pantone number—it is a **relational perceptual event** shaped by surrounding hue fields, proportional area weight, and display gamut compression.
+
+---
+
+## 1. Josef Albers & Simultaneous Hue Induction
+
+In *Interaction of Color* (1963), Josef Albers proved that **one physical pigment can appear as two completely different colors** depending on the hue and luminance of its enclosing field (*interaction chromatique*):
+
+- **Opponent-Channel Push:** Our retinal ganglion and LGN cells encode color in **Red–Green** and **Blue–Yellow** opponent pairs. Surrounding a neutral warm gray (`#8A8580`) with a **terracotta/red** plaster backdrop pushes the gray toward cool cyan-slate; placing the exact same gray against **cobalt blue** pushes it toward warm ochre-taupe.
+- **The Bezold Effect:** Changing a single thin outline or fine ground grid across an image shifts the perceived brightness and warmth of all enclosed shapes—spreading toward the color of the dominant fine lines (*assimilation* vs. *contraste*).
+- **Packaging Consequence:** Never grade a cream jar or paper label in isolation on a neutral Photoshop canvas. Calibrate the **color balance of your hero label** inside the final lit scene surround (`L3–L4`), otherwise a "pure neutral white" label will read noticeably green against rose-amber glass or blue against warm travertine.
+
+---
+
+## 2. Johannes Itten's 7 Contrasts & Goethe Area Proportions
+
+Johannes Itten (*Kunst der Farbe*, 1961) codified seven chromatic levers—of which **Contrast of Extension** (*contraste de quantité*) is the most abused in commercial campaigns. Building on Johann Wolfgang von Goethe's optical luminance scale (`Yellow = 9`, `Orange = 8`, `Red = 6`, `Green = 6`, `Blue = 4`, `Violet = 3`), luminous colors require **exponentially smaller surface areas** to balance deep complements:
+
+| Complementary Pair | Goethe Luminance Score | Balanced Area Ratio | Art-Direction Application |
+| :--- | :--- | :--- | :--- |
+| **Yellow : Violet** | `9 : 3` | **`1 : 3` (`25% : 75%`)** | Small bright gold/citrus accent (`25%`) anchored in deep plum/aubergine shadow (`75%`) |
+| **Orange : Blue** | `8 : 4` | **`1 : 2` (`33% : 67%`)** | Warm amber serum/terracotta prop (`33%`) resting against cool slate-blue sweep (`67%`) |
+| **Red : Green** | `6 : 6` | **`1 : 1` (`50% : 50%`)** | Equal chromatic weight—use **tonal value offset** (`Zone III` vs. `Zone VII`) to avoid retinal vibration |
+
+<AlbersColorInteractionDiagram />
+
+---
+
+## 3. High-Chroma Luxury vs. Muted Architectural Restraint
+
+While minimalist luxury defaults to low-chroma architectural neutrals (`OKLCH C ≤ 0.03`), iconic haute-couture and fragrance campaigns (such as Guy Bourdin or Carl Kleiner) command **high-chroma territorial hue ownership** (*monopole chromatique*) without looking cheap. The difference lies in two strict rules:
+
+1. **Tonal Uniformity (`ΔL < 1 stop`) Over Loud Hue:** High-chroma backgrounds look garish when combined with harsh white specular hotspots and crushed black shadows. Keep lighting **broad and even** (`ΔL < 1 stop` across the colored sweep) so saturated pigment behaves like plush velvet or lacquered gouache rather than neon plastic.
+2. **ACES 2.0 Hue-Preserving Compression:** Naive sRGB lighting blows saturated reds to orange and blues to cyan as exposure rises. Rely on **ACES 2.0 Output Transform** (CAM16/JMh path-to-white) so high-chroma packaging hues desaturate smoothly toward clean neutral highlights without ugly hue skews.
+
+---
+
+## 4. Color-Vision Deficiency (CVD) Resilience Checks
+
+Roughly **8% of men** (and `0.5%` of women) exhibit red–green **deuteranopia / protanopia**. If a hero product signal (e.g., burgundy bottle against sage-green botanicals, or red badge on dark green carton) relies solely on `R–G` hue separation at matched luminance:
+
+- **Luminance Separation Gate (`≥ 2 stops`):** Always verify every high-chroma frame in **Rec. 709 monochrome** *and* a **Deuteranopia / Protanopia LUT simulation** before final signoff.
+- **Value + Texture Backup:** Pair any chromatic separation with clear **value contrast** (`Zone II` vs. `Zone VI`) or **surface frequency contrast** (matte stone vs. crisp specular rim) so every viewer reads the hero contour instantaneously.

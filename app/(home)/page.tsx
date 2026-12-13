@@ -48,24 +48,31 @@ const trackTwoSections = [
   },
   {
     tag: '03 · 2D Image Construction',
-    title: 'Notan, Silhouettes & Gaze Saccades',
+    title: 'Notan, Gestalt & Layout Coupling',
     description:
-      '3-value flat-plane puzzles, figure-ground polarity, tangents, L1–L4 depth stacks, and dwell loops.',
+      '3-value flat-plane puzzles, amodal closure, figure-ground polarity, spine gutters, copy pockets, and OOH MTF.',
     href: '/visual/03-2d-image-construction/flat-plane-and-notan',
   },
   {
-    tag: '04 · Tonal Physics & ACES 2.0',
-    title: 'Value Keys, Perception & Rolloff',
+    tag: '04 · Tonal Physics & Color',
+    title: 'Value Keys, Albers & Surround',
     description:
-      'Weber/Michelson contrast, lateral inhibition, Helmholtz irradiation, and ACES 2.0 SDR shoulder.',
+      'Weber/Michelson contrast, Albers induction, Goethe ratios, Bartleson–Breneman, and ACES 2.0 SDR rolloff.',
     href: '/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr',
   },
   {
     tag: '05 · Studio Execution & QC',
-    title: 'Packshot Lighting & Saliency Audits',
+    title: 'Optics, Polarization & Packshot QC',
     description:
-      'Rim brackets on matte/piano-black caps, frosted glass wraps, 3-band squint QC, and saliency.',
+      'Brewster 56.3° CPL, 3D pop optics, haptic surfaces, gobo theater, rim brackets, and 3-band squint QC.',
     href: '/visual/05-studio-execution-and-critic/packshot-lighting-architecture',
+  },
+  {
+    tag: '06 · Motion & Campaigns',
+    title: 'Temporal Pacing & Human Scale',
+    description:
+      'Kuleshov montage, 180° shutter & saccadic lock, moiré control, hand modeling, and 5-frame campaign suites.',
+    href: '/visual/06-motion-and-campaigns/temporal-pacing-and-motion-continuity',
   },
   {
     tag: 'Daily Tools',

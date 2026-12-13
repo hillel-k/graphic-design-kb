@@ -22,6 +22,11 @@ import {
   ArmatureAndCropDiagram,
   FresnelSpecularDiagram,
   AutomatedQcPipelineDiagram,
+  GestaltClosureDiagram,
+  AlbersColorInteractionDiagram,
+  BrewsterAndOpticsDiagram,
+  LayoutGutterAndOOHDiagram,
+  MotionStabilityDiagram,
 } from './visual-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -98,6 +103,11 @@ export function getMDXComponents(components?: MDXComponents) {
     ArmatureAndCropDiagram,
     FresnelSpecularDiagram,
     AutomatedQcPipelineDiagram,
+    GestaltClosureDiagram,
+    AlbersColorInteractionDiagram,
+    BrewsterAndOpticsDiagram,
+    LayoutGutterAndOOHDiagram,
+    MotionStabilityDiagram,
     ...components,
   } satisfies MDXComponents;
 }

@@ -2240,3 +2240,858 @@ export function AutomatedQcPipelineDiagram() {
     </VisualDiagramFrame>
   );
 }
+
+/**
+ * 11. GestaltClosureDiagram
+ * Interactive toggle between Literal Unoccluded Cutout vs. Amodal Closure (L1–L3 Overlap)
+ * and Even Grid (A — B — C) vs. Harmonic Cadence (A–B ... C).
+ */
+export function GestaltClosureDiagram() {
+  const [closureMode, setClosureMode] = useState<'literal' | 'amodal'>('amodal');
+  const [cadenceMode, setCadenceMode] = useState<'even' | 'harmonic'>('harmonic');
+
+  return (
+    <VisualDiagramFrame
+      title="Gestalt Closure, Amodal Overlap & Rhythmic Cadence"
+      subtitle="Compare flat unoccluded cutouts against cortical amodal completion and chorus-soloist spacing"
+      controls={
+        <>
+          <button
+            type="button"
+            onClick={() => setClosureMode(closureMode === 'literal' ? 'amodal' : 'literal')}
+            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              closureMode === 'amodal'
+                ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+                : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+            }`}
+          >
+            {closureMode === 'amodal' ? 'Amodal Overlap (L1–L3)' : 'Literal Cutout (0% Overlap)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCadenceMode(cadenceMode === 'harmonic' ? 'even' : 'harmonic')}
+            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              cadenceMode === 'harmonic'
+                ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+                : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+            }`}
+          >
+            {cadenceMode === 'harmonic' ? 'Harmonic (A–B ... C)' : 'Even Grid (A — B — C)'}
+          </button>
+        </>
+      }
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 310"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Gestalt closure diagram comparing literal cutouts with amodal overlap and even spacing with harmonic cadence"
+        >
+          <defs>
+            <linearGradient id="vis-gestalt-hero" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#e4e4e7" />
+              <stop offset="100%" stopColor="#71717a" />
+            </linearGradient>
+          </defs>
+
+          {/* Left Panel: Amodal Closure & Good Continuation */}
+          <rect x="14" y="14" width="302" height="240" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="26" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            1. {closureMode === 'amodal' ? 'AMODAL COMPLETION (15–25% OCCLUSION)' : 'LITERAL UNOCCLUDED CUTOUT (FLAT)'}
+          </text>
+
+          {/* Plinth plane */}
+          <rect x="24" y="182" width="282" height="60" rx="4" fill="#1d1e24" />
+
+          {closureMode === 'literal' ? (
+            <>
+              {/* Separated flat cutouts with awkward air gaps */}
+              <rect x="38" y="114" width="58" height="72" rx="4" fill="#3f3f46" stroke="#71717a" strokeWidth="1" />
+              <text x="67" y="154" textAnchor="middle" fontSize="9" fill="#a1a1aa">
+                L1 Prop
+              </text>
+
+              <rect x="122" y="74" width="68" height="112" rx="6" fill="url(#vis-gestalt-hero)" />
+              <rect x="136" y="106" width="40" height="44" rx="2" fill="#fafafa" />
+              <text x="156" y="132" textAnchor="middle" fontSize="9" fontWeight="600" fill="#18181b">
+                L2 Hero
+              </text>
+
+              <circle cx="246" cy="144" r="36" fill="#52525b" stroke="#71717a" strokeWidth="1" />
+              <text x="246" y="148" textAnchor="middle" fontSize="9" fill="#d4d4d8">
+                L3 Stone
+              </text>
+
+              <text x="165" y="218" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                0% overlap → disconnected catalog stickers
+              </text>
+            </>
+          ) : (
+            <>
+              {/* L3 secondary stone behind hero (20% occluded) */}
+              <circle cx="212" cy="144" r="42" fill="#3f3f46" stroke="#71717a" strokeWidth="1" />
+              {/* Amodal completion dashed contour behind hero */}
+              <path
+                d="M 182,114 A 42,42 0 0,0 182,174"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.4"
+                strokeDasharray="3 3"
+              />
+              <text x="228" y="148" textAnchor="middle" fontSize="8.5" fill="#d4d4d8">
+                L3 (−20%)
+              </text>
+
+              {/* L2 Hero monolith */}
+              <rect x="114" y="70" width="76" height="118" rx="6" fill="url(#vis-gestalt-hero)" />
+              <rect x="130" y="100" width="44" height="48" rx="2" fill="#fafafa" />
+              <text x="152" y="128" textAnchor="middle" fontSize="9" fontWeight="600" fill="#18181b">
+                L2 Hero
+              </text>
+
+              {/* L1 Foreground stone/folio overlapping base corner */}
+              <rect x="54" y="138" width="76" height="58" rx="4" fill="#111114" stroke="#52525b" strokeWidth="1.2" />
+              <path
+                d="M 114,138 L 114,188 L 130,188"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.4"
+                strokeDasharray="3 3"
+              />
+              <text x="92" y="170" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+                L1 Overlap
+              </text>
+
+              {/* Good continuation vector */}
+              <path
+                d="M 44,116 Q 152,66 276,104"
+                fill="none"
+                stroke="#f59e0b"
+                strokeWidth="1.5"
+                strokeDasharray="5 3"
+              />
+              <text x="250" y="92" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fbbf24">
+                Continuation
+              </text>
+
+              <text x="165" y="218" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#86efac">
+                Cortical closure fuses L1–L3 into deep 3D space
+              </text>
+            </>
+          )}
+
+          {/* Right Panel: Proximity & Rhythmic Cadence */}
+          <rect x="328" y="14" width="298" height="240" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="340" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            2. {cadenceMode === 'harmonic' ? 'CHORUS + SOLOIST (A–B ... C)' : 'MECHANICAL GRID (A — B — C)'}
+          </text>
+
+          <line x1="348" y1="186" x2="606" y2="186" stroke="#3f3f46" strokeWidth="1.5" />
+
+          {cadenceMode === 'even' ? (
+            <>
+              <rect x="366" y="106" width="38" height="80" rx="3" fill="#71717a" />
+              <text x="385" y="150" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+                A
+              </text>
+              <rect x="458" y="106" width="38" height="80" rx="3" fill="#71717a" />
+              <text x="477" y="150" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+                B
+              </text>
+              <rect x="550" y="106" width="38" height="80" rx="3" fill="#71717a" />
+              <text x="569" y="150" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+                C
+              </text>
+
+              {/* Equal spacing markers */}
+              <path d="M 404,76 L 458,76" stroke="#fca5a5" strokeWidth="1.4" />
+              <text x="431" y="68" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                54 px
+              </text>
+              <path d="M 496,76 L 550,76" stroke="#fca5a5" strokeWidth="1.4" />
+              <text x="523" y="68" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                54 px
+              </text>
+
+              <text x="477" y="218" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                Equal gaps → zero perceptual grouping or anchor
+              </text>
+            </>
+          ) : (
+            <>
+              {/* Tight A-B Chorus */}
+              <rect x="362" y="114" width="36" height="72" rx="3" fill="#52525b" />
+              <text x="380" y="154" textAnchor="middle" fontSize="10" fontWeight="700" fill="#e4e4e7">
+                A
+              </text>
+              <rect x="410" y="124" width="34" height="62" rx="3" fill="#71717a" />
+              <text x="427" y="158" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+                B
+              </text>
+
+              {/* Proximity bracket */}
+              <path d="M 362,92 L 362,84 L 444,84 L 444,92" fill="none" stroke="#38bdf8" strokeWidth="1.4" />
+              <text x="403" y="76" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                Chorus (12 px)
+              </text>
+
+              {/* Breathing negative-space pause */}
+              <path d="M 450,148 L 538,148" stroke="#a1a1aa" strokeWidth="1" strokeDasharray="3 3" />
+              <text x="494" y="140" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Pause (98 px)
+              </text>
+
+              {/* Soloist C */}
+              <rect x="542" y="88" width="46" height="98" rx="4" fill="#e4e4e7" />
+              <text x="565" y="142" textAnchor="middle" fontSize="11" fontWeight="700" fill="#18181b">
+                C
+              </text>
+              <text x="565" y="76" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fbbf24">
+                Soloist
+              </text>
+
+              <text x="477" y="218" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#86efac">
+                Proximity fuses A–B; negative space crowns Soloist C
+              </text>
+            </>
+          )}
+
+          {/* Bottom Summary Bar */}
+          <rect x="14" y="264" width="612" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+          <text x="320" y="284" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+            Prägnanz Rule: Occlude 15–25% of secondary edges + couple chorus props so the hero soloist commands attention.
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 12. AlbersColorInteractionDiagram
+ * Interactive Albers simultaneous hue/value induction + Itten/Goethe chromatic area ratio demo.
+ */
+export function AlbersColorInteractionDiagram() {
+  const [view, setView] = useState<'albers' | 'itten'>('albers');
+  const [bridgeProof, setBridgeProof] = useState(false);
+
+  return (
+    <VisualDiagramFrame
+      title="Josef Albers Color Interaction & Goethe/Itten Area Proportions"
+      subtitle="Verify simultaneous hue induction on identical swatches and balanced luminance area ratios"
+      controls={
+        <>
+          <button
+            type="button"
+            onClick={() => setView('albers')}
+            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              view === 'albers'
+                ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+                : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+            }`}
+          >
+            Albers Induction
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('itten')}
+            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              view === 'itten'
+                ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+                : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+            }`}
+          >
+            Goethe / Itten Ratios
+          </button>
+          {view === 'albers' && (
+            <button
+              type="button"
+              onClick={() => setBridgeProof(!bridgeProof)}
+              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                bridgeProof
+                  ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                  : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+              }`}
+            >
+              {bridgeProof ? 'Hide Neutral Bridge' : 'Reveal Physical Identity'}
+            </button>
+          )}
+        </>
+      }
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 290"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Interactive Josef Albers color induction and Goethe Itten luminance area ratio diagram"
+        >
+          {view === 'albers' ? (
+            <>
+              {/* Left Field: Warm Terracotta */}
+              <rect x="20" y="18" width="290" height="206" rx="8" fill="#b4533c" />
+              <text x="36" y="42" fontSize="10.5" fontWeight="600" fill="#fff7ed">
+                WARM TERRACOTTA FIELD (#B4533C)
+              </text>
+              <text x="36" y="57" fontSize="9" fill="#fed7aa">
+                Induces cool slate-blue cast into neutral gray patch
+              </text>
+
+              {/* Right Field: Deep Cobalt */}
+              <rect x="330" y="18" width="290" height="206" rx="8" fill="#1e40af" />
+              <text x="346" y="42" fontSize="10.5" fontWeight="600" fill="#eff6ff">
+                COOL COBALT FIELD (#1E40AF)
+              </text>
+              <text x="346" y="57" fontSize="9" fill="#bfdbfe">
+                Induces warm taupe/amber cast into identical patch
+              </text>
+
+              {/* Identical Center Swatches (#8A8580) */}
+              <rect x="125" y="92" width="80" height="80" rx="4" fill="#8a8580" />
+              <rect x="435" y="92" width="80" height="80" rx="4" fill="#8a8580" />
+
+              {bridgeProof && (
+                <>
+                  <rect x="205" y="120" width="230" height="24" fill="#8a8580" />
+                  <text x="320" y="136" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#18181b">
+                    IDENTICAL HEX #8A8580
+                  </text>
+                </>
+              )}
+
+              <text x="165" y="192" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fff7ed">
+                Perceived: Cooler / Darker
+              </text>
+              <text x="475" y="192" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#eff6ff">
+                Perceived: Warmer / Lighter
+              </text>
+
+              <rect x="20" y="236" width="600" height="38" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="259" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                Albers Law: 1 physical pigment (#8A8580) reads as 2 different colors via opponent-channel lateral induction.
+              </text>
+            </>
+          ) : (
+            <>
+              <rect x="18" y="16" width="604" height="214" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="34" y="38" fontSize="10.5" fontWeight="600" fill="#fafafa">
+                GOETHE / ITTEN LUMINANCE-BALANCED CHROMATIC AREA RATIOS
+              </text>
+
+              {/* Row 1: Yellow (9) : Violet (3) -> 1 : 3 */}
+              <text x="34" y="76" fontSize="9.5" fontWeight="600" fill="#e4e4e7">
+                Yellow (9) : Violet (3)
+              </text>
+              <text x="34" y="91" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Ratio 1 : 3 (25% / 75%)
+              </text>
+              <rect x="190" y="62" width="102" height="36" rx="3" fill="#eab308" />
+              <rect x="294" y="62" width="306" height="36" rx="3" fill="#5b21b6" />
+              <text x="241" y="84" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#18181b">
+                25%
+              </text>
+              <text x="447" y="84" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#f5f3ff">
+                75%
+              </text>
+
+              {/* Row 2: Orange (8) : Blue (4) -> 1 : 2 */}
+              <text x="34" y="132" fontSize="9.5" fontWeight="600" fill="#e4e4e7">
+                Orange (8) : Blue (4)
+              </text>
+              <text x="34" y="147" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Ratio 1 : 2 (33% / 67%)
+              </text>
+              <rect x="190" y="118" width="136" height="36" rx="3" fill="#ea580c" />
+              <rect x="328" y="118" width="272" height="36" rx="3" fill="#1d4ed8" />
+              <text x="258" y="140" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fff7ed">
+                33%
+              </text>
+              <text x="464" y="140" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#eff6ff">
+                67%
+              </text>
+
+              {/* Row 3: Red (6) : Green (6) -> 1 : 1 */}
+              <text x="34" y="188" fontSize="9.5" fontWeight="600" fill="#e4e4e7">
+                Red (6) : Green (6)
+              </text>
+              <text x="34" y="203" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Ratio 1 : 1 (50% / 50%)
+              </text>
+              <rect x="190" y="174" width="204" height="36" rx="3" fill="#dc2626" />
+              <rect x="396" y="174" width="204" height="36" rx="3" fill="#15803d" />
+              <text x="292" y="196" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fef2f2">
+                50%
+              </text>
+              <text x="498" y="196" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#f0fdf4">
+                50%
+              </text>
+
+              <rect x="18" y="238" width="604" height="36" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="260" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                Balance high-luminance hues in small area doses against deeper complementary fields — never equal 50/50 loud bands.
+              </text>
+            </>
+          )}
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 13. BrewsterAndOpticsDiagram
+ * Interactive toggle between Brewster's Angle (56.3°) polarization glare stripping
+ * and Ideal Pinhole vs. Spherical-Aberration "3D Pop" transition falloff.
+ */
+export function BrewsterAndOpticsDiagram() {
+  const [mode, setMode] = useState<'brewster' | 'optics'>('brewster');
+
+  return (
+    <VisualDiagramFrame
+      title="Brewster's Angle Polarization & Optical Transition Falloff"
+      subtitle="Inspect 56.3° dielectric glare stripping (CPL) vs. metallic preservation and spherical-aberration 3D pop"
+      controls={[
+        { id: 'brewster' as const, label: "Brewster's Angle (56.3°)" },
+        { id: 'optics' as const, label: 'Pinhole vs. 3D Pop Optics' },
+      ].map((b) => (
+        <button
+          key={b.id}
+          type="button"
+          onClick={() => setMode(b.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === b.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {b.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 300"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Optical physics diagram of Brewster angle polarization and spherical aberration 3D pop transition zone"
+        >
+          {mode === 'brewster' ? (
+            <>
+              {/* Left Panel: Ray Physics at 56.3 deg */}
+              <rect x="14" y="14" width="356" height="232" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="28" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+                DIELECTRIC BREWSTER ANGLE (n₁ = 1.00 → n₂ = 1.50)
+              </text>
+
+              {/* Dielectric Glass/Carton Block */}
+              <rect x="28" y="138" width="328" height="94" rx="4" fill="#1e293b" stroke="#38bdf8" strokeWidth="1" />
+              <text x="38" y="220" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                Gloss Varnish / Glass (IOR 1.50)
+              </text>
+
+              {/* Surface Normal */}
+              <line x1="192" y1="54" x2="192" y2="226" stroke="#71717a" strokeWidth="1.2" strokeDasharray="4 3" />
+              <text x="198" y="64" fontSize="8.5" fill="#a1a1aa">
+                Normal
+              </text>
+
+              {/* Incident Unpolarized Ray (56.3 deg) */}
+              <line x1="78" y1="62" x2="192" y2="138" stroke="#fbbf24" strokeWidth="2.4" />
+              <text x="64" y="54" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Unpolarized (s + p) · θ_B = 56.3°
+              </text>
+
+              {/* Reflected 100% s-Polarized Glare Ray */}
+              <line x1="192" y1="138" x2="306" y2="62" stroke="#ef4444" strokeWidth="2.4" />
+              {/* CPL Filter Cross-Gate */}
+              <rect x="266" y="70" width="8" height="32" rx="2" transform="rotate(-34 270 86)" fill="#38bdf8" />
+              <text x="278" y="54" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                s-Glare (Blocked by CPL)
+              </text>
+
+              {/* Refracted p-Wave inside Dielectric (90 deg to reflected) */}
+              <line x1="192" y1="138" x2="236" y2="212" stroke="#86efac" strokeWidth="2" />
+              <text x="242" y="182" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+                90° orthogonal
+              </text>
+              <text x="242" y="196" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+                θ_r = 33.7°
+              </text>
+
+              {/* Right Panel: Dielectric vs Conductor CPL Result */}
+              <rect x="384" y="14" width="242" height="232" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="398" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+                WITH CROSSED CPL FILTER
+              </text>
+
+              {/* Box 1: Glossy Carton/Stone */}
+              <rect x="398" y="52" width="214" height="80" rx="6" fill="#18191e" stroke="#3f3f46" />
+              <rect x="410" y="64" width="64" height="56" rx="4" fill="#09090b" stroke="#52525b" />
+              <text x="442" y="96" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#fafafa">
+                DEEP INK
+              </text>
+              <text x="486" y="78" fontSize="9.5" fontWeight="600" fill="#86efac">
+                Dielectric Label / Stone
+              </text>
+              <text x="486" y="94" fontSize="8.5" fill="#d4d4d8">
+                s-glare stripped cleanly.
+              </text>
+              <text x="486" y="108" fontSize="8.5" fill="#d4d4d8">
+                True black &amp; chroma restored.
+              </text>
+
+              {/* Box 2: Metallic Foil */}
+              <rect x="398" y="148" width="214" height="80" rx="6" fill="#18191e" stroke="#3f3f46" />
+              <rect x="410" y="160" width="64" height="56" rx="4" fill="#d97706" stroke="#fde68a" />
+              <text x="442" y="192" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#18181b">
+                GOLD FOIL
+              </text>
+              <text x="486" y="174" fontSize="9.5" fontWeight="600" fill="#fbbf24">
+                Metallic Conductor
+              </text>
+              <text x="486" y="190" fontSize="8.5" fill="#d4d4d8">
+                No Brewster polarization.
+              </text>
+              <text x="486" y="204" fontSize="8.5" fill="#d4d4d8">
+                Specular sheen survives!
+              </text>
+
+              <rect x="14" y="256" width="612" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="276" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                θ_B = arctan(n₂ / n₁) ≈ 56.3° → Strip plastic/glare haze off packaging while gold foil stays luminous.
+              </text>
+            </>
+          ) : (
+            <>
+              {/* Left Panel: Synthetic Pinhole / Gaussian Step */}
+              <rect x="14" y="14" width="298" height="232" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="28" y="34" fontSize="10.5" fontWeight="600" fill="#fca5a5">
+                IDEAL PINHOLE + GAUSSIAN BLUR (FLAT)
+              </text>
+              {/* Step curve */}
+              <polyline
+                points="38,200 124,200 124,68 202,68 202,200 288,200"
+                fill="none"
+                stroke="#ef4444"
+                strokeWidth="2.4"
+              />
+              <line x1="38" y1="204" x2="290" y2="204" stroke="#3f3f46" strokeWidth="1" />
+              <text x="163" y="58" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                Abrupt Binary Cutout Step
+              </text>
+              <circle cx="82" cy="144" r="14" fill="#52525b" />
+              <circle cx="244" cy="144" r="14" fill="#52525b" />
+              <text x="163" y="226" textAnchor="middle" fontSize="9" fill="#a1a1aa">
+                Uniform bokeh discs · zero depth-transition micro-contrast
+              </text>
+
+              {/* Right Panel: Spherical Aberration & Petzval 3D Pop */}
+              <rect x="328" y="14" width="298" height="232" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="342" y="34" fontSize="10.5" fontWeight="600" fill="#86efac">
+                SPHERICAL ABERRATION &amp; PETZVAL &quot;3D POP&quot;
+              </text>
+              {/* Smooth organic bell-shoulder optical rolloff */}
+              <path
+                d="M 352,200 C 398,200 416,138 438,88 C 454,54 500,54 516,88 C 538,138 556,200 602,200"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="2.6"
+              />
+              <line x1="352" y1="204" x2="604" y2="204" stroke="#3f3f46" strokeWidth="1" />
+              <text x="477" y="54" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                High-MTF Core + Smooth Transition Falloff
+              </text>
+              {/* Cat's-eye corner bokeh ovals */}
+              <ellipse cx="392" cy="140" rx="9" ry="15" transform="rotate(-18 392 140)" fill="#38bdf8" opacity="0.35" stroke="#7dd3fc" strokeWidth="1" />
+              <ellipse cx="562" cy="140" rx="9" ry="15" transform="rotate(18 562 140)" fill="#38bdf8" opacity="0.35" stroke="#7dd3fc" strokeWidth="1" />
+              <text x="477" y="226" textAnchor="middle" fontSize="9" fill="#a1a1aa">
+                Cat&apos;s-eye mechanical vignette + glowing spherical transition
+              </text>
+
+              <rect x="14" y="256" width="612" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="276" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                &quot;3D Pop&quot; = peak focal micro-contrast transitioning organically out-of-focus rather than synthetic post blur.
+              </text>
+            </>
+          )}
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 14. LayoutGutterAndOOHDiagram
+ * Interactive toggle between Double-Page Magazine Spread (10–15% spine gutter + copy pocket)
+ * and 30 m OOH Distance MTF vs. 35 cm Mobile PDP detail survival.
+ */
+export function LayoutGutterAndOOHDiagram() {
+  const [mode, setMode] = useState<'spread' | 'ooh'>('spread');
+
+  return (
+    <VisualDiagramFrame
+      title="Layout-Coupled Art Direction: Magazine Spread & 30 m OOH MTF"
+      subtitle="Meter low-frequency copy pockets & spine dead zones for print, and macro silhouettes for distance OOH"
+      controls={[
+        { id: 'spread' as const, label: 'Double-Page Spread' },
+        { id: 'ooh' as const, label: '30 m OOH vs. 35 cm PDP' },
+      ].map((b) => (
+        <button
+          key={b.id}
+          type="button"
+          onClick={() => setMode(b.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === b.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {b.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 310"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Layout coupled art direction diagram showing magazine spread spine gutter and 30 meter OOH silhouette legibility"
+        >
+          {mode === 'spread' ? (
+            <>
+              {/* Outer Bleed Box */}
+              <rect x="24" y="18" width="592" height="236" rx="3" fill="#18191e" stroke="#ef4444" strokeWidth="1.2" strokeDasharray="4 3" />
+              <text x="34" y="13" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                +3 mm BLEED PERIMETER
+              </text>
+
+              {/* Trim Spread (Left + Right Page) */}
+              <rect x="34" y="26" width="572" height="220" fill="#1e2028" stroke="#e4e4e7" strokeWidth="1" />
+
+              {/* Left Page Quiet Copy Pocket (ΔL <= 0.5 stop) */}
+              <rect x="52" y="42" width="218" height="186" rx="4" fill="#23252e" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+              <text x="64" y="60" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                COPY POCKET (ΔL ≤ 0.5 stop)
+              </text>
+              <text x="64" y="92" fontSize="17" fontWeight="700" fill="#fafafa">
+                SILENCE IN GLASS
+              </text>
+              <rect x="64" y="106" width="170" height="4" rx="1" fill="#a1a1aa" />
+              <rect x="64" y="116" width="152" height="4" rx="1" fill="#a1a1aa" />
+              <rect x="64" y="126" width="160" height="4" rx="1" fill="#a1a1aa" />
+              <text x="64" y="152" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+                Contrast Ratio: 11.4:1 (≥ 4.5:1)
+              </text>
+              <text x="64" y="166" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+                C_Michelson: 0.06 (≤ 0.10)
+              </text>
+
+              {/* Spine Gutter Dead Zone (10–15% center width) */}
+              <rect x="282" y="26" width="76" height="220" fill="#f59e0b" opacity="0.16" />
+              <line x1="320" y1="26" x2="320" y2="246" stroke="#fbbf24" strokeWidth="1.6" strokeDasharray="5 3" />
+              <text x="320" y="132" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                SPINE GUTTER
+              </text>
+              <text x="320" y="146" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                10–15% DEAD ZONE
+              </text>
+
+              {/* Right Page Hero Placement */}
+              <rect x="442" y="64" width="72" height="136" rx="6" fill="#d4d4d8" />
+              <rect x="458" y="98" width="40" height="52" rx="2" fill="#fafafa" />
+              <rect x="460" y="42" width="36" height="22" rx="2" fill="#09090b" stroke="#52525b" />
+              <rect x="372" y="198" width="220" height="28" rx="3" fill="#2c2e38" />
+              <text x="478" y="220" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                Hero Anchored Safely on R-Page
+              </text>
+
+              <rect x="24" y="264" width="592" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="284" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                Never cross faces, bottle labels, or critical contours across the 10–15% perfect-bound spine gutter.
+              </text>
+            </>
+          ) : (
+            <>
+              {/* Left Panel: 35 cm Mobile PDP */}
+              <rect x="14" y="14" width="298" height="238" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="28" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+                35 cm MOBILE PDP (MICRO-PROOF RESOLVES)
+              </text>
+              <rect x="116" y="64" width="94" height="148" rx="8" fill="#d4d4d8" />
+              <rect x="132" y="102" width="62" height="68" rx="2" fill="#fafafa" />
+              <text x="163" y="128" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#18181b">
+                ATELIER
+              </text>
+              <text x="163" y="142" textAnchor="middle" fontSize="6.5" fill="#52525b">
+                50 ml · Eau de Parfum
+              </text>
+              {/* Micro-droplets & embossed texture */}
+              <circle cx="128" cy="84" r="2.2" fill="#ffffff" />
+              <circle cx="196" cy="94" r="2.6" fill="#ffffff" />
+              <circle cx="130" cy="186" r="2.4" fill="#ffffff" />
+              <rect x="142" y="44" width="42" height="20" rx="2" fill="#09090b" stroke="#71717a" />
+              <text x="163" y="234" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                25–30 cycles/deg: grain, linen &amp; 6 pt serif legible
+              </text>
+
+              {/* Right Panel: 30 m OOH Distance MTF */}
+              <rect x="328" y="14" width="298" height="238" rx="8" fill="#14151a" stroke="#27272a" />
+              <text x="342" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+                30 m OOH BILLBOARD (&lt; 1.5 s READ)
+              </text>
+              {/* Low-pass silhouette only */}
+              <rect x="430" y="64" width="94" height="148" rx="10" fill="#e4e4e7" />
+              <rect x="456" y="44" width="42" height="20" rx="2" fill="#09090b" />
+              <text x="477" y="142" textAnchor="middle" fontSize="14" fontWeight="800" fill="#18181b">
+                ATELIER
+              </text>
+              <text x="477" y="234" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#86efac">
+                Ocular CSF strips micro-texture → macro Notan survives
+              </text>
+
+              <rect x="14" y="264" width="612" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+              <text x="320" y="284" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+                OOH Test: Downsample to 48 px height. If the silhouette + headline stop reading in &lt; 1.5 s, simplify contrast.
+              </text>
+            </>
+          )}
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 15. MotionStabilityDiagram
+ * Interactive comparison of Still 1.5 px Rim Strobing / Moire vs.
+ * Motion-Safe Broadened Wrap + 180° Shutter Blur + Temporal Saccadic Anchor Lock.
+ */
+export function MotionStabilityDiagram() {
+  const [mode, setMode] = useState<'fail' | 'safe'>('safe');
+
+  return (
+    <VisualDiagramFrame
+      title="Temporal Stability: Specular Strobing, Moiré & Saccadic Anchor Lock"
+      subtitle="Compare still-tuned 1.5 px rim lines against 180° shutter physics and XY fixation continuity"
+      controls={[
+        { id: 'fail' as const, label: 'Still Specular + Strobing' },
+        { id: 'safe' as const, label: 'Motion-Safe (180° + Anchor)' },
+      ].map((b) => (
+        <button
+          key={b.id}
+          type="button"
+          onClick={() => setMode(b.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === b.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {b.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 296"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Temporal motion continuity diagram showing rim strobing and saccadic anchor lock across consecutive frames"
+        >
+          {[0, 1, 2].map((frameIdx) => {
+            const xOffset = 18 + frameIdx * 206;
+            // In fail mode, hero jumps aggressively across XY; in safe mode, stays within 10% anchor box
+            const bottleX = mode === 'fail' ? (frameIdx === 0 ? 44 : frameIdx === 1 ? 112 : 68) : 74 + frameIdx * 6;
+            const bottleY = mode === 'fail' ? (frameIdx === 1 ? 68 : 88) : 82;
+
+            return (
+              <g key={frameIdx} transform={`translate(${xOffset}, 16)`}>
+                <rect width="192" height="222" rx="8" fill="#14151a" stroke="#27272a" />
+                <text x="12" y="20" fontSize="9.5" fontWeight="600" fill="#fafafa">
+                  FRAME t{frameIdx === 0 ? '−1' : frameIdx === 1 ? '' : '+1'} · 24 fps
+                </text>
+
+                {/* Canvas viewport */}
+                <rect x="10" y="30" width="172" height="162" rx="4" fill="#18191e" />
+
+                {/* Fine fluting / moire danger zone on backdrop */}
+                {mode === 'fail' && (
+                  <g opacity="0.5">
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                      <line
+                        key={i}
+                        x1={22 + i * 4 + frameIdx}
+                        y1="42"
+                        x2={22 + i * 4 + frameIdx}
+                        y2="178"
+                        stroke="#ef4444"
+                        strokeWidth="1"
+                      />
+                    ))}
+                  </g>
+                )}
+
+                {/* Safe Saccadic Lock Circle (10–15% zone) */}
+                <circle
+                  cx="96"
+                  cy="114"
+                  r="24"
+                  fill="none"
+                  stroke={mode === 'safe' ? '#38bdf8' : '#ef4444'}
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+
+                {/* Motion blur trail in 180 deg safe mode */}
+                {mode === 'safe' && (
+                  <rect x={bottleX - 7} y={bottleY} width="54" height="84" rx="5" fill="#d4d4d8" opacity="0.18" />
+                )}
+
+                {/* Hero Bottle */}
+                <rect x={bottleX} y={bottleY} width="44" height="84" rx="4" fill="#27272a" stroke="#71717a" />
+                <rect x={bottleX + 8} y={bottleY + 24} width="28" height="36" rx="1" fill="#fafafa" />
+
+                {/* Specular Rim: razor thin strobing vs broadened +30% wrap */}
+                {mode === 'fail' ? (
+                  <line
+                    x1={bottleX + 2}
+                    y1={bottleY + 4}
+                    x2={bottleX + 2}
+                    y2={bottleY + 80}
+                    stroke="#ffffff"
+                    strokeWidth="1.3"
+                    strokeDasharray={frameIdx === 1 ? '6 4' : '2 5'}
+                  />
+                ) : (
+                  <rect x={bottleX + 2} y={bottleY + 4} width="5" height="76" rx="2" fill="#f4f4f5" opacity="0.88" />
+                )}
+
+                {/* Saccadic Anchor Target Dot */}
+                <circle cx={bottleX + 22} cy={bottleY + 42} r="3.5" fill={mode === 'safe' ? '#86efac' : '#ef4444'} />
+
+                <text
+                  x="96"
+                  y="208"
+                  textAnchor="middle"
+                  fontSize="8.5"
+                  fontFamily="ui-monospace, monospace"
+                  fill={mode === 'safe' ? '#86efac' : '#fca5a5'}
+                >
+                  {mode === 'safe' ? '180° blur · XY Δ ≤ 12%' : '1.5 px strobe · XY Δ 36%'}
+                </text>
+              </g>
+            );
+          })}
+
+          <rect x="18" y="250" width="604" height="32" rx="6" fill="#18191e" stroke="#27272a" />
+          <text x="320" y="270" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8">
+            {mode === 'safe'
+              ? 'PASS · 180° shutter (T = 1/(2×fps)) + 30% wider rim wrap + XY fixation lock prevent strobing & saccade fatigue.'
+              : 'FAIL · Subpixel 1.5 px rim shimmers across frames; high-freq ribs trigger H.264 moiré; XY jump breaks cut continuity.'}
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
