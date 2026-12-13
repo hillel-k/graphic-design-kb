@@ -3,6 +3,13 @@ title: "Linear Radiance vs. ACES 2.0 SDR"
 description: "Comparing linear scene-referred radiance against the ACES 2.0 SDR output transform sigmoidal shoulder rolloff, CAM16/JMh hue preservation, and Zone squint testing."
 ---
 
+<DocFigure
+  src="/images/visual/tonal-physics-aces.jpg"
+  alt="Studio tonal calibration still life with a matte 10-step grayscale wedge beside a satin white porcelain cylinder and matte black anodized block"
+  caption="Tonal calibration & rolloff: 10-step Zone scale paired with curved porcelain shoulder highlights and matte black anodized absorption"
+  credit="Generated editorial studio visual · Visual Direction KB"
+/>
+
 Modern 3D path-tracers and raw cinema cameras operate in **scene-referred linear radiance**—where light values scale linearly from `0.0` into unbounded energy (`1.0`, `4.0`, `16.0+`). Standard web monitors, sRGB assets, and CMYK print deliverables operate in **display-referred SDR (`0.0–1.0`)**.
 
 How you compress unbounded scene light into `[0.0, 1.0]` determines whether glass, skin, and brushed metal look sculpted and photographic—or brittle, neon, and plasticky.
