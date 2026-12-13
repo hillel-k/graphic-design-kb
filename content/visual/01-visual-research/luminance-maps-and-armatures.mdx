@@ -57,15 +57,31 @@ Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**�
 
 ---
 
-## 4. Edge-Energy Maps & Compositional Armatures
+## 4. Edge-Energy Maps, Edge Taxonomy & Compositional Armatures
 
 ### Edge-Energy Maps (Sobel / Scharr Magnitude)
-Running a high-pass or **Sobel gradient magnitude filter** reveals every pixel where brightness changes abruptly. In a clean packshot:
-- The **highest edge energy** clusters tightly around the product silhouette, cap-to-neck bevel, and label typography.
-- The **background and outer corners** show near-zero edge energy. If stone pores or linen weave light up brightly in an edge-energy map, reduce background micro-contrast or shallow the depth of field (*profondeur de champ*).
+Running a **Sobel gradient magnitude filter** quantifies where brightness changes abruptly across horizontal ($G_x$) and vertical ($G_y$) axes:
+
+`G = √(Gx² + Gy²)`
+
+In a disciplined luxury packshot:
+- **Hero ROI Concentration:** The highest gradient energy clusters tightly around the product silhouette, cap-to-neck bevel, and label typography—targeting a **≥ 3×–5× higher mean edge energy** inside the Hero ROI compared to the surrounding backdrop.
+- **Perimeter Attenuation:** Background stone pores, linen weave, or cloud contours register near-zero edge energy. If background texture lights up brightly in a Sobel map, reduce raking light angle or soften depth of field (*profondeur de champ*).
+
+### Four-Edge Taxonomy (*Taxonomie des bords*)
+Not every boundary should be uniformly sharp. Direct eye velocity by assigning one of four edge grades to every contour:
+
+| Edge Grade | French Term | Optical / Lighting Cause | Visual Role |
+| :--- | :--- | :--- | :--- |
+| **Hard / Crisp** | *Bord franc* | High local contrast + plane of sharp focus | Cap collar seam, printed wordmark, precision bevels |
+| **Firm / Held** | *Bord tenu* | Smooth cylindrical form turn (`Zone VII → III`) | Curved frosted glass wall, satin bottle shoulder |
+| **Soft / Feathered** | *Bord doux* | Penumbral cast shadow or DoF bokeh transition | Grounded cast shadow tail, distant plinth rear edge |
+| **Lost / Dissolved** | *Bord perdu* | Foreground shadow value matches backdrop value | Shadow-side cap flank blending intentionally into dark field |
 
 ### Compositional Armatures (*Armatures de composition*)
-Overlay structural geometry onto references before lighting:
-- **Rule of Thirds / Phi Grid (`1 : 1.618`):** Places the primary label anchor off-center while counterbalancing with directional light falloff or a secondary prop.
-- **Dynamic Symmetry & Baroques:** Diagonal light beams (*diagonale baroque*) sweeping across static verticals create vitality without tilting the bottle itself.
-- **Golden Triangle / L-Anchor:** A tall vertical hero flacon anchored against a low horizontal plinth stabilizes the frame via clean orthogonal tension.
+Overlay structural geometry onto references before dialing lights:
+- **Phi Grid (`1 : 1.618`) & Rule of Thirds:** Seats the primary label anchor along a vertical/horizontal power intersection while counterbalancing with directional light falloff or a secondary prop.
+- **Dynamic Symmetry (`√2`, `√3`, `Φ` Reciprocals):** Built from diagonal sweeps (*diagonale baroque* bottom-left → top-right, or *diagonale sinistre* top-left → bottom-right) intersected by perpendicular `90°` reciprocals—creating kinetic energy across static vertical flacons without tilting the bottle itself.
+- **L-Anchor:** A tall vertical hero cylinder anchored against a low horizontal plinth stabilizes the frame via clean orthogonal tension.
+
+<ArmatureAndCropDiagram />

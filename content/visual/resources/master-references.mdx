@@ -42,5 +42,8 @@ Every principle in Track II rests on verifiable primary works across fine-art st
 | Standard / Specification | Core Lesson for Visual Direction |
 | :--- | :--- |
 | **ITU-R BT.709** (`Y' = 0.2126R + 0.7152G + 0.0722B`) | Defines perceptual luma coefficients grounded in human photopic cone sensitivity—essential for accurate grayscale Notan extraction and luminance diagnostics. |
-| **ACES 2.0 Output Transform** (Academy Color Encoding System) | Replaces ACES 1.x's steeper RRT/ODT with a smoother **sigmoidal tone scale** (`18%` scene gray anchored near `~10%` display luminance) inside a **CAM16 / Hellwig 2022 JMh** color appearance space for hue-preserving highlight rolloff. |
+| **ACEScg & ACES 2.0 Output Transform** (Academy Color Encoding System) | Pairs `AP1` linear CGI working space with a smoother **sigmoidal tone scale** (`18%` scene gray anchored near `~10%` display luminance) inside **CAM16 / Hellwig 2022 JMh** space for hue-preserving highlight rolloff. |
+| **Christophe Schlick** (*"An Inexpensive BRDF Model for Physically-based Rendering"*, 1994) | Formulated the Schlick Fresnel approximation `R(θ) = R₀ + (1 − R₀)(1 − cos θ)⁵`, explaining why grazing glass edges and dark caps flash bright at high angles. |
+| **Bruce Walter et al.** (*"Microfacet Models for Refraction through Rough Surfaces"*, EGSR 2007) | Defined the **GGX** microfacet distribution governing realistic long specular tails on frosted glass, brushed aluminum, and satin lacquers. |
+| **Björn Ottosson** (*"A Perceptual Color Space for Image Processing"*, 2020) | Created **OKLab / OKLCH**, giving directors uniform chroma (`C`) and lightness (`L`) coordinates for restrained architectural color rationing. |
 | **Track I Companion:** [Color Management: Print & Digital](/docs/01-foundations/color-management-print-digital) | Bridges display-referred ACES 2.0 SDR deliverables into **PSO Coated v3 (FOGRA51)** / **PSO Uncoated v3 (FOGRA52)** CMYK press production. |

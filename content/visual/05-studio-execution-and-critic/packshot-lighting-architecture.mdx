@@ -62,3 +62,25 @@ Packaging renders serve commercial communication: the brand mark and variant nam
 - **Quiet Label Cradle (*Zone de calme*):** Never run a harsh specular glare bar straight across the center of the typography. Angle key wraps so the bright specular line rides **along the left shoulder of the bottle/label** while the central text sits inside an even, glare-free `Zone VI–VII` paper cradle (for dark ink) or `Zone II` cradle (for metallic foil/white ink).
 - **Polarizer Control:** On physical sets, use a **circular polarizer (CPL)**—and cross-polarized strobes if needed—to dial down surface glare on semi-gloss labels without killing metallic foil glint.
 - **Hot Foil & Emboss Readability:** Foil stamping needs **angled grazing reflection** to read metallic rather than flat brown/black. Angle a dedicated soft bounce card toward the foil plane's reflection vector (`θ_incident = θ_reflected`) so the foil catches a uniform `Zone VII–VIII` sheen across the entire wordmark.
+
+<PackshotLightingPlotDiagram />
+
+---
+
+## 5. Clear Glass & Liquid Meniscus (*Verre transparent*)
+
+Transparent borosilicate (`IOR ≈ 1.50–1.52`) and serum oil (`IOR ≈ 1.33–1.47`) cannot be lit directly from the front—you light **the refracted backdrop behind the vessel** and sculpt its edges via two classic studio modes:
+
+| Mode | French Term | Setup Geometry | Resulting Glass Read |
+| :--- | :--- | :--- | :--- |
+| **Bright-Field** | *Champ clair* | Broad white translucent backdrop lit from behind, flanked by black flags just outside camera FOV | Luminous pure-white vessel core framed by **crisp black refractive edge lines** |
+| **Dark-Field** | *Champ sombre* | Matte black card directly behind bottle (`0°`), flanked by two bright vertical strip softboxes outside frame edge | Deep charcoal/obsidian glass core carved by **razor-bright white refractive edges** |
+
+- **Thick Base & Meniscus Control:** Place a narrow underside bounce reflector (`white card` or `silver mirror` masked to the bottle footprint) to prevent thick glass bases from going dead black via total internal reflection, and catch a subtle `Zone VIII` specular arc along the curved liquid meniscus.
+
+---
+
+## 6. Brushed Metals & Cream / Emulsion Swatches
+
+- **Brushed & Anodized Aluminum Collars (*Métal brossé*):** Machined rings require **anisotropic specular reflection** stretched perpendicular to the lathe brush grooves (`anisotropy ~0.55–0.75`, `roughness ~0.18–0.28`). Keep softbox widths continuous along the cylinder height so metallic collars do not break into fractured rectangular hotspots.
+- **Cream & Emulsion Swatches (*Textures crème / SSS*):** Cosmetic creams owe their rich, creamy softness to **Subsurface Scattering (`SSS`)** rather than pure surface diffuse. Set a warm-neutral scattering radius (`mean free path ~1.5–3.5 mm` in `ACEScg`), pair with a low-angle grazing side light (`~25°–35°`) to trace sculptural swirl peaks, and clamp wet specular roughness around `0.15–0.25` so cream looks hydrated without clipping to `Zone X`.

@@ -29,9 +29,31 @@ function VisualDiagramFrame({
 
 type NotanMode = 'full' | 'notan3' | 'depth4';
 
+const NOTAN_BUDGETS: Record<
+  NotanMode,
+  { label: string; color: string; share: string }[]
+> = {
+  full: [
+    { label: 'Shadow Core & L1 (Z I–II)', color: '#18181b', share: '~54% area' },
+    { label: 'Midtone Gradients (Z III–VI)', color: '#63656e', share: '~33% area' },
+    { label: 'Specular & Label Roll (Z VII–IX)', color: '#e4e4e7', share: '~13% area' },
+  ],
+  notan3: [
+    { label: 'Dark Mass (Z I–II · #1b1c20)', color: '#1b1c20', share: '~58% area' },
+    { label: 'Mid Mass (Z IV–V · #76787e)', color: '#76787e', share: '~29% area' },
+    { label: 'Light Anchor (Z VIII · #e4e4e7)', color: '#e4e4e7', share: '~13% area' },
+  ],
+  depth4: [
+    { label: 'L1 Foreground Frame (#0d0d0f)', color: '#0d0d0f', share: '~11% area' },
+    { label: 'L4 Backdrop (#27272a)', color: '#27272a', share: '~48% area' },
+    { label: 'L3 Plinth Anchor (#46484f)', color: '#46484f', share: '~26% area' },
+    { label: 'L2 Hero Silhouette (#d4d4d8)', color: '#d4d4d8', share: '~15% area' },
+  ],
+};
+
 /**
  * 1. NotanSquintDiagram
- * Interactive toggle between Full Detail, 3-Value Notan, and 4-Value Depth Separation.
+ * Interactive toggle between Full Detail, strict 3-Value Notan, and 4-Value Depth Separation.
  */
 export function NotanSquintDiagram() {
   const [mode, setMode] = useState<NotanMode>('notan3');
@@ -40,12 +62,12 @@ export function NotanSquintDiagram() {
     {
       id: 'full',
       label: 'Full Detail',
-      note: 'Surface gradients, frosted glass refraction, micro-typography, and caustic highlight.',
+      note: 'Continuous surface gradients, frosted glass refraction, micro-typography, and directional key falloff.',
     },
     {
       id: 'notan3',
       label: '3-Value Notan',
-      note: 'Stripped to Dark (Zone II · #1b1c20), Mid (Zone V · #76787e), and Light (Zone VIII · #e4e4e7).',
+      note: 'Strict 3-value posterization (#1b1c20, #76787e, #e4e4e7) with zero alpha blends and preserved label contrast.',
     },
     {
       id: 'depth4',
@@ -55,6 +77,7 @@ export function NotanSquintDiagram() {
   ];
 
   const activeNote = modes.find((m) => m.id === mode)?.note ?? '';
+  const activeBudgets = NOTAN_BUDGETS[mode];
 
   return (
     <VisualDiagramFrame
@@ -81,7 +104,7 @@ export function NotanSquintDiagram() {
             viewBox="0 0 560 320"
             className="block h-auto w-full"
             role="img"
-            aria-label="Notan squint diagram comparing full render, 3-value Notan, and 4-layer depth separation"
+            aria-label="Notan squint diagram comparing full render, strict 3-value Notan, and 4-layer depth separation"
           >
             <defs>
               <linearGradient id="vis-bg-full" x1="0" y1="0" x2="1" y2="1">
@@ -131,7 +154,7 @@ export function NotanSquintDiagram() {
             {/* Subtle Key Spill */}
             {mode === 'full' && <rect x="0" y="0" width="560" height="320" fill="url(#vis-key-beam)" />}
             {mode === 'notan3' && (
-              <ellipse cx="220" cy="140" rx="145" ry="120" fill="#76787e" opacity="0.55" />
+              <ellipse cx="220" cy="142" rx="135" ry="104" fill="#76787e" />
             )}
 
             {/* L3 Stone Plinth */}
@@ -156,14 +179,14 @@ export function NotanSquintDiagram() {
               }
             />
 
-            {/* Grounded Cast Shadow */}
+            {/* Grounded Cast Shadow (no opacity blend in notan3/depth4) */}
             <ellipse
               cx="308"
               cy="226"
               rx="66"
               ry="10"
-              fill={mode === 'full' ? '#09090b' : '#1b1c20'}
-              opacity={mode === 'full' ? 0.85 : 0.9}
+              fill={mode === 'full' ? '#09090b' : mode === 'notan3' ? '#1b1c20' : '#0d0d0f'}
+              opacity={mode === 'full' ? 0.85 : 1}
             />
 
             {/* L2 Hero Flacon Body */}
@@ -193,7 +216,7 @@ export function NotanSquintDiagram() {
               />
             )}
 
-            {/* Label Anchor */}
+            {/* Label Anchor — crisp border & dark engraved anchor in notan3 so it never merges */}
             <rect
               x="248"
               y="136"
@@ -207,12 +230,41 @@ export function NotanSquintDiagram() {
                     ? '#e4e4e7'
                     : '#f4f4f5'
               }
+              stroke={mode === 'notan3' ? '#76787e' : mode === 'depth4' ? '#a1a1aa' : 'none'}
+              strokeWidth={mode === 'notan3' ? '1.5' : '1'}
             />
-            {mode === 'full' && (
+            {mode === 'full' ? (
               <>
                 <line x1="260" y1="158" x2="300" y2="158" stroke="#18181b" strokeWidth="2.5" />
                 <line x1="264" y1="168" x2="296" y2="168" stroke="#52525b" strokeWidth="1.2" />
                 <line x1="268" y1="178" x2="292" y2="178" stroke="#71717a" strokeWidth="1" />
+              </>
+            ) : (
+              <>
+                <rect
+                  x="259"
+                  y="154"
+                  width="42"
+                  height="5"
+                  rx="1"
+                  fill={mode === 'notan3' ? '#1b1c20' : '#141417'}
+                />
+                <rect
+                  x="265"
+                  y="165"
+                  width="30"
+                  height="3"
+                  rx="1"
+                  fill={mode === 'notan3' ? '#76787e' : '#71717a'}
+                />
+                <rect
+                  x="269"
+                  y="174"
+                  width="22"
+                  height="2.5"
+                  rx="1"
+                  fill={mode === 'notan3' ? '#76787e' : '#71717a'}
+                />
               </>
             )}
 
@@ -222,7 +274,7 @@ export function NotanSquintDiagram() {
               y="92"
               width="28"
               height="16"
-              fill={mode === 'full' ? '#a1a1aa' : '#76787e'}
+              fill={mode === 'full' ? '#a1a1aa' : mode === 'notan3' ? '#76787e' : '#71717a'}
             />
             <rect
               x="258"
@@ -238,24 +290,24 @@ export function NotanSquintDiagram() {
                     : '#141417'
               }
             />
-            {/* Surgical Cap Rim Bracket */}
+            {/* Surgical Cap Rim Bracket — strict solid values in notan3 */}
             <line
               x1="259"
               y1="58"
               x2="259"
               y2="92"
-              stroke={mode === 'full' ? '#e4e4e7' : '#e4e4e7'}
+              stroke="#e4e4e7"
               strokeWidth={mode === 'full' ? '1.8' : '2.2'}
-              opacity="0.85"
+              opacity={mode === 'full' ? '0.85' : '1'}
             />
             <line
               x1="301"
               y1="58"
               x2="301"
               y2="92"
-              stroke="#e4e4e7"
+              stroke={mode === 'notan3' ? '#76787e' : '#e4e4e7'}
               strokeWidth="1.2"
-              opacity={mode === 'full' ? '0.55' : '0.45'}
+              opacity={mode === 'full' ? '0.55' : '1'}
             />
 
             {/* L1 Foreground Framing Vignette Element */}
@@ -304,27 +356,20 @@ export function NotanSquintDiagram() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-fd-muted-foreground">
               Value Budget Check
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2 text-fd-foreground">
-                <span className="inline-block h-3 w-3 rounded-sm border border-fd-border bg-[#1b1c20]" />
-                Dark Mass (Z I–II)
-              </span>
-              <span className="font-mono text-[11px] text-fd-muted-foreground">~62% area</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2 text-fd-foreground">
-                <span className="inline-block h-3 w-3 rounded-sm border border-fd-border bg-[#76787e]" />
-                Mid Mass (Z IV–V)
-              </span>
-              <span className="font-mono text-[11px] text-fd-muted-foreground">~26% area</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2 text-fd-foreground">
-                <span className="inline-block h-3 w-3 rounded-sm border border-fd-border bg-[#e4e4e7]" />
-                Light Anchor (Z VIII)
-              </span>
-              <span className="font-mono text-[11px] text-fd-muted-foreground">~12% area</span>
-            </div>
+            {activeBudgets.map((item) => (
+              <div key={item.label} className="flex items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-2 text-fd-foreground">
+                  <span
+                    className="inline-block h-3 w-3 shrink-0 rounded-sm border border-fd-border"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  {item.label}
+                </span>
+                <span className="shrink-0 font-mono text-[11px] text-fd-muted-foreground">
+                  {item.share}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -464,23 +509,85 @@ export function SimultaneousContrastDiagram() {
 
 type CurveMode = 'all' | 'linear' | 'aces2';
 
+// Build exact exponential 2^EV curve against log-stop X axis (x = 290 + EV * 44, y = 250 - L * 210)
+function buildLinearExponentialPath(): string {
+  const pts: string[] = [];
+  const maxEv = Math.log2(1 / 0.18); // +2.4739 EV -> L_scene = 1.0 at x = 398.85
+  for (let ev = -5.0; ev <= maxEv; ev += 0.12) {
+    const x = 290 + ev * 44;
+    const lum = 0.18 * Math.pow(2, ev);
+    const y = 250 - lum * 210;
+    pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  const xClip = 290 + maxEv * 44;
+  pts.push(`L ${xClip.toFixed(1)},40.0`);
+  pts.push('L 595.0,40.0');
+  return pts.join(' ');
+}
+
+function buildAces2LinearDisplayPath(): string {
+  // Analytical sigmoidal tone scale in linear display luminance [0, 1]:
+  // Maps 0.18 scene gray (EV=0) accurately to ~0.10 linear display luminance (y = 229.0)
+  // and compresses smoothly along an extended highlight shoulder without clipping at +2.47 EV.
+  const pts: string[] = [];
+  for (let ev = -5.0; ev <= 6.9; ev += 0.15) {
+    const x = 290 + ev * 44;
+    const sceneLum = 0.18 * Math.pow(2, ev);
+    // Smooth sigmoidal compression: y = L^p / (L^p + k) calibrated so L=0.18 -> ~0.100
+    const p = 1.15;
+    const k = 1.253; // 0.18^1.15 / (0.18^1.15 + 1.253) = 0.1393 / 1.3923 ≈ 0.100
+    const displayLum = Math.pow(sceneLum, p) / (Math.pow(sceneLum, p) + k);
+    const y = 250 - displayLum * 210;
+    pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+function buildAces1LinearDisplayPath(): string {
+  // Legacy ACES 1.x has a slightly steeper midtone slope and firmer shoulder compression
+  const pts: string[] = [];
+  for (let ev = -5.0; ev <= 6.9; ev += 0.15) {
+    const x = 290 + ev * 44;
+    const sceneLum = 0.18 * Math.pow(2, ev);
+    const p = 1.38;
+    const k = 0.84;
+    const displayLum = Math.pow(sceneLum, p) / (Math.pow(sceneLum, p) + k);
+    const y = 250 - displayLum * 210;
+    pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+const LINEAR_EXP_PATH = buildLinearExponentialPath();
+const ACES2_PATH = buildAces2LinearDisplayPath();
+const ACES1_PATH = buildAces1LinearDisplayPath();
+
 /**
  * 3. AcesRolloffDiagram
- * SVG comparison of Linear Radiance clipping vs ACES 1.x vs ACES 2.0 SDR sigmoidal shoulder rolloff.
+ * SVG comparison of true exponential 2^EV Linear Radiance clipping vs ACES 1.x vs ACES 2.0 SDR shoulder.
  */
 export function AcesRolloffDiagram() {
   const [highlight, setHighlight] = useState<CurveMode>('all');
 
   const buttons: { id: CurveMode; label: string }[] = [
     { id: 'all', label: 'Compare All' },
-    { id: 'linear', label: 'Linear Clip' },
+    { id: 'linear', label: 'Linear 2^EV Clip' },
     { id: 'aces2', label: 'ACES 2.0 SDR' },
+  ];
+
+  const zones = [
+    { label: 'Z I', x: 114 },
+    { label: 'Z III', x: 202 },
+    { label: 'Z V (18%)', x: 290 },
+    { label: 'Z VII', x: 378 },
+    { label: 'Z IX', x: 466 },
+    { label: 'Z X+', x: 554 },
   ];
 
   return (
     <VisualDiagramFrame
-      title="Scene-Linear Radiance vs. ACES 2.0 SDR Sigmoidal Rolloff"
-      subtitle="Mapping scene stops (Zones 0–X+) onto SDR display luminance (0.0–1.0) with 18% gray anchor"
+      title="Scene-Linear Radiance (2^EV) vs. ACES 2.0 SDR Sigmoidal Rolloff"
+      subtitle="True exponential 2^EV radiance plotted against logarithmic exposure stops (Zones 0–X+) onto linear SDR display luminance (0.0–1.0)"
       controls={buttons.map((b) => (
         <button
           key={b.id}
@@ -498,18 +605,17 @@ export function AcesRolloffDiagram() {
     >
       <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
         <svg
-          viewBox="0 0 640 310"
+          viewBox="0 0 640 316"
           className="block h-auto w-full"
           role="img"
-          aria-label="Tone curve comparison between linear hard clipping, ACES 1.x, and ACES 2.0 SDR sigmoidal shoulder rolloff"
+          aria-label="Tone curve comparison plotting true exponential 2^EV linear radiance clipping at +2.47 EV against ACES 1.x and ACES 2.0 SDR sigmoidal shoulder rolloff"
         >
-          {/* Plot area: x = 70..590 (520px across stops -5 to +6 EV), y = 30..250 (220px for 0.0 to 1.0 SDR) */}
-          {/* Grid lines */}
+          {/* Horizontal grid lines (linear display luminance 0.0 to 1.0) */}
           {[0, 0.25, 0.5, 0.75, 1.0].map((v) => {
             const y = 250 - v * 210;
             return (
               <g key={v}>
-                <line x1="70" y1={y} x2="600" y2={y} stroke="#27272a" strokeWidth="1" />
+                <line x1="70" y1={y} x2="598" y2={y} stroke="#27272a" strokeWidth="1" />
                 <text
                   x="60"
                   y={y + 3}
@@ -524,15 +630,8 @@ export function AcesRolloffDiagram() {
             );
           })}
 
-          {/* Zone vertical guides */}
-          {[
-            { label: 'Z I', x: 110 },
-            { label: 'Z III', x: 190 },
-            { label: 'Z V (18%)', x: 275 },
-            { label: 'Z VII', x: 365 },
-            { label: 'Z IX', x: 455 },
-            { label: 'Z X+', x: 545 },
-          ].map((z) => (
+          {/* Zone vertical guides (1 stop = 44 px) */}
+          {zones.map((z) => (
             <g key={z.label}>
               <line
                 x1={z.x}
@@ -557,85 +656,121 @@ export function AcesRolloffDiagram() {
           ))}
 
           {/* Clipping ceiling line */}
-          <line x1="70" y1="40" x2="600" y2="40" stroke="#ef4444" strokeWidth="1" strokeDasharray="5 4" opacity="0.55" />
-          <text x="595" y="33" textAnchor="end" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#f87171">
+          <line x1="70" y1="40" x2="598" y2="40" stroke="#ef4444" strokeWidth="1" strokeDasharray="5 4" opacity="0.55" />
+          <text x="595" y="31" textAnchor="end" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#f87171">
             SDR Display Ceiling (1.0 / 100 nits)
           </text>
 
-          {/* Linear Scene Radiance (Hard Clip at 1.0) */}
+          {/* True exponential 2^EV Linear Scene Radiance (Hard Clip at +2.47 EV / x=398.9) */}
           <path
-            d="M 70,250 L 395,40 L 600,40"
+            d={LINEAR_EXP_PATH}
             fill="none"
             stroke="#f87171"
             strokeWidth={highlight === 'linear' ? '3' : '2'}
             strokeDasharray="6 4"
-            opacity={highlight === 'aces2' ? 0.25 : 0.9}
+            opacity={highlight === 'aces2' ? 0.25 : 0.92}
           />
 
-          {/* ACES 1.x Reference (steeper midtone + earlier knee) */}
+          {/* ACES 1.x Reference */}
           <path
-            d="M 70,248 C 165,244 235,215 275,180 C 330,130 390,62 470,46 C 515,42 560,41 600,40.5"
+            d={ACES1_PATH}
             fill="none"
             stroke="#94a3b8"
             strokeWidth="1.8"
             opacity={highlight === 'all' ? 0.65 : 0.2}
           />
 
-          {/* ACES 2.0 SDR Sigmoidal Curve (gentler mid contrast + extended shoulder rolloff) */}
+          {/* ACES 2.0 SDR Sigmoidal Curve */}
           <path
-            d="M 70,247 C 160,243 225,222 275,195 C 345,155 415,92 495,62 C 535,49 570,44 600,42"
+            d={ACES2_PATH}
             fill="none"
             stroke="#fafafa"
             strokeWidth={highlight === 'aces2' ? '3.2' : '2.6'}
             opacity={highlight === 'linear' ? 0.25 : 1}
           />
 
-          {/* 18% Middle Gray Anchor Marker */}
-          <circle cx="275" cy="195" r="4.5" fill="#fafafa" stroke="#0f1013" strokeWidth="1.5" />
-          <text x="285" y="206" fontSize="10" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
-            18% Gray → ~10% Display L (~38% IRE)
+          {/* 18% Middle Gray Anchor Markers at Z V (x=290) */}
+          <circle
+            cx="290"
+            cy="212.2"
+            r="4"
+            fill="#f87171"
+            stroke="#0f1013"
+            strokeWidth="1.2"
+            opacity={highlight === 'aces2' ? 0.35 : 1}
+          />
+          <text
+            x="278"
+            y="206"
+            textAnchor="end"
+            fontSize="9"
+            fontFamily="ui-monospace, monospace"
+            fill="#fca5a5"
+            opacity={highlight === 'aces2' ? 0.35 : 1}
+          >
+            Linear Z V = 0.18
           </text>
 
-          {/* Hard Clipping Callout */}
-          <circle cx="395" cy="40" r="4.5" fill="#f87171" />
-          <text x="395" y="24" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
-            Linear clips abruptly at Zone VIII
+          <circle
+            cx="290"
+            cy="229"
+            r="4.5"
+            fill="#fafafa"
+            stroke="#0f1013"
+            strokeWidth="1.5"
+            opacity={highlight === 'linear' ? 0.35 : 1}
+          />
+          <text
+            x="300"
+            y="236"
+            fontSize="9.5"
+            fontFamily="ui-monospace, monospace"
+            fill="#e4e4e7"
+            opacity={highlight === 'linear' ? 0.35 : 1}
+          >
+            ACES 2.0 Z V ≈ 0.10 L (~35–38% sRGB)
+          </text>
+
+          {/* Hard Clipping Callout at +2.47 EV (Z VII+) */}
+          <circle cx="398.9" cy="40" r="4.5" fill="#f87171" />
+          <text x="394" y="23" textAnchor="end" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+            2^EV clips at Z VII+ (+2.47 EV)
           </text>
 
           {/* Shoulder Retention Callout */}
-          <rect x="448" y="96" width="144" height="44" rx="6" fill="#18181b" stroke="#3f3f46" />
-          <text x="458" y="114" fontSize="10" fontWeight="600" fill="#fafafa">
+          <rect x="448" y="138" width="146" height="44" rx="6" fill="#18181b" stroke="#3f3f46" />
+          <text x="458" y="156" fontSize="10" fontWeight="600" fill="#fafafa">
             ACES 2.0 Shoulder
           </text>
-          <text x="458" y="129" fontSize="9.5" fill="#a1a1aa">
-            Preserves Z VIII–X specular form
+          <text x="458" y="171" fontSize="9.5" fill="#a1a1aa">
+            Preserves Z VIII–X+ specular rolloff
           </text>
 
           {/* Axes Titles */}
-          <text x="335" y="295" textAnchor="middle" fontSize="10.5" fill="#a1a1aa">
-            Scene-Referred Exposure Stops (Ansel Adams Zones)
+          <text x="335" y="298" textAnchor="middle" fontSize="10.5" fill="#a1a1aa">
+            Scene-Referred Logarithmic Exposure Stops (Ansel Adams Zones · 1 stop/division)
           </text>
           <text
-            x="22"
+            x="20"
             y="145"
             textAnchor="middle"
             fontSize="10.5"
             fill="#a1a1aa"
-            transform="rotate(-90 22 145)"
+            transform="rotate(-90 20 145)"
           >
-            Display Luminance (SDR)
+            Linear Display Luminance (SDR)
           </text>
         </svg>
       </div>
       <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-fd-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-5 bg-[#fafafa]" /> ACES 2.0 SDR (CAM16 / JMh Sigmoidal)
+          <span className="inline-block h-0.5 w-5 bg-[#fafafa]" /> ACES 2.0 SDR (Sigmoidal Shoulder)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-5 bg-[#94a3b8]" /> ACES 1.x (Higher Mid Contrast)
+          <span className="inline-block h-0.5 w-5 bg-[#94a3b8]" /> ACES 1.x (Steeper Mid Contrast)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#f87171]" /> Linear Hard Clip (Zone VIII blowout)
+          <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#f87171]" /> Exponential 2^EV Linear Clip (+2.47 EV)
         </span>
       </div>
     </VisualDiagramFrame>
@@ -697,7 +832,7 @@ export function DepthAndGazeDiagram() {
           <rect x="0" y="212" width="640" height="88" fill="#32343c" />
           <line x1="0" y1="212" x2="640" y2="212" stroke="#4b4e59" strokeWidth="1" />
 
-          {/* L2 Hero Object (Golden-ratio off-center at x=255) */}
+          {/* L2 Hero Object (Golden-ratio off-center) */}
           <ellipse cx="290" cy="222" rx="74" ry="10" fill="#09090b" opacity="0.7" />
           <rect x="220" y="88" width="90" height="130" rx="8" fill="#e4e4e7" />
           <rect x="234" y="114" width="62" height="68" rx="2" fill="#fafafa" stroke="#d4d4d8" />
@@ -707,7 +842,7 @@ export function DepthAndGazeDiagram() {
           {/* Secondary Accent Element (Prop / Dropper) */}
           <rect x="355" y="168" width="38" height="50" rx="4" fill="#9ca3af" />
 
-          {/* L1 Foreground Dark Framing Vignette (keeps saccades inside frame in dwell mode) */}
+          {/* L1 Foreground Dark Framing Vignette */}
           {trapMode === 'dwell' && (
             <>
               <path d="M0,220 C85,228 115,260 140,300 L0,300 Z" fill="#0b0b0d" />
@@ -746,18 +881,19 @@ export function DepthAndGazeDiagram() {
           ) : (
             <g>
               <path
-                d="M 265,148 C 365,110 495,70 612,24"
+                d="M 265,148 C 365,110 495,70 607,26"
                 fill="none"
                 stroke="#ef4444"
                 strokeWidth="2.5"
                 strokeDasharray="6 4"
               />
-              <polygon points="618,21 604,21 612,33" fill="#ef4444" />
+              {/* Arrowhead aligned cleanly along top-right tangent (117, -46) */}
+              <polygon points="618,22 603.9,21.7 607.9,31.9" fill="#ef4444" />
               <circle cx="265" cy="148" r="5" fill="#f59e0b" />
               <text x="200" y="148" textAnchor="end" fontSize="10.5" fill="#fca5a5">
                 1. Initial Fixation
               </text>
-              <text x="580" y="64" textAnchor="end" fontSize="10.5" fontWeight="600" fill="#fca5a5">
+              <text x="580" y="68" textAnchor="end" fontSize="10.5" fontWeight="600" fill="#fca5a5">
                 High-contrast corner highlight ejects gaze!
               </text>
             </g>
@@ -768,6 +904,1337 @@ export function DepthAndGazeDiagram() {
             <text x="16" y="20">L4 Backdrop (Low Frequency)</text>
             <text x="16" y="286">L1 Dark Perimeter Anchor</text>
           </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type TangentMode = 'tangents' | 'clean' | 'lightOnDark' | 'darkOnLight' | 'counterchange';
+
+/**
+ * 5. TangentAndPolarityDiagram
+ * Interactive comparison of 5 Deadly Tangents vs Clean Separation & Figure-Ground Polarity modes.
+ */
+export function TangentAndPolarityDiagram() {
+  const [mode, setMode] = useState<TangentMode>('tangents');
+
+  const controls: { id: TangentMode; label: string }[] = [
+    { id: 'tangents', label: '5 Deadly Tangents' },
+    { id: 'clean', label: 'Clean Separation' },
+    { id: 'lightOnDark', label: 'Light-on-Dark' },
+    { id: 'darkOnLight', label: 'Dark-on-Light' },
+    { id: 'counterchange', label: 'Counterchange' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Visual Tangents & Figure-Ground Polarity"
+      subtitle="Diagnose the 5 spatial tangents that flatten depth and compare clean figure-ground polarity strategies"
+      controls={controls.map((c) => (
+        <button
+          key={c.id}
+          type="button"
+          onClick={() => setMode(c.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === c.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {c.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        {mode === 'tangents' ? (
+          <svg
+            viewBox="0 0 640 330"
+            className="block h-auto w-full"
+            role="img"
+            aria-label="Diagram illustrating five deadly visual tangents: horizon-neck kiss, Zone I cap merger, border graze, corner pin, and aligned edge stripe"
+          >
+            {/* 1. Horizon-Neck Kiss */}
+            <g transform="translate(14,14)">
+              <rect width="194" height="144" rx="6" fill="#18191e" stroke="#27272a" />
+              <rect x="0" y="64" width="194" height="80" rx="0" fill="#2a2c34" />
+              <line x1="0" y1="64" x2="194" y2="64" stroke="#ef4444" strokeWidth="1.5" />
+              <rect x="74" y="64" width="46" height="62" rx="4" fill="#d4d4d8" />
+              <rect x="85" y="40" width="24" height="24" rx="2" fill="#27272a" stroke="#71717a" />
+              <circle cx="97" cy="64" r="14" fill="none" stroke="#ef4444" strokeWidth="1.6" strokeDasharray="3 2" />
+              <text x="10" y="20" fontSize="10" fontWeight="600" fill="#fca5a5">
+                1. Horizon–Neck Kiss
+              </text>
+              <text x="10" y="136" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Horizon slices neck seam
+              </text>
+            </g>
+
+            {/* 2. Zone I Cap Merger */}
+            <g transform="translate(223,14)">
+              <rect width="194" height="144" rx="6" fill="#111215" stroke="#27272a" />
+              <rect x="0" y="96" width="194" height="48" fill="#262830" />
+              <rect x="74" y="66" width="46" height="58" rx="4" fill="#d4d4d8" />
+              {/* Cap matches backdrop #111215 with no rim */}
+              <rect x="84" y="40" width="26" height="26" rx="2" fill="#111215" />
+              <circle cx="97" cy="52" r="16" fill="none" stroke="#ef4444" strokeWidth="1.6" strokeDasharray="3 2" />
+              <text x="10" y="20" fontSize="10" fontWeight="600" fill="#fca5a5">
+                2. Zone I Cap Merger
+              </text>
+              <text x="10" y="136" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Zero rim separation on Z I cap
+              </text>
+            </g>
+
+            {/* 3. Border Graze */}
+            <g transform="translate(432,14)">
+              <rect width="194" height="144" rx="6" fill="#18191e" stroke="#ef4444" strokeWidth="1.3" />
+              <rect x="0" y="96" width="194" height="48" fill="#2a2c34" />
+              <rect x="74" y="31" width="46" height="90" rx="4" fill="#d4d4d8" />
+              {/* Cap nearly touches top border (y=2) */}
+              <rect x="84" y="3" width="26" height="28" rx="2" fill="#27272a" stroke="#71717a" />
+              <circle cx="97" cy="5" r="12" fill="none" stroke="#ef4444" strokeWidth="1.6" strokeDasharray="3 2" />
+              <text x="10" y="20" fontSize="10" fontWeight="600" fill="#fca5a5">
+                3. Border Graze (1–3 mm)
+              </text>
+              <text x="10" y="136" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Cap tension pinches top edge
+              </text>
+            </g>
+
+            {/* 4. 45-degree Corner Pin */}
+            <g transform="translate(14,172)">
+              <rect width="298" height="144" rx="6" fill="#18191e" stroke="#27272a" />
+              <rect x="0" y="98" width="298" height="46" fill="#2a2c34" />
+              <rect x="88" y="48" width="42" height="72" rx="4" fill="#d4d4d8" />
+              <rect x="97" y="26" width="24" height="22" rx="2" fill="#27272a" />
+              {/* Stem / shadow pointing straight to bottom-right vertex */}
+              <line x1="130" y1="112" x2="298" y2="144" stroke="#ef4444" strokeWidth="2.5" />
+              <line x1="205" y1="68" x2="298" y2="0" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" />
+              <circle cx="295" cy="141" r="10" fill="none" stroke="#ef4444" strokeWidth="1.6" />
+              <text x="12" y="22" fontSize="10" fontWeight="600" fill="#fca5a5">
+                4. Corner-Pinning Vector
+              </text>
+              <text x="12" y="135" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Shadow or prop line terminates directly into corner vertex
+              </text>
+            </g>
+
+            {/* 5. Aligned Edge Stripe */}
+            <g transform="translate(328,172)">
+              <rect width="298" height="144" rx="6" fill="#18191e" stroke="#27272a" />
+              <rect x="0" y="98" width="298" height="46" fill="#2a2c34" />
+              {/* Background stone slab stops at exact x=172 as bottle right edge */}
+              <rect x="28" y="24" width="144" height="74" fill="#323540" />
+              <rect x="128" y="54" width="44" height="68" rx="4" fill="#d4d4d8" />
+              <rect x="138" y="34" width="24" height="20" rx="2" fill="#27272a" />
+              <line x1="172" y1="18" x2="172" y2="128" stroke="#ef4444" strokeWidth="1.6" strokeDasharray="4 3" />
+              <text x="184" y="34" fontSize="10" fontWeight="600" fill="#fca5a5">
+                5. Aligned Edge
+              </text>
+              <text x="184" y="50" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                Slab &amp; bottle share
+              </text>
+              <text x="184" y="63" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                exact X-coordinate
+              </text>
+            </g>
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 640 300"
+            className="block h-auto w-full"
+            role="img"
+            aria-label="Clean figure-ground polarity and tangent-free separation schematic"
+          >
+            {/* Backdrop per polarity mode */}
+            {mode === 'darkOnLight' ? (
+              <rect x="0" y="0" width="640" height="300" fill="#e4e4e7" />
+            ) : mode === 'counterchange' ? (
+              <>
+                <rect x="0" y="0" width="320" height="300" fill="#15161a" />
+                <rect x="320" y="0" width="320" height="300" fill="#52545e" />
+                <defs>
+                  <linearGradient id="vis-cc-bg" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#141519" />
+                    <stop offset="48%" stopColor="#1c1e24" />
+                    <stop offset="68%" stopColor="#6b6e78" />
+                    <stop offset="100%" stopColor="#858893" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="640" height="300" fill="url(#vis-cc-bg)" />
+              </>
+            ) : (
+              <rect x="0" y="0" width="640" height="300" fill="#16171c" />
+            )}
+
+            {/* Plinth / Horizon — positioned cleanly below neck & label */}
+            <rect
+              x="0"
+              y="222"
+              width="640"
+              height="78"
+              fill={mode === 'darkOnLight' ? '#d4d4d8' : '#2a2c34'}
+            />
+            <line
+              x1="0"
+              y1="222"
+              x2="640"
+              y2="222"
+              stroke={mode === 'darkOnLight' ? '#a1a1aa' : '#464854'}
+              strokeWidth="1"
+            />
+
+            {/* Offset architectural background slab in Clean Separation mode (never aligned with bottle X) */}
+            {mode === 'clean' && (
+              <rect x="70" y="54" width="160" height="168" fill="#20222a" />
+            )}
+
+            {/* Grounded shadow (clear of corner vertex) */}
+            <ellipse
+              cx="352"
+              cy="236"
+              rx="82"
+              ry="10"
+              fill={mode === 'darkOnLight' ? '#71717a' : '#09090b'}
+              opacity={mode === 'darkOnLight' ? 0.55 : 0.8}
+            />
+
+            {/* Hero Flacon */}
+            {mode === 'counterchange' ? (
+              <>
+                <defs>
+                  <linearGradient id="vis-cc-hero" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#f4f4f5" />
+                    <stop offset="45%" stopColor="#d4d4d8" />
+                    <stop offset="55%" stopColor="#32343b" />
+                    <stop offset="100%" stopColor="#141418" />
+                  </linearGradient>
+                </defs>
+                <rect x="275" y="102" width="90" height="130" rx="8" fill="url(#vis-cc-hero)" />
+                <rect x="292" y="130" width="56" height="68" rx="2" fill="#e4e4e7" stroke="#71717a" />
+              </>
+            ) : mode === 'darkOnLight' ? (
+              <>
+                <rect x="275" y="102" width="90" height="130" rx="8" fill="#1b1c20" />
+                <rect x="289" y="130" width="62" height="68" rx="2" fill="#27272a" stroke="#52525b" />
+                <line x1="299" y1="154" x2="341" y2="154" stroke="#e4e4e7" strokeWidth="2.5" />
+              </>
+            ) : (
+              <>
+                <rect x="275" y="102" width="90" height="130" rx="8" fill="#e4e4e7" />
+                <rect x="289" y="130" width="62" height="68" rx="2" fill="#fafafa" stroke="#d4d4d8" />
+                <line x1="299" y1="154" x2="341" y2="154" stroke="#18181b" strokeWidth="2.5" />
+              </>
+            )}
+
+            {/* Cap + Surgical Rim */}
+            <rect x="305" y="86" width="30" height="16" fill={mode === 'darkOnLight' ? '#3f3f46' : '#a1a1aa'} />
+            <rect x="297" y="50" width="46" height="36" rx="4" fill="#141417" />
+            {mode !== 'darkOnLight' && (
+              <line x1="298" y1="52" x2="298" y2="84" stroke="#fafafa" strokeWidth="2" />
+            )}
+
+            {/* Callout Badges */}
+            {mode === 'clean' && (
+              <g fontFamily="ui-monospace, monospace" fontSize="9.5" fill="#86efac">
+                <line x1="320" y1="4" x2="320" y2="48" stroke="#4ade80" strokeWidth="1" strokeDasharray="3 2" />
+                <text x="328" y="30">≥ 15% top clearance</text>
+                <text x="380" y="72">1.5 px cap rim bracket</text>
+                <text x="380" y="214">Horizon clears label &amp; neck</text>
+                <text x="80" y="46">Offset slab edge (no alignment)</text>
+              </g>
+            )}
+            {mode === 'lightOnDark' && (
+              <g fontFamily="ui-monospace, monospace" fontSize="10" fill="#e4e4e7">
+                <text x="20" y="28">POLARITY: LIGHT-ON-DARK</text>
+                <text x="20" y="44" fill="#a1a1aa">Hero Zone VI–VIII vs Backdrop Zone I–II</text>
+              </g>
+            )}
+            {mode === 'darkOnLight' && (
+              <g fontFamily="ui-monospace, monospace" fontSize="10" fill="#18181b">
+                <text x="20" y="28">POLARITY: DARK-ON-LIGHT</text>
+                <text x="20" y="44" fill="#52525b">Hero Zone I–III vs Sweep Zone VIII–IX</text>
+              </g>
+            )}
+            {mode === 'counterchange' && (
+              <g fontFamily="ui-monospace, monospace" fontSize="10" fill="#e4e4e7">
+                <text x="20" y="28">POLARITY: COUNTERCHANGE (CHIAROSCURO)</text>
+                <text x="20" y="44" fill="#a1a1aa">Lit Flank (Z VIII) over Dark (Z II)</text>
+                <text x="620" y="44" textAnchor="end" fill="#18181b">Shadow Flank (Z II) over Spill (Z V)</text>
+              </g>
+            )}
+          </svg>
+        )}
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type ValueKeyMode = 'low' | 'mid' | 'high';
+
+const VALUE_KEY_DATA: Record<
+  ValueKeyMode,
+  {
+    title: string;
+    subtitle: string;
+    zones: number[]; // Z0..ZX percentages summing to 100
+    dominantBand: string;
+    bgHex: string;
+    plinthHex: string;
+    bodyHex: string;
+    bodyShadowHex: string;
+    capHex: string;
+    capRimHex: string;
+    labelHex: string;
+    inkHex: string;
+    contactHex: string;
+  }
+> = {
+  low: {
+    title: 'Low-Key (Nocturnal Luxury)',
+    subtitle: '72% mass in Z I–III · Focal anchor Z VII–IX · High sculpted drama',
+    zones: [4, 24, 30, 18, 8, 5, 4, 3, 3, 1, 0],
+    dominantBand: 'Z I–III (72%)',
+    bgHex: '#131418',
+    plinthHex: '#1e2026',
+    bodyHex: '#c4c4cc',
+    bodyShadowHex: '#2e3038',
+    capHex: '#0d0d10',
+    capRimHex: '#fafafa',
+    labelHex: '#e4e4e7',
+    inkHex: '#18181b',
+    contactHex: '#050507',
+  },
+  mid: {
+    title: 'Mid-Key (Studio Editorial Standard)',
+    subtitle: '66% mass in Z IV–VI · Balanced Z II anchor + Z VIII specular wrap',
+    zones: [1, 6, 10, 18, 26, 22, 9, 5, 2, 1, 0],
+    dominantBand: 'Z III–V (66%)',
+    bgHex: '#4b4e57',
+    plinthHex: '#636670',
+    bodyHex: '#e4e4e7',
+    bodyShadowHex: '#71747d',
+    capHex: '#18191e',
+    capRimHex: '#e4e4e7',
+    labelHex: '#f4f4f5',
+    inkHex: '#18181b',
+    contactHex: '#0b0b0d',
+  },
+  high: {
+    title: 'High-Key (Clinical Clarity)',
+    subtitle: '74% mass in Z VII–IX · Mandatory Zone I contact crease + dark ink anchor',
+    zones: [1, 4, 4, 4, 5, 8, 16, 28, 22, 8, 0],
+    dominantBand: 'Z VI–IX (74%)',
+    bgHex: '#dcdce0',
+    plinthHex: '#ececef',
+    bodyHex: '#fafafa',
+    bodyShadowHex: '#b4b5bd',
+    capHex: '#1c1d22',
+    capRimHex: '#ffffff',
+    labelHex: '#ffffff',
+    inkHex: '#111114',
+    contactHex: '#141418',
+  },
+};
+
+const ZONE_SWATCHES = [
+  '#09090b',
+  '#141418',
+  '#222329',
+  '#34363e',
+  '#4c4f59',
+  '#6c6f7a',
+  '#8c8f99',
+  '#aeb0b8',
+  '#cfcfd5',
+  '#ececef',
+  '#ffffff',
+];
+
+const ZONE_LABELS = ['Z 0', 'Z I', 'Z II', 'Z III', 'Z IV', 'Z V', 'Z VI', 'Z VII', 'Z VIII', 'Z IX', 'Z X'];
+
+/**
+ * 6. ValueKeyHistogramDiagram
+ * Interactive Low-Key, Mid-Key, and High-Key Zone 0–X histogram + live 2D packshot tonal preview.
+ */
+export function ValueKeyHistogramDiagram() {
+  const [keyMode, setKeyMode] = useState<ValueKeyMode>('low');
+  const d = VALUE_KEY_DATA[keyMode];
+
+  return (
+    <VisualDiagramFrame
+      title="Value Keys & Zone 0–X Area Distribution"
+      subtitle="Compare Low-Key, Mid-Key, and High-Key pixel massing alongside the live packshot tonal anchor"
+      controls={[
+        { id: 'low' as const, label: 'Low-Key' },
+        { id: 'mid' as const, label: 'Mid-Key (Studio)' },
+        { id: 'high' as const, label: 'High-Key' },
+      ].map((b) => (
+        <button
+          key={b.id}
+          type="button"
+          onClick={() => setKeyMode(b.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            keyMode === b.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {b.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 300"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Interactive Zone 0 to X histogram and packshot silhouette comparing low-key, mid-key, and high-key lighting"
+        >
+          {/* Left Panel: Zone 0-X Histogram */}
+          <text x="20" y="26" fontSize="11" fontWeight="600" fill="#fafafa">
+            {d.title}
+          </text>
+          <text x="20" y="42" fontSize="9.5" fill="#a1a1aa">
+            {d.subtitle}
+          </text>
+
+          {/* Horizontal baseline & grid */}
+          {[0, 10, 20, 30].map((pct) => {
+            const y = 236 - pct * 5.2;
+            return (
+              <g key={pct}>
+                <line x1="38" y1={y} x2="394" y2={y} stroke="#222328" strokeWidth="1" />
+                <text x="32" y={y + 3} textAnchor="end" fontSize="9" fontFamily="ui-monospace, monospace" fill="#71717a">
+                  {pct}%
+                </text>
+              </g>
+            );
+          })}
+
+          {d.zones.map((pct, i) => {
+            const barW = 24;
+            const gap = 8;
+            const x = 44 + i * (barW + gap);
+            const h = Math.max(2, pct * 5.2);
+            const y = 236 - h;
+            return (
+              <g key={ZONE_LABELS[i]}>
+                <rect
+                  x={x}
+                  y={y}
+                  width={barW}
+                  height={h}
+                  rx="2"
+                  fill={ZONE_SWATCHES[i]}
+                  stroke="#3f3f46"
+                  strokeWidth="0.8"
+                />
+                {pct > 0 && (
+                  <text
+                    x={x + barW / 2}
+                    y={y - 5}
+                    textAnchor="middle"
+                    fontSize="8.5"
+                    fontFamily="ui-monospace, monospace"
+                    fill="#d4d4d8"
+                  >
+                    {pct}%
+                  </text>
+                )}
+                <text
+                  x={x + barW / 2}
+                  y="252"
+                  textAnchor="middle"
+                  fontSize="8.5"
+                  fontFamily="ui-monospace, monospace"
+                  fill="#a1a1aa"
+                >
+                  {ZONE_LABELS[i]}
+                </text>
+              </g>
+            );
+          })}
+
+          <rect x="44" y="266" width="344" height="22" rx="4" fill="#18191e" stroke="#27272a" />
+          <text x="54" y="280" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+            Dominant Mass: {d.dominantBand} · Zone X Clip: 0%
+          </text>
+
+          {/* Right Panel: Live 2D Packshot Silhouette */}
+          <g transform="translate(414,16)">
+            <rect x="0" y="0" width="210" height="268" rx="8" fill={d.bgHex} stroke="#27272a" />
+            <rect x="0" y="196" width="210" height="72" rx="0" fill={d.plinthHex} />
+            <line x1="0" y1="196" x2="210" y2="196" stroke="#71717a" strokeOpacity="0.35" strokeWidth="1" />
+
+            {/* Cast Shadow */}
+            <ellipse cx="122" cy="204" rx="48" ry="7" fill={d.contactHex} opacity="0.45" />
+            {/* Mandatory Zone I Contact Occlusion Seam */}
+            <ellipse cx="105" cy="202" rx="34" ry="3.5" fill={d.contactHex} />
+
+            {/* Flacon Body */}
+            <rect x="71" y="96" width="68" height="106" rx="7" fill={d.bodyHex} stroke="#71717a" strokeOpacity="0.4" />
+            <rect x="115" y="96" width="24" height="106" rx="4" fill={d.bodyShadowHex} />
+
+            {/* Label */}
+            <rect x="81" y="122" width="48" height="54" rx="2" fill={d.labelHex} stroke="#a1a1aa" strokeWidth="0.8" />
+            <rect x="90" y="140" width="30" height="4" rx="1" fill={d.inkHex} />
+            <rect x="94" y="149" width="22" height="2.5" rx="1" fill={d.inkHex} opacity="0.6" />
+
+            {/* Cap */}
+            <rect x="94" y="82" width="22" height="14" fill="#71717a" />
+            <rect x="88" y="50" width="34" height="32" rx="3" fill={d.capHex} />
+            <line x1="89" y1="52" x2="89" y2="80" stroke={d.capRimHex} strokeWidth="1.8" />
+
+            {/* High-Key Contact Callout */}
+            {keyMode === 'high' && (
+              <g>
+                <line x1="105" y1="204" x2="105" y2="232" stroke="#18181b" strokeWidth="1" />
+                <rect x="20" y="232" width="170" height="24" rx="4" fill="#18181b" />
+                <text x="105" y="247" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fafafa">
+                  Z I Contact Anchor Prevents Floating
+                </text>
+              </g>
+            )}
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type LightingPreset = 'matteCap' | 'frostedGlass' | 'clearGlass' | 'hotFoil';
+
+/**
+ * 7. PackshotLightingPlotDiagram
+ * Top-down lighting azimuth plot + side elevation / resulting wrap preview for 4 packshot materials.
+ */
+export function PackshotLightingPlotDiagram() {
+  const [preset, setPreset] = useState<LightingPreset>('matteCap');
+  const [glassField, setGlassField] = useState<'bright' | 'dark'>('bright');
+
+  const presets: { id: LightingPreset; label: string }[] = [
+    { id: 'matteCap', label: 'Matte / Piano-Black Cap' },
+    { id: 'frostedGlass', label: 'Frosted Glass Wrap' },
+    { id: 'clearGlass', label: 'Clear Glass (Bright / Dark-Field)' },
+    { id: 'hotFoil', label: 'Hot Foil / Deboss' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Packshot Lighting Plot (Top-Down Azimuths & Elevation)"
+      subtitle="Exact studio geometry: ±105°–125° rim brackets, 45°–65° key scrims, negative fill, and θi = θr reflection vectors"
+      controls={
+        <>
+          {presets.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setPreset(p.id)}
+              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                preset === p.id
+                  ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+                  : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+          {preset === 'clearGlass' && (
+            <button
+              type="button"
+              onClick={() => setGlassField((f) => (f === 'bright' ? 'dark' : 'bright'))}
+              className="rounded-md border border-amber-500/60 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-300"
+            >
+              Switch: {glassField === 'bright' ? 'Bright-Field' : 'Dark-Field'}
+            </button>
+          )}
+        </>
+      }
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 330"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Top-down and side-elevation lighting diagram for matte black caps, frosted glass, clear glass, and hot foil"
+        >
+          {/* Left Panel: Top-Down Floor Plan (center at 195, 165) */}
+          <rect x="14" y="14" width="362" height="302" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="26" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            TOP-DOWN PLAN (AZIMUTH)
+          </text>
+
+          {/* Azimuth reference circle */}
+          <circle cx="195" cy="165" r="106" fill="none" stroke="#27272a" strokeDasharray="3 3" />
+          <line x1="195" y1="45" x2="195" y2="285" stroke="#222328" strokeWidth="1" />
+          <line x1="75" y1="165" x2="315" y2="165" stroke="#222328" strokeWidth="1" />
+
+          {/* Camera at 0° bottom */}
+          <rect x="177" y="274" width="36" height="22" rx="3" fill="#27272a" stroke="#a1a1aa" />
+          <rect x="188" y="266" width="14" height="8" fill="#52525b" />
+          <text x="195" y="308" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+            CAM (0° · 85–135 mm)
+          </text>
+
+          {/* Subject Cylinder */}
+          <circle
+            cx="195"
+            cy="165"
+            r="22"
+            fill={preset === 'matteCap' ? '#18181b' : preset === 'clearGlass' ? '#27272a' : '#d4d4d8'}
+            stroke="#fafafa"
+            strokeWidth="1.5"
+          />
+
+          {preset === 'matteCap' && (
+            <g>
+              {/* Primary Key Rim Strip at -115° (left rear) */}
+              <rect
+                x="84"
+                y="94"
+                width="10"
+                height="52"
+                rx="2"
+                fill="#fafafa"
+                transform="rotate(-25 89 120)"
+              />
+              <text x="40" y="96" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Key Rim (-115°)
+              </text>
+              <text x="40" y="108" fontSize="8.5" fill="#a1a1aa">
+                Zone VIII strip
+              </text>
+
+              {/* Secondary Rim at +115° (-1.5 stops) */}
+              <rect
+                x="296"
+                y="94"
+                width="10"
+                height="52"
+                rx="2"
+                fill="#94a3b8"
+                transform="rotate(25 301 120)"
+              />
+              <text x="275" y="94" fontSize="9" fontFamily="ui-monospace, monospace" fill="#cbd5e1">
+                Fill Rim (+115°)
+              </text>
+              <text x="275" y="106" fontSize="8.5" fill="#71717a">
+                -1.5 to -2 stops
+              </text>
+
+              {/* Negative Fill Black Flags blocking front face */}
+              <line x1="138" y1="215" x2="252" y2="215" stroke="#09090b" strokeWidth="5" />
+              <line x1="138" y1="215" x2="252" y2="215" stroke="#ef4444" strokeWidth="1" strokeDasharray="3 2" />
+              <text x="195" y="232" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                Negative Fill Flags (protects Z I core)
+              </text>
+
+              {/* Reflection ray */}
+              <path d="M 96,120 L 176,154 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
+            </g>
+          )}
+
+          {preset === 'frostedGlass' && (
+            <g>
+              {/* Wide Diffused Scrim + Key Strip at -55° */}
+              <line x1="78" y1="158" x2="128" y2="225" stroke="#94a3b8" strokeWidth="3" />
+              <rect x="64" y="176" width="12" height="58" rx="2" fill="#fafafa" transform="rotate(-38 70 205)" />
+              <text x="28" y="156" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Key Strip + Scrim
+              </text>
+              <text x="28" y="168" fontSize="8.5" fill="#a1a1aa">
+                45°–65° feathered wrap
+              </text>
+
+              {/* Cropped Internal Backlight Card */}
+              <rect x="171" y="64" width="48" height="8" rx="2" fill="#fde68a" />
+              <text x="195" y="55" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Cropped Backlight Card
+              </text>
+
+              {/* Opposite Black Anchor Flag */}
+              <line x1="274" y1="125" x2="274" y2="215" stroke="#ef4444" strokeWidth="3" />
+              <text x="280" y="170" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                Black Anchor Flag
+              </text>
+              <path d="M 105,190 L 178,175 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
+            </g>
+          )}
+
+          {preset === 'clearGlass' && (
+            <g>
+              {glassField === 'bright' ? (
+                <>
+                  {/* Bright-Field: Wide white scrim behind bottle + black side cutters */}
+                  <rect x="135" y="66" width="120" height="10" rx="2" fill="#fafafa" />
+                  <text x="195" y="56" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fafafa">
+                    Bright-Field Backlit Scrim (Z VIII)
+                  </text>
+                  <line x1="125" y1="68" x2="125" y2="112" stroke="#ef4444" strokeWidth="4" />
+                  <line x1="265" y1="68" x2="265" y2="112" stroke="#ef4444" strokeWidth="4" />
+                  <text x="58" y="96" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                    Black Cutters
+                  </text>
+                  <text x="195" y="120" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+                    Refracts dark glass contours on bright field
+                  </text>
+                </>
+              ) : (
+                <>
+                  {/* Dark-Field: Black flag directly behind bottle + 2 bright side strips */}
+                  <rect x="145" y="66" width="100" height="10" rx="2" fill="#09090b" stroke="#ef4444" strokeWidth="1.2" />
+                  <text x="195" y="56" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+                    Dark-Field Center Flag (Z I)
+                  </text>
+                  <rect x="92" y="88" width="10" height="60" rx="2" fill="#fafafa" transform="rotate(-28 97 118)" />
+                  <rect x="288" y="88" width="10" height="60" rx="2" fill="#fafafa" transform="rotate(28 293 118)" />
+                  <text x="195" y="120" textAnchor="middle" fontSize="8.5" fill="#fde68a">
+                    Side strips refract glowing white rim outlines
+                  </text>
+                </>
+              )}
+            </g>
+          )}
+
+          {preset === 'hotFoil' && (
+            <g>
+              {/* Family of Angles reflection card targeting label plane */}
+              <rect x="242" y="198" width="48" height="10" rx="2" fill="#fbbf24" transform="rotate(-38 266 203)" />
+              <text x="255" y="232" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Foil Bounce Card
+              </text>
+              {/* Normal vector + theta_i = theta_r */}
+              <line x1="195" y1="187" x2="225" y2="245" stroke="#52525b" strokeDasharray="2 2" />
+              <path d="M 262,202 L 195,187 L 195,266" fill="none" stroke="#fbbf24" strokeWidth="1.8" />
+              <text x="204" y="220" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                θi = θr (Family of Angles)
+              </text>
+              {/* Quiet matte label scrim opposite */}
+              <rect x="98" y="185" width="38" height="10" rx="2" fill="#71717a" transform="rotate(42 117 190)" />
+              <text x="28" y="180" fontSize="8.5" fill="#a1a1aa">
+                Soft Label Cradle Fill
+              </text>
+            </g>
+          )}
+
+          {/* Right Panel: Resulting Material Read & Elevation Note */}
+          <rect x="388" y="14" width="238" height="302" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="400" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            RESULTING TONAL READ
+          </text>
+
+          {/* Preview backdrop */}
+          <rect
+            x="408"
+            y="48"
+            width="198"
+            height="196"
+            rx="6"
+            fill={preset === 'clearGlass' && glassField === 'bright' ? '#d4d4d8' : '#111216'}
+            stroke="#27272a"
+          />
+
+          {preset === 'matteCap' && (
+            <g>
+              <rect x="462" y="76" width="90" height="130" rx="6" fill="#18181b" />
+              <line x1="464" y1="80" x2="464" y2="202" stroke="#fafafa" strokeWidth="2.5" />
+              <line x1="550" y1="80" x2="550" y2="202" stroke="#71717a" strokeWidth="1.2" />
+              <line x1="466" y1="77" x2="548" y2="77" stroke="#52525b" strokeWidth="2" />
+              <text x="507" y="228" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+                1.5–3 px Z VIII Rim + Z I Core
+              </text>
+            </g>
+          )}
+
+          {preset === 'frostedGlass' && (
+            <g>
+              <defs>
+                <linearGradient id="vis-plot-frost" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#fafafa" />
+                  <stop offset="30%" stopColor="#d4d4d8" />
+                  <stop offset="72%" stopColor="#71717a" />
+                  <stop offset="100%" stopColor="#1f2026" />
+                </linearGradient>
+              </defs>
+              <rect x="462" y="68" width="90" height="142" rx="8" fill="url(#vis-plot-frost)" />
+              <ellipse cx="507" cy="145" rx="22" ry="34" fill="#fde68a" opacity="0.22" />
+              <text x="507" y="228" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+                Smooth Wrap + Internal Glow
+              </text>
+            </g>
+          )}
+
+          {preset === 'clearGlass' && (
+            <g>
+              <rect
+                x="462"
+                y="68"
+                width="90"
+                height="142"
+                rx="8"
+                fill={glassField === 'bright' ? '#e4e4e7' : '#14151a'}
+                stroke={glassField === 'bright' ? '#18181b' : '#fafafa'}
+                strokeWidth="3.5"
+              />
+              <rect
+                x="470"
+                y="138"
+                width="74"
+                height="56"
+                rx="3"
+                fill={glassField === 'bright' ? '#f59e0b' : '#b45309'}
+                opacity="0.45"
+              />
+              <text
+                x="507"
+                y="228"
+                textAnchor="middle"
+                fontSize="9"
+                fontFamily="ui-monospace, monospace"
+                fill={glassField === 'bright' ? '#18181b' : '#e4e4e7'}
+              >
+                {glassField === 'bright' ? 'Dark Refractive Edges' : 'Glowing White Rim Lines'}
+              </text>
+            </g>
+          )}
+
+          {preset === 'hotFoil' && (
+            <g>
+              <rect x="456" y="68" width="102" height="142" rx="6" fill="#27272a" />
+              <rect x="468" y="96" width="78" height="86" rx="2" fill="#18191e" stroke="#52525b" />
+              <defs>
+                <linearGradient id="vis-foil-sheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fef08a" />
+                  <stop offset="50%" stopColor="#d97706" />
+                  <stop offset="100%" stopColor="#fef3c7" />
+                </linearGradient>
+              </defs>
+              <text x="507" y="138" textAnchor="middle" fontSize="13" fontWeight="700" letterSpacing="2" fill="url(#vis-foil-sheen)">
+                SERUM
+              </text>
+              <line x1="482" y1="150" x2="532" y2="150" stroke="#9ca3af" strokeWidth="1.2" />
+              <text x="507" y="228" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Uniform Z VII–VIII Foil Sheen
+              </text>
+            </g>
+          )}
+
+          <text x="408" y="268" fontSize="9.5" fill="#d4d4d8">
+            {preset === 'matteCap' && '• Keep 75–85% of cap face in Zone I–II'}
+            {preset === 'frostedGlass' && '• Feather key scrim toward bottle shoulder'}
+            {preset === 'clearGlass' && '• Crop background card tighter than frame'}
+            {preset === 'hotFoil' && '• Aim card along foil normal reflection ray'}
+          </text>
+          <text x="408" y="284" fontSize="9.5" fill="#a1a1aa">
+            {preset === 'matteCap' && '• Overhead soft card kisses top bevel'}
+            {preset === 'frostedGlass' && '• Flag opposite edge for crisp outline'}
+            {preset === 'clearGlass' && '• Zero frontal fill to avoid milky glass'}
+            {preset === 'hotFoil' && '• Keep matte label paper glare-free'}
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type ArmatureMode = 'phi' | 'dynamic' | 'crop' | 'edges';
+
+/**
+ * 8. ArmatureAndCropDiagram
+ * Interactive toggle for Phi Grid, Dynamic Symmetry (sqrt(2)), Multi-Aspect Crop Safety, and 4 Edge Types.
+ */
+export function ArmatureAndCropDiagram() {
+  const [mode, setMode] = useState<ArmatureMode>('phi');
+
+  const controls: { id: ArmatureMode; label: string }[] = [
+    { id: 'phi', label: 'Phi Grid (1:1.618)' },
+    { id: 'dynamic', label: 'Dynamic Symmetry (√2)' },
+    { id: 'crop', label: 'Multi-Aspect Crop (1:1 / 4:5 / 16:9)' },
+    { id: 'edges', label: '4 Edge Types (Bords)' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Compositional Armatures, Multi-Aspect Crop Safety & Edge Taxonomy"
+      subtitle="Align focal mass to Phi / Dynamic Symmetry axes, protect 1:1–16:9 reframing, and mix all 4 edge classes"
+      controls={controls.map((c) => (
+        <button
+          key={c.id}
+          type="button"
+          onClick={() => setMode(c.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === c.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {c.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 320"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Compositional armature showing Phi grid, root-2 dynamic symmetry diagonals, multi-aspect crop safety, and 4 edge types"
+        >
+          {/* Canvas area: 16:9 frame (x: 40..600, width=560; y: 15..305, height=290) -> ~1.93:1 / 16:9 */}
+          <rect x="40" y="15" width="560" height="290" fill="#18191f" stroke="#3f3f46" />
+          <rect x="40" y="232" width="560" height="73" fill="#2a2c35" />
+
+          {/* Hero positioning: centered in crop mode, Phi off-center in phi/dynamic/edges */}
+          {(() => {
+            const heroCx = mode === 'crop' ? 320 : 254;
+            return (
+              <g>
+                {/* Cast shadow */}
+                <ellipse cx={heroCx + 42} cy="242" rx="70" ry="9" fill="#09090b" opacity="0.75" />
+                {/* Bottle body */}
+                <rect x={heroCx - 38} y="114" width="76" height="122" rx="8" fill="#d4d4d8" />
+                <rect x={heroCx + 14} y="114" width="24" height="122" rx="4" fill="#6b6e78" />
+                {/* Label */}
+                <rect x={heroCx - 26} y="140" width="52" height="58" rx="2" fill="#fafafa" stroke="#d4d4d8" />
+                <line x1={heroCx - 16} y1="162" x2={heroCx + 16} y2="162" stroke="#18181b" strokeWidth="2.5" />
+                {/* Cap */}
+                <rect x={heroCx - 12} y="98" width="24" height="16" fill="#a1a1aa" />
+                <rect x={heroCx - 19} y="64" width="38" height="34" rx="3" fill="#141417" />
+                <line x1={heroCx - 18} y1="66" x2={heroCx - 18} y2="96" stroke="#fafafa" strokeWidth="1.8" />
+              </g>
+            );
+          })()}
+
+          {mode === 'phi' && (
+            <g>
+              {/* Phi grid lines: 0.382 & 0.618 of 560 => x = 254 & 386; of 290 => y = 126 & 194 */}
+              <line x1="254" y1="15" x2="254" y2="305" stroke="#f59e0b" strokeWidth="1.2" strokeDasharray="4 3" />
+              <line x1="386" y1="15" x2="386" y2="305" stroke="#f59e0b" strokeWidth="1.2" strokeDasharray="4 3" />
+              <line x1="40" y1="126" x2="600" y2="126" stroke="#f59e0b" strokeWidth="1.2" strokeDasharray="4 3" />
+              <line x1="40" y1="194" x2="600" y2="194" stroke="#f59e0b" strokeWidth="1.2" strokeDasharray="4 3" />
+              <circle cx="254" cy="126" r="6" fill="#f59e0b" />
+              <circle cx="254" cy="194" r="5" fill="#fbbf24" opacity="0.65" />
+              <text x="266" y="42" fontSize="10" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                x = 38.2% (Phi Focal Axis)
+              </text>
+              <text x="394" y="42" fontSize="10" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                x = 61.8% (Counterweight Space)
+              </text>
+            </g>
+          )}
+
+          {mode === 'dynamic' && (
+            <g>
+              {/* Root-2 rectangle centered inside frame: width 410, height 290 -> x: 115..525 */}
+              <rect x="115" y="15" width="410" height="290" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="5 3" />
+              {/* Baroque Diagonal (bottom-left to top-right) */}
+              <line x1="115" y1="305" x2="525" y2="15" stroke="#f59e0b" strokeWidth="1.6" />
+              {/* Reciprocal perpendicular from top-left (115,15): slope = 410/290 => meets bottom at x = 115 + 290*(290/410) = 320 */}
+              <line x1="115" y1="15" x2="320" y2="305" stroke="#38bdf8" strokeWidth="1.4" />
+              {/* Sinister diagonal */}
+              <line x1="115" y1="15" x2="525" y2="305" stroke="#52525b" strokeWidth="1" strokeDasharray="3 3" />
+              <circle cx="197" cy="131" r="6" fill="#f59e0b" />
+              <text x="518" y="34" textAnchor="end" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Baroque Diagonal (Light Vector)
+              </text>
+              <text x="330" y="295" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                90° Reciprocal Eye Anchor
+              </text>
+            </g>
+          )}
+
+          {mode === 'crop' && (
+            <g>
+              {/* 16:9 Master (40..600) */}
+              <text x="48" y="32" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                16:9 MASTER (560×290)
+              </text>
+              {/* 1:1 Square Safe (290x290 centered => x: 175..465) */}
+              <rect x="175" y="15" width="290" height="290" fill="none" stroke="#38bdf8" strokeWidth="1.8" />
+              <text x="183" y="32" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+                1:1 E-COM
+              </text>
+              {/* 4:5 Portrait Safe (height 290 -> width 232 => x: 204..436) */}
+              <rect x="204" y="15" width="232" height="290" fill="none" stroke="#4ade80" strokeWidth="1.8" strokeDasharray="6 3" />
+              <text x="212" y="48" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+                4:5 SOCIAL SAFE
+              </text>
+              {/* Headroom / footroom clearance */}
+              <line x1="204" y1="45" x2="436" y2="45" stroke="#fbbf24" strokeWidth="1" strokeDasharray="2 2" />
+              <text x="320" y="39" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                ≥10% Headroom Inside All Crops
+              </text>
+            </g>
+          )}
+
+          {mode === 'edges' && (
+            <g fontFamily="ui-monospace, monospace" fontSize="9.5">
+              {/* 1. Bord franc */}
+              <circle cx="216" cy="146" r="4.5" fill="#4ade80" />
+              <line x1="170" y1="146" x2="216" y2="146" stroke="#4ade80" strokeWidth="1.2" />
+              <text x="165" y="143" textAnchor="end" fill="#86efac">1. BORD FRANC (Hard)</text>
+              <text x="165" y="156" textAnchor="end" fill="#a1a1aa">Crisp lit silhouette</text>
+
+              {/* 2. Bord tenu */}
+              <circle cx="254" cy="116" r="4.5" fill="#38bdf8" />
+              <line x1="170" y1="100" x2="254" y2="116" stroke="#38bdf8" strokeWidth="1.2" />
+              <text x="165" y="98" textAnchor="end" fill="#7dd3fc">2. BORD TENU (Firm)</text>
+              <text x="165" y="111" textAnchor="end" fill="#a1a1aa">Beveled glass wrap</text>
+
+              {/* 3. Bord doux */}
+              <circle cx="348" cy="242" r="4.5" fill="#fbbf24" />
+              <line x1="348" y1="242" x2="420" y2="262" stroke="#fbbf24" strokeWidth="1.2" />
+              <text x="425" y="262" fill="#fde68a">3. BORD DOUX (Soft)</text>
+              <text x="425" y="275" fill="#a1a1aa">Feathered cast shadow</text>
+
+              {/* 4. Bord perdu */}
+              <circle cx="292" cy="190" r="4.5" fill="#c084fc" />
+              <line x1="292" y1="190" x2="420" y2="190" stroke="#c084fc" strokeWidth="1.2" />
+              <text x="425" y="188" fill="#e9d5ff">4. BORD PERDU (Lost)</text>
+              <text x="425" y="201" fill="#a1a1aa">Shadow flank merges quietly</text>
+            </g>
+          )}
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type FresnelMaterial = 'glassSharp' | 'glassFrosted' | 'metalBrushed';
+
+function buildSchlickPath(f0: number, isMetal = false): string {
+  // Plot theta 0..90 deg across x = 58..338 (280px), reflectance 0..100% across y = 240..40 (200px)
+  const pts: string[] = [];
+  for (let deg = 0; deg <= 90; deg += 2) {
+    const x = 58 + (deg / 90) * 280;
+    const cosT = Math.cos((deg * Math.PI) / 180);
+    // Metals have high F0 (~0.84) rising smoothly toward 1.0 at 90 deg
+    const r = isMetal
+      ? f0 + (1 - f0) * Math.pow(1 - cosT, 5)
+      : f0 + (1 - f0) * Math.pow(1 - cosT, 5);
+    const y = 240 - r * 200;
+    pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+const FRESNEL_GLASS_PATH = buildSchlickPath(0.04); // IOR 1.50
+const FRESNEL_WATER_PATH = buildSchlickPath(0.02); // IOR 1.33
+const FRESNEL_METAL_PATH = buildSchlickPath(0.84, true); // Brushed aluminum
+
+/**
+ * 9. FresnelSpecularDiagram
+ * Plots Schlick Fresnel reflectance (0->90 deg) for dielectrics vs metal + cylindrical roughness alpha wrap.
+ */
+export function FresnelSpecularDiagram() {
+  const [mat, setMat] = useState<FresnelMaterial>('glassSharp');
+
+  const controls: { id: FresnelMaterial; label: string }[] = [
+    { id: 'glassSharp', label: 'Polished Glass (IOR 1.50 · α=0.02)' },
+    { id: 'glassFrosted', label: 'Frosted Glass (IOR 1.50 · α=0.32)' },
+    { id: 'metalBrushed', label: 'Brushed Metal (Conductor · α=0.18)' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Fresnel Reflectance (0° → 90°) & GGX Roughness Specular Wrap"
+      subtitle="How grazing viewing angles surge dielectric reflection from F0 = 4% toward 100%, and how surface roughness (α) widens the lobe"
+      controls={controls.map((c) => (
+        <button
+          key={c.id}
+          type="button"
+          onClick={() => setMat(c.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mat === c.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {c.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 300"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Schlick Fresnel reflectance graph from 0 to 90 degrees paired with cylindrical GGX specular roughness cross-section"
+        >
+          {/* Left Panel: Fresnel Curve */}
+          <rect x="14" y="14" width="352" height="272" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="26" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            SCHLICK FRESNEL REFLECTANCE F(θ)
+          </text>
+
+          {[0, 0.25, 0.5, 0.75, 1.0].map((v) => {
+            const y = 240 - v * 200;
+            return (
+              <g key={v}>
+                <line x1="58" y1={y} x2="342" y2={y} stroke="#222328" strokeWidth="1" />
+                <text x="52" y={y + 3} textAnchor="end" fontSize="9" fontFamily="ui-monospace, monospace" fill="#71717a">
+                  {Math.round(v * 100)}%
+                </text>
+              </g>
+            );
+          })}
+
+          {[0, 30, 60, 90].map((deg) => {
+            const x = 58 + (deg / 90) * 280;
+            return (
+              <g key={deg}>
+                <line x1={x} y1="40" x2={x} y2="240" stroke="#222328" strokeDasharray="3 3" />
+                <text x={x} y="256" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+                  {deg}°
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Metal conductor curve */}
+          <path
+            d={FRESNEL_METAL_PATH}
+            fill="none"
+            stroke="#fbbf24"
+            strokeWidth={mat === 'metalBrushed' ? '3' : '1.6'}
+            opacity={mat === 'metalBrushed' ? 1 : 0.35}
+          />
+          {/* Glass IOR 1.50 curve */}
+          <path
+            d={FRESNEL_GLASS_PATH}
+            fill="none"
+            stroke="#38bdf8"
+            strokeWidth={mat !== 'metalBrushed' ? '3' : '1.6'}
+            opacity={mat !== 'metalBrushed' ? 1 : 0.35}
+          />
+          {/* Water IOR 1.33 curve */}
+          <path
+            d={FRESNEL_WATER_PATH}
+            fill="none"
+            stroke="#94a3b8"
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
+            opacity={mat !== 'metalBrushed' ? 0.85 : 0.25}
+          />
+
+          <text x="64" y="64" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+            Metal Conductor (F0 ≈ 84%)
+          </text>
+          <text x="64" y="218" fontSize="9" fontFamily="ui-monospace, monospace" fill="#7dd3fc">
+            Glass IOR 1.50 (F0 = 4.0%)
+          </text>
+          <text x="64" y="232" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#94a3b8">
+            Serum / Water IOR 1.33 (F0 = 2.0%)
+          </text>
+          <text x="198" y="274" textAnchor="middle" fontSize="9.5" fill="#a1a1aa">
+            Viewing Angle from Surface Normal (0° Front → 90° Grazing Rim)
+          </text>
+
+          {/* Right Panel: Cylindrical Specular Wrap & Roughness α */}
+          <rect x="378" y="14" width="248" height="272" rx="8" fill="#14151a" stroke="#27272a" />
+          <text x="390" y="34" fontSize="10.5" fontWeight="600" fill="#fafafa">
+            CYLINDER WRAP &amp; GGX LOBE
+          </text>
+
+          {/* Softbox Source */}
+          <rect x="398" y="68" width="12" height="72" rx="2" fill="#fafafa" />
+          <text x="418" y="78" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+            Softbox Width Δθ
+          </text>
+
+          {/* Bottle Cylinder Cross-Section */}
+          <circle
+            cx="522"
+            cy="145"
+            r="46"
+            fill={mat === 'metalBrushed' ? '#3f3f46' : '#1e2028'}
+            stroke="#a1a1aa"
+            strokeWidth="1.5"
+          />
+
+          {/* Reflection Lobe Cone */}
+          {mat === 'glassSharp' && (
+            <path d="M 484,120 L 410,100 L 410,112 Z" fill="#38bdf8" opacity="0.7" />
+          )}
+          {mat === 'glassFrosted' && (
+            <path d="M 484,120 L 410,68 L 410,152 Z" fill="#38bdf8" opacity="0.32" />
+          )}
+          {mat === 'metalBrushed' && (
+            <path d="M 484,120 L 410,82 L 410,136 Z" fill="#fbbf24" opacity="0.45" />
+          )}
+
+          {/* Normal & Incident/Reflected Vectors */}
+          <line x1="522" y1="145" x2="452" y2="98" stroke="#71717a" strokeDasharray="3 2" />
+          <line x1="410" y1="104" x2="484" y2="120" stroke="#fafafa" strokeWidth="1.5" />
+          <line x1="484" y1="120" x2="522" y2="232" stroke="#f59e0b" strokeWidth="1.5" />
+          <circle cx="522" cy="238" r="5" fill="#f59e0b" />
+          <text x="532" y="242" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+            Camera
+          </text>
+
+          <rect x="394" y="252" width="216" height="24" rx="4" fill="#18191e" stroke="#27272a" />
+          <text x="502" y="267" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+            {mat === 'glassSharp' && 'α=0.02 → Narrow razor highlight + 4% face'}
+            {mat === 'glassFrosted' && 'α=0.32 → Broad soft lobe + velvety wrap'}
+            {mat === 'metalBrushed' && 'α=0.18 → Tinted specular (84%+ F0)'}
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 10. AutomatedQcPipelineDiagram
+ * Interactive 4-pass automated inspection schematic comparing Failing Baseline vs Passing Hero.
+ */
+export function AutomatedQcPipelineDiagram() {
+  const [status, setStatus] = useState<'fail' | 'pass'>('fail');
+
+  return (
+    <VisualDiagramFrame
+      title="Automated 4-Pass Pre-Signoff QC Pipeline"
+      subtitle="Raw Beauty → 3-Band Gaussian Squint → Zone 0/X Clipping Mask → Sobel Edge Energy & Itti–Koch Saliency"
+      controls={[
+        { id: 'fail' as const, label: 'Failing Baseline' },
+        { id: 'pass' as const, label: 'Passing Hero' },
+      ].map((b) => (
+        <button
+          key={b.id}
+          type="button"
+          onClick={() => setStatus(b.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            status === b.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {b.label}
+        </button>
+      ))}
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 280"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="4-pass automated visual QC pipeline comparing failing baseline render against passing hero render"
+        >
+          {/* Pass 1: Raw Beauty */}
+          <g transform="translate(14,14)">
+            <rect width="144" height="196" rx="6" fill="#1b1c22" stroke="#27272a" />
+            <text x="10" y="18" fontSize="9.5" fontWeight="600" fill="#fafafa">
+              1. RAW BEAUTY
+            </text>
+            <rect x="6" y="28" width="132" height="156" rx="4" fill="#18191e" />
+            <rect x="6" y="138" width="132" height="46" fill={status === 'fail' ? '#52525b' : '#2a2c34'} />
+            {status === 'fail' && (
+              <>
+                <circle cx="126" cy="40" r="24" fill="#ffffff" opacity="0.85" />
+                <line x1="10" y1="154" x2="132" y2="154" stroke="#a1a1aa" strokeWidth="1" />
+                <line x1="18" y1="168" x2="120" y2="168" stroke="#71717a" strokeWidth="1" />
+              </>
+            )}
+            <rect x="52" y="76" width="40" height="66" rx="4" fill="#d4d4d8" />
+            <rect x="58" y="90" width="28" height="32" rx="1" fill="#fafafa" />
+            {status === 'fail' && (
+              <rect x="64" y="78" width="16" height="62" fill="#ffffff" opacity="0.9" />
+            )}
+            <rect x="62" y="58" width="20" height="18" rx="2" fill="#111114" />
+            {status === 'pass' && <line x1="63" y1="60" x2="63" y2="74" stroke="#fafafa" strokeWidth="1.5" />}
+          </g>
+
+          {/* Pass 2: 3-Band Gaussian Squint */}
+          <g transform="translate(170,14)">
+            <rect width="144" height="196" rx="6" fill="#1b1c22" stroke="#27272a" />
+            <text x="10" y="18" fontSize="9.5" fontWeight="600" fill="#fafafa">
+              2. 3-BAND SQUINT
+            </text>
+            <rect x="6" y="28" width="132" height="156" rx="4" fill="#1b1c20" />
+            <rect x="6" y="138" width="132" height="46" fill="#76787e" />
+            {status === 'fail' ? (
+              <>
+                <circle cx="122" cy="42" r="22" fill="#e4e4e7" />
+                <rect x="52" y="76" width="40" height="66" rx="6" fill="#76787e" />
+                <rect x="64" y="76" width="16" height="66" fill="#e4e4e7" />
+              </>
+            ) : (
+              <>
+                <rect x="52" y="76" width="40" height="66" rx="6" fill="#e4e4e7" />
+                <rect x="62" y="58" width="20" height="18" rx="2" fill="#1b1c20" />
+              </>
+            )}
+          </g>
+
+          {/* Pass 3: Zone 0/X Clipping Mask */}
+          <g transform="translate(326,14)">
+            <rect width="144" height="196" rx="6" fill="#1b1c22" stroke="#27272a" />
+            <text x="10" y="18" fontSize="9.5" fontWeight="600" fill="#fafafa">
+              3. ZONE 0 / X MASK
+            </text>
+            <rect x="6" y="28" width="132" height="156" rx="4" fill="#27272a" />
+            <rect x="52" y="76" width="40" height="66" rx="4" fill="#3f3f46" />
+            {status === 'fail' ? (
+              <>
+                {/* Red Zone X clipping blobs */}
+                <circle cx="124" cy="42" r="18" fill="#ef4444" />
+                <rect x="64" y="78" width="16" height="60" fill="#ef4444" />
+                {/* Blue Zone 0 crushed shadow */}
+                <rect x="6" y="160" width="132" height="24" fill="#3b82f6" opacity="0.65" />
+              </>
+            ) : (
+              <>
+                {/* Tiny pinpoint rim glint + tiny contact crease */}
+                <line x1="63" y1="60" x2="63" y2="74" stroke="#ef4444" strokeWidth="1.5" />
+                <ellipse cx="72" cy="143" rx="20" ry="2.5" fill="#3b82f6" />
+              </>
+            )}
+          </g>
+
+          {/* Pass 4: Sobel Edge + Saliency Heatmap */}
+          <g transform="translate(482,14)">
+            <rect width="144" height="196" rx="6" fill="#1b1c22" stroke="#27272a" />
+            <text x="10" y="18" fontSize="9.5" fontWeight="600" fill="#fafafa">
+              4. SOBEL + SALIENCY
+            </text>
+            <rect x="6" y="28" width="132" height="156" rx="4" fill="#0f172a" />
+            {status === 'fail' ? (
+              <>
+                <circle cx="122" cy="42" r="24" fill="#ef4444" opacity="0.75" />
+                <rect x="12" y="144" width="120" height="32" fill="#f59e0b" opacity="0.45" />
+                <circle cx="72" cy="108" r="18" fill="#f59e0b" opacity="0.5" />
+              </>
+            ) : (
+              <>
+                <ellipse cx="72" cy="106" rx="26" ry="38" fill="#f59e0b" opacity="0.45" />
+                <ellipse cx="72" cy="106" rx="14" ry="20" fill="#ef4444" opacity="0.8" />
+                <rect x="52" y="76" width="40" height="66" rx="4" fill="none" stroke="#38bdf8" strokeWidth="1.2" />
+              </>
+            )}
+          </g>
+
+          {/* Diagnostic Readout Footer */}
+          <rect
+            x="14"
+            y="224"
+            width="612"
+            height="42"
+            rx="6"
+            fill={status === 'fail' ? '#2a1215' : '#0f2419'}
+            stroke={status === 'fail' ? '#7f1d1d' : '#14532d'}
+          />
+          <text
+            x="28"
+            y="249"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+            fill={status === 'fail' ? '#fca5a5' : '#86efac'}
+          >
+            {status === 'fail'
+              ? 'FAIL · Zone X: 3.8% (target <0.5%) · Edge Ratio: 1.4× (target ≥3×) · Corner Saliency: 0.62'
+              : 'PASS · Zone X: 0.18% (<0.5%) · Zone 0: 2.1% (<8%) · Edge Ratio: 4.6× · Corner Saliency: 0.06'}
+          </text>
         </svg>
       </div>
     </VisualDiagramFrame>

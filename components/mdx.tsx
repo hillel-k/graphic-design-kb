@@ -16,6 +16,12 @@ import {
   SimultaneousContrastDiagram,
   AcesRolloffDiagram,
   DepthAndGazeDiagram,
+  TangentAndPolarityDiagram,
+  ValueKeyHistogramDiagram,
+  PackshotLightingPlotDiagram,
+  ArmatureAndCropDiagram,
+  FresnelSpecularDiagram,
+  AutomatedQcPipelineDiagram,
 } from './visual-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -86,6 +92,12 @@ export function getMDXComponents(components?: MDXComponents) {
     SimultaneousContrastDiagram,
     AcesRolloffDiagram,
     DepthAndGazeDiagram,
+    TangentAndPolarityDiagram,
+    ValueKeyHistogramDiagram,
+    PackshotLightingPlotDiagram,
+    ArmatureAndCropDiagram,
+    FresnelSpecularDiagram,
+    AutomatedQcPipelineDiagram,
     ...components,
   } satisfies MDXComponents;
 }

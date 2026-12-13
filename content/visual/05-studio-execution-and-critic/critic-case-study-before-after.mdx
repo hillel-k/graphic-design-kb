@@ -1,0 +1,50 @@
+---
+title: "Forensic Critic Case Study: Before & After"
+description: "Step-by-step diagnostic teardown of a flawed luxury packshot render through Squint, Zone Histogram, Sobel, and Saliency QC passes into a clean hero frame."
+---
+
+Applying all four automated QC passes and lighting fixes in sequence turns a muddy, distracted packshot into an authoritative hero image. Below is a forensic teardown of a representative **frosted cosmetic serum bottle on mineral stone**.
+
+---
+
+## 1. Baseline Failure Audit ("Before")
+
+On initial inspection, the baseline render looks superficially "photorealistic"—yet fails three perceptual gates simultaneously:
+
+| Diagnostic Pass | Observed Baseline Failure | Root Physical / 2D Cause |
+| :--- | :--- | :--- |
+| **Pass 1 · 3-Band Squint** | Bottle shadow flank (`Zone IV–V`) merges into the midground stone ridge (`Zone IV–V`); bright chrome cap splits into fragmented vertical stripes | Key light placed too frontally (`~15°`), while oversized fill card turned black cap into shiny mid-gray mirror |
+| **Pass 2 · Zone Histogram** | **`2.8%` `Zone X` clipping** across right chrome cap bar and corner mineral dust glints; label text loses contrast (`C_Michelson = 0.41`) | Naive linear exposure (`Y > 10.0`) + missing negative-fill flag on cap + micro-glints near bottom corner |
+| **Pass 3 · Sobel Edge Ratio** | Hero-to-Surround edge ratio only **`1.4×`**; sharp cracks in distant background rock out-pull typography | Aperture stopped to `f/16` (zero background DoF falloff) + harsh raking light grazing distant stone |
+| **Pass 4 · Itti–Koch Saliency** | Peak saliency fires on **top chrome cap bevel** and **bottom-right stone glint**, bypassing brand wordmark | Specular glare bar runs vertically over label center while corner sparkle creates an exit trap |
+
+---
+
+## 2. Exact Studio & Lookdev Interventions
+
+Fixing the frame requires **zero prop changes**—only targeted 2D value, edge, and optical adjustments:
+
+1. **Kill Cap Glare & Restore Architectural Crown:**
+   - Replace broad front fill with a matte black **negative-fill flag (*drapeau noir*)** opposite the camera, dropping `80%` of the cap body cleanly into **`Zone 0–I`**.
+   - Move narrow vertical rim strips to **`±112°` (key side `Zone VIII`, fill side `Zone VI`)** to bracket the cylinder contour without flooding the center.
+2. **Carve a Quiet Label Cradle & Resolve Left-Edge Merger:**
+   - Rotate key strip + scrim to **`52°` off-axis**, shifting the bright frosted-glass wrap onto the bottle shoulder while placing the central typography inside an even **`Zone VI–VII`** cradle (`C_Michelson ≥ 0.72`).
+   - Flag the midground stone slope immediately behind the bottle's shadow flank down by **`-1.0 stop` (`Zone III`)**, restoring unmistakable Light-on-Dark silhouette polarity.
+3. **Restore Depth Decay (`L1–L4`) & Eliminate Corner Traps:**
+   - Open lens aperture from `f/16` to **`f/6.3`** (at `120 mm`), keeping front bottle + contact seam sharp while dropping distant stone rock frequency (`Sobel Hero/Surround` rises from `1.4×` → **`4.1×`**).
+   - Add subtle perimeter flag falloff (`-0.7 stop` vignette) and clamp peripheral specular dust glints below `Zone VII`.
+4. **Lock ACES 2.0 SDR Tone Mapping:**
+   - Enable **`ACES 2.0 - SDR 100 nits`** transform over `ACEScg` linear scene data, rolling frosted glass peaks smoothly into **`Zone VIII` (`~0.80–0.84`)** with **`0.0%` `Zone X`** flat patches.
+
+---
+
+## 3. Verified Passing State ("After")
+
+| Metric | Flawed Baseline | Corrected Hero | Target Gate |
+| :--- | :---: | :---: | :--- |
+| **Squint 3-Band Split (`D/M/L`)** | `14% / 49% / 37%` (fragmented) | **`19% / 64% / 17%`** (clean dominance) | `50–68%` dominant mass |
+| **Zone X Pixels (`Y ≥ 0.98`)** | `2.8%` (cap & dust clip) | **`0.08%`** (pinpoint bevel only) | `< 0.5%` |
+| **Sobel Edge Ratio (`Hero / Bg`)** | `1.4×` | **`4.1×`** | `≥ 3.0×` |
+| **Top-Decile Saliency in Hero ROI** | `41%` (drifts to top/corner) | **`78%`** (locked on wordmark + collar) | `65–75%+` |
+
+*(Inspect the live visual toggle of this 4-pass comparison inside `<AutomatedQcPipelineDiagram />` in [Automated Squint & Saliency QC](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc).)*

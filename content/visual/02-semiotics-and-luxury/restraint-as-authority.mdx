@@ -17,10 +17,11 @@ Consider the photographic canon of **Irving Penn** (platinum-palladium still lif
 - **Hiroshi Sugimoto** constrained his *Seascapes* to a single geometric rule (50% sea / 50% sky, zero landmarks, long-exposure smoothing) and near-monochrome tonal restraint, turning pure atmospheric gradients into monumental meditation.
 
 ### Applying Tonal Discipline to Color Imagery
-Even in full-color brand photography, apply **chromatic rationing**:
-1. **Restrict Hue Families:** Limit the scene to **1–2 muted architectural hue families** (e.g., warm limestone + amber glass, or cool slate + clear serum) plus neutral achromatic tones.
-2. **Desaturate Shadows & Highlights:** Real physical lenses, film, and ACES 2.0 gamut compression naturally desaturate extreme shadows (`Zone I–II`) and bright speculars (`Zone VIII–IX`). Avoid neon-tinted shadows or oversaturated rim lights.
-3. **Protect the Achromatic Anchor:** Keep at least one element cleanly neutral (e.g., paper label stock, matte white ceramic, or deep neutral black cap) so the viewer's chromatic adaptation (*adaptation chromatique*) stays calibrated.
+Even in full-color brand photography, apply **chromatic rationing** measured in perceptually uniform **OKLCH** or **CAM16 JMh** coordinates rather than mathematically skewed HSV/HSL:
+1. **Restrict Hue Families:** Limit the scene to **1–2 muted architectural hue families** (e.g., warm limestone `OKLCH h ≈ 75°` + amber glass, or cool slate `h ≈ 240°` + clear serum) plus neutral achromatic tones.
+2. **Cap Backdrop Chroma (`OKLCH C`):** Keep environmental stone, plaster, and backdrop sweeps at **`OKLCH C ≤ 0.02–0.04`** (near-neutral architectural grays), reserving **`C ≥ 0.08–0.14`** strictly for the hero serum, metallic gold foil, or a singular botanical accent.
+3. **Desaturate Shadows & Highlights:** Real physical lenses, film, and ACES 2.0 gamut compression naturally roll chroma toward neutral in `Zone I–II` shadows and `Zone VIII–IX` speculars. Avoid neon-tinted shadows or oversaturated rim lights.
+4. **Protect the Achromatic Anchor:** Keep at least one element cleanly neutral (`C ≈ 0.00` paper label stock, matte white ceramic, or deep neutral black cap) so the viewer's chromatic adaptation (*adaptation chromatique*) stays calibrated.
 
 ---
 
@@ -31,7 +32,7 @@ A common amateur mistake is lighting the backdrop as energetically as the hero o
 | Dimension | Commercial Loudness | Luxury Authority |
 | :--- | :--- | :--- |
 | **Background Dynamic Range** | Wide (`5–7 stops` across corners, hard spotlight blooms) | **Compressed (`1.5–2.5 stops`)**, gentle smooth falloff behind hero |
-| **Chromatic Saturation** | High global chroma (`HSV S > 60%`) across props and backdrop | **Low backdrop chroma (`S < 15–20%`)**; color concentrated only in hero liquid/accent |
+| **Perceptual Chroma (`OKLCH C`)** | Uncontrolled global chroma (`C > 0.14`) across props and backdrop | **Suppressed backdrop (`C ≤ 0.03`)**; concentrated chroma only in hero liquid/accent |
 | **Specular Character** | Starburst glints, harsh clipped chrome reflections (`Zone X`) | **Wide softbox wraps** with controlled shoulder rolloff (`Zone VIII–IX`) |
 | **Prop Count** | 4–8 decorative props framing every corner | **0–2 structural anchors** (one plinth or botanical shadow), >60% breathing room |
 | **Typography Presence** | Oversized drop-shadowed claims fighting the bottle | Crisp label legibility inside a quiet tonal cradle; negative space carries status |

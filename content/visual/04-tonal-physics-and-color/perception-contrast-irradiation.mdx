@@ -48,4 +48,7 @@ In real glass optics—and disciplined post-production—extreme highlights (`Zo
 - **Veiling Glare (*Voile optique*):** Low-frequency internal lens reflections that gently lift the deepest shadows immediately adjacent to a bright specular edge, softening harsh digital contrast.
 - **Micro-Halation (*Halation*):** Tight, physically subtle glow (`radius 2–8 px`, `< 4%` opacity) bleeding around extreme `> 1.0` scene-linear highlights. In analog film, light bounces off the backing layer; in studio glass photography, internal refraction inside thick borosilicate bases creates a natural luminous cradle.
 
-**Rule of Restraint:** Keep halation subtle enough that viewers perceive *luminous realism* rather than noticing a "bloom filter." If you can clearly see a soft halo ring in a 150 px thumbnail, cut its intensity by `70%`.
+### Compositor / Glare-Pass Recipe (Scene-Linear)
+1. **Threshold Gate (`> 1.5–2.5` linear):** Apply glow *only* to scene-referred values well above diffuse paper white (`1.0`), so matte labels and midtone stone never turn misty.
+2. **Dual-Kernel Scatter:** Combine a tight inner radius (`2–6 px`, mix `2%–3%`) for edge wrap with a wide low-intensity veil (`20–36 px`, mix `0.5%–1.0%`) for veiling glare.
+3. **Rule of Restraint:** Keep halation subtle enough that viewers perceive *luminous realism* rather than noticing a "bloom filter." If you can clearly see a soft halo ring in a 150 px thumbnail, cut its intensity by `70%`.

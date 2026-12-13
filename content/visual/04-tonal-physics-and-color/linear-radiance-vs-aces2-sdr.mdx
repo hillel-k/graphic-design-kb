@@ -50,9 +50,11 @@ Even with ACES 2.0's generous shoulder, disciplined lighting prevents blown-out 
 
 ---
 
-## 4. The Zone Squint Verification Workflow
+## 4. OCIO / CGI Pipeline Setup & Zone Verification
 
-After applying your ACES 2.0 Output Transform:
-- Check a **False-Color / Zone Map** overlay: confirm **zero solid `Zone X` blocks** larger than specular pinpoints.
-- Confirm **18% middle gray** materials (`Zone V`) meter accurately around `~38–42%` IRE in Rec. 709 / sRGB scopes.
-- Run a **3-Band Squint Read** (Zone I–III / Zone IV–VI / Zone VII–IX) to confirm the gentle ACES 2.0 shoulder hasn't flattened figure-ground separation between the hero label and lit plinth.
+Configure rendering and compositing pipelines strictly in scene-referred **ACEScg** (`AP1` primaries) before display mapping:
+
+1. **Working Color Space:** Set render engine and texture linearizer to **`ACEScg`** (`AP1`), tagging 8-bit/16-bit sRGB albedo textures as `sRGB - Texture` and roughness/normal/IOR maps strictly as **`Raw` / Non-Color**.
+2. **Display / View Transform:** Select **`ACES 2.0 - SDR 100 nits (Rec.709 / sRGB)`** inside OpenColorIO (`OCIO v2.4+` / Blender 4.3+ / Nuke / Resolve ACES 2.0). Never bake sRGB gamma twice when exporting `16-bit` TIFFs for print retouching.
+3. **32-bit EXR Exposure Metering:** Meter scene-linear `18%` neutral cards near `0.18` in raw EXR buffers before grading; keep studio softbox emitters in physical inverse-square balance rather than pushing broad diffuse planes above `Y > 12.0`.
+4. **Zone & Squint Verification:** Check a **False-Color / Zone Map** overlay (`zero solid Zone X blocks` larger than pinpoint glints), confirm `18%` gray reads `~38–42%` IRE in Rec. 709 scopes, and run a **3-Band Squint Read** (`Zone I–III` / `IV–VI` / `VII–IX`) to verify the gentle ACES 2.0 shoulder hasn't flattened hero separation.
