@@ -11,6 +11,7 @@ const inter = Inter({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://hillel-k.github.io${basePath}`),
   title: {
     default: 'Graphic Design KB',
     template: '%s · Graphic Design KB',
