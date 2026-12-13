@@ -3,7 +3,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const OUT_DIR = path.resolve(process.cwd(), 'out');
-const BASE_PATH = '/graphic-design-kb';
+const BASE_PATH =
+  process.env.NETLIFY === 'true'
+    ? ''
+    : (process.env.NEXT_PUBLIC_BASE_PATH ?? '/graphic-design-kb');
 
 function walk(dir) {
   const results = [];
@@ -165,6 +168,21 @@ self.addEventListener('fetch', (event) => {
 `;
 
 fs.writeFileSync(path.join(OUT_DIR, 'sw.js'), swSource, 'utf8');
+
+const manifestPath = path.join(OUT_DIR, 'manifest.webmanifest');
+if (fs.existsSync(manifestPath)) {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  manifest.start_url = `${BASE_PATH}/`;
+  manifest.scope = `${BASE_PATH}/`;
+  if (Array.isArray(manifest.icons)) {
+    manifest.icons = manifest.icons.map((icon) => ({
+      ...icon,
+      src: `${BASE_PATH}/icons/${path.basename(icon.src)}`,
+    }));
+  }
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+}
+
 console.log(`Generated out/sw.js with ${precacheUrls.length} precached URLs (${CACHE_NAME_LOG()})`);
 
 function CACHE_NAME_LOG() {

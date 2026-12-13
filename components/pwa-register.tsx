@@ -31,7 +31,7 @@ export function PwaRegister() {
     };
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
 
-    if ('serviceWorker' in navigator && basePath) {
+    if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker
         .register(`${basePath}/sw.js`, { scope: `${basePath}/` })
         .then((reg) => {

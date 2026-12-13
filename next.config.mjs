@@ -3,7 +3,8 @@ import { createMDX } from 'fumadocs-mdx/next';
 const withMDX = createMDX();
 
 const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/graphic-design-kb' : '';
+const isNetlify = process.env.NETLIFY === 'true';
+const basePath = isProd && !isNetlify ? '/graphic-design-kb' : '';
 
 /** @type {import('next').NextConfig} */
 const config = {

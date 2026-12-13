@@ -9,9 +9,14 @@ const inter = Inter({
 });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const siteOrigin =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NETLIFY === 'true'
+    ? process.env.URL || 'https://graphic-design-kb.netlify.app'
+    : `https://hillel-k.github.io${basePath}`);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://hillel-k.github.io${basePath}`),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: 'Graphic Design KB',
     template: '%s · Graphic Design KB',
