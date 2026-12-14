@@ -12,6 +12,7 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getVisualPageImageUrl, gitConfig } from '@/lib/shared';
+import { ReadingTracker } from '@/components/reading-tracker';
 
 export default async function Page(props: PageProps<'/visual/[[...slug]]'>) {
   const params = await props.params;
@@ -38,6 +39,12 @@ export default async function Page(props: PageProps<'/visual/[[...slug]]'>) {
           components={getMDXComponents({
             a: createRelativeLink(visualSource, page),
           })}
+        />
+        <ReadingTracker
+          url={page.url}
+          title={page.data.title}
+          pillar="visual"
+          trackProgress={page.slugs.length > 0}
         />
       </DocsBody>
     </DocsPage>

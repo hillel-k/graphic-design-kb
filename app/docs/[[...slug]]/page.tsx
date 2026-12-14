@@ -12,6 +12,7 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import { ReadingTracker } from '@/components/reading-tracker';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -39,6 +40,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
             // this allows you to link to other pages with relative file paths
             a: createRelativeLink(source, page),
           })}
+        />
+        <ReadingTracker
+          url={page.url}
+          title={page.data.title}
+          pillar="print"
+          trackProgress={page.slugs.length > 0}
         />
       </DocsBody>
     </DocsPage>
