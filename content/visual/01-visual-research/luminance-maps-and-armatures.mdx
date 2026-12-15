@@ -45,7 +45,7 @@ If the resulting 3-value silhouette still immediately identifies the hero object
 
 ## 3. Zone Histograms & Value Distribution
 
-Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**—where each Zone represents a 1-stop exposure step and **Zone V = 18% middle gray**—gives an objective footprint of any visual mood:
+Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**—where each Zone represents a **1-stop (`2×` light) step** and **Zone V = 18% middle gray** (`~38%` on a `0–100%` video scope / IRE)—gives an objective footprint of any visual mood. *(Note: `ΔL` measures the brightness jump between two Zones on screen; `ΔL*` measures the same perceptual lightness step in 0–100 CIELAB/print units.)*
 
 | Zone | Perceptual Anchor | Typical Luxury Studio Function |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**�
 ## 4. Edge-Energy Maps, Edge Taxonomy & Compositional Armatures
 
 ### Edge-Energy Maps (Sobel / Scharr Magnitude)
-Running a **Sobel gradient magnitude filter** quantifies where brightness changes abruptly across horizontal ($G_x$) and vertical ($G_y$) axes:
+Running a **Sobel gradient magnitude filter** measures how fast brightness (`ΔL`) changes over 1 pixel horizontally (`Gx`) and vertically (`Gy`):
 
 `G = √(Gx² + Gy²)`
 

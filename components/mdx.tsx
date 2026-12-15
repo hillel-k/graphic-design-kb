@@ -40,6 +40,7 @@ import {
   MultiSkuAlignmentDiagram,
   CampaignPacingDiagram,
   PhotoDeconstructionFigure,
+  DeltaLPlainDiagram,
 } from './visual-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -126,6 +127,7 @@ export function getMDXComponents(components?: MDXComponents) {
     MultiSkuAlignmentDiagram,
     CampaignPacingDiagram,
     PhotoDeconstructionFigure,
+    DeltaLPlainDiagram,
     ...components,
   } satisfies MDXComponents;
 }

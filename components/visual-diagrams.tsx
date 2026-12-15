@@ -4688,3 +4688,113 @@ function PhotoDeconstructionCanvas({
     </>
   );
 }
+
+/**
+ * 28. DeltaLPlainDiagram
+ * Visual primer explaining ΔL ("Delta-L" = brightness jump between two touching surfaces).
+ */
+export function DeltaLPlainDiagram() {
+  const cases = [
+    {
+      badge: 'ΔL = 6%  (< 0.5 stop)',
+      title: 'Edge Disappears',
+      note: 'Bottle (50%) vs. Stone (44%)',
+      verdict: 'Too close — muddy merger',
+      bg: '#707075',
+      fg: '#808086',
+      accent: '#fca5a5',
+      fgText: '#18181b',
+    },
+    {
+      badge: 'ΔL = 18%  (~1.2 stops)',
+      title: 'Quiet Texture',
+      note: 'Ridge (54%) vs. Shadow (36%)',
+      verdict: 'Calm background / plinth',
+      bg: '#5b5d63',
+      fg: '#8a8d94',
+      accent: '#fde68a',
+      fgText: '#18181b',
+    },
+    {
+      badge: 'ΔL = 62%  (~3.5 stops)',
+      title: 'Instant Eye Magnet',
+      note: 'Cream (84%) vs. Sky (22%)',
+      verdict: 'Save exclusively for Hero!',
+      bg: '#383a40',
+      fg: '#d6d8dd',
+      accent: '#86efac',
+      fgText: '#18181b',
+    },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="What Is ΔL (Delta-L)? Simply the Brightness Jump at an Edge"
+      subtitle="Δ = difference · L = luminance (0% black → 100% white) · ΔL = |L_object − L_background|"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 212"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Three visual examples of Delta-L brightness jump: 6% merged edge, 18% gentle texture, and 62% crisp hero snap"
+        >
+          {cases.map((c, idx) => {
+            const x = 14 + idx * 206;
+            return (
+              <g key={c.badge} transform={`translate(${x}, 14)`}>
+                <rect width="198" height="184" rx="8" fill="#15161b" stroke="#27272a" />
+
+                {/* Top Badge */}
+                <text
+                  x="99"
+                  y="22"
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                  fill={c.accent}
+                >
+                  {c.badge}
+                </text>
+
+                {/* Surround Square + Inner Object Square */}
+                <rect x="24" y="34" width="150" height="90" rx="6" fill={c.bg} />
+                <rect x="74" y="49" width="50" height="60" rx="5" fill={c.fg} />
+                <text
+                  x="99"
+                  y="83"
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                  fill={c.fgText}
+                >
+                  HERO
+                </text>
+
+                {/* Plain-language labels */}
+                <text x="99" y="143" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fafafa">
+                  {c.title}
+                </text>
+                <text
+                  x="99"
+                  y="159"
+                  textAnchor="middle"
+                  fontSize="9"
+                  fontFamily="ui-monospace, monospace"
+                  fill="#a1a1aa"
+                >
+                  {c.note}
+                </text>
+                <text x="99" y="175" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={c.accent}>
+                  {c.verdict}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
