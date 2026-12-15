@@ -3,6 +3,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 import type { MDXComponents } from 'mdx/types';
 import type { ImgHTMLAttributes } from 'react';
 import { InteractiveChecklist } from './interactive-checklist';
+import { ZoomableFigure, ZoomableImage } from './lightbox';
 import {
   ColorSwatchPalette,
   OverprintDiagram,
@@ -51,14 +52,12 @@ function prefixSrc(src?: string) {
   return src;
 }
 
-function MdxImage({ src, alt, className, ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+function MdxImage({ src, alt, className }: ImgHTMLAttributes<HTMLImageElement>) {
   return (
-    <img
+    <ZoomableImage
       src={prefixSrc(typeof src === 'string' ? src : undefined)}
-      alt={alt || ''}
-      loading="lazy"
-      className={`my-6 w-full rounded-lg border border-fd-border object-cover ${className || ''}`}
-      {...props}
+      alt={alt}
+      className={className}
     />
   );
 }
@@ -76,26 +75,14 @@ export function DocFigure({
   credit?: string;
   aspect?: 'video' | 'natural';
 }) {
-  const imgClassName =
-    aspect === 'natural'
-      ? 'm-0 block max-h-[460px] w-full bg-fd-muted/25 object-contain'
-      : 'm-0 block aspect-video w-full object-cover';
-
   return (
-    <figure className="my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
-      <img
-        src={prefixSrc(src)}
-        alt={alt}
-        loading="lazy"
-        className={imgClassName}
-      />
-      {(caption || credit) && (
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
-          {caption && <span className="font-medium text-fd-foreground/85">{caption}</span>}
-          {credit && <span className="opacity-75">Credit: {credit}</span>}
-        </figcaption>
-      )}
-    </figure>
+    <ZoomableFigure
+      src={prefixSrc(src) || src}
+      alt={alt}
+      caption={caption}
+      credit={credit}
+      aspect={aspect}
+    />
   );
 }
 

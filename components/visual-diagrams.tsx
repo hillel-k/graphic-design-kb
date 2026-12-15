@@ -1,29 +1,88 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
+import { Maximize2 } from 'lucide-react';
+import { LightboxModal } from './lightbox';
+
+const DiagramLightboxContext = createContext(false);
 
 function VisualDiagramFrame({
   title,
   subtitle,
   controls,
+  defaultMobileZoom = '1.6',
+  wideSvgMode = true,
   children,
 }: {
   title: string;
   subtitle?: string;
   controls?: React.ReactNode;
+  defaultMobileZoom?: 'fit' | '1.6' | '2.4';
+  wideSvgMode?: boolean;
   children: React.ReactNode;
 }) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <figure className="my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fd-border bg-fd-muted/40 px-4 py-3">
-        <div>
-          <div className="text-xs font-semibold tracking-tight text-fd-foreground">{title}</div>
-          {subtitle && <div className="text-[11px] text-fd-muted-foreground">{subtitle}</div>}
+    <>
+      <figure className="my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/40 px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-semibold tracking-tight text-fd-foreground">{title}</div>
+            {subtitle && <div className="text-[11px] text-fd-muted-foreground">{subtitle}</div>}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {controls}
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              aria-label={`Expand diagram: ${title}`}
+              title="Open fullscreen zoomable lightbox"
+              className="inline-flex items-center gap-1 rounded-md border border-fd-border bg-fd-background px-2 py-1 text-[11px] font-medium text-fd-muted-foreground transition-colors hover:border-fd-foreground/40 hover:text-fd-foreground"
+            >
+              <Maximize2 className="h-3 w-3" />
+              <span className="hidden sm:inline">Expand</span>
+            </button>
+          </div>
         </div>
-        {controls && <div className="flex flex-wrap items-center gap-1.5">{controls}</div>}
-      </div>
-      <div className="p-4 sm:p-6">{children}</div>
-    </figure>
+        <div
+          className="relative cursor-zoom-in p-4 sm:p-6"
+          onClick={(e) => {
+            const target = e.target as HTMLElement;
+            if (target.closest('button, a, input, select, label')) return;
+            setExpanded(true);
+          }}
+        >
+          {children}
+          <div className="mt-2 flex justify-end sm:hidden">
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="inline-flex items-center gap-1 rounded-md border border-fd-border bg-fd-muted/60 px-2 py-1 text-[10px] font-medium text-fd-muted-foreground"
+            >
+              <Maximize2 className="h-2.5 w-2.5" />
+              Tap diagram to expand &amp; zoom
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <LightboxModal
+        open={expanded}
+        onClose={() => setExpanded(false)}
+        title={title}
+        subtitle={subtitle}
+        controls={controls}
+        defaultMobileZoom={defaultMobileZoom}
+        wideSvgMode={wideSvgMode}
+      >
+        <DiagramLightboxContext.Provider value={true}>
+          <div className="rounded-xl border border-fd-border bg-fd-card p-3 text-fd-foreground sm:p-5">
+            {children}
+          </div>
+        </DiagramLightboxContext.Provider>
+      </LightboxModal>
+    </>
   );
 }
 
@@ -4348,6 +4407,8 @@ export function PhotoDeconstructionFigure({
     <VisualDiagramFrame
       title="Master Plate Study · Interactive Deconstruction"
       subtitle="Toggle between uncropped original, structural overlay, and live 6 px squint Notan preview"
+      defaultMobileZoom="fit"
+      wideSvgMode={false}
       controls={modes.map((m) => (
         <button
           key={m.id}
@@ -4363,15 +4424,57 @@ export function PhotoDeconstructionFigure({
         </button>
       ))}
     >
+      <PhotoDeconstructionCanvas
+        src={src}
+        alt={alt}
+        caption={caption}
+        credit={credit}
+        preset={preset}
+        mode={mode}
+        spec={spec}
+        vbW={vbW}
+        vbH={vbH}
+        scaleFactor={scaleFactor}
+      />
+    </VisualDiagramFrame>
+  );
+}
+
+function PhotoDeconstructionCanvas({
+  src,
+  alt,
+  caption,
+  credit,
+  preset,
+  mode,
+  spec,
+  vbW,
+  vbH,
+  scaleFactor,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  preset: PhotoPresetId;
+  mode: DeconstructMode;
+  spec: PhotoDeconstructSpec;
+  vbW: number;
+  vbH: number;
+  scaleFactor: number;
+}) {
+  const inLightbox = useContext(DiagramLightboxContext);
+  return (
+    <>
       <div className="flex justify-center overflow-hidden rounded-lg border border-fd-border bg-fd-muted/25">
         <div className="relative inline-block max-w-full overflow-hidden">
           <img
             src={prefixVisualSrc(src)}
             alt={alt}
             loading="lazy"
-            className={`block max-h-[460px] w-auto max-w-full object-contain transition-all duration-300 ${
-              mode === 'notan' ? 'scale-[1.03]' : ''
-            }`}
+            className={`block w-auto max-w-full object-contain transition-all duration-300 ${
+              inLightbox ? 'max-h-[78dvh]' : 'max-h-[460px]'
+            } ${mode === 'notan' ? 'scale-[1.03]' : ''}`}
             style={
               mode === 'notan'
                 ? { filter: 'blur(6px) grayscale(100%) contrast(165%)' }
@@ -4582,6 +4685,6 @@ export function PhotoDeconstructionFigure({
           <span className="text-zinc-200">□ Edge Callout</span>
         </div>
       )}
-    </VisualDiagramFrame>
+    </>
   );
 }
