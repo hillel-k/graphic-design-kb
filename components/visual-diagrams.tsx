@@ -6,7 +6,7 @@ import { LightboxModal } from './lightbox';
 
 const DiagramLightboxContext = createContext(false);
 
-function VisualDiagramFrame({
+export function VisualDiagramFrame({
   title,
   subtitle,
   controls,

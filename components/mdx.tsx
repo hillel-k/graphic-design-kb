@@ -42,6 +42,11 @@ import {
   PhotoDeconstructionFigure,
   DeltaLPlainDiagram,
 } from './visual-diagrams';
+import {
+  PanofskyLevelsDiagram,
+  PanofskyReadingExampleDiagram,
+  PanofskyLoopDiagram,
+} from './panofsky-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -128,6 +133,9 @@ export function getMDXComponents(components?: MDXComponents) {
     CampaignPacingDiagram,
     PhotoDeconstructionFigure,
     DeltaLPlainDiagram,
+    PanofskyLevelsDiagram,
+    PanofskyReadingExampleDiagram,
+    PanofskyLoopDiagram,
     ...components,
   } satisfies MDXComponents;
 }
