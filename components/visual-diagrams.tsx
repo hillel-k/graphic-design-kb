@@ -1252,9 +1252,9 @@ const VALUE_KEY_DATA: Record<
 > = {
   low: {
     title: 'Low-Key (Nocturnal Luxury)',
-    subtitle: '72% mass in Z I–III · Focal anchor Z VII–IX · High sculpted drama',
+    subtitle: '76% mass in Z 0–III · Focal anchor Z VII–IX · High sculpted drama',
     zones: [4, 24, 30, 18, 8, 5, 4, 3, 3, 1, 0],
-    dominantBand: 'Z I–III (72%)',
+    dominantBand: 'Z 0–III (76%)',
     bgHex: '#131418',
     plinthHex: '#1e2026',
     bodyHex: '#c4c4cc',
@@ -1268,8 +1268,8 @@ const VALUE_KEY_DATA: Record<
   mid: {
     title: 'Mid-Key (Studio Editorial Standard)',
     subtitle: '66% mass in Z IV–VI · Balanced Z II anchor + Z VIII specular wrap',
-    zones: [1, 6, 10, 18, 26, 22, 9, 5, 2, 1, 0],
-    dominantBand: 'Z III–V (66%)',
+    zones: [1, 4, 8, 12, 22, 26, 18, 5, 3, 1, 0],
+    dominantBand: 'Z IV–VI (66%)',
     bgHex: '#4b4e57',
     plinthHex: '#636670',
     bodyHex: '#e4e4e7',
@@ -1282,9 +1282,9 @@ const VALUE_KEY_DATA: Record<
   },
   high: {
     title: 'High-Key (Clinical Clarity)',
-    subtitle: '74% mass in Z VII–IX · Mandatory Zone I contact crease + dark ink anchor',
-    zones: [1, 4, 4, 4, 5, 8, 16, 28, 22, 8, 0],
-    dominantBand: 'Z VI–IX (74%)',
+    subtitle: '70% mass in Z VII–IX · Mandatory Z I–II contact crease + dark ink anchor',
+    zones: [1, 3, 4, 4, 5, 6, 7, 25, 28, 17, 0],
+    dominantBand: 'Z VII–IX (70%)',
     bgHex: '#dcdce0',
     plinthHex: '#ececef',
     bodyHex: '#fafafa',
@@ -1537,15 +1537,31 @@ export function PackshotLightingPlotDiagram() {
             CAM (0° · 85–135 mm)
           </text>
 
-          {/* Subject Cylinder */}
-          <circle
-            cx="195"
-            cy="165"
-            r="22"
-            fill={preset === 'matteCap' ? '#18181b' : preset === 'clearGlass' ? '#27272a' : '#d4d4d8'}
-            stroke="#fafafa"
-            strokeWidth="1.5"
-          />
+          {/* Subject Geometry: Cylinder for round bottles, rotated facet for hotFoil */}
+          {preset === 'hotFoil' ? (
+            <g transform="rotate(-20 195 165)">
+              <rect
+                x="175"
+                y="143"
+                width="40"
+                height="44"
+                rx="3"
+                fill="#27272a"
+                stroke="#fafafa"
+                strokeWidth="1.5"
+              />
+              <rect x="181" y="184" width="28" height="3.5" rx="1" fill="#fbbf24" />
+            </g>
+          ) : (
+            <circle
+              cx="195"
+              cy="165"
+              r="22"
+              fill={preset === 'matteCap' ? '#18181b' : preset === 'clearGlass' ? '#27272a' : '#d4d4d8'}
+              stroke="#fafafa"
+              strokeWidth="1.5"
+            />
+          )}
 
           {preset === 'matteCap' && (
             <g>
@@ -1590,8 +1606,9 @@ export function PackshotLightingPlotDiagram() {
                 Negative Fill Flags (protects Z I core)
               </text>
 
-              {/* Reflection ray */}
-              <path d="M 96,120 L 176,154 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
+              {/* Outward normal at grazing tangent (177, 177) + θi = θr reflection ray */}
+              <line x1="195" y1="165" x2="163" y2="186" stroke="#71717a" strokeWidth="1.2" strokeDasharray="2 2" />
+              <path d="M 94,122 L 177,177 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
             </g>
           )}
 
@@ -1618,7 +1635,8 @@ export function PackshotLightingPlotDiagram() {
               <text x="280" y="170" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
                 Black Anchor Flag
               </text>
-              <path d="M 105,190 L 178,175 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
+              <line x1="195" y1="165" x2="171" y2="196" stroke="#71717a" strokeWidth="1.2" strokeDasharray="2 2" />
+              <path d="M 76,200 L 182,183 L 195,266" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 3" />
             </g>
           )}
 
@@ -1659,20 +1677,23 @@ export function PackshotLightingPlotDiagram() {
 
           {preset === 'hotFoil' && (
             <g>
-              {/* Family of Angles reflection card targeting label plane */}
-              <rect x="242" y="198" width="48" height="10" rx="2" fill="#fbbf24" transform="rotate(-38 266 203)" />
-              <text x="255" y="232" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
-                Foil Bounce Card
+              {/* Family of Angles reflection card at +40° targeting -20° rotated front foil facet */}
+              <rect x="241" y="250" width="36" height="9" rx="2" fill="#fbbf24" transform="rotate(-50 259 255)" />
+              <text x="358" y="226" textAnchor="end" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                Foil Bounce Card (+40°)
               </text>
-              {/* Normal vector + theta_i = theta_r */}
-              <line x1="195" y1="187" x2="225" y2="245" stroke="#52525b" strokeDasharray="2 2" />
-              <path d="M 262,202 L 195,187 L 195,266" fill="none" stroke="#fbbf24" strokeWidth="1.8" />
-              <text x="204" y="220" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
-                θi = θr (Family of Angles)
+              {/* Outward normal (+20° down-right) + θi = 20° = θr reflection rays */}
+              <line x1="202" y1="186" x2="223" y2="244" stroke="#71717a" strokeWidth="1.2" strokeDasharray="2 2" />
+              <path d="M 259,255 L 202,186 L 195,266" fill="none" stroke="#fbbf24" strokeWidth="1.8" />
+              <text x="230" y="172" fontSize="9" fontFamily="ui-monospace, monospace" fill="#fde68a">
+                θi = 20° = θr
+              </text>
+              <text x="230" y="184" fontSize="8" fill="#a1a1aa">
+                (Family of Angles)
               </text>
               {/* Quiet matte label scrim opposite */}
               <rect x="98" y="185" width="38" height="10" rx="2" fill="#71717a" transform="rotate(42 117 190)" />
-              <text x="28" y="180" fontSize="8.5" fill="#a1a1aa">
+              <text x="26" y="170" fontSize="8.5" fill="#a1a1aa">
                 Soft Label Cradle Fill
               </text>
             </g>
@@ -2097,8 +2118,8 @@ export function FresnelSpecularDiagram() {
           </text>
 
           {/* Softbox Source */}
-          <rect x="398" y="68" width="12" height="72" rx="2" fill="#fafafa" />
-          <text x="418" y="78" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
+          <rect x="400" y="124" width="12" height="72" rx="2" fill="#fafafa" />
+          <text x="398" y="116" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#e4e4e7">
             Softbox Width Δθ
           </text>
 
@@ -2114,19 +2135,19 @@ export function FresnelSpecularDiagram() {
 
           {/* Reflection Lobe Cone */}
           {mat === 'glassSharp' && (
-            <path d="M 484,120 L 410,100 L 410,112 Z" fill="#38bdf8" opacity="0.7" />
+            <path d="M 485,172 L 412,155 L 412,167 Z" fill="#38bdf8" opacity="0.7" />
           )}
           {mat === 'glassFrosted' && (
-            <path d="M 484,120 L 410,68 L 410,152 Z" fill="#38bdf8" opacity="0.32" />
+            <path d="M 485,172 L 412,124 L 412,196 Z" fill="#38bdf8" opacity="0.32" />
           )}
           {mat === 'metalBrushed' && (
-            <path d="M 484,120 L 410,82 L 410,136 Z" fill="#fbbf24" opacity="0.45" />
+            <path d="M 485,172 L 412,140 L 412,182 Z" fill="#fbbf24" opacity="0.45" />
           )}
 
           {/* Normal & Incident/Reflected Vectors */}
-          <line x1="522" y1="145" x2="452" y2="98" stroke="#71717a" strokeDasharray="3 2" />
-          <line x1="410" y1="104" x2="484" y2="120" stroke="#fafafa" strokeWidth="1.5" />
-          <line x1="484" y1="120" x2="522" y2="232" stroke="#f59e0b" strokeWidth="1.5" />
+          <line x1="522" y1="145" x2="462" y2="189" stroke="#71717a" strokeDasharray="3 2" />
+          <line x1="412" y1="161" x2="485" y2="172" stroke="#fafafa" strokeWidth="1.5" />
+          <line x1="485" y1="172" x2="522" y2="233" stroke="#f59e0b" strokeWidth="1.5" />
           <circle cx="522" cy="238" r="5" fill="#f59e0b" />
           <text x="532" y="242" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fde68a">
             Camera
@@ -3411,22 +3432,22 @@ export function EdgeTaxonomyDiagram() {
 export function Rec709AndZoneRulerDiagram() {
   const zones = [
     { label: '0', hex: '#09090b', text: '#a1a1aa' },
-    { label: 'I', hex: '#141418', text: '#a1a1aa' },
-    { label: 'II', hex: '#222328', text: '#d4d4d8' },
-    { label: 'III', hex: '#34363d', text: '#e4e4e7' },
-    { label: 'IV', hex: '#4b4d56', text: '#fafafa' },
-    { label: 'V', hex: '#676973', text: '#fafafa', highlight: true },
-    { label: 'VI', hex: '#868892', text: '#18181b' },
-    { label: 'VII', hex: '#a8aab2', text: '#18181b' },
-    { label: 'VIII', hex: '#c9cbd1', text: '#18181b' },
-    { label: 'IX', hex: '#e7e8ec', text: '#18181b' },
+    { label: 'I', hex: '#1c1c20', text: '#a1a1aa' },
+    { label: 'II', hex: '#2d2e33', text: '#d4d4d8' },
+    { label: 'III', hex: '#414248', text: '#e4e4e7' },
+    { label: 'IV', hex: '#595a61', text: '#fafafa' },
+    { label: 'V', hex: '#757575', text: '#fafafa', highlight: true },
+    { label: 'VI', hex: '#94959c', text: '#18181b' },
+    { label: 'VII', hex: '#b4b5bc', text: '#18181b' },
+    { label: 'VIII', hex: '#d2d3d9', text: '#18181b' },
+    { label: 'IX', hex: '#ebebef', text: '#18181b' },
     { label: 'X', hex: '#fafafa', text: '#18181b' },
   ];
 
   return (
     <VisualDiagramFrame
       title="Rec. 709 Perceptual Luma & Zone 0–X Value Ruler"
-      subtitle="Green carries 71.5% of perceived brightness; calibrate exposure around Zone V = 18% middle gray"
+      subtitle="Green carries 71.5% of perceived brightness; Zone V = 18% linear gray (~46% sRGB, #757575)"
     >
       <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
         <svg
@@ -3505,12 +3526,12 @@ export function Rec709AndZoneRulerDiagram() {
                     x={x + 25.5}
                     y="202"
                     textAnchor="middle"
-                    fontSize="7.5"
+                    fontSize="6.8"
                     fontWeight="700"
                     fontFamily="ui-monospace, monospace"
                     fill="#38bdf8"
                   >
-                    18% GRAY
+                    18% LINEAR
                   </text>
                 )}
               </g>
@@ -4251,7 +4272,7 @@ export function CampaignPacingDiagram() {
   );
 }
 
-type PhotoPresetId = 'blossfeldt' | 'adams' | 'heda' | 'bourdin';
+type PhotoPresetId = 'blossfeldt' | 'adams' | 'heda' | 'bourdin' | 'diorAddict';
 type DeconstructMode = 'original' | 'annotated' | 'notan';
 
 interface PhotoDeconstructSpec {
@@ -4268,99 +4289,133 @@ const PHOTO_DECONSTRUCT_SPECS: Record<PhotoPresetId, PhotoDeconstructSpec> = {
   blossfeldt: {
     viewBox: '0 0 1280 1629',
     armatures: [
-      { d: 'M 760 170 L 760 1580', label: 'VERTICAL SPINE', lx: 780, ly: 1520 },
-      { d: 'M 1115 395 L 365 1035', label: 'COUNTER-BALANCE AXIS', lx: 560, ly: 705 },
+      { d: 'M 795 190 L 795 1625', label: 'VERTICAL SPINE', lx: 915, ly: 1525 },
+      { d: 'M 1078 392 L 365 1020', label: 'COUNTER-BALANCE AXIS', lx: 640, ly: 660 },
     ],
-    gazePath: 'M 755 235 Q 980 210 1115 395 Q 760 680 365 1035',
+    gazePath: 'M 795 215 C 940 145 1135 240 1078 392 C 995 570 535 660 365 1020',
     gazeStops: [
-      { n: '1', x: 755, y: 235 },
-      { n: '2', x: 1115, y: 395 },
-      { n: '3', x: 365, y: 1035 },
+      { n: '1', x: 795, y: 215 },
+      { n: '2', x: 1078, y: 392 },
+      { n: '3', x: 365, y: 1020 },
     ],
     zonePins: [
-      { zone: 'Z VIII · Paper', x: 210, y: 540, dx: 0, dy: 0 },
-      { zone: 'Z II · Stalk', x: 760, y: 1250, dx: 110, dy: 0 },
-      { zone: 'Z IV · Coil Rim', x: 315, y: 840, dx: -115, dy: -35 },
+      { zone: 'Z VII–VIII · Paper (L 75%)', x: 1050, y: 1400, dx: 0, dy: 0 },
+      { zone: 'Z I–II · Stem (L 19%)', x: 795, y: 1200, dx: 185, dy: 0 },
+      { zone: 'Z II · Coil Rim (L 10–39%)', x: 318, y: 1010, dx: -10, dy: 195 },
     ],
     edgeCallouts: [
-      { label: 'Bord franc (Crisp)', x: 1185, y: 185, tx: 1035, ty: 115 },
-      { label: 'Bord tenu (Cylinder)', x: 725, y: 1015, tx: 575, ty: 1015 },
+      { label: '100% Bord Franc', x: 760, y: 800, tx: 480, ty: 800 },
+      { label: 'Top Loop Margin', x: 165, y: 125, tx: 315, ty: 65 },
     ],
     summary:
-      '72% quiet Z VIII negative space slows gaze; crisp bord franc contours isolate the dark botanical armature.',
+      'Quiet Z VII–VIII cream paper (75% luma) slows gaze; 100% bord franc silhouette isolates the Z I–II stem and Fibonacci coil.',
   },
   adams: {
     viewBox: '0 0 1280 1025',
     armatures: [
-      { d: 'M 40 475 L 1240 475', label: 'HORIZON BAR', lx: 155, ly: 458 },
-      { d: 'M 330 470 L 745 230 L 1115 470', label: 'PEAK TRIANGLE', lx: 745, ly: 198 },
+      { d: 'M 40 442 L 1240 442', label: 'PEAK BASE HORIZON', lx: 195, ly: 424 },
+      { d: 'M 405 442 L 750 222 L 1065 442 Z', label: 'PEAK TRIANGLE', lx: 750, ly: 184 },
+      { d: 'M 945 565 C 795 605 565 675 415 785 C 345 845 535 915 1095 975', label: 'SNAKE RIVER S-LEAD', lx: 745, ly: 915 },
     ],
-    gazePath: 'M 380 815 C 330 690 820 645 905 565 C 940 480 820 350 745 238',
+    gazePath: 'M 415 785 C 565 675 795 605 945 565 C 945 455 835 325 748 235',
     gazeStops: [
-      { n: '1', x: 380, y: 815 },
-      { n: '2', x: 905, y: 565 },
-      { n: '3', x: 745, y: 238 },
+      { n: '1', x: 415, y: 785 },
+      { n: '2', x: 945, y: 565 },
+      { n: '3', x: 748, y: 235 },
     ],
     zonePins: [
-      { zone: 'Z I · Pines', x: 185, y: 890, dx: 0, dy: 0 },
-      { zone: 'Z IV · Forest', x: 775, y: 710, dx: 0, dy: 0 },
-      { zone: 'Z VIII · River', x: 365, y: 865, dx: 120, dy: 30 },
-      { zone: 'Z IX · Snow', x: 745, y: 315, dx: 125, dy: -15 },
+      { zone: 'Z 0–I · Pines (L 4%)', x: 230, y: 920, dx: 0, dy: 0 },
+      { zone: 'Z VIII · River (L 82%)', x: 405, y: 785, dx: 190, dy: 30 },
+      { zone: 'Z IV–V · Cloud (L 48%)', x: 675, y: 175, dx: -235, dy: -25 },
+      { zone: 'Z VIII · Snow (L 82%)', x: 691, y: 278, dx: -235, dy: 22 },
     ],
     edgeCallouts: [
-      { label: 'Bord franc (Ridge)', x: 745, y: 238, tx: 560, ty: 165 },
-      { label: 'Bord doux (Storm)', x: 970, y: 140, tx: 1060, ty: 85 },
+      { label: 'Bord franc (Ridge)', x: 750, y: 222, tx: 1025, ty: 245 },
+      { label: 'Bord doux (Storm)', x: 960, y: 135, tx: 1045, ty: 95 },
     ],
     summary:
-      'Luminous Z VIII S-curve river leads the eye from Z I foreground pines up to the Z IX snow-lit Teton summit.',
+      'Luminous Z VIII Snake River S-lead (82% luma) pulls the eye from Z 0–I pines across the y=442 valley floor to the Z VIII Teton crest.',
   },
   heda: {
     viewBox: '0 0 1280 1002',
     armatures: [
-      { d: 'M 60 915 L 905 160 L 1165 655', label: 'CHIAROSCURO PYRAMID', lx: 635, ly: 145 },
-      { d: 'M 55 565 L 1225 565', label: 'TABLE HORIZON', lx: 175, ly: 545 },
+      { d: 'M 255 660 L 905 65 L 1140 795 Z', label: 'BAROQUE PYRAMID', lx: 655, ly: 145 },
+      { d: 'M 0 522 L 1280 552', label: 'TABLE HORIZON', lx: 165, ly: 504 },
     ],
-    gazePath: 'M 745 385 C 795 275 865 215 905 180 C 1030 340 1110 500 1145 655 C 930 745 620 695 390 610',
+    gazePath: 'M 440 705 C 520 560 630 465 738 395 C 810 320 865 245 905 165 C 1020 295 1105 495 1140 685',
     gazeStops: [
-      { n: '1', x: 745, y: 385 },
-      { n: '2', x: 905, y: 180 },
-      { n: '3', x: 1145, y: 655 },
+      { n: '1', x: 440, y: 705 },
+      { n: '2', x: 738, y: 395 },
+      { n: '3', x: 905, y: 165 },
+      { n: '4', x: 1140, y: 685 },
     ],
     zonePins: [
-      { zone: 'Z VI · L4 Wall', x: 320, y: 230, dx: 0, dy: 0 },
-      { zone: 'Z VIII · Linen', x: 255, y: 815, dx: 0, dy: 0 },
-      { zone: 'Z I · L1 Edge', x: 1040, y: 925, dx: -135, dy: -20 },
+      { zone: 'Z X · Linen Crest (100%)', x: 365, y: 678, dx: -145, dy: 120 },
+      { zone: 'Z V · Cloth Mid (54%)', x: 480, y: 720, dx: 70, dy: 140 },
+      { zone: 'Z IX–X · Flagon Glint', x: 1022, y: 415, dx: 0, dy: 75 },
+      { zone: 'Z 0 · Dark Corner (3%)', x: 1180, y: 860, dx: -165, dy: 45 },
     ],
     edgeCallouts: [
-      { label: 'Counterchange', x: 1000, y: 375, tx: 830, ty: 335 },
-      { label: 'Bord perdu (Shadow)', x: 1130, y: 880, tx: 1010, ty: 835 },
+      { label: 'Counterchange: Lid vs Dark', x: 1114, y: 188, tx: 1015, ty: 95 },
+      { label: 'Bord Perdu Flagon Base', x: 1190, y: 545, tx: 1045, ty: 575 },
     ],
     summary:
-      'L4 warm wall separates silhouette; overturned silver + lemon spiral drive a closed circular gaze circuit.',
+      'Golden pyramid apex at (905,65) over y=522–552 table horizon; counterchange glints + bord perdu drive a 4-stop baroque spiral.',
   },
   bourdin: {
     viewBox: '0 0 2000 1332',
     armatures: [
-      { d: 'M 40 665 L 1960 665', label: 'GRASS HORIZON CUT', lx: 1620, ly: 715 },
-      { d: 'M 140 500 Q 940 620 1820 490', label: 'FLOWING S-CONTOUR', lx: 1420, ly: 390 },
+      { d: 'M 0 585 Q 920 645 1990 635', label: 'GRASS HORIZON MASK', lx: 1680, ly: 675 },
+      { d: 'M 140 430 Q 820 620 1820 465', label: 'S-CONTOUR', lx: 1380, ly: 390 },
     ],
-    gazePath: 'M 935 625 C 740 530 530 485 335 495 M 965 615 C 1220 535 1480 485 1745 520',
+    gazePath: 'M 360 395 C 580 480 770 595 945 622 C 1135 585 1335 495 1520 475',
     gazeStops: [
-      { n: '1', x: 935, y: 625 },
-      { n: '2', x: 335, y: 495 },
-      { n: '3', x: 1745, y: 520 },
+      { n: '1', x: 360, y: 395 },
+      { n: '2', x: 945, y: 622 },
+      { n: '3', x: 1520, y: 475 },
     ],
     zonePins: [
-      { zone: 'Z VII · Skin', x: 315, y: 495, dx: 0, dy: -115 },
-      { zone: 'Z II · Grass', x: 640, y: 1080, dx: 0, dy: 0 },
-      { zone: 'Red/Green Tension', x: 1460, y: 495, dx: 0, dy: -125 },
+      { zone: 'Z VIII · Lit Shoulder (85%)', x: 280, y: 350, dx: 120, dy: -165 },
+      { zone: 'Z V–VI · Cheek (57%)', x: 915, y: 605, dx: -150, dy: 215 },
+      { zone: 'Z II · Hair Wave (27%)', x: 1460, y: 440, dx: 50, dy: -195 },
+      { zone: 'Z II · Emerald Grass (21%)', x: 1400, y: 1050, dx: 0, dy: 0 },
     ],
     edgeCallouts: [
-      { label: 'Bord franc (Eye)', x: 935, y: 625, tx: 935, ty: 360 },
-      { label: 'Bord doux (Hair)', x: 1850, y: 550, tx: 1730, ty: 280 },
+      { label: 'Botanical Mask (L1/L2)', x: 820, y: 650, tx: 460, ty: 940 },
+      { label: 'Red / Green Tension', x: 1620, y: 545, tx: 1620, ty: 785 },
     ],
     summary:
-      'High-chroma emerald grass + copper hair create complementary tension while the lone eye locks fixation.',
+      'Z VIII lit shoulder (85% luma) leads across the masked y=585–635 botanical horizon into the peeking eye and red/green tension.',
+  },
+  diorAddict: {
+    viewBox: '0 0 819 1024',
+    armatures: [
+      { d: 'M 410 65 L 410 840', label: 'COLUMN AXIS', lx: 515, ly: 82 },
+      { d: 'M 0 833 L 819 839', label: 'MARBLE HORIZON', lx: 145, ly: 818 },
+      { d: 'M 259 518 C 305 690 460 760 576 920', label: 'LIQUID ASYMMETRY', lx: 185, ly: 655 },
+    ],
+    gazePath:
+      'M 435 620 C 485 520 515 445 500 375 C 485 275 450 195 410 145 C 335 280 285 450 280 565 C 285 735 425 855 576 920 C 515 905 455 885 420 865',
+    gazeStops: [
+      { n: '1', x: 435, y: 620 },
+      { n: '2', x: 500, y: 375 },
+      { n: '3', x: 410, y: 145 },
+      { n: '4', x: 576, y: 920 },
+    ],
+    zonePins: [
+      { zone: 'Z V · Rose Top (L 52%)', x: 140, y: 95, dx: 45, dy: 0 },
+      { zone: 'Z IX · Rim Halo (L 93%)', x: 155, y: 575, dx: 15, dy: -55 },
+      { zone: 'Z VI · Cavitation (L 62%)', x: 500, y: 375, dx: 145, dy: -15 },
+      { zone: 'Z 0–II · Chrome Lock (0.1%)', x: 413, y: 704, dx: -215, dy: 45 },
+      { zone: 'Z VII · Overhang Drop (L 75%)', x: 576, y: 920, dx: 95, dy: 42 },
+    ],
+    edgeCallouts: [
+      { label: 'Bord Franc · Chrome', x: 392, y: 506, tx: 165, ty: 380 },
+      { label: 'Bord Doux · Rose Glow', x: 645, y: 560, tx: 655, ty: 245 },
+      { label: 'Spill Pierces Plinth', x: 562, y: 842, tx: 655, ty: 785 },
+    ],
+    summary:
+      'High-Key 71.2% light massing with 1.7% surgical chrome/cavitation blacks (ΔL > 85%, Sobel Ratio 9.3×) and syrup overhang piercing the y=833–839 plinth horizon.',
   },
 };
 
@@ -4679,7 +4734,9 @@ function PhotoDeconstructionCanvas({
 
       {mode === 'annotated' && (
         <div className="mt-2 flex flex-wrap gap-3 border-t border-fd-border pt-2 text-[11px] font-mono text-fd-muted-foreground">
-          <span className="text-amber-400">● 1→2→3 Gaze Path</span>
+          <span className="text-amber-400">
+            ● {spec.gazeStops.map((s) => s.n).join('→')} Gaze Path
+          </span>
           <span className="text-sky-400">-- Armature Axis</span>
           <span className="text-emerald-400">■ Zone / Color Pin</span>
           <span className="text-zinc-200">□ Edge Callout</span>
