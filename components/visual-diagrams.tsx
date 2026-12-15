@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState } from 'react';
 import { Maximize2 } from 'lucide-react';
 import { LightboxModal } from './lightbox';
 
-const DiagramLightboxContext = createContext(false);
+export const DiagramLightboxContext = createContext(false);
 
 export function VisualDiagramFrame({
   title,

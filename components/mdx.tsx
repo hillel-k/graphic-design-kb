@@ -47,6 +47,13 @@ import {
   PanofskyReadingExampleDiagram,
   PanofskyLoopDiagram,
 } from './panofsky-diagrams';
+import {
+  VisualForcesDiagram,
+  TypeImageModesDiagram,
+  BrandCodeTiersDiagram,
+  DistinctivenessGridDiagram,
+} from './image-construction-diagrams';
+import { GuerlainConstructionPlate } from './guerlain-plate';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -136,6 +143,11 @@ export function getMDXComponents(components?: MDXComponents) {
     PanofskyLevelsDiagram,
     PanofskyReadingExampleDiagram,
     PanofskyLoopDiagram,
+    VisualForcesDiagram,
+    TypeImageModesDiagram,
+    BrandCodeTiersDiagram,
+    DistinctivenessGridDiagram,
+    GuerlainConstructionPlate,
     ...components,
   } satisfies MDXComponents;
 }
