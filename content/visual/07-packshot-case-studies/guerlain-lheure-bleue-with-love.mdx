@@ -1,366 +1,156 @@
 ---
 title: "Guerlain L'Heure Bleue: With Love (Holiday Key Visual)"
-description: "Layered, measured deconstruction of a luxury fragrance holiday packshot: armature, depth stack, tonal zones, colour temperature, visual forces, gaze path, type roles and tangent risks, with an interactive construction plate."
+description: "A measured, critic-corrected study of a dense, middle-key luxury fragrance packshot: squint structure, detail distribution, two blue families, depth by occlusion, type on glass, and what to learn versus what not to copy."
 ---
 
-This case study takes a different kind of image from the [Dior Addict](/visual/07-packshot-case-studies/dior-addict-melting-flacon) frame. Dior is **high-key, pastel and sparse**. This one is **middle-key, deep blue and dense**: a fragrance flacon surrounded by frosted flowers, a glitter ribbon and a twilight sky. It is a good test of whether the KB's tools still work when the surround is *busier than the hero*.
+Dior Addict is [high-key, pastel and sparse](/visual/07-packshot-case-studies/dior-addict-melting-flacon). This frame is **middle-key, deep blue and dense**: a gradient flacon among frosted orchids, a glitter ribbon, a twilight sky and a snow floor. It tests whether the KB's tools still work when the surround is **busier than the hero**.
 
-The image is **Guerlain's *L'Heure Bleue*, "With Love" holiday key visual** (`1350 × 1688`, `4:5` portrait), a reference supplied for private study. All rights belong to the brand and the image's creators; it is used here as an unmodified study reference.
+The image is **Guerlain's *L'Heure Bleue*, "With Love" holiday key visual** (`1350 × 1688`, `4:5`), supplied for private study. All rights belong to the brand and the image's creators; it is used unmodified as a study reference, with derived measurement views.
 
-<Callout type="info" title="What Is Measured and What Is Inferred">
-  Every number below was **computed from the file** using the method of [Automated Squint & Saliency QC](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc), plus a few extra region measurements. The file is a web-compressed JPG, not a master, and the hero outline was traced by eye, so treat values as reliable to a few points. Statements about **lighting, intent or production** are **inferences** from how the image looks, not facts about the shoot.
+<Callout type="info" title="Method and Provenance">
+  Source is a **web-compressed JPG**, not a master. Metrics are **proxies** (Rec. 709 luma, Sobel edge density, 3-band Notan). Regions were drawn by eye. **Measured** means computed from the file; **[inference]** means read from how the image looks, never a fact about the shoot. This page was revised after a critic pass that overturned several earlier claims (see the end).
 </Callout>
 
 ---
 
-## The Construction Plate
+## The Study Plate
 
-Use the layer buttons to switch each part of the construction on and off. **Armature** is on by default; try **All layers** once, then read the layers one at a time.
+Three views of the same file. Start on **Notan**, then **Frequency map**, then **Occlusion & issues**.
 
 <GuerlainConstructionPlate
   src="/images/visual/cases/guerlain-lheure-bleue-with-love.jpg"
-  alt="Guerlain L'Heure Bleue With Love holiday key visual: a blue gradient fragrance flacon with gold lettering and a heart-like crystal stopper, framed by frosted blue orchids, a navy glitter ribbon, a twilight sky and a snow base"
+  alt="Guerlain L'Heure Bleue With Love holiday key visual: a blue gradient fragrance flacon with gold lettering and a crystal stopper, framed by frosted blue orchids, a navy glitter ribbon, a twilight sky and a snow base"
 />
-
-| Layer | What it shows | Related page |
-| :--- | :--- | :--- |
-| **Armature** | Axes, midline, diagonals, bow knot | [Luminance Maps & Armatures](/visual/01-visual-research/luminance-maps-and-armatures) |
-| **Depth L1–L4** | Four planes of the stack | [Silhouette, Tangents & Depth](/visual/03-2d-image-construction/silhouette-tangents-and-depth) |
-| **Tone zones** | Measured luma at 13 points | [Value Keys & Contrast Budgets](/visual/04-tonal-physics-and-color/value-keys-and-contrast-budgets) |
-| **Colour** | Warm accents, cool field, gradients | [Chromatic Harmony](/visual/04-tonal-physics-and-color/chromatic-harmony-and-temperature-contrast) |
-| **Forces** | Visual weight and balance | [Visual Forces & Weight](/visual/03-2d-image-construction/visual-forces-arnheim-dondis) |
-| **Gaze path** | Expected reading order | [Gaze Choreography](/visual/03-2d-image-construction/gaze-choreography-and-saccades) |
-| **Type & edges** | Type roles, edge grades, tangent risks | [Type × Image](/visual/03-2d-image-construction/type-and-image) |
-| **Squint / Notan** | A blurred grayscale view | [Flat Plane & Notan](/visual/03-2d-image-construction/flat-plane-and-notan) |
 
 ---
 
-## 1. Telemetry
+## 1. The Read, and the Squint
 
-| Metric | Measured | KB gate | Verdict |
+One paragraph: a **dark canopy** (sky and ribbon) sits above a **lit hero panel**; a **dark foot** sits on a **bright snow floor**. The label panel is the quietest area of the flacon, while the crown (collar, stopper, volutes) is the busiest. Gold lettering gives the name its anchor.
+
+**Squint (3-band Notan, σ ≈ 1.5% of the short edge, cuts 0.25 / 0.65):** dark / mid / light ≈ **29.5 / 53.8 / 16.7%**. The structure is a lantern: dark roof, lit panels around the label, dark U-bracket at the base, white floor.
+
+- **Survives:** the flacon's dark left wall, the lit shoulders, the foot against the snow, the horizon.
+- **Merges:** the flacon's right wall and the stopper blend into the orchid mid-tone. The silhouette is not cleanly separated by value on that side.
+- **Fragile:** moving the upper cut from 0.65 to 0.60 drops the mid band to about 48%. Read the band split as indicative, not a pass/fail gate.
+
+---
+
+## 2. Where the Detail Lives
+
+Mean Sobel density on luma (0 to 1), by region:
+
+| Region | Sobel | Role |
+| :--- | :--- | :--- |
+| Sky (clean patch) | ≈ 0.03 | Quietest area |
+| Label panel | ≈ 0.063–0.068 | Quiet *inside* the flacon |
+| Snow | ≈ 0.18 | Fine grain |
+| Orchid / left petals | ≈ 0.24–0.34 | Mid-busy surround |
+| Ribbon | ≈ 0.34–0.43 | The one surround mass as busy as the crown |
+| Stopper | ≈ 0.43 | Crown |
+| Volutes | ≈ 0.40–0.56 | Crown |
+| Collar | ≈ 0.49–0.52 | Busiest |
+
+**Corrected thesis:** the flacon holds *both extremes*: the quietest surface (label panel) and the busiest (collar, stopper, volutes). The surround sits in the middle, apart from the ribbon. The hero-to-surround Sobel ratio is only ≈ 1.1–1.2×, so the KB's 3.0× gate **does not describe this image**: it was designed for a sparse surround. Use the *role split* (quiet panel + busy crown) instead.
+
+---
+
+## 3. Colour: Two Blue Families, One Bridge
+
+- **Cerulean family** (sky, petals, upper body): median hue ≈ **205–213°**.
+- **Ultramarine family** (collar band, foot): ≈ **223–233°**.
+- The flacon's gradient **spans both**, bridging sky to base.
+- **Warm pixels ≈ 3%**, about **two-thirds on the hero** (collar, stopper, name).
+- The dusk band at the horizon is **rose** (hue ≈ 0°), not gold (≈ 34°). Warm gold belongs to the product; the rose is an environmental tint.
+- The ribbon carries holographic specks that add small off-palette flecks.
+
+---
+
+## 4. Depth by Occlusion
+
+The stack is not four tidy layers. It is a **weave**: props pass in front of and behind the hero. Seven overlaps (numbers match the plate):
+
+1. The **stopper** sits in front of the upper orchid.
+2. At the right shoulder the **orchid is seen through the glass**: it is behind the flacon, refracted.
+3. The orchid's lower petals and sequin column are **in front of** the right side facet.
+4. The flacon's **left wall** is in front of the upper-left petals.
+5. A lower-left **petal** is in front of the foot.
+6. **Snow** covers the foot and the lower-right ribbon.
+7. The upper-left ribbon is **behind** the neck and shoulder, near (500, 750).
+
+Other depth facts: the bottle is **yawed about 10–20° [inference]**, not frontal. There is **no depth of field and no aerial perspective**: everything is crisp, so depth reads *only* from overlap. That is a deliberate look of "everything in focus", but it leaves occlusion as the single depth cue.
+
+---
+
+## 5. Type on Glass
+
+| Element | Contrast (ΔL\*) | WCAG-style ratio | Reading |
 | :--- | :--- | :--- | :--- |
-| **Frame** | `1350 × 1688` (`4:5`) | Social-first portrait | Native feed and story-safe vertical |
-| **Mean Rec. 709 luma** | **`41.8%`** | High-key `65–82%` | **Middle-key, dark-leaning** |
-| **3-band Notan (Dark / Mid / Light)** | **`29.5% / 53.9% / 16.6%`** | One band `50–68%` | **Pass** (mid dominant, near the lower edge of the range) |
-| **Zone 0 (≤ 2% luma)** | `2.56%` | `< 8%` | Pass |
-| **Zone X (≥ 98% luma)** | `0.48%` | `< 0.50%` | Pass, just inside the limit |
-| **Zone histogram** (Zone = ⌊L / 10⌋) | `0: 9.4 · I: 19.6 · II: 13.8 · III: 9.4 · IV: 8.8 · V: 9.3 · VI: 9.1 · VII: 8.5 · VIII: 8.6 · IX: 3.3 · X: 0.0` (%) | Not gated | **Nearly flat from Zone III to VIII**: every value is present |
-| **Sobel edge ratio (Hero / Surround)** | **`1.22×`** (default QC box: `1.12×`) | `≥ 3.0×` | **Fails the gate** |
-| **Hero outline area** | `27.3%` of the frame | n/a | The flacon occupies about a quarter of the area |
-| **Warm vs. cool pixels** | **`3.0%` warm · `79.1%` cool** | n/a | Gold is scarce, and the field is cool |
-| **Mean saturation** (HSV) | `0.56` frame · `0.42` hero | n/a | The hero is calmer in chroma than its surround |
+| "L'HEURE" (gold) | ≈ +25 | ≈ 2.3 | Moderate |
+| "BLEUE" | ≈ +47 | ≈ 5.0 | Strong |
+| Name overall | ≈ +25 to +47 by line | n/a | Anchors the product |
+| "WITH LOVE" | ≈ +15 to +19 | ≈ 1.5–1.65 | Weak edition message |
 
-<Callout type="warn" title="A Gate Failed, and the Image Still Works">
-  The `≥ 3.0×` Sobel gate assumes the hero is the **most detailed** region. Here it is not. The reasons it still reads as the clear subject are the point of the next section.
+What an art director controls here: **backdrop luminance behind the lettering, the light that reaches it, and the lockup**. What is **product decoration**: the pre-printed gold name. Two problems to note:
+
+- The **dip tube** is visible through "WITH LOVE" (≈ x 470–490, y 1040–1150), cutting the weakest line of type.
+- The collar's wordmark is **turned away** from camera and lost on the dark band.
+
+---
+
+## 6. Lookdev Notes [inference]
+
+- The gradient reads as a **graded inner coating**, not liquid: no meniscus or refraction of a fill line.
+- **Frost and sugar-like crystals** are at one consistent scale on the orchids and the snow.
+- The **4-point glints** look like a comp sparkle pass; the **stars** are painted soft discs.
+- The **horizon plate** may sit slightly high relative to the flacon's base.
+- A **ghost second copy** of some gold letters suggests real nested glass. Verdict: **hybrid, CG-led**, with painted/comp elements. See [Building the Look in 3D](/visual/05-studio-execution-and-critic/building-the-guerlain-look-in-3d).
+
+---
+
+## 7. Learn From It, Do Not Copy It
+
+**Learn (5):**
+
+1. **Split detail by role:** quiet panel for the message, busy crown for jewellery.
+2. **One hue, two families**, bridged by the product itself.
+3. **Weave props without covering the front panel.** Overlaps add depth but never hide the label.
+4. **A value lantern:** dark foot on a white floor anchors the object.
+5. **Separate by texture** where value cannot separate.
+
+**Do not copy (5):**
+
+1. An edition message at **≈ 1.5–1.65:1** with a dip tube through it.
+2. A brand wordmark **turned away and lost-edged**.
+3. **Rose warm patches** at the frame edges that pull off-hero.
+4. **Occlusion as the only depth cue.**
+5. **Plate mismatches [inference]** between horizon, floor and base.
+
+Two edge problems to check at 200–300% zoom: the **collar-left edge is dark on dark** against the ribbon, and the **right foot facet is lost** against the ribbon.
+
+---
+
+## Pre-Signoff Case Audit
+
+- [ ] Squint view: does the hero separate from the surround on every side?
+- [ ] Is the message type ≥ 3:1 against its ground?
+- [ ] Is every overlap checked at 200–300% zoom?
+- [ ] Does any warm accent sit off-hero at a frame edge?
+- [ ] Is the busiest region the one the brand wants read first?
+
+## Critique of the Critique
+
+Before trusting any analysis, including this one:
+
+1. Does the **sampling region match its label** (e.g. "sky" must contain only sky)?
+2. Is the result **sensitive to thresholds**?
+3. Do **two proxies** agree on the claim?
+4. **Could the image have failed** the claim? If not, it proves nothing.
+5. Are overlaps **verified at 200–300% zoom**?
+6. Do fixes target **what the AD controls**?
+7. Are **production claims labelled as inference**?
+8. Are **numbers consistent** across text, tables and overlays?
+
+<Callout type="warn" title="Retracted From the First Draft">
+  The first version of this page claimed a sky counter-gradient, a bow-knot armature, an exact gaze order, "balanced, not right-heavy" from edge energy, and a "+49" type contrast. The critic showed the sampled "sky" column crossed the orchid and stopper, the knot and gaze order were post-hoc, edge energy is not visual weight, and +49 was a 98th-percentile figure. Left and right edge energy (≈ 0.281 / 0.279), darkness and saturation are even; any right lean is object-level and unmeasured.
 </Callout>
-
----
-
-## 2. What the Numbers Reveal
-
-### 2.1 Inverse Edge Strategy: Calm Hero, Busy Surround
-
-Edge density (mean Sobel magnitude) by region:
-
-| Region | Edge density | Reading |
-| :--- | :---: | :--- |
-| **Flacon body (smooth glass)** | **`0.076`** | The quietest area in the frame |
-| Sky (upper centre) | `0.113` | Soft gradient plus sparse stars |
-| Snow base | `0.187` | Fine grain |
-| Ribbon, top left | `0.297` | Glitter |
-| Left petals | `0.306` | Frost crystals |
-| **Right orchid** | **`0.308`** | The densest region |
-
-The surround is about **four times busier** than the glass body. The Dior case concentrates edge energy *on* the hero (`9.3×`). Here the logic is reversed: **the hero is the calm, large, smooth mass inside a field of fine detail**. It stands out by **spatial-frequency contrast** (smooth against granular), by its **value gradient** and by a few **very high-contrast type edges**, not by edge count.
-
-This explains the owner's four words:
-
-| Feeling | Measured or visible cause |
-| :--- | :--- |
-| **Clean** | The largest object is the smoothest region (`0.076`). Your eye rests on a quiet surface. |
-| **Sharp** | Where edges do exist they are hard: gold letters (`ΔL ≈ +49`), crystal rims, glass walls. |
-| **Detailed** | The surround carries `~0.30` edge density, in fine layers rather than large shapes. |
-| **Luxurious** | Scarce warm gold (`3%` of pixels) on a cool field, and a heavy, heritage-shaped flacon. |
-
-### 2.2 A Counter-Gradient (a Light-to-Dark Reversal)
-
-| Element | Top | Bottom |
-| :--- | :---: | :---: |
-| **Sky behind the hero** (column at x = 800) | `11%` luma at the top edge | about `58–60%` toward the horizon |
-| **Flacon body** (centre strip) | `~81%` at the shoulders | `11%` at the foot |
-
-The sky gets **lighter downward**; the flacon gets **darker downward**. This is a **counter-gradient** (*contre-dégradé*): at the shoulders a light object sits against a darker sky, and at the foot a dark object sits against bright snow. The silhouette polarity flips partway down, which keeps the edge visible everywhere, exactly the effect described in [Silhouette, Tangents & Depth](/visual/03-2d-image-construction/silhouette-tangents-and-depth).
-
-It also gives a stronger version of the "blue hour" idea: the bottle does not merely copy the sky, it **inverts** it, so the product reads as a counterpart to twilight.
-
-### 2.3 Statistically Balanced, Not Right-Heavy
-
-The right orchid looks like the heaviest mass, but the measurements say the frame is balanced:
-
-| Measure | Left of `x = 675` | Right of `x = 675` |
-| :--- | :---: | :---: |
-| Mean edge energy | `0.281` | `0.279` |
-| Mean luma | `40.9%` | `42.8%` |
-| Edge-energy centroid | `x = 679` (frame centre `675`) | |
-
-The right orchid is counterweighted by the **left petals plus the dark ribbon loop**. The flacon itself sits almost exactly on the centre axis. The result is symmetrical in energy but **asymmetrical in shape**, a balance between two different kinds of mass.
-
----
-
-## 3. Armature
-
-Switch on **Armature** in the plate.
-
-| Line | Position | Role |
-| :--- | :--- | :--- |
-| **Centre axis** | `x ≈ 675` | The flacon is centred on it: ceremony and stability |
-| **Frame midline** | `y = 844` | Runs through the flacon shoulders, the widest part of the hero |
-| **Ribbon diagonal** | `(150, 40)` to `(1320, 1330)` | Follows the ribbon from top left to bottom right and crosses the collar |
-| **Orchid diagonal** | `(1250, 150)` to `(120, 1560)` | Runs from the upper-right petal through the shoulders to the lower-left foreground petal |
-| **Bow knot** | `≈ (780, 736)` | Where the two diagonals cross: at the neck, just under the collar |
-| **Snow horizon** | `y ≈ 1590` | A flat plane that carries the dark foot |
-| **Stopper peak** | Apex near `(650, 365)` | The heart-like crystal tops the central column |
-
-The two crossing diagonals form a **bow figure** around the neck. That is why the image reads as a **gift** without showing a box.
-
----
-
-## 4. Depth Stack, Edges and Tangents
-
-### 4.1 L1–L4
-
-| Layer | Content | Role |
-| :--- | :--- | :--- |
-| **L1** | Snow and a lower-left foreground petal | Breaches toward the camera, grounding the hero |
-| **L2** | The flacon | Hero plane |
-| **L3** | Orchids, left petals, both ribbon runs | Frame and enclose the hero by overlapping behind and beside it |
-| **L4** | Twilight sky, stars | Soft backdrop, low edge density (`0.113`) |
-
-### 4.2 Edge Taxonomy (*taxonomie des bords*)
-
-| Grade | Where |
-| :--- | :--- |
-| ***Bord franc*** (hard) | Stopper rim, glass walls, gold letters, crystal tips |
-| ***Bord tenu*** (held) | Petal silhouettes against the sky |
-| ***Bord doux*** (soft) | The frosted interior of the body, the peach horizon glow |
-| ***Bord perdu*** (lost) | Almost absent: nearly every contour is held or hard |
-
-The near-absence of lost edges is a trade-off: it feels very **sharp**, and it also feels **assembled** (a collage of crisp parts).
-
-### 4.3 Tangent and Crop Risks
-
-Switch on **Type & edges** and look for the red markers:
-
-| ID | Location | Risk |
-| :--- | :--- | :--- |
-| **T1** | Right petal against the stopper's right tip | Near-tangent that can look like a merge at small sizes |
-| **T2** | Ribbon passing behind the collar | The ribbon's bright band competes with the engraved wordmark |
-| **T3** | Left petal tip at the frame's left edge | Edge pull |
-| **T4** | Ribbon wordmark cut by the right edge | Reads as a fragment |
-| **T5** | Right petal cropped at the right edge | Edge pull; check against narrow crops |
-
----
-
-## 5. Tonal Architecture
-
-Switch on **Tone zones**. Values are measured luma at the pin (Zone = ⌊L / 10⌋).
-
-| Landmark | Luma | Zone | Role |
-| :--- | :---: | :---: | :--- |
-| Sky at the top edge | `11%` | I | Dark canopy |
-| Ribbon, top left | `19%` | I | Dark mass that closes the top-left corner |
-| Stopper top | `84%` | VIII | Brightest crystal glints on the hero |
-| Gold collar | `76%` | VII | Metal accent |
-| Blue knurled band | `25%` | II | Dark band that frames the collar |
-| WITH LOVE (text) | `84%` | VIII | Light text on a light ground |
-| Flacon body, upper | `71%` | VII | Frosted pale blue |
-| Flacon body, mid | `53%` | V | Gradient middle |
-| Flacon foot | `11%` | I | Anchor |
-| Snow | `87%` | VIII | Bright base |
-| Right petal (shadow side) | `30%` | III | Mid-dark mass |
-| Left petal | `50%` | V | Mid mass |
-| Horizon glow | `65%` | VI | The only warm-pale band in the sky |
-
-**Reading:** with `42.8%` of pixels in Zones 0–II the image is **dark-weighted**, but Zones III to VIII are nearly evenly populated, so it carries a **full tonal range** rather than a restricted key. Compare [Restraint as Authority](/visual/02-semiotics-and-luxury/restraint-as-authority): this is richness, not restraint, held together by a single hue family.
-
----
-
-## 6. Colour and Temperature
-
-Switch on **Colour**.
-
-| Aspect | Finding |
-| :--- | :--- |
-| **Hue family** | One analogous family: navy, ultramarine, cerulean, ice blue |
-| **Warm accents** | Gold collar and lettering, the glow inside the stopper, ribbon wordmarks, the peach horizon |
-| **Warm share** | About `3%` of all pixels (about `3.7%` of the chromatic pixels) |
-| **Achromatic anchor** | The white snow |
-| **Bridge** | The peach horizon band links the gold to the sky, making the gold look motivated by the last light of the blue hour |
-
-The warm-to-cool ratio is more extreme than the usual `10:90` rule of thumb. Because the gold is so scarce, it reads as **precious**, and because most of it sits on the lettering and collar, it points the eye at the **name**.
-
----
-
-## 7. Visual Forces
-
-Switch on **Forces**.
-
-| Mass | Weight drivers | Counterweight |
-| :--- | :--- | :--- |
-| **Right orchid** | Size, saturation, dense texture, glitter centre | Left petals and the dark ribbon loop |
-| **Left petals** | Size, texture | The orchid |
-| **Dark ribbon (top left)** | Dark value, glitter, extends to the frame edge | Lever effect: small area, far from the centre |
-| **Flacon** | Centre, isolation of its smooth body, high-contrast type | Anchored by the dark foot |
-| **Gold name** | Small area, extreme contrast | Hero's focal node |
-
-The design is a **lever balance**: the ribbon is a lighter mass placed far from the centre, balancing the heavier orchid nearer to it. The dark foot gives the hero a grounded base, and the bright stopper gives it lift.
-
----
-
-## 8. Gaze Path
-
-Switch on **Gaze path**. This is an **expected** path based on contrast and position, not eye-tracking data.
-
-| Stop | Target | Why |
-| :---: | :--- | :--- |
-| **1** | Gold **L'HEURE BLEUE** | Highest local contrast on the hero (`ΔL ≈ +49`) |
-| **2** | Gold collar and engraving | Warm, bright, small, on the axis |
-| **3** | Stopper and its warm glow | Brightest glints, apex of the column |
-| **4** | Ribbon wordmark, top left | Warm accent in a dark corner |
-| **5** | **Orchid centre** (glitter) | Densest detail in the frame: a **competing stop** |
-| **6** | WITH LOVE | Low contrast, read late |
-| **7** | Snow base | Rest point |
-
-**Leak:** stop 5 pulls the eye away from the hero for a long time. If the brief needs the product to hold attention, this is the first thing to soften.
-
----
-
-## 9. Semiotics
-
-### 9.1 Barthes
-
-| Layer | Reading |
-| :--- | :--- |
-| **Denotation** | A fragrance flacon with gold lettering, set among frosted blue flowers and a glitter ribbon, on snow under a starry dusk sky |
-| **Connotation** | A **gift** (ribbon, bow figure, "With Love"), **winter and celebration** (frost, snow, stars), **heritage** (the sculpted flacon), and **twilight**, the "blue hour" named by the product |
-
-### 9.2 Kress & van Leeuwen
-
-See [Visual Grammar](/visual/02-semiotics-and-luxury/visual-grammar-kress-van-leeuwen).
-
-| Dimension | Reading |
-| :--- | :--- |
-| **Contact** | **Offer**: no gaze; the object is for contemplation |
-| **Distance** | Close, with the flacon filling the frame |
-| **Angle** | Frontal and slightly low: mild reverence |
-| **Modality** | **Low naturalistic, very high sensory**: impossible flowers, hyper-articulated crystals, boosted saturation |
-| **Centre / margin** | The flacon is the nucleus; flowers and ribbon are the surround |
-| **Ideal / real** | Top: pure crystal stopper and sky (the promise). Bottom: snow and the dark foot (the ground) |
-
-### 9.3 Panofsky
-
-| Level | Reading |
-| :--- | :--- |
-| **1. Describe** | A glass flacon with gold type, frost-edged blue petals, a navy glitter ribbon, stars, snow |
-| **2. Identify** | Holiday gift codes, the twilight motif, the sculpted heritage flacon, the "winter garden" convention |
-| **3. Interpret** | Luxury as a **ritual gift moment**: tenderness and occasion, framed as a magical hour |
-
----
-
-## 10. Type × Image
-
-Switch on **Type & edges**.
-
-| Element | Role | Measured contrast | Note |
-| :--- | :--- | :--- | :--- |
-| **L'HEURE BLEUE** (gold, on the glass) | **Anchorage**: it names the product and fixes the meaning | Gold `94%` against a `45%` ground: **`ΔL ≈ +49`** | Sits on the dark part of the gradient: excellent legibility |
-| **GUERLAIN** (collar engraving) | Brand anchor | Bright metal against dark band | Small, precise |
-| **WITH LOVE** | The edition message | Text `98%` against a `78%` ground: **`ΔL ≈ +20`** | Light on light: reads last |
-| **Ribbon wordmark** | **Relay** as texture: repeats the brand as gift wrap | Gold on navy glitter | Cropped by the frame on both runs |
-
-The gold name works because it is placed on the **darkest** part of the body gradient. WITH LOVE is the opposite: placed on the **lightest** part, with little value separation. For a holiday edition the message is commercially important, which makes this the clearest quick win.
-
----
-
-## 11. Materials and Light (Inferred)
-
-| Material | Visual evidence | Likely treatment |
-| :--- | :--- | :--- |
-| **Thick glass** | Dark edge lines, bright refractions in volutes and stopper | Heavy dielectric glass, backlit and rim-lit |
-| **Gold** | Strip highlights and dark reflection bands on the collar | Polished conductor, a bright top-front source |
-| **Frost and sugar crystals** | Micro-specular points | A small hard key from the upper left, or equivalent in CGI |
-| **Glitter ribbon** | Random multicolour sparkle | Possibly enhanced in post |
-| **Interior glow** | Warm light inside the stopper | A warm accent that supports the dusk story |
-
-The lighting logic appears **motivated by the story**: a cool twilight ambient, a hard key to carve crystals, a rim to separate the glass, and a small warm glow. See [Haptic Surface & Motivated Light](/visual/05-studio-execution-and-critic/haptic-surface-and-motivated-light).
-
----
-
-## 12. Strengths to Steal and Weaknesses to Fix
-
-### Strengths
-
-1. **Calm hero in a busy field:** the smooth glass body becomes the focal rest area.
-2. **Counter-gradient:** the product inverts the sky, preserving edge polarity at every height.
-3. **Scarce warm accent:** `3%` gold concentrated on the name.
-4. **A bow-shaped armature** that says "gift" without a box.
-5. **Layered detail** at small scales so large shapes stay readable.
-
-### Weaknesses, With Fixes
-
-| Weakness | Evidence | Fix |
-| :--- | :--- | :--- |
-| **Edge-energy gate fails** | Hero/surround `1.22×` | Soften or de-saturate one surround mass (the right orchid centre) to move the ratio toward `2×` |
-| **Competing stop** | Orchid glitter pulls the eye (stop 5) | Reduce glitter contrast and local sharpness in the pistil |
-| **WITH LOVE too faint** | `ΔL ≈ +20` | Move it to a darker band of the gradient, or switch to gold, aiming at `ΔL ≥ +35` |
-| **Squint merge** | Petal values (`30–53%`) overlap body mid-tones (`53%`) | Darken the petal edge next to the right wall, or lift the body edge |
-| **No lost edges** | Nearly all contours are hard or held | Allow one soft or lost edge for atmosphere |
-| **Tangents T1 to T5** | See table in section 4.3 | Clear T1 and T2 by a small shift; check crops for T3 to T5 |
-| **Busy at thumbnail size** | Stars, glitter and crystals are all high-frequency | Test at phone size; reduce star density or glitter amplitude |
-
----
-
-## 13. Takeaways for Your Own Luxury-Cosmetics Work
-
-1. **A failed gate is a prompt to understand, not an error.** Ask what the image does instead (here: smooth against granular).
-2. **Invert your backdrop gradient** against your hero's gradient to keep the silhouette alive.
-3. **Ration warm accents** and aim them at the name.
-4. **Rank detail.** Surround detail can be high, but one mass must be calmer than the rest.
-5. **Edition messages need contrast too.** Measure `ΔL` for every line of copy.
-6. **Measure, then judge.** Intuition said the right side was heavy; the measurement said balanced.
-
----
-
-## Pre-Signoff Case Audit Checklist
-
-<InteractiveChecklist
-  storageKey="guerlain-lheure-bleue-case-audit"
-  groups={[
-    {
-      heading: "Guerlain L'Heure Bleue: Construction Audit",
-      items: [
-        "Mean luma `41.8%`, 3-band `29.5 / 53.9 / 16.6`: middle-key with a dominant mid band.",
-        "Zone 0 `2.56%` and Zone X `0.48%`: both inside the KB gates.",
-        "Hero/surround Sobel `1.22×`: fails the `≥ 3.0×` gate; the hero separates by smoothness, gradient and type contrast instead.",
-        "Counter-gradient confirmed: sky `11% → ~60%` downward, flacon `~81% → 11%` downward.",
-        "Edge energy balanced left and right (`0.281` vs `0.279`); orchid counterweighted by petals and ribbon.",
-        "Warm accents are `~3%` of pixels and sit on the name and collar.",
-        "Gold name `ΔL ≈ +49`; WITH LOVE `ΔL ≈ +20` flagged as weak.",
-        "Tangents T1–T5 reviewed against the delivery crops."
-      ]
-    }
-  ]}
-/>
-
----
-
-## Method Note
-
-All values were computed with the audit method in [Automated Squint & Saliency QC](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc), extended with:
-
-- **Region edge density:** mean Sobel magnitude in hand-picked boxes.
-- **Warm/cool share:** pixels with saturation `> 0.15` and value `> 0.15`, warm = hue `< 75°` or `> 330°`, cool = hue `170°–270°`.
-- **Type ΔL:** the 98th-percentile luma of the lettering region minus the median luma of that region (a proxy, not a formal contrast ratio).
-- **Zones:** ⌊luma / 10⌋ on display-referred Rec. 709 luma, as used in the Dior case.
-
-Overlay coordinates were placed by eye on the `1350 × 1688` frame and may be off by a few percent.
