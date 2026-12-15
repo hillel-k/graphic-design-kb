@@ -47,6 +47,12 @@ import {
   PanofskyReadingExampleDiagram,
   PanofskyLoopDiagram,
 } from './panofsky-diagrams';
+import {
+  VisualForcesDiagram,
+  TypeImageModesDiagram,
+  BrandCodeTiersDiagram,
+  DistinctivenessGridDiagram,
+} from './image-construction-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -136,6 +142,10 @@ export function getMDXComponents(components?: MDXComponents) {
     PanofskyLevelsDiagram,
     PanofskyReadingExampleDiagram,
     PanofskyLoopDiagram,
+    VisualForcesDiagram,
+    TypeImageModesDiagram,
+    BrandCodeTiersDiagram,
+    DistinctivenessGridDiagram,
     ...components,
   } satisfies MDXComponents;
 }
