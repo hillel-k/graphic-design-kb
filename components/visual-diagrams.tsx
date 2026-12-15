@@ -3095,3 +3095,1493 @@ export function MotionStabilityDiagram() {
     </VisualDiagramFrame>
   );
 }
+
+/**
+ * 16. FiveAxesMiniDiagram
+ * 5-column pocket handbook cheat-sheet illustrating the 5 Analytical Axes at a glance.
+ */
+export function FiveAxesMiniDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="The 5 Analytical Axes (Pocket Reference)"
+      subtitle="Strip away props & style—audit every frame through these five structural lenses"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 198"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="5-column pocket visual reference of the five analytical axes: tonal masses, contrast budget, frequency decay, 4 edge types, and pacing"
+        >
+          {/* Col 1: Tonal Masses */}
+          <g transform="translate(12, 14)">
+            <rect width="114" height="170" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="57" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              1. TONAL MASSES
+            </text>
+            <rect x="20" y="34" width="74" height="44" rx="3" fill="#1c1d22" stroke="#3f3f46" />
+            <rect x="20" y="82" width="74" height="28" rx="3" fill="#71717a" />
+            <rect x="20" y="114" width="74" height="18" rx="3" fill="#f4f4f5" />
+            <text x="57" y="60" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+              DARK ~60%
+            </text>
+            <text x="57" y="99" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fafafa">
+              MID ~28%
+            </text>
+            <text x="57" y="126" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#18181b">
+              LIGHT 12%
+            </text>
+            <text x="57" y="155" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              3 value blocks
+            </text>
+          </g>
+
+          {/* Col 2: 70/30 Contrast Budget */}
+          <g transform="translate(137, 14)">
+            <rect width="114" height="170" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="57" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              2. 70/30 BUDGET
+            </text>
+            <rect x="20" y="34" width="74" height="62" rx="4" fill="#18181b" stroke="#3f3f46" />
+            <rect x="43" y="45" width="28" height="40" rx="3" fill="#fafafa" />
+            <text x="57" y="69" textAnchor="middle" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#18181b">
+              75%
+            </text>
+            <rect x="20" y="106" width="74" height="24" rx="3" fill="#2e3038" stroke="#3f3f46" />
+            <text x="57" y="121" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+              PROPS ≤25%
+            </text>
+            <text x="57" y="155" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              1 hero ΔL peak
+            </text>
+          </g>
+
+          {/* Col 3: Frequency Decay */}
+          <g transform="translate(262, 14)">
+            <rect width="114" height="170" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="57" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              3. FREQ. DECAY
+            </text>
+            <rect x="20" y="34" width="74" height="96" rx="4" fill="#23252c" />
+            <circle cx="57" cy="82" r="24" fill="#18181b" stroke="#38bdf8" strokeWidth="1.2" />
+            {/* Sharp fine grid inside ROI */}
+            <g stroke="#e4e4e7" strokeWidth="0.9">
+              <line x1="43" y1="70" x2="71" y2="70" />
+              <line x1="40" y1="78" x2="74" y2="78" />
+              <line x1="40" y1="86" x2="74" y2="86" />
+              <line x1="43" y1="94" x2="71" y2="94" />
+              <line x1="49" y1="64" x2="49" y2="100" />
+              <line x1="57" y1="62" x2="57" y2="102" />
+              <line x1="65" y1="64" x2="65" y2="100" />
+            </g>
+            <text x="57" y="155" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Sharp ROI → blur
+            </text>
+          </g>
+
+          {/* Col 4: 4 Edge Types */}
+          <g transform="translate(387, 14)">
+            <defs>
+              <linearGradient id="hb-edge-lost" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#e4e4e7" />
+                <stop offset="100%" stopColor="#1b1c20" />
+              </linearGradient>
+            </defs>
+            <rect width="114" height="170" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="57" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              4. 4 EDGES
+            </text>
+            {/* Hard line */}
+            <rect x="20" y="34" width="35" height="96" rx="3" fill="#18181b" />
+            <rect x="20" y="34" width="18" height="96" rx="2" fill="#fafafa" />
+            <text x="37" y="122" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+              HARD
+            </text>
+            {/* Lost gradient */}
+            <rect x="59" y="34" width="35" height="96" rx="3" fill="#1b1c20" />
+            <rect x="59" y="34" width="24" height="96" rx="2" fill="url(#hb-edge-lost)" />
+            <text x="76" y="122" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+              LOST
+            </text>
+            <text x="57" y="155" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Crisp vs. sfumato
+            </text>
+          </g>
+
+          {/* Col 5: Pacing */}
+          <g transform="translate(512, 14)">
+            <rect width="116" height="170" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="58" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              5. PACING
+            </text>
+            {/* Calm pillar */}
+            <rect x="18" y="34" width="37" height="96" rx="3" fill="#1b1c20" stroke="#27272a" />
+            <rect x="32" y="54" width="9" height="56" rx="1.5" fill="#fafafa" />
+            <text x="36" y="122" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+              CALM
+            </text>
+            {/* Busy diagonal */}
+            <rect x="61" y="34" width="37" height="96" rx="3" fill="#1b1c20" stroke="#27272a" />
+            <line x1="66" y1="110" x2="93" y2="44" stroke="#fbbf24" strokeWidth="4" />
+            <line x1="65" y1="60" x2="94" y2="86" stroke="#ef4444" strokeWidth="2.5" />
+            <text x="79" y="122" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+              BUSY
+            </text>
+            <text x="58" y="155" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Spacious vs. kinetic
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 17. EdgeTaxonomyDiagram
+ * 4 crisp side-by-side swatches for Hard, Firm, Soft, and Lost edges.
+ */
+export function EdgeTaxonomyDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Four-Edge Taxonomy (Taxonomie des bords)"
+      subtitle="Control contour sharpness to direct gaze velocity and build sculptural volume"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 206"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Four edge types side by side: Hard bord franc, Firm bord tenu, Soft bord doux, and Lost bord perdu"
+        >
+          <defs>
+            <linearGradient id="hb-firm-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#fafafa" />
+              <stop offset="55%" stopColor="#a1a1aa" />
+              <stop offset="100%" stopColor="#27272a" />
+            </linearGradient>
+            <linearGradient id="hb-soft-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#d4d4d8" />
+              <stop offset="35%" stopColor="#71717a" />
+              <stop offset="75%" stopColor="#27272a" />
+              <stop offset="100%" stopColor="#18181b" />
+            </linearGradient>
+            <linearGradient id="hb-lost-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#e4e4e7" />
+              <stop offset="50%" stopColor="#3f3f46" />
+              <stop offset="85%" stopColor="#18181b" />
+              <stop offset="100%" stopColor="#18181b" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Hard */}
+          <g transform="translate(16, 16)">
+            <rect width="142" height="174" rx="8" fill="#15161b" stroke="#27272a" />
+            <rect x="16" y="16" width="110" height="96" rx="4" fill="#18181b" />
+            <rect x="16" y="16" width="55" height="96" rx="4" fill="#fafafa" />
+            <rect x="65" y="16" width="6" height="96" fill="#fafafa" />
+            <text x="71" y="132" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#fafafa">
+              HARD · Bord franc
+            </text>
+            <text x="71" y="148" textAnchor="middle" fontSize="8.5" fill="#38bdf8">
+              0 px step · Focus plane
+            </text>
+            <text x="71" y="163" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Cap seam &amp; wordmark
+            </text>
+          </g>
+
+          {/* 2. Firm */}
+          <g transform="translate(172, 16)">
+            <rect width="142" height="174" rx="8" fill="#15161b" stroke="#27272a" />
+            <rect x="16" y="16" width="110" height="96" rx="4" fill="#18181b" />
+            <rect x="16" y="16" width="66" height="96" rx="4" fill="url(#hb-firm-grad)" />
+            <text x="71" y="132" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#fafafa">
+              FIRM · Bord tenu
+            </text>
+            <text x="71" y="148" textAnchor="middle" fontSize="8.5" fill="#38bdf8">
+              Cylindrical bevel turn
+            </text>
+            <text x="71" y="163" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Frosted glass shoulder
+            </text>
+          </g>
+
+          {/* 3. Soft */}
+          <g transform="translate(328, 16)">
+            <rect width="142" height="174" rx="8" fill="#15161b" stroke="#27272a" />
+            <rect x="16" y="16" width="110" height="96" rx="4" fill="url(#hb-soft-grad)" />
+            <text x="71" y="132" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#fafafa">
+              SOFT · Bord doux
+            </text>
+            <text x="71" y="148" textAnchor="middle" fontSize="8.5" fill="#38bdf8">
+              Wide penumbra falloff
+            </text>
+            <text x="71" y="163" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Cast shadow &amp; bokeh
+            </text>
+          </g>
+
+          {/* 4. Lost */}
+          <g transform="translate(484, 16)">
+            <rect width="140" height="174" rx="8" fill="#15161b" stroke="#27272a" />
+            <rect x="15" y="16" width="110" height="96" rx="4" fill="#18181b" />
+            <rect x="15" y="16" width="84" height="96" rx="4" fill="url(#hb-lost-grad)" />
+            <line x1="99" y1="22" x2="99" y2="106" stroke="#71717a" strokeWidth="1" strokeDasharray="3 3" />
+            <text x="70" y="132" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#fafafa">
+              LOST · Bord perdu
+            </text>
+            <text x="70" y="148" textAnchor="middle" fontSize="8.5" fill="#38bdf8">
+              Shadow = Backdrop
+            </text>
+            <text x="70" y="163" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Sfumato sculptural depth
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 18. Rec709AndZoneRulerDiagram
+ * Top: Proportional Rec. 709 RGB perceptual bar + Green vs Blue proof.
+ * Bottom: 11-step Zone 0-X value ruler highlighting Zone V = 18% gray.
+ */
+export function Rec709AndZoneRulerDiagram() {
+  const zones = [
+    { label: '0', hex: '#09090b', text: '#a1a1aa' },
+    { label: 'I', hex: '#141418', text: '#a1a1aa' },
+    { label: 'II', hex: '#222328', text: '#d4d4d8' },
+    { label: 'III', hex: '#34363d', text: '#e4e4e7' },
+    { label: 'IV', hex: '#4b4d56', text: '#fafafa' },
+    { label: 'V', hex: '#676973', text: '#fafafa', highlight: true },
+    { label: 'VI', hex: '#868892', text: '#18181b' },
+    { label: 'VII', hex: '#a8aab2', text: '#18181b' },
+    { label: 'VIII', hex: '#c9cbd1', text: '#18181b' },
+    { label: 'IX', hex: '#e7e8ec', text: '#18181b' },
+    { label: 'X', hex: '#fafafa', text: '#18181b' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Rec. 709 Perceptual Luma & Zone 0–X Value Ruler"
+      subtitle="Green carries 71.5% of perceived brightness; calibrate exposure around Zone V = 18% middle gray"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 278"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Rec. 709 RGB perceptual weight bar showing 71.5 percent green, 21.3 percent red, 7.2 percent blue above an 11-step Zone 0 to X value ruler"
+        >
+          {/* Top Section: Rec. 709 Bar */}
+          <text x="20" y="26" fontSize="10" fontWeight="700" fill="#fafafa">
+            ITU-R BT.709 PERCEPTUAL LUMA WEIGHTS · Y&apos; = 0.2126R + 0.7152G + 0.0722B
+          </text>
+
+          {/* Proportional Bar (total width 380 px) */}
+          <rect x="20" y="38" width="272" height="38" rx="4" fill="#22c55e" />
+          <rect x="294" y="38" width="81" height="38" rx="4" fill="#ef4444" />
+          <rect x="377" y="38" width="27" height="38" rx="4" fill="#3b82f6" />
+
+          <text x="156" y="61" textAnchor="middle" fontSize="11" fontWeight="700" fill="#052e16">
+            GREEN 71.5%
+          </text>
+          <text x="334" y="61" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+            RED 21.3%
+          </text>
+          <text x="390" y="90" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#93c5fd">
+            BLUE 7.2%
+          </text>
+
+          {/* Visual Proof: Green vs Blue at 100% digital saturation */}
+          <rect x="424" y="34" width="196" height="62" rx="6" fill="#15161b" stroke="#27272a" />
+          <rect x="434" y="43" width="26" height="22" rx="3" fill="#00ff00" />
+          <rect x="464" y="43" width="26" height="22" rx="3" fill="#b7b7b7" />
+          <text x="498" y="57" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+            100% G → Y&apos; 0.72 (Bright)
+          </text>
+          <rect x="434" y="68" width="26" height="20" rx="3" fill="#0000ff" />
+          <rect x="464" y="68" width="26" height="20" rx="3" fill="#131316" stroke="#3f3f46" />
+          <text x="498" y="81" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#93c5fd">
+            100% B → Y&apos; 0.07 (Dark)
+          </text>
+
+          <line x1="20" y1="112" x2="620" y2="112" stroke="#27272a" />
+
+          {/* Bottom Section: Zone 0-X Ruler */}
+          <text x="20" y="132" fontSize="10" fontWeight="700" fill="#fafafa">
+            ANSEL ADAMS ZONE 0–X VALUE RULER (1 STOP PER STEP)
+          </text>
+
+          {zones.map((z, idx) => {
+            const x = 20 + idx * 54.5;
+            return (
+              <g key={z.label}>
+                <rect
+                  x={x}
+                  y="146"
+                  width="51"
+                  height="64"
+                  rx="4"
+                  fill={z.hex}
+                  stroke={z.highlight ? '#38bdf8' : '#3f3f46'}
+                  strokeWidth={z.highlight ? '2.2' : '1'}
+                />
+                <text
+                  x={x + 25.5}
+                  y="182"
+                  textAnchor="middle"
+                  fontSize="11"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                  fill={z.text}
+                >
+                  {z.label}
+                </text>
+                {z.highlight && (
+                  <text
+                    x={x + 25.5}
+                    y="202"
+                    textAnchor="middle"
+                    fontSize="7.5"
+                    fontWeight="700"
+                    fontFamily="ui-monospace, monospace"
+                    fill="#38bdf8"
+                  >
+                    18% GRAY
+                  </text>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Typical Packshot Roles */}
+          <g fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+            <line x1="20" y1="222" x2="126" y2="222" stroke="#52525b" />
+            <text x="73" y="236" textAnchor="middle">
+              0–I: Occlusion
+            </text>
+
+            <line x1="130" y1="222" x2="288" y2="222" stroke="#52525b" />
+            <text x="209" y="236" textAnchor="middle">
+              II–IV: Dark Slate / Basalt
+            </text>
+
+            <line x1="293" y1="222" x2="343" y2="222" stroke="#38bdf8" strokeWidth="1.5" />
+            <text x="318" y="236" textAnchor="middle" fill="#38bdf8" fontWeight="700">
+              V: Plinth
+            </text>
+
+            <line x1="348" y1="222" x2="508" y2="222" stroke="#52525b" />
+            <text x="428" y="236" textAnchor="middle">
+              VI–VIII: Label &amp; Glass
+            </text>
+
+            <line x1="513" y1="222" x2="620" y2="222" stroke="#52525b" />
+            <text x="566" y="236" textAnchor="middle">
+              IX–X: Glint
+            </text>
+          </g>
+
+          <text x="320" y="262" textAnchor="middle" fontSize="8.5" fill="#71717a">
+            Keep large flat white surfaces inside Zone VII–VIII; reserve Zone IX–X strictly for pinpoint specular rims.
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 19. SemioticsTriangleDiagram
+ * 2-tier Barthesian visual box + Precision Geometry vs Raw Organic Chaos tension schematic.
+ */
+export function SemioticsTriangleDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Barthesian Semiotics & Material Tension"
+      subtitle="Naturalize brand myth (Connotation) by pairing machined precision against raw geological chaos"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 218"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Two-tier Barthesian diagram showing denotation leading to connotation alongside a precision geometry versus raw organic chaos schematic"
+        >
+          {/* Left: Barthesian 2-Tier Box */}
+          <g transform="translate(18, 16)">
+            <rect width="292" height="186" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="146" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              BARTHESIAN SIGNIFIER STACK
+            </text>
+
+            {/* Tier 1: Denotation */}
+            <rect x="18" y="34" width="256" height="52" rx="6" fill="#1d1e24" stroke="#3f3f46" />
+            <text x="30" y="52" fontSize="9.5" fontWeight="700" fill="#38bdf8">
+              1. DENOTATION (Literal Object)
+            </text>
+            <text x="30" y="70" fontSize="9" fill="#d4d4d8">
+              30 ml frosted glass vial + dark basalt slab
+            </text>
+
+            {/* Connector */}
+            <line x1="146" y1="86" x2="146" y2="112" stroke="#fbbf24" strokeWidth="1.8" />
+            <polygon points="142,107 150,107 146,114" fill="#fbbf24" />
+            <text x="156" y="103" fontSize="8" fontFamily="ui-monospace, monospace" fill="#fbbf24">
+              + Light &amp; Material Pairing
+            </text>
+
+            {/* Tier 2: Connotation */}
+            <rect x="18" y="114" width="256" height="56" rx="6" fill="#1d1e24" stroke="#fbbf24" />
+            <text x="30" y="133" fontSize="9.5" fontWeight="700" fill="#fbbf24">
+              2. CONNOTATION (Cultural Myth)
+            </text>
+            <text x="30" y="151" fontSize="9" fill="#fafafa">
+              Clinical efficacy · Elemental rarity · Authority
+            </text>
+          </g>
+
+          {/* Right: Material Tension Schematic */}
+          <g transform="translate(328, 16)">
+            <rect width="294" height="186" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="147" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              MATERIAL TENSION (TENSION MATÉRIELLE)
+            </text>
+
+            {/* Pole A: Precision Geometry */}
+            <rect x="18" y="36" width="106" height="114" rx="6" fill="#18181b" stroke="#3f3f46" />
+            <rect x="52" y="48" width="38" height="62" rx="3" fill="#f4f4f5" />
+            <rect x="58" y="40" width="26" height="10" rx="1" fill="#3f3f46" />
+            <text x="71" y="128" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fafafa">
+              PRECISION
+            </text>
+            <text x="71" y="142" textAnchor="middle" fontSize="8" fill="#a1a1aa">
+              Glass &amp; machined cap
+            </text>
+
+            {/* Tension Bridge */}
+            <line x1="126" y1="92" x2="168" y2="92" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 3" />
+            <circle cx="147" cy="92" r="14" fill="#0f1013" stroke="#38bdf8" strokeWidth="1.5" />
+            <text x="147" y="95" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#38bdf8">
+              VS
+            </text>
+
+            {/* Pole B: Organic Chaos */}
+            <rect x="170" y="36" width="106" height="114" rx="6" fill="#18181b" stroke="#3f3f46" />
+            <polygon
+              points="186,108 194,76 212,62 224,72 238,54 256,74 264,108"
+              fill="#3f3f46"
+              stroke="#71717a"
+              strokeWidth="1.2"
+            />
+            <polygon points="198,108 214,78 232,108" fill="#27272a" />
+            <text x="223" y="128" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fafafa">
+              RAW CHAOS
+            </text>
+            <text x="223" y="142" textAnchor="middle" fontSize="8" fill="#a1a1aa">
+              Fractured slate / basalt
+            </text>
+
+            <text x="147" y="172" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+              Rule: Clash in roughness, harmonize in tonal value/temp
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 20. ChromaticRationingDiagram
+ * Side-by-side comparison of Loud/Scattered Contrast vs. Restrained Authority.
+ */
+export function ChromaticRationingDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Contrast & Chroma Rationing: Loudness vs. Authority"
+      subtitle="Isolating one focal gesture inside a compressed field commands more power than four bright hotspots"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 220"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Comparison between loud scattered contrast with four competing peaks and restrained authority with one focal hero silhouette"
+        >
+          <defs>
+            <radialGradient id="hb-loud-bg" cx="25%" cy="25%" r="85%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+              <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#09090b" stopOpacity="0.9" />
+            </radialGradient>
+            <radialGradient id="hb-quiet-bg" cx="48%" cy="46%" r="55%">
+              <stop offset="0%" stopColor="#2a2c34" />
+              <stop offset="100%" stopColor="#16171b" />
+            </radialGradient>
+          </defs>
+
+          {/* Left: Loud / Scattered */}
+          <g transform="translate(18, 16)">
+            <rect width="292" height="188" rx="8" fill="#15161b" stroke="#7f1d1d" />
+            <text x="146" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fca5a5">
+              LOUD / SCATTERED (COMMERCIAL)
+            </text>
+            <rect x="20" y="32" width="252" height="122" rx="4" fill="url(#hb-loud-bg)" stroke="#3f3f46" />
+            {/* 4 competing hotspots */}
+            <circle cx="48" cy="54" r="16" fill="#ef4444" opacity="0.9" />
+            <circle cx="242" cy="56" r="14" fill="#38bdf8" opacity="0.9" />
+            <polygon points="36,140 68,112 88,140" fill="#fbbf24" />
+            <circle cx="236" cy="130" r="15" fill="#ffffff" />
+            {/* Hero lost in the middle */}
+            <rect x="130" y="54" width="32" height="78" rx="3" fill="#d4d4d8" stroke="#ffffff" strokeWidth="2" />
+            <text x="146" y="174" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+              4 competing peaks · C &gt; 0.14 · 6-stop BG swing
+            </text>
+          </g>
+
+          {/* Right: Restrained Authority */}
+          <g transform="translate(330, 16)">
+            <rect width="292" height="188" rx="8" fill="#15161b" stroke="#166534" />
+            <text x="146" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#86efac">
+              RESTRAINED AUTHORITY (LUXURY)
+            </text>
+            <rect x="20" y="32" width="252" height="122" rx="4" fill="url(#hb-quiet-bg)" stroke="#27272a" />
+            {/* Single calm plinth + hero */}
+            <rect x="20" y="124" width="252" height="30" fill="#1d1e24" />
+            <ellipse cx="162" cy="126" rx="32" ry="4" fill="#09090b" />
+            <rect x="128" y="54" width="36" height="72" rx="4" fill="#e4e4e7" />
+            <rect x="136" y="42" width="20" height="12" rx="1" fill="#09090b" />
+            <rect x="134" y="72" width="24" height="30" rx="1" fill="#fafafa" stroke="#27272a" strokeWidth="0.6" />
+            {/* Singular muted amber accent */}
+            <rect x="139" y="83" width="14" height="6" rx="1" fill="#d97706" />
+            <text x="146" y="174" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+              1 focal gesture · BG C ≤ 0.03 · ≥65% calm space
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 21. ShapeInterlockDiagram
+ * 2-Value #000 / #FFF Contre-Forme cutout + 4K to 150px Thumbnail Collapse proof.
+ */
+export function ShapeInterlockDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="2-Value Contre-Forme Cutout & 150 px Thumbnail Collapse"
+      subtitle="Verify pure black-and-white negative space interlock before adding glass shaders or stone bump"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 218"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Two-value black and white contre-forme cutout diagram paired with a 4K detail to 150 pixel thumbnail collapse demonstration"
+        >
+          {/* Left: Strict #000 / #FFF Contre-Forme */}
+          <g transform="translate(18, 16)">
+            <rect width="310" height="186" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="155" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              PURE 2-VALUE CONTRE-FORME (#000 / #FFF)
+            </text>
+            <rect x="20" y="34" width="270" height="120" rx="4" fill="#000000" stroke="#3f3f46" />
+            {/* Asymmetric white light beam + plinth echo */}
+            <polygon points="20,34 156,34 108,128 20,128" fill="#ffffff" />
+            {/* Bottle silhouette cutting cleanly across both values */}
+            <rect x="132" y="56" width="46" height="72" rx="4" fill="#ffffff" stroke="#000000" strokeWidth="2.5" />
+            <rect x="142" y="42" width="26" height="14" rx="1" fill="#000000" stroke="#ffffff" strokeWidth="1.5" />
+            {/* Grounding shadow bridge */}
+            <rect x="20" y="128" width="270" height="26" fill="#000000" />
+            <rect x="178" y="124" width="112" height="4" fill="#ffffff" />
+            <text x="155" y="173" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+              Negative shapes interlock cleanly; shadow anchors to frame edge
+            </text>
+          </g>
+
+          {/* Arrow */}
+          <g transform="translate(336, 96)">
+            <line x1="0" y1="12" x2="34" y2="12" stroke="#fbbf24" strokeWidth="2" />
+            <polygon points="30,7 40,12 30,17" fill="#fbbf24" />
+            <text x="18" y="2" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#fbbf24">
+              150 px
+            </text>
+          </g>
+
+          {/* Right: 4K Detail -> 150px Thumbnail Collapse */}
+          <g transform="translate(384, 16)">
+            <rect width="238" height="186" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="119" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              THUMBNAIL COLLAPSE TEST
+            </text>
+            {/* Tiny thumbnail frame */}
+            <rect x="59" y="44" width="120" height="82" rx="4" fill="#1b1c20" stroke="#38bdf8" strokeWidth="1.5" />
+            <rect x="59" y="96" width="120" height="30" rx="2" fill="#52525b" />
+            <rect x="107" y="60" width="24" height="40" rx="2" fill="#fafafa" />
+            <rect x="112" y="52" width="14" height="8" fill="#09090b" />
+            <text x="119" y="146" textAnchor="middle" fontSize="8.5" fill="#d4d4d8">
+              Micro-pores &amp; small text vanish
+            </text>
+            <text x="119" y="164" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+              Only macro 3-value masses survive
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 22. ContrastBudgetDiagram
+ * Visual Weber (Delta I / I) step demo + Michelson label vs stone texture bars.
+ */
+export function ContrastBudgetDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Weber (ΔI / I) Sensitivity & Michelson Contrast Budget"
+      subtitle="Identical luminance steps look loud in dark Zones and invisible in bright Zones"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 220"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Weber contrast diagram showing identical +0.08 patch popping on dark Zone II vs barely visible on bright Zone VIII, plus Michelson label versus quiet stone bars"
+        >
+          {/* Left: Weber Law Demo */}
+          <g transform="translate(18, 16)">
+            <rect width="300" height="188" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="150" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              WEBER LAW · C = ΔI / I (+0.08 STEP)
+            </text>
+
+            {/* Dark Zone II surround */}
+            <rect x="20" y="36" width="122" height="104" rx="5" fill="#18191e" stroke="#3f3f46" />
+            <rect x="52" y="58" width="58" height="48" rx="3" fill="#32343d" />
+            <text x="81" y="86" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#fafafa">
+              +0.08
+            </text>
+            <text x="81" y="130" textAnchor="middle" fontSize="8.5" fill="#fca5a5">
+              Zone II → POPS LOUDLY
+            </text>
+
+            {/* Bright Zone VIII surround */}
+            <rect x="158" y="36" width="122" height="104" rx="5" fill="#d4d4d8" stroke="#a1a1aa" />
+            <rect x="190" y="58" width="58" height="48" rx="3" fill="#e4e4e7" />
+            <text x="219" y="86" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#52525b">
+              +0.08
+            </text>
+            <text x="219" y="130" textAnchor="middle" fontSize="8.5" fill="#27272a">
+              Zone VIII → BARELY SEEN
+            </text>
+
+            <text x="150" y="168" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+              Shadow errors (Zone I–III) show up 5× faster than highlights
+            </text>
+          </g>
+
+          {/* Right: Michelson Contrast */}
+          <g transform="translate(334, 16)">
+            <rect width="288" height="188" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="144" y="22" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fafafa">
+              MICHELSON · (Imax − Imin) / (Imax + Imin)
+            </text>
+
+            {/* Crisp Label Bars >= 0.65 */}
+            <rect x="20" y="36" width="248" height="58" rx="5" fill="#18181b" stroke="#3f3f46" />
+            <text x="32" y="53" fontSize="8.5" fontWeight="700" fill="#86efac">
+              HERO LABEL TARGET · C_M ≥ 0.65
+            </text>
+            <rect x="32" y="64" width="38" height="18" rx="1" fill="#fafafa" />
+            <rect x="78" y="64" width="38" height="18" rx="1" fill="#fafafa" />
+            <rect x="124" y="64" width="38" height="18" rx="1" fill="#fafafa" />
+            <rect x="170" y="64" width="38" height="18" rx="1" fill="#fafafa" />
+            <text x="218" y="77" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fafafa">
+              CRISP
+            </text>
+
+            {/* Quiet Stone Stripes <= 0.15 */}
+            <rect x="20" y="106" width="248" height="58" rx="5" fill="#2a2b31" stroke="#3f3f46" />
+            <text x="32" y="123" fontSize="8.5" fontWeight="700" fill="#a1a1aa">
+              PLINTH STONE TARGET · C_M ≤ 0.15
+            </text>
+            <rect x="32" y="134" width="38" height="18" rx="1" fill="#363840" />
+            <rect x="78" y="134" width="38" height="18" rx="1" fill="#363840" />
+            <rect x="124" y="134" width="38" height="18" rx="1" fill="#363840" />
+            <rect x="170" y="134" width="38" height="18" rx="1" fill="#363840" />
+            <text x="218" y="147" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#a1a1aa">
+              CALM
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 23. SurroundAdaptationDiagram
+ * Bartleson-Breneman visual strip comparing identical mid-dark frame on Dark OLED, White Web, and Matte Print.
+ */
+export function SurroundAdaptationDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Bartleson–Breneman Surround Adaptation & Print Collapse"
+      subtitle="The identical mid-dark frame changes perceived shadow depth across OLED, Web UI, and uncoated paper"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 220"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Bartleson-Breneman comparison showing the same mid-dark bottle frame inside a black OLED surround, white web page surround, and matte paper surround"
+        >
+          {/* 1. Dark OLED Surround */}
+          <g transform="translate(16, 16)">
+            <rect width="192" height="188" rx="8" fill="#040406" stroke="#27272a" />
+            <text x="96" y="22" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              1. BLACK OLED (DARK)
+            </text>
+            {/* Inner image */}
+            <rect x="28" y="34" width="136" height="106" rx="4" fill="#1e1f25" stroke="#3f3f46" />
+            <rect x="28" y="108" width="136" height="32" fill="#2b2d35" />
+            <rect x="78" y="54" width="36" height="62" rx="4" fill="#d4d4d8" />
+            <rect x="86" y="44" width="20" height="10" fill="#09090b" />
+            <text x="96" y="160" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+              &gt;1000:1 · γ 1.2–1.5
+            </text>
+            <text x="96" y="176" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Looks punchy &amp; open
+            </text>
+          </g>
+
+          {/* 2. White Web Surround */}
+          <g transform="translate(224, 16)">
+            <rect width="192" height="188" rx="8" fill="#f4f4f5" stroke="#d4d4d8" />
+            <text x="96" y="22" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#18181b">
+              2. WHITE WEB UI (AVG)
+            </text>
+            {/* Identical inner image */}
+            <rect x="28" y="34" width="136" height="106" rx="4" fill="#1e1f25" stroke="#a1a1aa" />
+            <rect x="28" y="108" width="136" height="32" fill="#2b2d35" />
+            <rect x="78" y="54" width="36" height="62" rx="4" fill="#d4d4d8" />
+            <rect x="86" y="44" width="20" height="10" fill="#09090b" />
+            <text x="96" y="160" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#0369a1">
+              Lateral suppression
+            </text>
+            <text x="96" y="176" textAnchor="middle" fontSize="8.5" fill="#3f3f46">
+              Darks read heavier
+            </text>
+          </g>
+
+          {/* 3. Matte Paper Surround */}
+          <g transform="translate(432, 16)">
+            <rect width="192" height="188" rx="8" fill="#e7e5e0" stroke="#d6d3cd" />
+            <text x="96" y="22" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1c1917">
+              3. MATTE PAPER (PRINT)
+            </text>
+            {/* Compressed shadow floor */}
+            <rect x="28" y="34" width="136" height="106" rx="4" fill="#323338" stroke="#a8a29e" />
+            <rect x="28" y="108" width="136" height="32" fill="#3d3f46" />
+            <rect x="78" y="54" width="36" height="62" rx="4" fill="#d4d4d8" />
+            <rect x="86" y="44" width="20" height="10" fill="#292a2f" />
+            <text x="96" y="160" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#b45309">
+              L* 12–95 (~35:1)
+            </text>
+            <text x="96" y="176" textAnchor="middle" fontSize="8.5" fill="#44403c">
+              Lift Z I–II by +0.5 stop
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 24. HapticAndGoboDiagram
+ * 4 handbook tiles: Cold Mineral, Warm Textile, Wet Liquid Meniscus, and Gobo Shadow Projection.
+ */
+export function HapticAndGoboDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Haptic Surface Physics & Motivated Gobo Projection"
+      subtitle="Light angle, capillary wetting curves, and architectural gobos communicate touch and place"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 215"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Four tiles illustrating cold mineral bevel glint, warm textile grazing rim, wet liquid meniscus under 90 degrees versus hydrophobic bead, and gobo light projection"
+        >
+          {/* 1. Cold Mineral */}
+          <g transform="translate(14, 16)">
+            <rect width="144" height="182" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="72" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              COLD MINERAL
+            </text>
+            <rect x="16" y="34" width="112" height="96" rx="4" fill="#1b1c20" />
+            {/* Faceted stone block */}
+            <polygon points="32,114 42,68 96,62 112,114" fill="#3f3f46" />
+            {/* Crisp grazing bevel highlight */}
+            <polyline points="42,68 96,62" stroke="#f4f4f5" strokeWidth="2.5" />
+            {/* Zone 0 contact seam */}
+            <rect x="30" y="114" width="84" height="5" fill="#09090b" />
+            <text x="72" y="150" textAnchor="middle" fontSize="8.5" fill="#38bdf8">
+              Hard bevel glint
+            </text>
+            <text x="72" y="166" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              + Zone 0 contact crease
+            </text>
+          </g>
+
+          {/* 2. Warm Textile */}
+          <g transform="translate(170, 16)">
+            <rect width="144" height="182" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="72" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              WARM TEXTILE
+            </text>
+            <rect x="16" y="34" width="112" height="96" rx="4" fill="#1b1c20" />
+            {/* Soft draped folds */}
+            <path d="M 24 120 Q 52 58 76 92 T 120 76 L 120 124 L 24 124 Z" fill="#44403c" />
+            {/* Velvet grazing edge sheen */}
+            <path d="M 24 120 Q 52 58 76 92 T 120 76" fill="none" stroke="#e7e5e4" strokeWidth="3" opacity="0.7" />
+            <text x="72" y="150" textAnchor="middle" fontSize="8.5" fill="#fbbf24">
+              Velvet grazing sheen
+            </text>
+            <text x="72" y="166" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              + Soft catenary drape
+            </text>
+          </g>
+
+          {/* 3. Wet Liquid Meniscus */}
+          <g transform="translate(326, 16)">
+            <rect width="144" height="182" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="72" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              WET MENISCUS
+            </text>
+            <rect x="16" y="34" width="112" height="96" rx="4" fill="#1b1c20" />
+            {/* Surface line */}
+            <line x1="22" y1="80" x2="122" y2="80" stroke="#71717a" strokeWidth="1.5" />
+            {/* Good < 90 deg wetting meniscus */}
+            <path d="M 36 80 Q 72 52 108 80 Z" fill="#38bdf8" opacity="0.35" stroke="#38bdf8" strokeWidth="1.5" />
+            <text x="72" y="48" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#86efac">
+              PASS: θ &lt; 90°
+            </text>
+            {/* Bad > 110 deg CGI bead */}
+            <line x1="22" y1="120" x2="122" y2="120" stroke="#71717a" strokeWidth="1.5" />
+            <circle cx="72" cy="106" r="13" fill="#ef4444" opacity="0.3" stroke="#ef4444" strokeWidth="1.5" />
+            <text x="72" y="91" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#fca5a5">
+              FAIL: θ &gt; 110° ball
+            </text>
+            <text x="72" y="150" textAnchor="middle" fontSize="8.5" fill="#86efac">
+              Capillary adhesion
+            </text>
+            <text x="72" y="166" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              No Teflon spheres
+            </text>
+          </g>
+
+          {/* 4. Gobo Shadow Projection */}
+          <g transform="translate(482, 16)">
+            <rect width="144" height="182" rx="8" fill="#15161b" stroke="#27272a" />
+            <text x="72" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fafafa">
+              GOBO THEATER
+            </text>
+            <rect x="16" y="34" width="112" height="96" rx="4" fill="#15161b" />
+            {/* Collimated beam cone */}
+            <polygon points="24,42 124,66 124,122 24,54" fill="#fbbf24" opacity="0.16" />
+            {/* Slotted gobo mask */}
+            <line x1="60" y1="44" x2="60" y2="54" stroke="#fafafa" strokeWidth="3" />
+            <line x1="60" y1="60" x2="60" y2="70" stroke="#fafafa" strokeWidth="3" />
+            <line x1="60" y1="76" x2="60" y2="86" stroke="#fafafa" strokeWidth="3" />
+            {/* Projected bright bands on L4 wall */}
+            <polygon points="84,78 122,70 122,82 84,90" fill="#fef08a" opacity="0.7" />
+            <polygon points="84,98 122,90 122,102 84,110" fill="#fef08a" opacity="0.7" />
+            <text x="72" y="150" textAnchor="middle" fontSize="8.5" fill="#fbbf24">
+              1°–3° collimated beam
+            </text>
+            <text x="72" y="166" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+              Motivated window shafts
+            </text>
+          </g>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 25. MultiSkuAlignmentDiagram
+ * Lineup of 4 diverse SKU silhouettes locked to 0° pitch, 25% horizon, Zone V plinth, and +35° cast shadows.
+ */
+export function MultiSkuAlignmentDiagram() {
+  return (
+    <VisualDiagramFrame
+      title="Multi-SKU Geometric & Lighting Alignment"
+      subtitle="Lock 0° sensor pitch, 25% plinth horizon, real height ratios, Zone V floor, and +35° shadow angle"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 218"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Lineup of four diverse SKU silhouettes locked to a shared zero degree camera pitch, 25 percent horizon line, Zone V plinth, and +35 degree cast shadows"
+        >
+          {/* Backdrop */}
+          <rect x="16" y="14" width="608" height="148" rx="6" fill="#18191e" stroke="#27272a" />
+
+          {/* Shared 25% Plinth Horizon (y=124) */}
+          <rect x="16" y="124" width="608" height="38" rx="2" fill="#52525b" />
+          <line x1="16" y1="124" x2="624" y2="124" stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="5 4" />
+          <text x="26" y="118" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+            LOCKED 25% HORIZON LINE (L3 / L4)
+          </text>
+          <text x="26" y="152" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fafafa">
+            ZONE V PLINTH · 18% GRAY (SDR ~0.45)
+          </text>
+
+          {/* Shared +35 deg Cast Shadows throwing left */}
+          <polygon points="74,142 134,142 114,148 54,148" fill="#09090b" opacity="0.7" />
+          <polygon points="222,142 266,142 246,148 202,148" fill="#09090b" opacity="0.7" />
+          <polygon points="348,142 406,142 386,148 328,148" fill="#09090b" opacity="0.7" />
+          <polygon points="484,142 548,142 528,148 464,148" fill="#09090b" opacity="0.7" />
+
+          {/* SKU 1: 150 ml Tall Cleanser */}
+          <rect x="92" y="34" width="42" height="108" rx="4" fill="#d4d4d8" />
+          <rect x="103" y="24" width="20" height="10" rx="1" fill="#09090b" />
+          <rect x="100" y="64" width="26" height="44" rx="1" fill="#fafafa" />
+
+          {/* SKU 2: 30 ml Dropper */}
+          <rect x="234" y="72" width="32" height="70" rx="3" fill="#d97706" opacity="0.85" />
+          <rect x="242" y="54" width="16" height="18" rx="1" fill="#09090b" />
+          <rect x="246" y="42" width="8" height="12" rx="4" fill="#27272a" />
+
+          {/* SKU 3: 50 ml Squat Jar */}
+          <rect x="358" y="96" width="52" height="46" rx="4" fill="#e4e4e7" />
+          <rect x="358" y="88" width="52" height="10" rx="2" fill="#18181b" />
+
+          {/* SKU 4: Outer Carton */}
+          <rect x="494" y="42" width="54" height="100" rx="1" fill="#27272a" stroke="#71717a" />
+          <rect x="504" y="62" width="34" height="40" fill="#fafafa" />
+
+          {/* 0 deg vertical pitch check lines */}
+          <line x1="113" y1="20" x2="113" y2="152" stroke="#86efac" strokeWidth="0.9" strokeDasharray="2 3" />
+          <line x1="250" y1="36" x2="250" y2="152" stroke="#86efac" strokeWidth="0.9" strokeDasharray="2 3" />
+          <line x1="384" y1="78" x2="384" y2="152" stroke="#86efac" strokeWidth="0.9" strokeDasharray="2 3" />
+          <line x1="521" y1="34" x2="521" y2="152" stroke="#86efac" strokeWidth="0.9" strokeDasharray="2 3" />
+
+          {/* Labels underneath */}
+          <g fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#d4d4d8" textAnchor="middle">
+            <text x="113" y="180">150 ml CLEANSER</text>
+            <text x="250" y="180">30 ml DROPPER</text>
+            <text x="384" y="180">50 ml JAR</text>
+            <text x="521" y="180">CARTON BOX</text>
+          </g>
+          <text x="320" y="202" textAnchor="middle" fontSize="8.5" fill="#86efac">
+            0° camera pitch · 105–135 mm locked focal · True mm scale parity · +35° cast shadows
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/**
+ * 26. CampaignPacingDiagram
+ * 5-frame horizontal visual storyboard rhythm from Wide Establish to Editorial Spread.
+ */
+export function CampaignPacingDiagram() {
+  const frames = [
+    { num: '01', title: 'WIDE ESTABLISH', lens: '50–85 mm', role: 'Atmosphere & space' },
+    { num: '02', title: 'HERO PACKSHOT', lens: '105–135 mm', role: '3-value KV anchor' },
+    { num: '03', title: 'MACRO HAPTIC', lens: '180 mm 1:1', role: 'Texture & meniscus' },
+    { num: '04', title: 'HUMAN SCALE', lens: '85 mm', role: 'S-curve hand grip' },
+    { num: '05', title: 'EDITORIAL SPREAD', lens: '50–85 mm', role: 'Spine-safe layout' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="5-Frame Campaign Suite Rhythm"
+      subtitle="Vary focal length and proximity across five deliberate roles while locking CCT and Zone key"
+    >
+      <div className="overflow-hidden rounded-lg border border-fd-border bg-[#0f1013]">
+        <svg
+          viewBox="0 0 640 208"
+          className="block h-auto w-full"
+          role="img"
+          aria-label="Five-frame horizontal storyboard showing wide cold establish, hero packshot, macro haptic detail, in-hand human scale, and editorial book spread"
+        >
+          {frames.map((f, idx) => {
+            const x = 14 + idx * 124;
+            return (
+              <g key={f.num} transform={`translate(${x}, 16)`}>
+                <rect width="114" height="154" rx="7" fill="#15161b" stroke="#27272a" />
+                <text x="10" y="18" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace" fill="#38bdf8">
+                  {f.num}
+                </text>
+                <text x="26" y="18" fontSize="8.5" fontWeight="700" fill="#fafafa">
+                  {f.title}
+                </text>
+
+                {/* Miniature frame preview */}
+                <rect x="10" y="26" width="94" height="78" rx="4" fill="#1c1d24" stroke="#3f3f46" />
+                {idx === 0 && (
+                  <>
+                    <polygon points="10,26 56,26 36,104 10,104" fill="#2a2d36" />
+                    <rect x="64" y="54" width="14" height="36" rx="2" fill="#e4e4e7" />
+                  </>
+                )}
+                {idx === 1 && (
+                  <>
+                    <rect x="44" y="40" width="26" height="50" rx="3" fill="#fafafa" />
+                    <rect x="50" y="32" width="14" height="8" fill="#09090b" />
+                  </>
+                )}
+                {idx === 2 && (
+                  <>
+                    <rect x="20" y="34" width="74" height="62" rx="8" fill="#52525b" />
+                    <path d="M 38 78 Q 57 52 76 78 Z" fill="#38bdf8" opacity="0.65" />
+                  </>
+                )}
+                {idx === 3 && (
+                  <>
+                    <path d="M 18 98 Q 38 66 64 72" fill="none" stroke="#d6b49c" strokeWidth="7" strokeLinecap="round" />
+                    <rect x="50" y="38" width="22" height="44" rx="3" fill="#fafafa" />
+                  </>
+                )}
+                {idx === 4 && (
+                  <>
+                    <rect x="16" y="34" width="82" height="62" rx="2" fill="#27272a" />
+                    <line x1="57" y1="34" x2="57" y2="96" stroke="#ef4444" strokeWidth="1" strokeDasharray="2 2" />
+                    <rect x="24" y="44" width="18" height="34" rx="2" fill="#fafafa" />
+                    <line x1="66" y1="54" x2="90" y2="54" stroke="#a1a1aa" strokeWidth="2" />
+                    <line x1="66" y1="62" x2="86" y2="62" stroke="#71717a" strokeWidth="1.5" />
+                  </>
+                )}
+
+                <text x="57" y="122" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#fbbf24">
+                  {f.lens}
+                </text>
+                <text x="57" y="140" textAnchor="middle" fontSize="8.5" fill="#a1a1aa">
+                  {f.role}
+                </text>
+
+                {idx < 4 && (
+                  <polygon points="117,64 123,68 117,72" fill="#71717a" />
+                )}
+              </g>
+            );
+          })}
+
+          <text x="320" y="192" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#86efac">
+            Series DNA Lock: ΔCCT ≤ 200 K · Plinth Zone ±0.25 stop · Fixed Key Azimuth
+          </text>
+        </svg>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+type PhotoPresetId = 'blossfeldt' | 'adams' | 'heda' | 'bourdin';
+type DeconstructMode = 'original' | 'annotated' | 'notan';
+
+interface PhotoDeconstructSpec {
+  viewBox: string;
+  armatures: { d: string; label?: string; lx?: number; ly?: number }[];
+  gazePath: string;
+  gazeStops: { n: string; x: number; y: number }[];
+  zonePins: { zone: string; x: number; y: number; dx?: number; dy?: number }[];
+  edgeCallouts: { label: string; x: number; y: number; tx: number; ty: number }[];
+  summary: string;
+}
+
+const PHOTO_DECONSTRUCT_SPECS: Record<PhotoPresetId, PhotoDeconstructSpec> = {
+  blossfeldt: {
+    viewBox: '0 0 1280 1629',
+    armatures: [
+      { d: 'M 760 170 L 760 1580', label: 'VERTICAL SPINE', lx: 780, ly: 1520 },
+      { d: 'M 1115 395 L 365 1035', label: 'COUNTER-BALANCE AXIS', lx: 560, ly: 705 },
+    ],
+    gazePath: 'M 755 235 Q 980 210 1115 395 Q 760 680 365 1035',
+    gazeStops: [
+      { n: '1', x: 755, y: 235 },
+      { n: '2', x: 1115, y: 395 },
+      { n: '3', x: 365, y: 1035 },
+    ],
+    zonePins: [
+      { zone: 'Z VIII · Paper', x: 210, y: 540, dx: 0, dy: 0 },
+      { zone: 'Z II · Stalk', x: 760, y: 1250, dx: 110, dy: 0 },
+      { zone: 'Z IV · Coil Rim', x: 315, y: 840, dx: -115, dy: -35 },
+    ],
+    edgeCallouts: [
+      { label: 'Bord franc (Crisp)', x: 1185, y: 185, tx: 1035, ty: 115 },
+      { label: 'Bord tenu (Cylinder)', x: 725, y: 1015, tx: 575, ty: 1015 },
+    ],
+    summary:
+      '72% quiet Z VIII negative space slows gaze; crisp bord franc contours isolate the dark botanical armature.',
+  },
+  adams: {
+    viewBox: '0 0 1280 1025',
+    armatures: [
+      { d: 'M 40 475 L 1240 475', label: 'HORIZON BAR', lx: 155, ly: 458 },
+      { d: 'M 330 470 L 745 230 L 1115 470', label: 'PEAK TRIANGLE', lx: 745, ly: 198 },
+    ],
+    gazePath: 'M 380 815 C 330 690 820 645 905 565 C 940 480 820 350 745 238',
+    gazeStops: [
+      { n: '1', x: 380, y: 815 },
+      { n: '2', x: 905, y: 565 },
+      { n: '3', x: 745, y: 238 },
+    ],
+    zonePins: [
+      { zone: 'Z I · Pines', x: 185, y: 890, dx: 0, dy: 0 },
+      { zone: 'Z IV · Forest', x: 775, y: 710, dx: 0, dy: 0 },
+      { zone: 'Z VIII · River', x: 365, y: 865, dx: 120, dy: 30 },
+      { zone: 'Z IX · Snow', x: 745, y: 315, dx: 125, dy: -15 },
+    ],
+    edgeCallouts: [
+      { label: 'Bord franc (Ridge)', x: 745, y: 238, tx: 560, ty: 165 },
+      { label: 'Bord doux (Storm)', x: 970, y: 140, tx: 1060, ty: 85 },
+    ],
+    summary:
+      'Luminous Z VIII S-curve river leads the eye from Z I foreground pines up to the Z IX snow-lit Teton summit.',
+  },
+  heda: {
+    viewBox: '0 0 1280 1002',
+    armatures: [
+      { d: 'M 60 915 L 905 160 L 1165 655', label: 'CHIAROSCURO PYRAMID', lx: 635, ly: 145 },
+      { d: 'M 55 565 L 1225 565', label: 'TABLE HORIZON', lx: 175, ly: 545 },
+    ],
+    gazePath: 'M 745 385 C 795 275 865 215 905 180 C 1030 340 1110 500 1145 655 C 930 745 620 695 390 610',
+    gazeStops: [
+      { n: '1', x: 745, y: 385 },
+      { n: '2', x: 905, y: 180 },
+      { n: '3', x: 1145, y: 655 },
+    ],
+    zonePins: [
+      { zone: 'Z VI · L4 Wall', x: 320, y: 230, dx: 0, dy: 0 },
+      { zone: 'Z VIII · Linen', x: 255, y: 815, dx: 0, dy: 0 },
+      { zone: 'Z I · L1 Edge', x: 1040, y: 925, dx: -135, dy: -20 },
+    ],
+    edgeCallouts: [
+      { label: 'Counterchange', x: 1000, y: 375, tx: 830, ty: 335 },
+      { label: 'Bord perdu (Shadow)', x: 1130, y: 880, tx: 1010, ty: 835 },
+    ],
+    summary:
+      'L4 warm wall separates silhouette; overturned silver + lemon spiral drive a closed circular gaze circuit.',
+  },
+  bourdin: {
+    viewBox: '0 0 2000 1332',
+    armatures: [
+      { d: 'M 40 665 L 1960 665', label: 'GRASS HORIZON CUT', lx: 1620, ly: 715 },
+      { d: 'M 140 500 Q 940 620 1820 490', label: 'FLOWING S-CONTOUR', lx: 1420, ly: 390 },
+    ],
+    gazePath: 'M 935 625 C 740 530 530 485 335 495 M 965 615 C 1220 535 1480 485 1745 520',
+    gazeStops: [
+      { n: '1', x: 935, y: 625 },
+      { n: '2', x: 335, y: 495 },
+      { n: '3', x: 1745, y: 520 },
+    ],
+    zonePins: [
+      { zone: 'Z VII · Skin', x: 315, y: 495, dx: 0, dy: -115 },
+      { zone: 'Z II · Grass', x: 640, y: 1080, dx: 0, dy: 0 },
+      { zone: 'Red/Green Tension', x: 1460, y: 495, dx: 0, dy: -125 },
+    ],
+    edgeCallouts: [
+      { label: 'Bord franc (Eye)', x: 935, y: 625, tx: 935, ty: 360 },
+      { label: 'Bord doux (Hair)', x: 1850, y: 550, tx: 1730, ty: 280 },
+    ],
+    summary:
+      'High-chroma emerald grass + copper hair create complementary tension while the lone eye locks fixation.',
+  },
+};
+
+const VISUAL_BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+function prefixVisualSrc(src: string) {
+  if (src.startsWith('/') && !src.startsWith('//')) {
+    return `${VISUAL_BASE_PATH}${src}`;
+  }
+  return src;
+}
+
+/**
+ * 27. PhotoDeconstructionFigure
+ * Interactive reference plate viewer toggling Original Photo, Annotated Deconstruction, and Squint/Notan View.
+ */
+export function PhotoDeconstructionFigure({
+  src,
+  alt,
+  caption,
+  credit,
+  preset,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  preset: PhotoPresetId;
+}) {
+  const [mode, setMode] = useState<DeconstructMode>('original');
+  const spec = PHOTO_DECONSTRUCT_SPECS[preset];
+  const [, , vbWStr, vbHStr] = spec.viewBox.split(' ');
+  const vbW = Number(vbWStr) || 1280;
+  const vbH = Number(vbHStr) || 1000;
+  const scaleFactor = vbW / 640;
+
+  const modes: { id: DeconstructMode; label: string }[] = [
+    { id: 'original', label: 'Original Photo' },
+    { id: 'annotated', label: 'Annotated Deconstruction' },
+    { id: 'notan', label: 'Squint / Notan View' },
+  ];
+
+  return (
+    <VisualDiagramFrame
+      title="Master Plate Study · Interactive Deconstruction"
+      subtitle="Toggle between uncropped original, structural overlay, and live 6 px squint Notan preview"
+      controls={modes.map((m) => (
+        <button
+          key={m.id}
+          type="button"
+          onClick={() => setMode(m.id)}
+          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            mode === m.id
+              ? 'border-fd-foreground bg-fd-foreground text-fd-background'
+              : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
+          }`}
+        >
+          {m.label}
+        </button>
+      ))}
+    >
+      <div className="flex justify-center overflow-hidden rounded-lg border border-fd-border bg-fd-muted/25">
+        <div className="relative inline-block max-w-full overflow-hidden">
+          <img
+            src={prefixVisualSrc(src)}
+            alt={alt}
+            loading="lazy"
+            className={`block max-h-[460px] w-auto max-w-full object-contain transition-all duration-300 ${
+              mode === 'notan' ? 'scale-[1.03]' : ''
+            }`}
+            style={
+              mode === 'notan'
+                ? { filter: 'blur(6px) grayscale(100%) contrast(165%)' }
+                : undefined
+            }
+          />
+
+          {mode === 'annotated' && (
+            <svg
+              viewBox={spec.viewBox}
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              role="img"
+              aria-label={`Annotated deconstruction overlay for ${caption}`}
+            >
+              <defs>
+                <marker
+                  id={`pd-arrow-${preset}`}
+                  markerWidth={8 * scaleFactor}
+                  markerHeight={8 * scaleFactor}
+                  refX={6 * scaleFactor}
+                  refY={3 * scaleFactor}
+                  orient="auto"
+                >
+                  <path
+                    d={`M0,0 L${6 * scaleFactor},${3 * scaleFactor} L0,${6 * scaleFactor} Z`}
+                    fill="#fbbf24"
+                  />
+                </marker>
+              </defs>
+
+              <rect width={vbW} height={vbH} fill="#09090b" fillOpacity="0.18" />
+
+              {/* Armatures */}
+              {spec.armatures.map((arm, idx) => (
+                <g key={idx}>
+                  <path
+                    d={arm.d}
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth={2.2 * scaleFactor}
+                    strokeDasharray={`${7 * scaleFactor} ${5 * scaleFactor}`}
+                    opacity="0.9"
+                  />
+                  {arm.label && arm.lx !== undefined && arm.ly !== undefined && (
+                    <text
+                      x={arm.lx}
+                      y={arm.ly}
+                      textAnchor="middle"
+                      fontSize={10 * scaleFactor}
+                      fontWeight="700"
+                      fontFamily="ui-monospace, monospace"
+                      fill="#38bdf8"
+                      stroke="#09090b"
+                      strokeWidth={3 * scaleFactor}
+                      paintOrder="stroke"
+                    >
+                      {arm.label}
+                    </text>
+                  )}
+                </g>
+              ))}
+
+              {/* Gaze Path */}
+              <path
+                d={spec.gazePath}
+                fill="none"
+                stroke="#fbbf24"
+                strokeWidth={3 * scaleFactor}
+                markerEnd={`url(#pd-arrow-${preset})`}
+              />
+              {spec.gazeStops.map((stop) => (
+                <g key={stop.n}>
+                  <circle
+                    cx={stop.x}
+                    cy={stop.y}
+                    r={14 * scaleFactor}
+                    fill="#fbbf24"
+                    stroke="#09090b"
+                    strokeWidth={2.5 * scaleFactor}
+                  />
+                  <text
+                    x={stop.x}
+                    y={stop.y + 4.5 * scaleFactor}
+                    textAnchor="middle"
+                    fontSize={12 * scaleFactor}
+                    fontWeight="800"
+                    fontFamily="ui-monospace, monospace"
+                    fill="#09090b"
+                  >
+                    {stop.n}
+                  </text>
+                </g>
+              ))}
+
+              {/* Zone Pins */}
+              {spec.zonePins.map((pin) => {
+                const bx = pin.x + (pin.dx ?? 0);
+                const by = pin.y + (pin.dy ?? 0);
+                const pillW = Math.max(88, pin.zone.length * 6.8 + 16) * scaleFactor;
+                const pillH = 22 * scaleFactor;
+                return (
+                  <g key={pin.zone}>
+                    {(pin.dx || pin.dy) && (
+                      <line
+                        x1={pin.x}
+                        y1={pin.y}
+                        x2={bx}
+                        y2={by}
+                        stroke="#86efac"
+                        strokeWidth={1.6 * scaleFactor}
+                      />
+                    )}
+                    <circle
+                      cx={pin.x}
+                      cy={pin.y}
+                      r={4.5 * scaleFactor}
+                      fill="#86efac"
+                      stroke="#09090b"
+                      strokeWidth={1.5 * scaleFactor}
+                    />
+                    <rect
+                      x={bx - pillW / 2}
+                      y={by - pillH / 2}
+                      width={pillW}
+                      height={pillH}
+                      rx={5 * scaleFactor}
+                      fill="#09090b"
+                      fillOpacity="0.86"
+                      stroke="#86efac"
+                      strokeWidth={1.4 * scaleFactor}
+                    />
+                    <text
+                      x={bx}
+                      y={by + 4 * scaleFactor}
+                      textAnchor="middle"
+                      fontSize={9.5 * scaleFactor}
+                      fontWeight="700"
+                      fontFamily="ui-monospace, monospace"
+                      fill="#86efac"
+                    >
+                      {pin.zone}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Edge Callouts */}
+              {spec.edgeCallouts.map((edge) => {
+                const pillW = Math.max(106, edge.label.length * 6.5 + 16) * scaleFactor;
+                const pillH = 22 * scaleFactor;
+                return (
+                  <g key={edge.label}>
+                    <line
+                      x1={edge.x}
+                      y1={edge.y}
+                      x2={edge.tx}
+                      y2={edge.ty}
+                      stroke="#f4f4f5"
+                      strokeWidth={1.6 * scaleFactor}
+                    />
+                    <circle cx={edge.x} cy={edge.y} r={4 * scaleFactor} fill="#f4f4f5" />
+                    <rect
+                      x={edge.tx - pillW / 2}
+                      y={edge.ty - pillH / 2}
+                      width={pillW}
+                      height={pillH}
+                      rx={5 * scaleFactor}
+                      fill="#18181b"
+                      fillOpacity="0.9"
+                      stroke="#e4e4e7"
+                      strokeWidth={1.4 * scaleFactor}
+                    />
+                    <text
+                      x={edge.tx}
+                      y={edge.ty + 4 * scaleFactor}
+                      textAnchor="middle"
+                      fontSize={9.5 * scaleFactor}
+                      fontWeight="600"
+                      fill="#fafafa"
+                    >
+                      {edge.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          )}
+        </div>
+      </div>
+
+      {/* Mode Summary & Legend */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-fd-muted-foreground">
+        <span className="font-medium text-fd-foreground/90">
+          {mode === 'original'
+            ? caption
+            : mode === 'annotated'
+              ? spec.summary
+              : 'Squint / Notan View (6 px Gaussian blur + grayscale + 165% contrast): strips micro-detail so only macro value masses remain.'}
+        </span>
+        <span className="opacity-75">Credit: {credit}</span>
+      </div>
+
+      {mode === 'annotated' && (
+        <div className="mt-2 flex flex-wrap gap-3 border-t border-fd-border pt-2 text-[11px] font-mono text-fd-muted-foreground">
+          <span className="text-amber-400">● 1→2→3 Gaze Path</span>
+          <span className="text-sky-400">-- Armature Axis</span>
+          <span className="text-emerald-400">■ Zone / Color Pin</span>
+          <span className="text-zinc-200">□ Edge Callout</span>
+        </div>
+      )}
+    </VisualDiagramFrame>
+  );
+}

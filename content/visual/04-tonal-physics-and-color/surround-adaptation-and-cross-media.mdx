@@ -9,6 +9,8 @@ An image graded to perfection on a dark-room OLED reference monitor frequently t
 
 ## 1. The Bartleson–Breneman Effect & `CIECAM16` Viewing States
 
+> **Mental Anchor — *Flashlight in a Dark Cinema vs. Sunny Sidewalk*:** Point the same flashlight beam in a dark movie theater and on a sunny sidewalk. The beam never changed—the surrounding room changed how your retina adapted to its brightness and shadow depth.
+
 In 1967, C.J. Bartleson and E.J. Breneman demonstrated that the **brightness of the physical surround** directly alters our perception of **image midtone contrast** (`γ` power-law perception):
 
 - **Dark Surround (`0–5 cd/m²` — Bedroom OLED / Cinema):** Dark walls cause pupil dilation and raise retinal sensitivity, making dark tones appear lighter and lowering perceived midtone contrast. Display pipelines compensate by applying a steeper **surround boost (`γ ≈ 1.5` cinema / `1.2` dim)**.
@@ -23,6 +25,8 @@ In 1967, C.J. Bartleson and E.J. Breneman demonstrated that the **brightness of 
 <Callout type="info" title="Why Ambient Bias Lighting Matters">
   Grading a low-key luxury campaign in a pitch-black room without a **`D65` 10% bias backlight** tricks your eye into crushing `Zone I–II` shadows too deep—resulting in pitch-black blobs when viewed on a white e-commerce page (`#FFFFFF` surround).
 </Callout>
+
+<SurroundAdaptationDiagram />
 
 ---
 

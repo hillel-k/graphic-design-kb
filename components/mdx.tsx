@@ -27,6 +27,18 @@ import {
   BrewsterAndOpticsDiagram,
   LayoutGutterAndOOHDiagram,
   MotionStabilityDiagram,
+  FiveAxesMiniDiagram,
+  EdgeTaxonomyDiagram,
+  Rec709AndZoneRulerDiagram,
+  SemioticsTriangleDiagram,
+  ChromaticRationingDiagram,
+  ShapeInterlockDiagram,
+  ContrastBudgetDiagram,
+  SurroundAdaptationDiagram,
+  HapticAndGoboDiagram,
+  MultiSkuAlignmentDiagram,
+  CampaignPacingDiagram,
+  PhotoDeconstructionFigure,
 } from './visual-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -56,19 +68,26 @@ export function DocFigure({
   alt,
   caption,
   credit = 'AI-generated editorial visual · Graphic Design KB',
+  aspect = 'video',
 }: {
   src: string;
   alt: string;
   caption?: string;
   credit?: string;
+  aspect?: 'video' | 'natural';
 }) {
+  const imgClassName =
+    aspect === 'natural'
+      ? 'm-0 block max-h-[460px] w-full bg-fd-muted/25 object-contain'
+      : 'm-0 block aspect-video w-full object-cover';
+
   return (
     <figure className="my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
       <img
         src={prefixSrc(src)}
         alt={alt}
         loading="lazy"
-        className="m-0 block aspect-video w-full object-cover"
+        className={imgClassName}
       />
       {(caption || credit) && (
         <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
@@ -108,6 +127,18 @@ export function getMDXComponents(components?: MDXComponents) {
     BrewsterAndOpticsDiagram,
     LayoutGutterAndOOHDiagram,
     MotionStabilityDiagram,
+    FiveAxesMiniDiagram,
+    EdgeTaxonomyDiagram,
+    Rec709AndZoneRulerDiagram,
+    SemioticsTriangleDiagram,
+    ChromaticRationingDiagram,
+    ShapeInterlockDiagram,
+    ContrastBudgetDiagram,
+    SurroundAdaptationDiagram,
+    HapticAndGoboDiagram,
+    MultiSkuAlignmentDiagram,
+    CampaignPacingDiagram,
+    PhotoDeconstructionFigure,
     ...components,
   } satisfies MDXComponents;
 }

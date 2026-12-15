@@ -25,6 +25,8 @@ Always extract luminance using the **ITU-R BT.709** perceptual luma weights:
   Keep a **Rec. 709 Monochrome LUT** or viewer toggle active on a secondary display (or hotkey inside your compositor/viewport). If a composition fails in Rec. 709 grayscale, color grading will never rescue it.
 </Callout>
 
+<Rec709AndZoneRulerDiagram />
+
 ---
 
 ## 2. Notan Blur + 3-Value Posterization
@@ -54,6 +56,14 @@ Mapping pixel luminance onto **Ansel Adams' 11-step Zone System (Zones 0–X)**�
 | **Zone VI–VII** | Luminous light-mids | Primary paper label stock, lit travertine, soft translucent serum glow |
 | **Zone VIII** | Textured whites | Key-lit frosted glass shoulders, matte cream ceramics |
 | **Zone IX–X** | Glint / Pure white ceiling | Surgical rim highlights (`Zone IX`), never large flat white planes (`Zone X`) |
+
+<PhotoDeconstructionFigure
+  preset="adams"
+  src="/images/visual/refs/adams-tetons-1942.jpg"
+  alt="Ansel Adams The Tetons and the Snake River 1942 black and white landscape with bright river S-curve and snow peaks against dark forest"
+  caption="Ansel Adams, The Tetons and the Snake River (1942): full Zone I–IX tonal staircase paired with a sweeping S-curve gaze armature"
+  credit="Ansel Adams, U.S. National Archives (79-AA-G01) · Wikimedia Commons"
+/>
 
 ---
 
