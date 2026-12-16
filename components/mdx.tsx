@@ -55,6 +55,7 @@ import {
 } from './image-construction-diagrams';
 import { GuerlainConstructionPlate } from './guerlain-plate';
 import { GuerlainSlice } from './guerlain-slices';
+import { GlossaryTerm } from './glossary-term';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -150,6 +151,7 @@ export function getMDXComponents(components?: MDXComponents) {
     DistinctivenessGridDiagram,
     GuerlainConstructionPlate,
     GuerlainSlice,
+    GlossaryTerm,
     ...components,
   } satisfies MDXComponents;
 }
