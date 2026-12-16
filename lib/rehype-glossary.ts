@@ -20,7 +20,7 @@ const RULES: Rule[] = Object.entries(GLOSSARY)
   .filter(([, e]) => e.match.length > 0)
   .map(([id, e]) => {
     const phrases = [...e.match].sort((a, b) => b.length - a.length).map(esc).join('|');
-    const flags = e.match.some((m) => m === 'ACES' || m === 'SSS' || m === 'IOR' || m === 'DoF' || m === 'ΔL') ? 'u' : 'iu';
+    const flags = e.match.some((m) => m === 'ACES' || m === 'SSS' || m === 'IOR' || m === 'DoF' || m === 'ΔL' || m === 'EV' || m === 'IRE' || m === 'OKLCH' || m === 'CRI' || m === 'TLCI') ? 'u' : 'iu';
     return { id, re: new RegExp(`(?<![\\p{L}\\p{N}-])(?:${phrases})(?:s|es)?(?![\\p{L}\\p{N}-])`, flags) };
   });
 
