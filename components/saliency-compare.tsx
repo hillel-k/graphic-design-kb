@@ -15,7 +15,7 @@ const MODELS: { id: string; label: string; note: string }[] = [
   { id: 'orig', label: 'Original', note: 'The picture with no overlay.' },
   { id: 'msinet', label: 'MSI-Net', note: 'A trained neural network (about 25 million parameters). It learned from recorded human eye movements.' },
   { id: 'unisal', label: 'UNISAL', note: 'A smaller trained network (about 3.7 million parameters), trained for both images and video.' },
-  { id: 'simple', label: 'Simple model', note: 'The 1998-style hand-built model from the guess above. No training.' },
+  { id: 'simple', label: 'Historical (1998)', note: 'My simplified version of the 1998 Itti-Koch-Niebur model, as in the guess above. Hand-built rules, no training.' },
 ];
 
 export function SaliencyCompare() {
@@ -27,7 +27,7 @@ export function SaliencyCompare() {
   const src = m === 'orig' ? I.src : m === 'simple' ? (I.simple as string) : `/images/visual/saliency/${img}-${m}.png`;
   const btn = (on: boolean) => `rounded-md border px-2.5 py-1 text-[11px] font-medium ${on ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`;
   return (
-    <VisualDiagramFrame title="Same picture, three attention models" subtitle="Switch between the original and what each model predicts. Bright = more likely to be looked at." defaultMobileZoom="fit" wideSvgMode={false}>
+    <VisualDiagramFrame title="Same picture, three attention models: one historical, two trained" subtitle="Switch between the original and what each model predicts. Bright = more likely to be looked at." defaultMobileZoom="fit" wideSvgMode={false}>
       <div className="mb-2 flex flex-wrap gap-1.5">
         {Object.entries(IMAGES).map(([k, v]) => (
           <button key={k} type="button" aria-pressed={img === k} onClick={() => setImg(k as keyof typeof IMAGES)} className={btn(img === k)}>{v.label}</button>

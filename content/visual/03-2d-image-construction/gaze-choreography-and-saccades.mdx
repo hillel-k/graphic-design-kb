@@ -1,15 +1,20 @@
 ---
 title: "Gaze Choreography: Where the Eye Lands First"
-description: "Tap where you think the eye goes first on a painting and on a packshot, then compare with a bottom-up saliency model (Itti, Koch & Niebur, 1998) that we recomputed from the pixels."
+description: "Tap where you think the eye goes first on a painting and on a packshot, then compare with the historical Itti-Koch-Niebur model (1998) and two trained neural saliency models (MSI-Net, UNISAL)."
 ---
 
 The eye does not sweep an image like a scanner. It **jumps** (a *saccade*) from one place to the next and **pauses** (a *fixation*) to read detail. **Gaze choreography** is designing where those jumps land.
 
-You cannot design that by instinct alone. So this page lets you **guess**, then compares your guess with a **computer model** of what pulls attention, and is honest about what that model can and cannot tell you.
+You cannot design that by instinct alone. So this page lets you **guess**, then compares your guess with **computer models** of what pulls attention, and is honest about what they can and cannot tell you. It uses two generations of model:
+
+- **The historical model** (Itti, Koch and Niebur, 1998): hand-built from rules about brightness, colour and edges. Nothing is learned. It is easy to understand, which is why it is the first one you meet here.
+- **Trained models** (MSI-Net, UNISAL): neural networks that learned from recorded human eye movements. They are the current approach, and section 3 compares them.
 
 ---
 
 ## 1. Guess first: a painting
+
+The overlay you will see after revealing comes from the **historical model**, my simplified version of the 1998 paper.
 
 <GazeGuess title="Heda, Banquet Piece with Mince Pie (1635)" src="/images/visual/refs/heda-still-life.jpg" alt="Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635" w={1280} h={1002} saliency="/images/visual/saliency/heda-saliency.png" model={[{ x: 0.67, y: 0.21, note: 'the gilt cup. Warm orange on a grey-brown wall.' }, { x: 0.09, y: 0.64, note: 'the left edge of the white cloth against the dark table.' }, { x: 0.49, y: 0.71, note: 'the bread and plate area at the cloth fold.' }]} />
 
@@ -17,27 +22,27 @@ You cannot design that by instinct alone. So this page lets you **guess**, then 
 
 <GazeGuess title="Guerlain L'Heure Bleue" src="/images/visual/cases/guerlain-lheure-bleue-with-love.jpg" alt="Guerlain L'Heure Bleue packshot" w={1350} h={1688} saliency="/images/visual/saliency/guerlain-saliency.png" model={[{ x: 0.52, y: 0.4, note: 'the gold collar under the stopper. Gold on blue.' }, { x: 0.5, y: 0.09, note: 'the upper-middle sky area between the ribbon and the orchid.' }, { x: 0.19, y: 0.59, note: 'the frosted left leaf.' }]} />
 
-<GuessReveal question="In both pictures the model's first choice was a warm gold object (the gilt cup, the gold collar) against a cool or neutral field. Is that where you tapped? What do you think pulls the eye there: its brightness, its colour, or its detail?" label="Reveal what drove the model">
+<GuessReveal question="In both pictures the historical model's first choice was a warm gold object (the gilt cup, the gold collar) against a cool or neutral field. Is that where you tapped? What do you think pulls the eye there: its brightness, its colour, or its detail?" label="Reveal what drove the historical model">
 
-At the cell the model picked first, the **colour** map supplied about **two thirds or more of the pull** (79% for the gilt cup, 65% for the gold collar, as the share of the three summed conspicuity maps); brightness and orientation (edge direction) supplied the rest. Warm gold against a cool field is, to this model, a **colour surprise**.
+At the cell the historical model picked first, the **colour** map supplied about **two thirds or more of the pull** (79% for the gilt cup, 65% for the gold collar, as the share of the three summed conspicuity maps); brightness and orientation (edge direction) supplied the rest. Warm gold against a cool field is, to this historical model, a **colour surprise**.
 
-**What this teaches:** the first pull is often a *small colour accent*, not the biggest or brightest object. On the Guerlain that is useful: the model's first stop is the collar, right under the stopper, on the product. **Check your own picture the same way**: does the strongest pull land on the hero, or on something you did not mean to feature?
+**What this teaches:** the first pull is often a *small colour accent*, not the biggest or brightest object. On the Guerlain that is useful: the historical model's first stop is the collar, right under the stopper, on the product. **Check your own picture the same way**: does the strongest pull land on the hero, or on something you did not mean to feature?
 
-**What it does not teach:** the model's second and third picks are weaker (their scores are close to each other), and they depend on the details of my implementation. Do not read the order of M2 and M3 as a ranking of what people see.
+**What it does not teach:** the historical model's second and third picks are weaker (their scores are close to each other), and they depend on the details of my implementation. Do not read the order of M2 and M3 as a ranking of what people see.
 
 </GuessReveal>
 
-## 3. Does a trained model agree?
+## 3. Do the trained, current models agree?
 
-The model above is simple and hand-built. Since then, researchers have trained neural networks directly on **recorded human eye movements**. Here are two published ones, run on the same pictures: **MSI-Net** (Kroner and colleagues) and **UNISAL** (a smaller model for images and video). Both are free to use. Switch between them and the original.
+The model above is the **historical** one: simple and hand-built. Since then, researchers have trained neural networks directly on **recorded human eye movements**. Here are two published ones, run on the same pictures: **MSI-Net** (Kroner and colleagues) and **UNISAL** (a smaller model for images and video). Both are free to use. Switch between them and the original.
 
 <SaliencyCompare />
 
-<GuessReveal question="Look at all three overlays on the Guerlain, then the Dior. Do the trained models agree with each other? Do they agree with the simple model?" label="Reveal what the comparison shows">
+<GuessReveal question="Look at all three overlays on the Guerlain, then the Dior. Do the trained models agree with each other? Do they agree with the historical model?" label="Reveal what the comparison shows">
 
 **What I see:**
 
-- **They agree on the product.** On the Guerlain and the Dior, both trained models put the pull on the **bottle**, not on the ribbon, the flowers or the backdrop. MSI-Net's strongest spot is the **stopper**, which is also where the simple model's first pick sat (the gold collar below it).
+- **They agree on the product.** On the Guerlain and the Dior, both trained models put the pull on the **bottle**, not on the ribbon, the flowers or the backdrop. MSI-Net's strongest spot is the **stopper**, which is also where the historical model's first pick sat (the gold collar below it).
 - **They differ on how focused the answer is.** MSI-Net marks a few tight spots. UNISAL gives a broad **glow over the whole bottle**. On Heda they disagree more: MSI-Net lights the silver tazza and the oyster plate, UNISAL gives a wide diagonal glow toward the white cloth.
 - **How much they agree, measured:** I normalised each map to 0 to 1 at 720 px on the long side and took the pixel-by-pixel correlation. MSI-Net against UNISAL is **0.58** on the Guerlain, **0.55** on the Dior and **0.69** on Heda. That is moderate agreement, not the same answer.
 - **Both lean to the middle.** The share of each model's top 10% of pixels that sits in the central half of the frame is **69% and 80%** (Guerlain), **53% and 68%** (Dior), **90% and 93%** (Heda). Real viewers do look toward the centre of pictures, and the models learned that. Part of "the bottle is salient" is simply "the bottle is in the middle".
@@ -51,7 +56,7 @@ The model above is simple and hand-built. Since then, researchers have trained n
 
 ---
 
-## 4. What the simple model is (and is not)
+## 4. The historical model: what it is (and is not)
 
 This is a simplified version of the model published by **Laurent Itti, Christof Koch and Ernst Niebur** (*IEEE PAMI*, 1998). What the paper says it does:
 
@@ -68,7 +73,7 @@ My implementation: Gaussian pyramids, centre-surround differences on intensity a
 
 ## 5. Use it as a checklist, not a verdict
 
-When you review a layout, ask the model's question of your own picture:
+When you review a layout, ask the models' shared question of your own picture:
 
 1. **Where is the first pull?** Is it the hero or an accident?
 2. **Does a bright or high-contrast spot sit at the frame edge?** Those are edge exit traps: the eye is drawn toward the border and out of the picture.
