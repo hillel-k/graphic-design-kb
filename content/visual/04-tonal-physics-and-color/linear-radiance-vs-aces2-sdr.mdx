@@ -45,7 +45,7 @@ Redesigned from the ground up relative to ACES 1.x (RRT + ODT), the **ACES 2.0 O
 Even with ACES 2.0's generous shoulder, disciplined lighting prevents blown-out planes:
 
 1. **Reserve `Zone IX` (`90–96%` display) for Edges, Not Planes:** Only thin rim brackets, tiny liquid meniscus glints, or metal bevels should touch `Zone IX`. Large frosted glass faces or paper labels must peak cleanly inside **Zone VII–VIII (`72–86%`)** so paper grain and matte frosting remain visible.
-2. **Watch Channel Clipping Before Tone Mapping:** In scene-referred EXR diagnostics, verify that key lights are metered via physical inverse-square falloff rather than cranking exposure until `Y > 12.0` across broad surfaces.
+2. **Watch Channel Clipping Before Tone Mapping:** In scene-referred EXR diagnostics, verify that key lights are metered via physical inverse-square falloff rather than cranking exposure on broad surfaces until they clip.
 3. **Verify Final sRGB / Print Gamut Foldback:** When moving an ACES 2.0 SDR grade into **CMYK Print (`PSO Coated v3 / FOGRA51`)**, remember that CMYK paper white is duller than monitor `100-nit` white (`L* ≈ 95` vs `100`). Never rely on razor-thin `Zone IX` vs `Zone X` subtle gray steps on matte uncoated packaging—keep hero separation ≥ `1.5 stops` (`ΔL* ≥ 15`).
 
 ---
@@ -55,6 +55,6 @@ Even with ACES 2.0's generous shoulder, disciplined lighting prevents blown-out 
 Configure rendering and compositing pipelines strictly in scene-referred **ACEScg** (`AP1` primaries) before display mapping:
 
 1. **Working Color Space:** Set render engine and texture linearizer to **`ACEScg`** (`AP1`), tagging 8-bit/16-bit sRGB albedo textures as `sRGB - Texture` and roughness/normal/IOR maps strictly as **`Raw` / Non-Color**.
-2. **Display / View Transform:** Select **`ACES 2.0 - SDR 100 nits (Rec.709 / sRGB)`** inside OpenColorIO (`OCIO v2.4+` / Blender 4.3+ / Nuke / Resolve ACES 2.0). Never bake sRGB gamma twice when exporting `16-bit` TIFFs for print retouching.
-3. **32-bit EXR Exposure Metering:** Meter scene-linear `18%` neutral cards near `0.18` in raw EXR buffers before grading; keep studio softbox emitters in physical inverse-square balance rather than pushing broad diffuse planes above `Y > 12.0`.
+2. **Display / View Transform:** Select **`ACES 2.0 - SDR 100 nits (Rec.709 / sRGB)`** inside OpenColorIO (`OCIO v2.4+`, Nuke, Resolve, and recent Blender; check your version's release notes for built-in ACES 2.0 support). Never bake sRGB gamma twice when exporting `16-bit` TIFFs for print retouching.
+3. **32-bit EXR Exposure Metering:** Meter scene-linear `18%` neutral cards near `0.18` in raw EXR buffers before grading; keep studio softbox emitters in physical inverse-square balance rather than pushing broad diffuse planes into clipping.
 4. **Zone & Squint Verification:** Check a **False-Color / Zone Map** overlay (`zero solid Zone X blocks` larger than pinpoint glints), confirm `18%` gray reads `~38–42%` IRE in Rec. 709 scopes, and run a **3-Band Squint Read** (`Zone I–III` / `IV–VI` / `VII–IX`) to verify the gentle ACES 2.0 shoulder hasn't flattened hero separation.
