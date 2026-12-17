@@ -1,63 +1,61 @@
 ---
-title: "Value Keys & Contrast Budgets"
-description: "Mastering Low-Key, Mid-Key, and High-Key tonal architectures alongside Weber and Michelson local contrast budgeting."
+title: "Value Keys: Where the Picture Sits, and How Far It Reaches"
+description: "Low-key, mid-key and high-key are about where most of the picture sits between dark and bright. Classify four real images, then see why key and range are different things."
 ---
 
-Every photograph or 3D render establishes its emotional register before a single word on the label is read through its **Value Key (*clé tonale*)** and **Local Contrast Budget (*contraste local*)**. Confusing "contrast" with "key" leads to muddy low-key renders or washed-out high-key blowouts.
-
----
-
-## 1. The Three Value Keys (*Clés tonales*)
-
-A scene's **key** describes *where the majority of frame area sits along the luminance scale*—independent of whether sharp contrast accents exist inside it:
-
-| Value Key | Where most of the frame sits | Accent Range | Semiological Register |
-| :--- | :--- | :--- | :--- |
-| **Low-Key** (*Clé basse*) | **most of the frame** in `Zones I–III` | `Zones VI–IX` confined to hero core + surgical rim | Nocturnal luxury, potency, mystery, sculpted weight |
-| **Mid-Key** (*Clé médiane*) | **most of the frame** in `Zones IV–VI` | `Zone II` shadow anchor + `Zone VIII` specular wrap | Editorial naturalism, architectural stone/linen calm |
-| **High-Key** (*Clé haute*) | **most of the frame** in `Zones VII–IX` | `Zones II–IV` crisp cap, typography, and contact occlusion | Clinical purity, dermatological clarity, airy lightness |
-
-<Callout type="info" title="Key ≠ Dynamic Range">
-  A **High-Key** clinical image still requires **true Zone I–II contact shadows** beneath the bottle base and crisp dark label ink—otherwise the bottle floats weightlessly like an ungrounded cutout. Likewise, a **Low-Key** image still requires a bright `Zone VII–IX` focal highlight so the silhouette doesn't vanish into mud.
-</Callout>
-
-<ValueKeyHistogramDiagram />
+Before anyone reads a word on the label, the picture has already set its mood by **where most of it sits between dark and bright**. That is its **key**. A second, separate question is **how far the picture reaches** from its darkest to its brightest. This page measures both on real images. (Stops, luma and the Zone System are explained on [the luminance page](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards); this page uses them.)
 
 ---
 
-## 2. Weber vs. Michelson Contrast Mechanics
+## 1. Classify the key
 
-> **Mental Anchor — *Finite Pocket Cash*:** Treat every stop of local contrast like pocket cash—a tiny `+0.08` coin looks huge in a pitch-dark room (`Zone II`), yet vanishes completely in bright sunlight (`Zone VIII`). Budget your sharpest contrast coins strictly for the hero label.
+Tap **low**, **mid** or **high** under each image, then reveal. The working rule here: split the 0 to 255 display-value scale into thirds and name the key by **where the median pixel falls**.
 
-Vision science quantifies luminance differences with two complementary formulas depending on scene geometry:
+<ClassifyKey />
 
-### Weber Contrast (Feature Against Uniform Surround)
-Best for evaluating a discrete hero object, label, or micro-text against a large backdrop field:
+<GuessReveal question="Heda has a median of 82 and Guerlain 97. They sit either side of the line I drew at 85. Do they feel like different keys to you? And which of the four do you think has the widest range from dark to bright?" label="Reveal what the numbers say">
 
-`C_Weber = (I_target - I_background) / I_background`
+**The key is a spectrum, not three boxes.** The thirds are a convention to make the idea measurable. Heda (82) and Guerlain (97) are close neighbours, and each has **almost half its pixels in the dark third** (51% and 46%). Name them "low to mid", not "different".
 
-- Grounded in the **Weber–Fechner Law**: human brightness sensitivity is **logarithmic / proportional**, not linear. Adding `+0.05` linear light to a `Zone II` dark stone creates a massive perceived jump (`+50%` relative increase), whereas adding `+0.05` to a `Zone VIII` white sweep is barely perceptible (`+6%`).
-- **Studio implication:** Shadow gradients (`Zones I–III`) require extreme precision in studio flagging because the eye detects tiny luminance errors in dark fields far more easily than in bright fields.
+**The median can mislead on a two-tone picture.** Sugimoto's median (120) lands in the *empty valley* between a dark sea and a bright sky: look at its histogram, and almost nothing sits at 120. The key name is a summary; always glance at the histogram.
 
-### Michelson Contrast (Modulation / Periodic Edge Patterns)
-Best for evaluating alternating patterns, ribbed glass fluting, linen weave, or typography strokes:
+**Key and range are different.** Look at the last line under each image:
 
-`C_Michelson = (I_max - I_min) / (I_max + I_min)` (ranges `0.0` to `1.0`)
-
-- **Hero Typography / Label Target (KB rule of thumb):** `C_Michelson ≥ 0.65` (`~5:1` to `10:1` luminance ratio) for effortless readability at thumbnail scale.
-- **Background Stone / Plinth Texture Target (KB rule of thumb):** Keep `C_Michelson ≤ 0.12–0.18` so stone grain reads tactilely without pulling pre-attentive focus away from the product.
-
-<ContrastBudgetDiagram />
-
----
-
-## 3. Practical Studio Contrast Budgeting
-
-Before committing to a final lighting setup, consider rough **stop budgets** across your four depth layers. These are **KB rules of thumb, not standards**; adjust them to your own approved frames:
-
-| Zone / Element | Target Stop Band | Budget Rule |
+| Image | Median | Range (5th to 95th percentile) |
 | :--- | :--- | :--- |
-| **Backdrop (`L4`)** | `1.5–2.0 stops` total falloff | Smooth vignette; zero hard contrast transitions |
-| **Plinth / Surface (`L3`)** | `1.5–2.5 stops` local span | Grazing texture only; must stay 1.5+ stops separated from hero face |
-| **Hero Silhouette (`L2`)** | `4.0–6.0 stops` core-to-rim | Hosts the single steepest edge gradient in the entire image |
-| **Contact Occlusion** | `Zone 0–I` (`< 2%` reflectance) | Tight `2–6 mm` ambient occlusion crease anchoring mass to plinth |
+| Dior Addict | 213 (high-key) | **2.3 stops** |
+| Sugimoto | 120 (mid) | **4.3 stops** |
+| Guerlain | 97 (low to mid) | **7.0 stops** |
+| Heda | 82 (low) | **7.5 stops** |
+
+The **high-key** Dior reaches only 2.3 stops: nearly everything is bright and close together. The **mid-key** Guerlain reaches 7.0 stops. So "high-key" does **not** mean "high contrast", and "low-key" does not mean "low contrast". Key says *where*, range says *how wide*.
+
+**Take it to a packshot:** decide the key **before** you light: where should most of the frame sit? Then decide the range separately: how much of the frame is allowed to leave that zone. A high-key clinical image still needs a few dark anchors (contact shadows, label ink) or the bottle floats; a low-key image still needs one bright accent or the silhouette sinks.
+
+</GuessReveal>
+
+---
+
+## 2. Two ways to put a number on contrast
+
+Vision science uses two formulas. They answer different questions.
+
+- **Weber contrast**, for one feature on a large uniform ground: `(I_feature − I_ground) / I_ground`.
+- **Michelson contrast**, for a pattern of light and dark: `(I_max − I_min) / (I_max + I_min)`, always between 0 and 1.
+
+Try both on the same real pair. In the Heda still life, the lemon peel has a relative luminance of about **0.605** and the black table cloth about **0.0024** (measured on the reproduction; 1.0 is screen white).
+
+<GuessReveal question="The lemon is about 250 times brighter than the cloth next to it. Which number would you expect to be large, Weber or Michelson, and what would you expect Michelson to say?" label="Reveal">
+
+- **Weber:** (0.605 − 0.0024) / 0.0024 ≈ **251**. It grows without limit as the ground gets darker.
+- **Michelson:** (0.605 − 0.0024) / (0.605 + 0.0024) ≈ **0.992**. It is already pinned near its maximum of 1.
+
+Michelson saturates: a 250× difference and a 25× difference would both read close to 1 (about 0.99 and 0.92). **When you want to talk about "how many times brighter", use a ratio or stops**, as in the luminance page. Use Michelson for fine patterns (weave, fluting, type strokes) where the pattern itself is the subject.
+
+</GuessReveal>
+
+---
+
+## 3. What I removed
+
+An earlier version of this page gave target contrast values for labels, stone and backdrops. None of them came from a measurement or a source, so they are gone. If you want targets, **measure them from images you have already approved**: the range number in the table above is exactly how.

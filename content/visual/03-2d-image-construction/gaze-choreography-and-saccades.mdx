@@ -1,49 +1,55 @@
 ---
-title: "Gaze Choreography & Saccades"
-description: "Guiding pre-attentive saccades through luminance staircases, directional vectors, primary focal anchors, dwell loops, and eliminating corner exit traps."
+title: "Gaze Choreography: Where the Eye Lands First"
+description: "Tap where you think the eye goes first on a painting and on a packshot, then compare with a bottom-up saliency model (Itti, Koch & Niebur, 1998) that we recomputed from the pixels."
 ---
 
-Human eyes do not scan an image smoothly like a flatbed scanner. Vision operates through **fixations** (brief 200–350 ms pauses where foveal acuity reads sharp detail) linked by **saccades** (rapid, ballistic jumps between regions of high visual saliency).
+The eye does not sweep an image like a scanner. It **jumps** (a *saccade*) from one place to the next and **pauses** (a *fixation*) to read detail. **Gaze choreography** is designing where those jumps land.
 
-In 1967, Soviet psychologist **Alfred Yarbus** (*Eye Movements and Vision*) proved that top-down intent reshapes scanpaths—while **Laurent Itti and Christof Koch** (1998) formalized how bottom-up physical features (luminance contrast, orientation edges, and color contrast) trigger **pre-attentive exogenous saccades** in the first `0–300 ms` before conscious thought begins.
-
-**Gaze choreography (*chorégraphie du regard*)** engineers those bottom-up triggers so the viewer enters the frame cleanly, lingers on the brand story, and never exits prematurely.
-
----
-
-## 1. The Luminance Staircase & Entry Vector
-
-The eye moves instinctively from **lower contrast to higher contrast**, and along **continuous luminance gradients**:
-
-- **Entry Zone (Low Friction):** Open the lower or outer quadrant with soft mid-dark or quiet negative space so the viewer enters the frame without resistance.
-- **Luminance Staircase (*Escalier de luminance*):** Step light progressively toward the subject—for example: `L4 Backdrop (Zone II)` → `L3 Plinth Top (Zone IV)` → `L2 Hero Glass Body (Zone VI–VII)` → `Label / Specular Anchor (Zone VIII–IX)`.
-- **Directional Vectors (*Lignes de force*):** Use cast shadows, angled light beams, or architectural plinth chamfers as subtle ramps pointing directly at the product base rather than across it toward the frame edge.
-
-<DepthAndGazeDiagram />
+You cannot design that by instinct alone. So this page lets you **guess**, then compares your guess with a **computer model** of what pulls attention, and is honest about what that model can and cannot tell you.
 
 ---
 
-## 2. Primary Focal Anchors & The Dwell Loop
+## 1. Guess first: a painting
 
-Once the initial saccade lands on the hero, your layout must sustain a **closed dwell loop (*boucle de rétention*)**—a comfortable 2-to-3-point circuit that keeps attention circulating inside the product zone:
+<GazeGuess title="Heda, Banquet Piece with Mince Pie (1635)" src="/images/visual/refs/heda-still-life.jpg" alt="Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635" w={1280} h={1002} saliency="/images/visual/saliency/heda-saliency.png" model={[{ x: 0.67, y: 0.21, note: 'the gilt cup. Warm orange on a grey-brown wall.' }, { x: 0.09, y: 0.64, note: 'the left edge of the white cloth against the dark table.' }, { x: 0.49, y: 0.71, note: 'the bread and plate area at the cloth fold.' }]} />
 
-1. **Node 1 — Primary Anchor (0–250 ms):** Highest local contrast + sharpest high-frequency edge (typically the **product label typography** or **bottle shoulder + cap collar**).
-2. **Node 2 — Secondary Accent (250–600 ms):** A deliberate tonal bridge—such as a sculptural **cap rim bracket** or a **secondary dropper/prop** positioned along an off-axis golden diagonal.
-3. **Node 3 — Return Vector (600+ ms):** A cast shadow or warm reflected bounce light sweeping back from Node 2 toward Node 1's base, completing the loop.
+## 2. Guess first: a packshot
 
-<Callout type="info" title="Why Symmetrical Centering Can Stall">
-  Dead-center packshots work for clinical archive catalogs because they stop the eye in one spot. For editorial storytelling, shifting the primary hero slightly off-center (Phi grid `~38% / 62%`) and placing a quiet secondary anchor across the axis creates natural ocular rhythm.
-</Callout>
+<GazeGuess title="Guerlain L'Heure Bleue" src="/images/visual/cases/guerlain-lheure-bleue-with-love.jpg" alt="Guerlain L'Heure Bleue packshot" w={1350} h={1688} saliency="/images/visual/saliency/guerlain-saliency.png" model={[{ x: 0.52, y: 0.4, note: 'the gold collar under the stopper. Gold on blue.' }, { x: 0.5, y: 0.09, note: 'the upper-middle sky area between the ribbon and the orchid.' }, { x: 0.19, y: 0.59, note: 'the frosted left leaf.' }]} />
+
+<GuessReveal question="In both pictures the model's first choice was a warm gold object (the gilt cup, the gold collar) against a cool or neutral field. Is that where you tapped? What do you think pulls the eye there: its brightness, its colour, or its detail?" label="Reveal what drove the model">
+
+At the cell the model picked first, the **colour** map supplied about **two thirds or more of the pull** (79% for the gilt cup, 65% for the gold collar, as the share of the three summed conspicuity maps); brightness and orientation (edge direction) supplied the rest. Warm gold against a cool field is, to this model, a **colour surprise**.
+
+**What this teaches:** the first pull is often a *small colour accent*, not the biggest or brightest object. On the Guerlain that is useful: the model's first stop is the collar, right under the stopper, on the product. **Check your own picture the same way**: does the strongest pull land on the hero, or on something you did not mean to feature?
+
+**What it does not teach:** the model's second and third picks are weaker (their scores are close to each other), and they depend on the details of my implementation. Do not read the order of M2 and M3 as a ranking of what people see.
+
+</GuessReveal>
 
 ---
 
-## 3. Preventing Edge & Corner Exit Traps
+## 3. What the model is (and is not)
 
-Every bright or high-contrast feature near the **perimeter of the frame** acts as an involuntary exit magnet:
+This is a simplified version of the model published by **Laurent Itti, Christof Koch and Ernst Niebur** (*IEEE PAMI*, 1998). What the paper says it does:
 
-| Exit Trap | Why It Breaks Dwell Time | Corrective Studio Fix |
-| :--- | :--- | :--- |
-| **Hot Corner Gradient** | Bright `Zone VIII` wall flare in top-right corner pulls saccades off-canvas | Feather a cutter flag (*volet / drapeau*) to drop corners 1.5–2 stops below center |
-| **Unfinished Prop Crop** | A bright quartz shard or white flower petal clipped abruptly at the border | Keep border-crossing elements in `Zone I–III` shadow (L1 framing), never `Zone VIII` |
-| **Sharp Horizon Exit** | High-contrast table edge running horizontally straight off both left & right edges | Soften horizon edge (*bord doux*) or curve a seamless cyclorama backdrop |
-| **Competing Reflection** | Crisp secondary highlight on a dark glossy tray reflecting an off-frame softbox | Use black negative fill cards (*retour noir*) along perimeter trays to kill stray bounce |
+- Breaks the image into **intensity** (brightness), **colour** (red/green and blue/yellow opponents) and **orientation** (edge direction) features, at several scales.
+- Keeps, for each feature, only **where a spot differs from its surroundings** (a "centre-surround" difference). It reports 42 such feature maps in total: six for intensity, twelve for colour, twenty-four for orientation.
+- Combines them into one **saliency map** and picks the most active spot, then **suppresses it** ("inhibition of return") so the next pick goes elsewhere.
+- Is **purely bottom-up**: it has no goals, no faces, no text, no meaning. The paper says it has no top-down component.
+
+What the paper tested: it reproduces classic "pop-out" results (a single odd item is found first; a conjunction of features takes longer as distractors increase) and compares with how much detail a region contains. The paper itself says its results "do not necessarily indicate similarity between human eye fixations and the model's attentional trajectories". **It is not a recording of people, and my simplified version is not the published one.**
+
+My implementation: Gaussian pyramids, centre-surround differences on intensity and colour, Gabor filters at four orientations, the paper's normalisation, summed into one map; the picture's outer 4% margin is trimmed and the first three picks come from a simple pick-and-suppress loop with a suppression disc of one sixth of the shorter side, as in the paper. It does not reproduce the paper's neuron timings, which are simulated model values, not human data.
+
+---
+
+## 4. Use it as a checklist, not a verdict
+
+When you review a layout, ask the model's question of your own picture:
+
+1. **Where is the first pull?** Is it the hero or an accident?
+2. **Does a bright or high-contrast spot sit at the frame edge?** Those are edge exit traps: the eye is drawn toward the border and out of the picture.
+3. **Does a prop's colour compete with the hero's colour?** The model rewards a *small, unusual colour*, so a stray accent can outrank your hero.
+
+Then check with **people**. The classic reminder is that **what you are trying to do shapes where you look** (Alfred Yarbus, 1967, famously showed this on one painting with different questions). I have not reverified how reliably tasks can be read back from eye movements, so treat that as a reminder to test with real viewers, not as a result to quote.

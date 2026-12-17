@@ -56,6 +56,8 @@ import {
 import { GuerlainConstructionPlate } from './guerlain-plate';
 import { GuerlainSlice } from './guerlain-slices';
 import { GlossaryTerm } from './glossary-term';
+import { SameOrDifferent, PolarityPair, LumaPair, ClassifyKey, GazeGuess } from './demos-a';
+import { PlateRow, SquintSlider, ThreeSizes, GreyImage, TapSpots } from './demos-b';
 import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips, WorkProbe } from './luminance-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -154,6 +156,16 @@ export function getMDXComponents(components?: MDXComponents) {
     GuerlainSlice,
     GlossaryTerm,
     GuessReveal,
+    SameOrDifferent,
+    PolarityPair,
+    LumaPair,
+    ClassifyKey,
+    GazeGuess,
+    PlateRow,
+    SquintSlider,
+    ThreeSizes,
+    GreyImage,
+    TapSpots,
     DisplayPipelineDiagram,
     GamutDiagram,
     CodeToLightDiagram,

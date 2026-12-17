@@ -1,64 +1,65 @@
 ---
 title: "The Flat Plane & Notan"
-description: "Treating 3D scenes and photography as flat 2D 3–4 value Notan puzzles before adding surface materials, micro-detail, or color."
+description: "Judge a photograph or a 3D render as a flat pattern of dark and light first, in two tones, at small sizes, before materials and colour."
 ---
 
-<DocFigure
-  src="/images/visual/notan-2d-construction.jpg"
-  alt="Monochrome architectural study showing a white cylindrical column with black cap in front of stepped matte slate monoliths receding into soft atmospheric haze"
-  caption="2D Notan & depth architecture: crisp hero silhouette separated from receding midtone planes and grounded cast shadow"
-  credit="Generated editorial studio visual · Visual Direction KB"
-/>
+Whether you build a scene in a photo studio or a path-tracer, the viewer never sees a 3D world. They see a **flat rectangle of light values**. Treating your frame as a **flat pattern first** is one of the cheapest habits in visual direction.
 
-Whether you build a scene in a physical photography studio or in a 3D path-tracer, the final deliverable is **not** a three-dimensional world—it is a **flat 2D rectangle of light values**. Viewers cannot orbit your camera or touch your geometry; they evaluate a flat array of interlocking shapes.
+Start with a test. Here are two real packshots, forced into **only two tones** (black or white, split at the level that best separates dark from light in each picture) and shown at three sizes.
 
-Treating a 3D setup as a **2D tonal pattern first** is the single highest-leverage habit in visual direction.
+<ThreeSizes title="Two tones, three sizes" subtitle="The same picture at 360, 120 and 48 px wide. Real relative scale." rows={[
+  { name: 'Guerlain L\'Heure Bleue', items: [{ src: '/images/visual/reading/guerlain-bw360.png', w: 360 }, { src: '/images/visual/reading/guerlain-bw120.png', w: 120 }, { src: '/images/visual/reading/guerlain-bw48.png', w: 48 }] },
+  { name: 'Dior Addict', items: [{ src: '/images/visual/reading/dior-bw360.png', w: 360 }, { src: '/images/visual/reading/dior-bw120.png', w: 120 }, { src: '/images/visual/reading/dior-bw48.png', w: 48 }] },
+]} />
 
----
+<GuessReveal question="Look at each row from left to right. At which size can you no longer name the product in each picture? Which picture survives smaller, and why?" label="Reveal">
 
-## 1. Arthur Wesley Dow & Notan Architecture
+**Guerlain:** at 360 px you read a bottle, a label and the words *L'HEURE BLEUE*. At 120 px you still get a bottle shape, but the wording has gone. At 48 px nothing identifies it: a black-and-white speckle.
 
-> **Mental Anchor — *Shadow Puppet / Cut Black-and-White Paper*:** Before reaching for glass shaders or stone textures, test your frame as a flat paper cutout held at arm's length. If the shadow-puppet silhouette isn't unmistakable in two flat tones, expensive lighting won't save it.
+**Dior:** at 360 px the bottle appears as an **outline** (the dark edges and the wordmark), with the pale body vanishing into the white ground. At 120 px the shape is still there. At 48 px it is a thin vertical form on a bright field.
 
-In his landmark 1899 treatise *Composition: Understanding Line, Notan, and Color*, American painter and educator **Arthur Wesley Dow** drew from Japanese woodblock (*ukiyo-e*) and ink traditions to replace rigid academic realism with **spatial pattern design**:
+Two lessons. First, **a picture can survive in two tones because of its masses (Guerlain) or because of its edges (Dior)**, and the two fall apart in different ways: Guerlain loses its wording first, Dior keeps a clean outline longer. Second, size is a real test: if your product is not named at the size it will be seen (a thumbnail, a feed tile), what you added after the Notan cannot save it.
 
-- **Line:** The geometric boundaries and structural divisions of the 2D frame.
-- **Notan (*濃淡*, literally "dark-light"):** The harmonious interplay and balance of dark and light masses across the flat surface, independent of 3D modeling or hue.
-- **Color:** Hue and chroma applied only *after* the Notan armature holds structural balance.
+**Take it to a packshot:** make your two-tone test at the smallest size the picture will be shown, not the largest. Fix the masses first, then the details.
 
-### The Two-Value & Three-Value Rule
+</GuessReveal>
 
-Dow began every composition as a **2-value black-and-white cut-paper pattern** before expanding to **3 values (Dark, Mid-tone, Light)**:
-
-1. **2-Value Test:** Can you still recognize the primary silhouette and focal anchor if every pixel is forced strictly to `#000` or `#FFF`? If the hero bottle disappears into the plinth, your figure-ground separation is broken.
-2. **3-Value Notan Budget:** Aim for **one dominant mass, one secondary supporting mass and one small high-contrast accent**: unequal parts, as Dow teaches (he gives no percentages). Equal `33% / 33% / 33%` splits feel indecisive and static.
-
-*(Inspect the interactive 3-value Notan simulator in [Luminance Maps & Armatures](/visual/01-visual-research/luminance-maps-and-armatures) to test how micro-detail collapses under Gaussian squint blur.)*
+*How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 114 for Guerlain, 179 for Dior, on the full-size image). The percentages of light pixels barely change with size (Guerlain 44 to 45%, Dior 66 to 67%).
 
 ---
 
-## 2. Building the 2D Pattern Before Shaders
+## 1. What Dow actually said
 
-In 3D lookdev and studio lighting alike, follow a **Clay → Notan → Material** sequence instead of dialing glass IOR and stone bump maps prematurely:
+The American painter and teacher **Arthur Wesley Dow** adopted the Japanese word **Notan** for English-language art teaching in his book *Composition* (first edition 1899). From his text:
 
-| Stage | Physical Studio Equivalent | 3D / Lookdev Equivalent | Pass / Fail Gate |
-| :--- | :--- | :--- | :--- |
-| **1. Geometry & Camera** | Foam-core block-in on set | Neutral clay shader (`18%` diffuse gray, zero spec) | Does the 2D silhouette read cleanly at `150 px` thumbnail width? |
-| **2. Macro Light & Notan** | Flagging (*coupe-flux*) & key placement | Key + negative fill (*drapeau noir*) only; no micro-textures | Do 3 blurred value bands clearly separate L2 Hero from L4 Backdrop? |
-| **3. Material & Micro-Light** | Rim cards, scrims, polarizer | Glass refraction, brushed metal roughness, plinth bump | Do specular wraps reinforce the Notan rather than shattering it? |
+- **Line, Notan, Color** are three structural elements. Notan is *"the massing of tones of different values"*, and Notan-beauty is *"the harmony resulting from the combination of dark and light spaces—whether colored or not"*.
+- **Notan comes before colour:** *"Good color is dependent upon good notan, and that in turn is dependent upon good spacing."*
+- **Two values are the simplest Notan:** *"It is apparent that we cannot reduce Dark-and-Light to simpler terms than these two values."*
+- **Three values soften it:** *"Clear black against clear white is a strong contrast; even the best of such work has some harshness… A tone of gray, midway between these two extremes, changes their relations and opens up a whole new field."*
+- **"Value" is relative:** *"the value of a mass is its degree of light or dark in relation to its neighbors."*
 
-<Callout type="tip" title="The 150 px Thumbnail Rule">
-  Shrink your viewport or render preview down to **150 pixels wide** (or step three meters back from your monitor). At that scale, micro-texture vanishes and only your **2D Notan pattern** survives. Every hero image must command attention at 150 px before earning admiration at 4K.
-</Callout>
+In the text of *Composition* I find **no percentages** for how much dark, mid or light a design should hold. Keep that in mind when you read a rule that does.
 
 ---
 
-## 3. Positive vs. Negative Shape Interlock
+## 2. Order of work for a 3D scene: clay, then Notan, then material
 
-Beginner compositions place an object in the middle of an undifferentiated void and treat the background as "leftover space." Master compositions design **negative space (*contre-forme*)** with the same rigor as the object itself:
+Build in this order, so the pattern is decided before the shaders:
 
-- **Shape Rhythm:** Check the negative shapes trapped *between* the bottle, the cap, the cast shadow, and the frame edges. Avoid cramped wedges or identical twin rectangles on left and right.
-- **Shape Echoing (*Rappel formel*):** Echo the product's primary geometry quietly in the negative space—for example, a crisp vertical light beam echoing a tall cylindrical flacon, or a sweeping shadow curve balancing a rounded jar shoulder.
-- **Avoid "Floating Island" Isolation:** Connect the hero shape to at least one frame edge or structural anchor via its **cast shadow (*ombre portée*)** or plinth horizon so it locks into the 2D plane.
+1. **Geometry and camera**: a neutral grey, matte "clay" version of the scene.
+2. **Light and Notan**: key light, negative fill (black flags) and no micro-textures. Squint and run the two-tone test.
+3. **Materials and micro-light**: glass, metal, plinth texture, rim cards. Check that each one **supports** the pattern rather than breaking it.
 
-<ShapeInterlockDiagram />
+For the check at each stage, the question is the same: *does the hero still read as a clear shape at the smallest size it will be seen?*
+
+---
+
+## 3. Positive and negative shapes
+
+The **negative space** (the shapes of the background trapped between the object, its shadow and the frame edges) is part of the design. Look at the shapes **between** things, not only at the things:
+
+- Avoid cramped wedges and identical twin rectangles on the left and right of the hero.
+- Let the **cast shadow** or the plinth edge connect the hero to the frame so it does not float.
+- Echo the hero's main geometry quietly in the background (a vertical light beam behind a tall flacon, a curve in the shadow answering a rounded shoulder).
+
+*(For squint and edge checks on real packshots, see [Reading a Reference](/visual/01-visual-research/reading-a-reference).)*

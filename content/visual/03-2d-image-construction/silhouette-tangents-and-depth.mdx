@@ -1,61 +1,90 @@
 ---
 title: "Silhouette, Tangents & Depth"
-description: "Engineering figure-ground polarity, eliminating visual tangents and mergers, managing frame tension, and structuring the 4-layer depth stack (L1–L4)."
+description: "How a hero separates from its ground (polarity and counterchange), why edges that almost touch hurt, and how depth builds in layers. Read on Heda's still life."
 ---
 
-Once your 3-value Notan massing works, two spatial failures can still destroy a 2D frame: **weak figure-ground separation** (where foreground and background merge) and **accidental tangents** (where two unrelated edges kiss or align and flatten 3D depth).
+Once the dark and light masses work ([Notan](/visual/03-2d-image-construction/flat-plane-and-notan)), two things can still flatten a picture: a hero that does not separate from its ground, and edges that **touch by accident**. Here both are read on a real masterwork: Willem Claesz. Heda's *Banquet Piece with Mince Pie* (1635).
 
 ---
 
-## 1. Figure-Ground Polarity (*Rapport figure / fond*)
+## 1. Polarity and counterchange
 
-The eye locates objects by tracing **continuous luminance or polarity transitions** along their outer contour. Always decide deliberately which polarity strategy governs each section of your hero silhouette:
+**Polarity** is whether a shape is **lighter than its ground** (light-on-dark) or **darker than its ground** (dark-on-light). **Counterchange** is when a picture trades the two: dark shapes sit on light grounds in one place and light shapes sit on dark grounds in another, so the eye keeps getting a clear edge to land on.
 
-| Polarity Strategy | Visual Mechanism | Best Studio Use Case |
-| :--- | :--- | :--- |
-| **Light-on-Dark** | Luminous hero (`Zone VI–VIII`) against dark field (`Zone I–II`) | Frosted glass, white ceramic, pale botanicals, editorial hero shots |
-| **Dark-on-Light** | Matte black or dark amber object (`Zone I–III`) against high-key sweep (`Zone VII–IX`) | Clinical pharmacy aesthetics, dark obsidian flacons, architectural silhouettes |
-| **Counterchange (*Chiaroscuro*)** | Lit left flank (`Zone VII`) against dark backdrop (`Zone II`); shadow right flank (`Zone II`) against soft key spill (`Zone V–VI`) | **Highest 3D sculptural dimensionality**—classic Irving Penn & Dutch still-life modeling |
+Heda's table does this. Pin **A** is on the right edge of the pewter jug. Pin **B** is on the right edge of the white napkin.
 
-<Callout type="warn" title="Avoid Uniform Edge Haloing">
-  Trying to force both flanks of a bottle bright against a dark background—or placing bright rim lights uniformly around 100% of the perimeter—turns a 3D cylinder into a flat glowing sticker. Keep at least one side soft or counterchanged (*bord perdu*).
+<GreyImage src="/images/visual/refs/heda-still-life.jpg" alt="Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635" w={1280} h={1002} title="Heda: two edges, opposite polarity" subtitle="Press the grey button to read only the light." pins={[{ x: 1186, y: 480, label: 'A' }, { x: 1068, y: 820, label: 'B' }]} />
+
+<GuessReveal question="At A, is the jug lighter or darker than the wall behind it? At B, is the napkin lighter or darker than the dark cloth beside it? Which edge has the bigger jump, and how many times brighter or darker is it?" label="Reveal the numbers">
+
+**A, jug edge:** the jug is **darker** than the wall: relative luminance about **0.008 against 0.067**, the wall **9× brighter** (3.1 stops). Dark on light.
+
+**B, napkin edge:** the napkin is **lighter** than the cloth: about **0.57 against 0.003**, **172×** (7.4 stops). Light on dark.
+
+So the table's two big objects have **opposite polarity**, and the second jump is more than twice as large in stops. That alternation is one way the painter keeps a crowded table from reading as one grey lump. (Numbers: relative luminance, 1.0 = pure white, from the median of 9 × 9 pixels on each side of the edge; stops = log₂ of the ratio. For what a stop is, see [Luminance in Real Life](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards).)
+
+**Take it to a packshot:** if the bottle is dark on a light ground, let a prop or a shadow be light on a dark ground somewhere else, so the frame trades light and dark across its width.
+
+</GuessReveal>
+
+Three strategies, then:
+
+- **Light on dark:** the hero is the lightest thing against a dark field (frosted glass, white ceramic on black).
+- **Dark on light:** the hero is darker than its ground (a dark flacon on a pale sweep).
+- **Counterchange:** the picture trades the two, as Heda's table does.
+
+<Callout type="warn" title="Avoid even rim-lighting all the way round">
+  A bright rim all around a bottle's silhouette makes it look like a glowing sticker. Keep at least one side soft, or let it be **lost** (see edge grades in [Reading a Reference](/visual/01-visual-research/reading-a-reference)).
 </Callout>
 
-<PhotoDeconstructionFigure
-  preset="heda"
-  src="/images/visual/refs/heda-still-life.jpg"
-  alt="Willem Claesz. Heda Banquet Piece with Mince Pie 1635 Dutch still life painting showing pewter, glass, lemon peel, and chiaroscuro depth"
-  caption="Willem Claesz. Heda, Banquet Piece with Mince Pie (1635): chiaroscuro counterchange, layered L1–L4 depth, glass refraction, and metallic specular rolloff"
-  credit="Willem Claesz. Heda (1635) · National Gallery of Art / Wikimedia Commons"
-/>
+---
+
+## 2. Tangents: edges that almost touch
+
+A **tangent** is where two edges touch, or nearly touch, in the picture even though the objects are far apart in space. The eye reads touching edges as one fused shape, and depth collapses. The cure is to **overlap clearly or separate clearly**. Where one object overlaps another, you get a **T-junction** (one contour stops against another): the eye reads it as "this is in front of that".
+
+Find the tangents in Heda's painting. Tap each place where two edges **touch or nearly touch** (do not tap places where one object clearly overlaps another).
+
+<TapSpots src="/images/visual/refs/heda-still-life.jpg" alt="Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635" w={1280} h={1002} maxMarks={5} radius={0.06} question={<>Tap up to five spots where two edges <b>touch or almost touch</b> without overlapping. Look at the top of the picture, around the glassware, and between the little objects in the middle.</>} revealLabel="Reveal the tangents" legend={<>Red = tangent. Green = a clear overlap (a T-junction) for comparison.</>} answers={[
+  { x: 872, y: 8, label: '1', kind: 'kiss', note: '' },
+  { x: 590, y: 480, label: '2', kind: 'kiss', note: '' },
+  { x: 783, y: 470, label: '3', kind: 'kiss', note: '' },
+  { x: 955, y: 500, label: 'a', kind: 'good', note: '' },
+  { x: 685, y: 548, label: 'b', kind: 'good', note: '' },
+  { x: 1135, y: 635, label: 'c', kind: 'good', note: '' },
+]}>
+
+**Red spots (tangents):**
+
+1. **The spear of the gilt cup touches the top edge of the picture.** The finial runs right up to the frame. This is the loudest one: an object grazing the frame edge pulls the eye out of the picture.
+2. **The carafe and the salt cellar** almost touch: a sliver of wall about **16 px** wide in a picture 1,280 px across (1.3% of the width) separates them. They read as a single pair.
+3. **The silver tazza's rim and the wine glass's foot** meet with no gap, edge against edge.
+
+**Green spots (overlaps):** the tazza in front of the jug (**a**), the napkin in front of the base of the salt cellar (**b**), the lemon in front of the dark glass (**c**). Each is a T-junction, so the depth order is unmistakable.
+
+*Honest note:* these spots were chosen by looking at a zoomed view, and the 16 px gap was measured along one row of pixels. Where exactly a "near touch" becomes a "tangent" is a judgement, not a number. Many neighbouring objects here overlap clearly, and there are few tangents for so crowded a table.
+
+**Take it to a packshot:** check three places: where each object meets the frame edge, where two props' edges line up, and where a prop's edge meets the bottle's edge. Move the camera or the prop so they clearly overlap or clearly separate.
+
+</TapSpots>
+
+The classic offenders, now that you have seen them:
+
+- **Horizon through a feature:** a plinth edge or horizon line passing exactly across a cap, a neck or a label border.
+- **Frame graze:** a cap, prop or shadow that just touches the crop edge.
+- **Value merger:** a dark object in front of an equally dark background with no separation (see *lost* edges).
+- **Corner pinning:** a diagonal shadow or stem pointing into the corner of the frame.
+- **Equal-edge alignment:** a background slab ending at exactly the same vertical line as the hero's side.
 
 ---
 
-## 2. Tangents, Mergers & Frame Tension
+## 3. Depth in layers
 
-A **visual tangent (*tangente visuelle*)** occurs when two separate edges touch or align in the 2D camera projection even though they are separated in 3D space. The human visual cortex interprets kissing edges as physically fused, instantly collapsing depth.
+Depth in a still life is built by stacking planes and letting **contrast fall with distance** (this is **aerial perspective**: far things look lower in contrast and hazier). A useful split is four layers:
 
-### Five Deadly Tangents to Eliminate
+- **Foreground frame:** a dark, soft edge in the corners that holds the eye inside.
+- **Hero plane:** sharpest, with the strongest contrast.
+- **Midground:** supports the hero, with less contrast.
+- **Backdrop:** calm, with the least detail.
 
-1. **Horizon-to-Cap / Shoulder Kiss:** The top edge of a stone plinth or background horizon line cuts directly across the bottle's neck seam or label border. *Fix:* Raise or lower the camera 2–4 cm so the horizon clears the feature cleanly by at least 15–20% of the object's width.
-2. **Object-to-Frame-Edge Grazing:** A bottle cap or prop shadow barely touches the top or side crop border (`1–3 mm` gap). *Fix:* Either give generous breathing room (`≥ 8–12%` frame height) or crop decisively through the prop.
-3. **Value Merger (*Fusion tonale*):** A dark matte-black cap (`Zone I`) sits directly in front of a `Zone I` dark background shadow with zero rim separation. *Fix:* Introduce a subtle `Zone IV–V` key spill behind the cap or a surgical `1–2 px` specular rim bracket.
-4. **Corner-Pinning:** A diagonal shadow or stem points straight into the exact `45°` corner vertex of the frame, leading the eye out of the image.
-5. **Overlapping Equal Widths:** A background stone slab ends at the exact vertical X-coordinate as the product's right edge, creating an unintentional continuous vertical stripe.
-
-<TangentAndPolarityDiagram />
-
----
-
-## 3. The 4-Layer Depth Stack (L1–L4) & Contrast Attenuation
-
-To generate unmistakable spatial recession (*étagement des plans*) inside a still life without relying on cheesy artificial fog or extreme bokeh blur, organize every frame into four distinct depth strata with progressive **contrast attenuation**:
-
-| Layer | Studio Role | Value & Contrast Profile | Focus / Frequency Profile |
-| :--- | :--- | :--- | :--- |
-| **L1 · Foreground Framing** | Perimeter shadow vignette, soft dark foreground rock/leaf edge | Very dark (`Zone I–II`), low internal contrast | Softly out of focus (`f/4–f/5.6`), frames gaze inward |
-| **L2 · Hero Plane** | Primary product silhouette, label, cap collar | **Maximum local contrast** (`Zone II` to `Zone VIII–IX`) | Razor sharp; highest spatial frequency |
-| **L3 · Midground Anchor** | Supporting plinth, secondary prop, cast shadow | Moderate contrast (`Zone III–V`), compressed tonal span | Crisp near hero contact point, gentle rolloff behind |
-| **L4 · Atmospheric Backdrop** | Seamless cove (*cyclo*), plaster wall, soft shadow gradient | Suppressed range (`1.5–2.5 stops`), zero hard edges | Very low spatial frequency; calm negative space |
-
-**Atmospheric Veiling Rule:** For deep landscapes or architectural still lifes, compress backdrop `L4` black levels gently upward by **+0.5 to +1.0 stop** relative to `L1`/`L2` (`Zone II–III` floor instead of `Zone 0`), while tapering high-frequency texture. The eye reads reduced local black depth as physical distance immediately.
+Heda's table shows it: the napkin and the dark cloth hold the front, the tazza, glass and jug make up the hero plane, and the wall is the calm backdrop. How many stops each layer should span is a design choice for each picture, not a fixed number: measure the layers in a reference you like (use the numbers in [Luminance in Real Life](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards)) and copy the **pattern** rather than invented gaps.

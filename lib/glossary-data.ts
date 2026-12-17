@@ -663,4 +663,57 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     remember: 'Scene to screen.',
     example: 'ACES output transform for SDR.',
   },
+
+  // --- Batch A additions ---
+  fixation: {
+    term: 'Fixation',
+    match: ['fixation', 'fixations'],
+    def: 'A short pause of the eye on one spot, while it reads detail, between two saccades.',
+    remember: 'The eye stops, then jumps.',
+    example: 'A pause on the gold collar, then a jump to the name.',
+  },
+  halation: {
+    term: 'Halation',
+    match: ['halation'],
+    def: 'A soft glow around very bright points, from light bouncing inside the film or sensor stack.',
+    remember: 'A halo around the brightest spots.',
+    example: 'A faint glow around a lit stopper edge.',
+  },
+  weber: {
+    term: 'Weber contrast',
+    match: ['weber contrast'],
+    def: 'Contrast of one feature on a uniform ground: (feature minus ground) divided by ground.',
+    remember: 'How much brighter than the ground, as a fraction of the ground.',
+    example: 'A lemon 250 times brighter than the cloth beside it gives a Weber contrast near 251.',
+  },
+  michelson: {
+    term: 'Michelson contrast',
+    match: ['michelson contrast'],
+    def: 'Contrast of a light and dark pattern: (max minus min) divided by (max plus min), from 0 to 1.',
+    remember: 'The contrast of a stripe pattern; it saturates near 1.',
+    example: 'Fine weave or type strokes.',
+  },
+
+  // ---- Batch B: reading-a-reference / 2D construction terms ----
+  't-junction': {
+    term: 'T-junction',
+    match: ['t-junction', 't-junctions'],
+    def: 'The spot where one contour stops against another, forming a T. The eye reads the stopped shape as being behind.',
+    remember: 'The bar of the T is in front.',
+    example: 'Where a bottle edge cuts across a ribbon, the ribbon stops at the bottle: the bottle is in front.',
+  },
+  'good continuation': {
+    term: 'Good continuation',
+    match: ['good continuation'],
+    def: 'The eye follows a line or curve through a gap and expects it to leave on the same path it entered.',
+    remember: 'Lines keep going.',
+    example: 'A ribbon passes behind a bottle; you expect it to come out on the other side along the same curve.',
+  },
+  'aerial perspective': {
+    term: 'Aerial perspective',
+    match: ['aerial perspective'],
+    def: 'Distant things look lower in contrast and hazier than near things.',
+    remember: 'Far means soft and pale.',
+    example: 'Hills far away look paler and flatter than the trees in front of them.',
+  },
 };

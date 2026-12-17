@@ -1,56 +1,44 @@
 ---
 title: "Perception: Contrast & Irradiation"
-description: "How retinal lateral inhibition creates simultaneous contrast illusions, why Helmholtz's irradiation illusion bloats bright shapes on dark grounds, and how optical halation behaves."
+description: "Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type."
 ---
 
-Camera sensors and 3D render engines measure **objective scene radiance**. Human eyes do not. Between the retina and the visual cortex, neural and optical filters actively distort perceived brightness, size, and edge sharpness. Understanding three classical perceptual phenomena prevents major studio errors in packshot lighting and packaging typography.
-
----
-
-## 1. Simultaneous Contrast & Lateral Inhibition
-
-**Simultaneous contrast (*contraste simultané*)** describes how the perceived lightness of a region shifts depending on the luminance of its immediate surround.
-
-In 19th-century physiological optics, **Hermann von Helmholtz** framed this through *unconscious inference*—the brain assumes a patch surrounded by shadow must be intrinsically lighter than it looks. Modern neurobiology pairs this top-down inference with a concrete bottom-up retinal mechanism: **lateral inhibition (*inhibition latérale*)**.
-
-- Retinal photoreceptors excite bipolar/ganglion pathways while simultaneously inhibiting adjacent neurons via horizontal and amacrine cells.
-- A **mid-gray patch (`#808080`) on a bright `Zone IX` background** receives heavy lateral inhibition from its bright neighbors, suppressing its neural firing rate so it looks **darker (`~Zone III–IV`)**.
-- That exact same **`#808080` patch on a dark `Zone I` background** receives almost no lateral inhibition, firing more strongly so it looks **brighter (`~Zone VI–VII`)**.
-
-<SimultaneousContrastDiagram />
-
-### Studio Consequences of Simultaneous Contrast
-1. **Frosted Glass on Dark Backdrops:** A neutral `Zone V` frosted bottle placed against a `Zone I` obsidian sweep perceptually brightens to read as luminous `Zone VII` silver—without needing blown-out strobe power.
-2. **Label Paper Stock Distortion:** An ivory cream paper label (`Zone VIII`) on an amber or dark charcoal bottle reads dramatically whiter than the exact same paper swatch photographed on a white sweep. Always calibrate label brightness relative to the bottle body, not in isolation.
+A sensor records how much light there is. Your eye **compares each patch with its neighbours**. This page shows two classic results of that comparison, on pixels you can inspect.
 
 ---
 
-## 2. The Helmholtz Irradiation Illusion (1867)
+## 1. One grey, two surrounds
 
-> **Mental Anchor — *Wet Ink Bleed on Tissue*:** Just as wet white paint or ink bleeds outward over dark paper, bright white pixels swell optically across a dark surround—so reverse white type needs `+10` to `+25` tracking and rim highlights must stay hairline-thin.
+<SameOrDifferent title="The same mid-grey on a light and on a dark surround" patch={[128, 128, 128]} grounds={[{ name: 'light', rgb: [235, 235, 235] }, { name: 'dark', rgb: [20, 20, 20] }]} patchName="grey" />
 
-In his *Treatise on Physiological Optics* (1867), **Hermann von Helmholtz** analyzed the **irradiation illusion (*illusion d'irradiation*)**: a bright shape on a dark field appears **physically larger (~8–12%)** than an identical dark shape on a bright field.
+<GuessReveal question="Which grey square looks lighter, the one on the light ground or the one on the dark ground? Does it look a little or a lot lighter?" label="Reveal, then use the slider">
 
-This occurs for two compounding reasons:
-- **Ocular Optical Scatter:** Light from bright regions scatters slightly through the cornea, lens, and vitreous humor, spilling faint energy onto adjacent unstimulated photoreceptors.
-- **Non-Linear Retinal Compression:** Retinal response compresses logarithmically near high intensities, widening the perceived edge inflection outward into the dark surround.
+Most people see the square on the **dark** ground as **lighter**, even though both are `128, 128, 128`. Slide the bridge across: when the two squares are joined, they are one grey.
 
-<Callout type="warn" title="Reverse Typography & Rim Line Compensation">
-  Because of Helmholtz irradiation:
-  - **Light text on a dark bottle/label** swells visually and clogs tight letter counters. Open tracking by **`+10` to `+25` units** and prefer slightly lighter weights than dark-on-light print.
-  - **Surgical rim brackets** on matte-black caps look twice as wide as their actual pixel width; keep crisp rim highlights to **1.5–3 px** at final delivery scale so the cap doesn't look wrapped in thick white tape.
-</Callout>
+This is **simultaneous contrast**: a patch looks lighter against a dark surround and darker against a light one. **Lateral inhibition** is one proposed mechanism (nerve cells responding to a bright area dampen their neighbours' response), but vision science does not treat the retina alone as the full explanation, so use it as a picture, not as a law.
+
+**Take it to a packshot:** the same frosted bottle looks brighter on a dark sweep than on a pale one. If you judge it on the screen with a dark sweep and then print it on a pale page, it will look duller than you approved. Judge your hero **in the surround it will be seen in**.
+
+</GuessReveal>
 
 ---
 
-## 3. Optical Halation & Veiling Glare
+## 2. Light shapes look bigger
 
-In real glass optics—and disciplined post-production—extreme highlights (`Zone IX–X` speculars or backlit liquid edges) interact with the lens and sensor/emulsion stack through two physical phenomena:
+<PolarityPair />
 
-- **Veiling Glare (*Voile optique*):** Low-frequency internal lens reflections that gently lift the deepest shadows immediately adjacent to a bright specular edge, softening harsh digital contrast.
-- **Micro-Halation (*Halation*):** Tight, physically subtle glow (`radius 2–8 px`, `< 4%` opacity) bleeding around extreme `> 1.0` scene-linear highlights. In analog film, light bounces off the backing layer; in studio glass photography, internal refraction inside thick borosilicate bases creates a natural luminous cradle.
+<GuessReveal question="Which looks bigger: the white square on black, or the black square on white? Does the white word look bolder than the black one?" label="Reveal">
 
-### Compositor / Glare-Pass Recipe (Scene-Linear)
-1. **Threshold Gate (`> 1.5–2.5` linear):** Apply glow *only* to scene-referred values well above diffuse paper white (`1.0`), so matte labels and midtone stone never turn misty.
-2. **Dual-Kernel Scatter:** Combine a tight inner radius (`2–6 px`, mix `2%–3%`) for edge wrap with a wide low-intensity veil (`20–36 px`, mix `0.5%–1.0%`) for veiling glare.
-3. **Rule of Restraint:** Keep halation subtle enough that viewers perceive *luminous realism* rather than noticing a "bloom filter." If you can clearly see a soft halo ring in a 150 px thumbnail, cut its intensity by `70%`.
+Most people see the **white** shape as slightly larger and the white word as bolder. Press "Outline the squares": both are **exactly 84 × 84 pixels**, and both words are set in the same font and size.
+
+Hermann von Helmholtz described this as the **irradiation illusion** in his *Treatise on Physiological Optics* (1867): bright shapes on a dark ground seem to spread. Light scattering inside the eye is one commonly named contributor. **How much** it grows depends on the viewer and the screen, so this page gives no percentage.
+
+**Take it to a packshot:** type and thin rim lines that are white on a dark cap or label can look heavier and tighter than the same artwork in black on white. Check reversed type **at its final size on a real screen**, and open the spacing or lighten the weight only if it looks clogged *to you*, not because a rule says so.
+
+</GuessReveal>
+
+---
+
+## 3. Glare and halation, in one line each
+
+Two real optical effects add a soft light around very bright points. **Veiling glare** is stray light inside a lens that lifts the shadows near a bright source. **Halation** is the glow that film shows around bright highlights, because light bounces off the back of the film. If you add either one in a composite, match it to a real reference photograph of the same kind of glass, and keep it small enough that you would not notice it at thumbnail size.
