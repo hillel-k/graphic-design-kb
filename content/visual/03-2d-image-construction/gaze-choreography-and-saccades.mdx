@@ -27,9 +27,31 @@ At the cell the model picked first, the **colour** map supplied about **two thir
 
 </GuessReveal>
 
+## 3. Does a trained model agree?
+
+The model above is simple and hand-built. Since then, researchers have trained neural networks directly on **recorded human eye movements**. Here are two published ones, run on the same pictures: **MSI-Net** (Kroner and colleagues) and **UNISAL** (a smaller model for images and video). Both are free to use. Switch between them and the original.
+
+<SaliencyCompare />
+
+<GuessReveal question="Look at all three overlays on the Guerlain, then the Dior. Do the trained models agree with each other? Do they agree with the simple model?" label="Reveal what the comparison shows">
+
+**What I see:**
+
+- **They agree on the product.** On the Guerlain and the Dior, both trained models put the pull on the **bottle**, not on the ribbon, the flowers or the backdrop. MSI-Net's strongest spot is the **stopper**, which is also where the simple model's first pick sat (the gold collar below it).
+- **They differ on how focused the answer is.** MSI-Net marks a few tight spots. UNISAL gives a broad **glow over the whole bottle**. On Heda they disagree more: MSI-Net lights the silver tazza and the oyster plate, UNISAL gives a wide diagonal glow toward the white cloth.
+- **How much they agree, measured:** I normalised each map to 0 to 1 at 720 px on the long side and took the pixel-by-pixel correlation. MSI-Net against UNISAL is **0.58** on the Guerlain, **0.55** on the Dior and **0.69** on Heda. That is moderate agreement, not the same answer.
+- **Both lean to the middle.** The share of each model's top 10% of pixels that sits in the central half of the frame is **69% and 80%** (Guerlain), **53% and 68%** (Dior), **90% and 93%** (Heda). Real viewers do look toward the centre of pictures, and the models learned that. Part of "the bottle is salient" is simply "the bottle is in the middle".
+- **Neither singles out the lettering** at this resolution. If the name matters, test it with people.
+
+**What this teaches:** trained models are generally expected to predict human gaze better than a hand-built one (I did not verify that on these pictures), and two trained models still disagree. Use the part they **share** (the pull is on the bottle) and distrust the part they do not (exactly which spot).
+
+**Method:** MSI-Net is the author's published model. UNISAL is a community fp16 conversion of the author's model, run on a 256 by 256 squashed copy of the picture. MSI-Net keeps the aspect ratio with padding. I did not compare either model against real eye-tracking on these pictures, and I have not checked their published benchmark scores.
+
+</GuessReveal>
+
 ---
 
-## 3. What the model is (and is not)
+## 4. What the simple model is (and is not)
 
 This is a simplified version of the model published by **Laurent Itti, Christof Koch and Ernst Niebur** (*IEEE PAMI*, 1998). What the paper says it does:
 
@@ -44,7 +66,7 @@ My implementation: Gaussian pyramids, centre-surround differences on intensity a
 
 ---
 
-## 4. Use it as a checklist, not a verdict
+## 5. Use it as a checklist, not a verdict
 
 When you review a layout, ask the model's question of your own picture:
 
@@ -52,4 +74,4 @@ When you review a layout, ask the model's question of your own picture:
 2. **Does a bright or high-contrast spot sit at the frame edge?** Those are edge exit traps: the eye is drawn toward the border and out of the picture.
 3. **Does a prop's colour compete with the hero's colour?** The model rewards a *small, unusual colour*, so a stray accent can outrank your hero.
 
-Then check with **people**. The classic reminder is that **what you are trying to do shapes where you look** (Alfred Yarbus, 1967, famously showed this on one painting with different questions). I have not reverified how reliably tasks can be read back from eye movements, so treat that as a reminder to test with real viewers, not as a result to quote.
+Then check with **people**: a trained model like the two above is a reasonable first check, but it is still a prediction for an average free-viewing person, not a result for your audience. The classic reminder is that **what you are trying to do shapes where you look** (Alfred Yarbus, 1967, famously showed this on one painting with different questions). I have not reverified how reliably tasks can be read back from eye movements, so treat that as a reminder to test with real viewers, not as a result to quote.
