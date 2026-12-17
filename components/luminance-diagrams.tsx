@@ -19,85 +19,6 @@ const Shell = ({ children, label, h }: { children: React.ReactNode; label: strin
 );
 
 /** Real-world luminance on a log axis next to what screens can output. */
-export function LuminanceLadderDiagram() {
-  const top = 30;
-  const bot = 410;
-  const lo = -4;
-  const hi = 5;
-  const y = (n: number) => bot - ((Math.log10(n) - lo) / (hi - lo)) * (bot - top);
-  const real: [number, string][] = [
-    [0.0001, 'Ground under starlight'],
-    [0.02, 'Ground under full moon'],
-    [140, 'White page, office (500 lux)'],
-    [950, 'Black cloth in direct sun'],
-    [2900, 'White paper in shade / overcast'],
-    [28600, 'White paper in direct sun'],
-  ];
-  const disp: [number, string][] = [
-    [48, 'Cinema SDR (DCI)'],
-    [80, 'sRGB reference white'],
-    [100, 'Rec. 709 mastering white'],
-    [203, 'HDR reference white'],
-    [1000, 'HDR peak (typical grade)'],
-    [10000, 'PQ ceiling (BT.2100)'],
-  ];
-  const ticks = [0.0001, 0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000, 100000];
-  return (
-    <VisualDiagramFrame
-      title="The Luminance Ladder"
-      subtitle="Real surfaces (left) against what screens can output (right). Log scale, cd/m² (nits). Values are rounded."
-    >
-      <Shell h={450} label="Logarithmic ladder of luminance from starlight to sunlit paper on the left and display standards from 48 to 10000 nits on the right">
-        <line x1="330" y1={top} x2="330" y2={bot} stroke="#3f3f46" strokeWidth="2" />
-        {ticks.map((t) => (
-          <g key={t}>
-            <line x1="322" y1={y(t)} x2="338" y2={y(t)} stroke="#71717a" />
-            <text x="342" y={y(t) - 3} fontSize="8" fill="#52525b" fontFamily={MONO}>
-              {t >= 1 ? t.toLocaleString('en-US') : t}
-            </text>
-          </g>
-        ))}
-        <text x="14" y="18" fontSize="10" fontWeight="700" fill={ACCENT} fontFamily={FONT}>
-          REAL WORLD
-        </text>
-        <text x="646" y="18" textAnchor="end" fontSize="10" fontWeight="700" fill={COOL} fontFamily={FONT}>
-          SCREENS
-        </text>
-        {real.map(([n, l]) => (
-          <g key={l}>
-            <line x1={316} y1={y(n)} x2={296} y2={y(n)} stroke={ACCENT} strokeWidth="2" />
-            <text x="290" y={y(n) + 3.5} textAnchor="end" fontSize="10" fill="#fafafa" fontFamily={FONT}>
-              {l} · {n >= 1 ? Math.round(n).toLocaleString('en-US') : n}
-            </text>
-          </g>
-        ))}
-        {(() => {
-          // dodge labels so close values (48, 80, 100) do not overlap
-          const ly: number[] = [];
-          disp.forEach(([n], i) => {
-            let v = y(n);
-            if (i > 0 && ly[i - 1] - v < 14) v = ly[i - 1] - 14;
-            ly.push(v);
-          });
-          return disp.map(([n, l], i) => (
-            <g key={l}>
-              <line x1={344} y1={y(n)} x2={384} y2={y(n)} stroke={COOL} strokeWidth="2" />
-              {Math.abs(ly[i] - y(n)) > 1 && <line x1={384} y1={y(n)} x2={396} y2={ly[i]} stroke="#52525b" />}
-              <text x="400" y={ly[i] + 3.5} fontSize="10" fill="#fafafa" fontFamily={FONT}>
-                {l} · {n.toLocaleString('en-US')}
-              </text>
-            </g>
-          ));
-        })()}
-        <text x="330" y="436" textAnchor="middle" fontSize="9" fill="#a1a1aa" fontFamily={FONT}>
-          A screen cannot copy sunlight. It rescales the world into a much smaller range.
-        </text>
-      </Shell>
-    </VisualDiagramFrame>
-  );
-}
-
-/** Scene light to eye, with who defines which step. */
 export function DisplayPipelineDiagram() {
   const steps = [
     { t: 'SCENE', s: 'Real light', d: ['Measured in', 'cd/m² (nits)'], c: '#a1a1aa' },
@@ -690,5 +611,22 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
       </p>
       <p className="mt-1 text-[10.5px] leading-snug text-fd-muted-foreground">Measured from this reproduction (17×17 pixel median, sRGB decoded to linear, Rec. 709 weights). Bars and stops are on a log scale, the way we see brightness. They are values in the image, not nits in the gallery. {W.credit}</p>
     </VisualDiagramFrame>
+  );
+}
+
+
+/** Guess first: the question is always visible, the answer (any content) stays hidden until the reader commits. */
+export function GuessReveal({ question, children, label = 'Reveal' }: { question: React.ReactNode; children: React.ReactNode; label?: string }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="not-prose my-4 rounded-xl border border-amber-400/60 bg-amber-400/5 p-3">
+      <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Guess first</div>
+      <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
+      {open ? (
+        <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_li]:my-1">{children}</div>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-md border border-amber-400 bg-amber-400 px-3 py-1 text-[12px] font-semibold text-black">{label}</button>
+      )}
+    </div>
   );
 }

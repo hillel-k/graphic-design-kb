@@ -7,23 +7,27 @@ Luminance is easy to define and hard to *feel*. So this page starts with things 
 
 ---
 
-## 1. The One Idea: Light × Reflectance
+## 1. Luminance, Felt: Light × Reflectance
 
-**Luminance** is the **amount of light** coming off a surface toward your eye, in **nits** (candela per square metre). It is *not* how white or black the paint is. It is:
+**Luminance** is the **amount of light** that leaves a surface toward your eye. A screen or a light meter counts it in **nits** (candela per square metre). It is *not* "how white the paint is". It is two things multiplied:
 
 > **luminance = light falling on the surface × how much the surface reflects**
 
-Play with it. Put a **white card (90% reflective)** in one light and a **black card (3%)** in another.
+<GuessReveal question="A black coat standing in direct sun, a white shirt indoors in an office. Which one sends more light to your eye?" label="Reveal, and play with it">
+
+The **black coat**, by about **7×**. Try it below: press "Office vs sunny window".
+
+</GuessReveal>
 
 <LightTimesReflectance />
 
 **Try this:**
 
-1. Press **"Office vs sunny window"**. The black card in sun sends **about 7× more light** than the white card in an office. A black coat in the sun *is brighter than* a white shirt indoors.
-2. Press **"Both in the same sun"**. Now the white card is **30× brighter** than the black, and the screen shows a normal pair. Same cards, different light.
-3. Back on the first scene, switch **"Camera exposes for"** to the black card. The white card in the office goes almost black on screen. This is exposure: **a camera or a renderer has to choose which light level becomes "normal"**. Everything else follows.
+1. Press **"Office vs sunny window"**. The black card in sun sends about 7× more light than the white card in the office.
+2. Press **"Both in the same sun"**. The white card is **30× brighter** than the black one (0.90 ÷ 0.03). Same cards, different light.
+3. Switch **"Camera exposes for"** to the black card in the first scene. The white card goes almost black on screen. A camera or a renderer must **choose which light level becomes "normal"**; everything else follows.
 
-This is why a packshot is mostly a *lighting* job: the bottle's colour matters less than how much light each surface returns.
+*Numbers: 500 lux (office) and 100,000 lux (direct sun) are rounded typical values. A matte surface returns `light × reflectance ÷ π` nits: 500 × 0.90 ÷ π ≈ 143 nits for the white card, 100,000 × 0.03 ÷ π ≈ 955 nits for the black card, 955 ÷ 143 ≈ 6.7.*
 
 ### See it in two famous works
 
@@ -64,89 +68,111 @@ Ansel Adams photographed the Tetons under a breaking storm. Here materials repea
 
 **Take it to a packshot:** a packshot lighter is Adams in a studio. You decide which surfaces get the key light, and you decide where the shadows end up. Heda tells you what each material will do; Adams tells you that the light you give it is the bigger lever.
 
-### Where everyday light sits
+### What a screen does with all this
 
-Rounded estimates (cd/m²): starlit ground ≈ 0.0001, full-moon ground ≈ 0.01–0.1, a white page in an office ≈ 140, black cloth in direct sun ≈ 950, white paper in overcast shade ≈ 2,900, white paper in direct sun ≈ 28,600.
-
-<LuminanceLadderDiagram />
-
-The world spans **8 powers of ten**. A screen shows **2 to 3** of them. Every photo, render and grade is a **compression** of real light into a small box.
+A white card in direct sun sends about 28,600 nits (100,000 × 0.90 ÷ π). A standard SDR screen is mastered with white at **100 nits** (ITU BT.2035 and BT.1886), so the sun-lit paper is about **290× brighter** than the screen's white: roughly **8 stops** the screen cannot copy. Every photo, render and grade **compresses real light into a small box**. The two works above show what a skilled hand does inside that box: Heda's darkest and brightest spots are 8.4 stops apart, Adams's 8.2. That span is what a good SDR image uses.
 
 ---
 
-## 2. Spot Meter: Read the Light in a Real Packshot
+## 2. Why Colour Hides Light
 
-Tap two spots on a real packshot. You get the code values, the **lightness (L\*)**, the **Zone**, and the **nits** a screen would emit.
+Colour and light are separate jobs. Colour tells you *what* something is (gold, pink, ultramarine). Light tells your eye *where the edges and forms are*. Colour is so loud that we mistake one for the other, so we have to **separate them on purpose**.
 
-<SpotMeter />
-
-**Things to find** (the answers are in this footnote*):
-
-- **Snow vs clear sky** in the Guerlain image. Which is brighter, and by how many times?
-- **The gold collar vs the blue band under it.** Do they differ in light, or only in colour?
-- **The Dior pink backdrop vs the glass.** Where does the picture spend its darkest tones?
-- **The label's frosted "WITH LOVE" vs the glass behind it.** How many L\* points separate them?
-
-*\*Typical readings: snow ≈ 70 nits vs sky ≈ 2 nits (about 40×). The gold collar's lit face ≈ 75 nits vs the blue band under it ≈ 5 to 10 (different in light *and* colour). On the Dior image the glass reads darker than the pink backdrop; probe a few spots and see where the darkest tones are. "WITH LOVE" has only a small L\* gap to the glass, which is why it is faint.*
-
----
-
-## 3. What Colour Hides From a Black-and-White View
-
-Take the label of the Guerlain packshot. In colour, the gold name jumps off the blue glass. Now remove colour and keep only the **light** (Rec. 709 luma):
-
-<RealImageRow title="The same label, colour and light only" cols={2} items={[
-  { src: 'guerlain-name-colour.jpg', label: 'In colour', sub: 'Gold on blue: obvious' },
-  { src: 'guerlain-name-luma.jpg', label: 'Light only (luma)', sub: 'The letters are still readable, but the contrast is gone from some strokes' },
+<RealImageRow title="The name lockup, in colour" cols={2} items={[
+  { src: 'guerlain-name-colour.jpg', label: 'In colour', sub: 'Gold letters on blue glass' },
 ]} />
 
-The letters survive, but they turn into **silver on grey**, and "BLEUE" nearly sinks into the darker lower glass. Colour is doing part of the work. If this image were printed in black and white, or viewed by someone with colour-vision deficiency, the name would be weaker.
+<GuessReveal question="The name reads instantly in colour. Now imagine removing the colour and keeping only the light. Does the name still read? What do you lose?" label="Reveal the light-only view">
 
-The map below marks **magenta** wherever an edge exists in **colour but not in light**. Look at where it lands:
+<RealImageRow title="Same crop, light only (Rec. 709 luma)" cols={2} items={[
+  { src: 'guerlain-name-luma.jpg', label: 'Light only', sub: 'Silver-grey on dark grey' },
+]} />
+
+**It still reads.** The letters are *lighter* than the glass behind them: the brightest pixels of the letter faces reach luma 237 to 252 (out of 255), while the glass around them sits at luma 93 to 165. The lockup is built on **light contrast first**, with colour on top.
+
+**What you lose is the meaning.** The gold turns into silver. Colour carried the word *luxury*; light only carried the word *legible*. A strong design needs both, and needs to know which one is doing which job.
+
+</GuessReveal>
+
+The magenta below marks edges that exist **in colour but not in light**. This is where colour is doing work that light does not:
 
 <PackshotLumaStrip name="guerlain" title="Guerlain: the same image read as light" alt="Guerlain L'Heure Bleue packshot" />
 
-- The **magenta outlines trace the gold lettering** and parts of the ribbon: those are edges carried by **colour**, not by light.
-- The **nits map** shows the real light plan: dark sky and foot (blue), mid-light label (green and teal), and hot snow, collar and crystals (orange).
+The strongest magenta sits on the **gold lettering** and on the **gold collar**: these are the places where the gold-versus-blue difference is mostly a colour difference. If this were printed in black and white, or seen by someone with colour-vision deficiency, those edges would be the weakest.
 
-<PackshotLumaStrip name="dior" title="Dior Addict: the same reading" alt="Dior Addict packshot" />
-
-On the **Dior** image the magenta marks the **logo letters and the glass rim**: even in a pastel, high-key frame, the brand name is separated from the glass partly by colour.
-
-**The lesson for your own work:** check the **greyscale** view of every type lockup and product edge. If an edge shows up only in colour, it is fragile. This is the practical reason the KB tells you to judge value in black and white.
-
-### Where the "naive grey" and Rec. 709 truly disagree
-
-A simple average of R, G, B looks fine on muted packshots, which is why the two greys looked the same. They split on **pure colours**:
+<GuessReveal question="Pure green and pure blue, both at full strength. Which is lighter to the eye, and by how much?" label="Reveal the greys">
 
 <SaturatedChips />
 
-Pure **green** carries about **72%** of the weight in Rec. 709, pure **blue** only **7%**. So a saturated blue (like the Guerlain ultramarine band: luma 80 vs average 96) is **darker than it feels in a simple average**. The weights follow the eye's sensitivity, not arithmetic.
+Rec. 709 weights the three channels by how strongly the eye responds: **green 0.7152, red 0.2126, blue 0.0722**. Pure green is about **10×** lighter than pure blue (0.7152 ÷ 0.0722 ≈ 9.9). A plain average of R, G, B says they are equal. That is why a saturated blue (like the Guerlain ultramarine band) is **darker than it feels**, and why "convert to grey" must use the weights, not an average.
+
+</GuessReveal>
+
+**Take it to a packshot:** before you sign off on any type lockup or product edge, look at it in **grey**. If an edge only exists in colour, it is fragile. If it survives in grey, colour can be changed later without breaking the picture.
 
 ---
 
-## 4. Three More Checks on the Real Files
+## 3. Read the Light in a Real Packshot
 
-### Where the pixels sit
+Now measure. **Tap two spots** on a real packshot. The meter gives you the **code values** (0 to 255), the **lightness L\*** (0 to 100, how light the spot *looks*), the **Zone** (Ansel Adams's scale from 0 to X; Zone V is mid grey) and the **nits** a 100-nit SDR screen would emit.
+
+<SpotMeter />
+
+<GuessReveal question="On the Guerlain image: (1) the snow at the bottom versus the dark sky at the top: how many times brighter is the snow? (2) The gold collar versus the blue band right under it: same question. Guess the ratios, then probe the spots." label="Reveal my readings">
+
+- **Snow vs sky: about 42×.** Snow (700, 1650) reads **71 nits**; sky (500, 150) reads **1.7 nits**. That is between 5 and 6 stops.
+- **Gold collar vs blue band: about 28×.** The lit gold face (600, 672) reads **82 nits**; the blue band (670, 722) reads **2.9 nits**. They are neighbours on the object, and one is almost five stops brighter than the other. That jump is what makes the collar look like jewellery.
+- Both are 17×17-pixel medians, 709 luma weights, gamma 2.4, 100-nit white (the meter's own settings).
+
+</GuessReveal>
+
+<GuessReveal question="On the Dior image: the pink backdrop at the top versus the stone shelf at the bottom. Which is brighter, and what does that say about the whole picture?" label="Reveal my readings">
+
+The **stone shelf** (200, 950) reads **L\* 89** (72 nits). The **backdrop at the top** (400, 200) reads **L\* 62** (28 nits). The pink wall is a soft gradient from mid tones at the top to near-white at the bottom. That is a **high-key** picture: most of it lives in the light half of the scale. The next section shows what that does to the pixel budget.
+
+</GuessReveal>
+
+*L\* in one line:* luma is a quick weighted sum of the encoded values; L\* is how light something *looks*. On the snow above, luma is 221 of 255 (87%) and L\* is 88: close, which is why luma is a fair stand-in for most packshot work. For saturated colours prefer L\*.
+
+---
+
+## 4. Before You Trust a File
+
+Two checks on the **whole file**, not one spot. Both take seconds.
+
+### Check 1: Where do the pixels sit?
+
+<GuessReveal question="Guerlain is a night scene in deep blue. Dior is a pink, glowing, soft picture. Which one crowds more pixels against pure white (above luma 235)? Which has more pixels against black?" label="Reveal the histograms">
 
 <LumaHistogramDiagram />
 
-The Guerlain file is **dark and wide**: 6.4% of pixels have luma below 16 and 2.4% above 235 (the legal limits of video; a full-range JPG can use them). The Dior file is **high-key**: 21.3% of its pixels sit above 235, crowded against the white ceiling. That is the real cost of a bright, soft image: little headroom is left for highlights.
+**Dior crowds the white end: 21.3% of its pixels are above luma 235**, against 2.4% for Guerlain. Guerlain has **6.4%** of its pixels below luma 16, Dior only 0.2%. The glowing pink picture has *less room above* for highlights than the dark blue night: a bright, soft image spends its headroom on the background, so a glint has nowhere brighter to go.
 
-### Luma vs lightness (L\*)
+*16 and 235 are the black and white limits of broadcast video (BT.709, 8-bit); a JPG can use all 0 to 255.*
 
-**Luma (Y′)** is a quick weighted sum of encoded RGB. **Relative luminance (Y)** applies the weights to *linear* light. **Lightness (L\*)** is how light something *looks*, 0 to 100. As a rule of thumb, **luma percent is close to L\***. On the Guerlain patches: stopper luma 62% vs L\* 66, collar 89% vs 90, snow 87% vs 89, orchid 48% vs 53, sky 15% vs 18. For saturated blues and reds, prefer **L\*** (the L channel in Photoshop Lab).
+</GuessReveal>
 
-### The range mistake (full vs limited)
+### Check 2: Is the range correct?
 
-Image files (JPG, PNG, EXR) use **0 to 255**. Broadcast video uses **16 to 235**. Reading one as the other gives one of these looks. The usual cause is an MP4 exported from After Effects or Resolve with the wrong *data levels* setting. **If a delivered film looks milky, check this first.**
+Image files (JPG, PNG, EXR) use **0 to 255**. Broadcast video uses **16 to 235**. Mix them up and a delivered film looks wrong. The usual cause is an MP4 exported with the wrong *data levels* setting.
 
-<RealImageRow title="Range mistakes, simulated on the real packshots" cols={4} items={[
-  { src: 'guerlain-range-milky.jpg', label: 'Guerlain: limited read as full', sub: 'Blacks grey, whites dull' },
-  { src: 'guerlain-range-crushed.jpg', label: 'Guerlain: full read as limited', sub: 'Shadows and highlights clip' },
-  { src: 'dior-range-milky.jpg', label: 'Dior: limited read as full' },
-  { src: 'dior-range-crushed.jpg', label: 'Dior: full read as limited', sub: 'The bright end clips first' },
+<RealImageRow title="The same Guerlain file, three ways. One is correct." cols={3} items={[
+  { src: 'guerlain-range-milky.jpg', label: 'A' },
+  { src: 'guerlain-original.jpg', label: 'B' },
+  { src: 'guerlain-range-crushed.jpg', label: 'C' },
 ]} />
+
+<GuessReveal question="Which one is correct, and what went wrong with the other two? (Look at the black of the night sky and the white of the snow.)" label="Reveal which is which">
+
+- **A: limited read as full.** Blacks are lifted to grey and whites are dull. This is the "milky" look.
+- **B: correct.** Deep night, bright snow.
+- **C: full read as limited.** Shadows and highlights clip and the contrast turns harsh.
+
+**If a delivered film looks milky, check this first.**
+
+</GuessReveal>
+
+**Take it to your own file:** (1) view it in grey, (2) look at the histogram for a pile-up against either end, (3) check the data-levels flag before you export video. The full list for your work is in section 9.
 
 ---
 
