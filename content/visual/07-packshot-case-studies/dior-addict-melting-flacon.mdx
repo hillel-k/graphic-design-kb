@@ -29,8 +29,8 @@ Before interpreting mood or styling, run the raw frame through the studio diagno
 | **Global Rec. 709 Mean Luma (`Y'`)** | **`76.4%`** | `65–82%` (High-Key target) | **Textbook High-Key** (*haute lumière*) |
 | **3-Band Notan Split (`Dark / Mid / Light`)** | **`1.7% / 27.1% / 71.2%`** | One mass clearly dominates (KB heuristic) | **Light dominates** (`71.2%`) with only `1.7%` darks |
 | **Zone `0–X` Area Histogram** | `[0.3% \| 0.4% \| 0.6% \| 1.5% \| 8.6% \| 10.9% \| 9.7% \| 11.4% \| 28.5% \| 28.0% \| 0.0%]` | `Zone VIII–IX` massing; no large flat clipped areas | **`Z VIII–IX = 56.5%`**, **`Z X = 0.0%`** flat clipping |
-| **Sobel Edge Density Ratio (`Hero / Bg`)** | **`13.55 / 1.46 = 9.3×`** | Indicative only (depends on how the boxes are drawn) | Detail is concentrated on the flacon and chrome lettering; the backdrop is smooth |
-| **Max Local Contrast (`ΔL` at `Dior`)** | **`> 85%`** (`0.1%` undercut vs. `100%` chrome rim) | Two single-pixel readings, not a gate | The sharpest contrast sits on the brand letters |
+| **Edge concentration** | The strongest 5% of edge pixels: **99%** fall inside a box covering **34%** of the frame (2.9× an even spread) | Boxes drawn by eye; stated in [Reading a Reference](/visual/01-visual-research/reading-a-reference) | Detail is concentrated on the flacon; the backdrop and plinth are nearly edge-free |
+| **Local contrast scan** | Of the 1% of `32 × 32` px windows with the highest luma spread (491 windows), **83%** sit in a box around the wordmark (`x 295–535`, `y 505–800`) that covers **8.4%** of the frame. The other 82 windows all sit on the cap (`y 172–220`) | Box drawn by eye; a scan, not a gate | The brand letters and the cap are the most contrasty areas of the frame |
 
 <Callout type="info" title="Why 0.0% Zone X Clipping Matters Here">
   Notice that **`56.5%`** of the image sits in **`Zone VIII–IX`** (`28.5%` + `28.0%`), yet **`Zone X` measures `0.0%`**. Rather than blowing out the rose glass and white Carrara marble into flat `#FFFFFF` digital clip, the tone curve compresses highlights smoothly under the white ceiling—preserving micro-translucency inside every syrup bead and glass bevel.
@@ -40,7 +40,7 @@ Before interpreting mood or styling, run the raw frame through the studio diagno
 
 ## 2. Compositional Armatures & Asymmetry Breakdown
 
-At a glance, the flacon is a rigid architectural rectangle aligned on the central **`COLUMN AXIS` (`x = 410`)** perpendicular to the **`MARBLE HORIZON` (`y = 833–839`)**. Left unchallenged, a centered cylinder on a horizontal plinth reads as static cataloging.
+At a glance, the flacon is a rigid architectural rectangle aligned on the central **`COLUMN AXIS` (`x = 410`; the glass edges sit at about `x = 262` and `x = 559`, so the centre is 410.5, against a frame centre of 409.5)** perpendicular to the **`MARBLE HORIZON` (`y = 833–839`)**. Left unchallenged, a centered cylinder on a horizontal plinth reads as static cataloging.
 
 The art direction breaks that symmetry along a counter-balanced **diagonal liquid armature** (*diagonale liquide*):
 
@@ -86,12 +86,12 @@ Compare the **High-Key** studio rule above against the measured landmarks of `di
 | **Bottle Core Pink Glass** `(405, 385)` | `82.9%` | `Zone VIII` | Transmissive rose body tone |
 | **Melted Syrup Drop Left** `(259, 518)` | `95.5%` *(max `99.1%`)* | `Zone IX` | High-viscosity specular bead |
 | **Bitten Cavitation Hollow** `(500, 375)` | `62.0%` *(14%–98.9%)* | `Zone VI` | Concave refraction anchor breaking symmetry |
-| **`Dior` Letter `O` Undercut** `(413, 704)` | **`0.1%` *(beside `100.0%`)* ** | **`Zone 0`** | **Sharpest contrast in the frame sits on the wordmark** |
+| **`Dior` Letter `O` Undercut** `(413, 704)` | `0.1%` *(beside `100.0%`)* | `Zone 0` | One sampled pixel pair inside the bevel. It shows the extremes, not how contrasty the wordmark is overall (see the scan in section 1) |
 | **Marble Plinth Lit Plane** `(180, 865)` | `90.5%` | `Zone IX` | Clean mineral stage |
 | **Plinth Cast Shadow** `(405, 875)` | `64.8%` *(min `22.2%`)* | `Zone VI` | Anchors bottle base so High-Key flacon never floats |
 | **Syrup Overhang Drip** `(576, 920)` | `75.4%` | `Zone VII` | Saturated rose accent piercing foreground lip |
 
-Because `98.3%` of the pixel area lives in **`Mid + Light` (`27.1% + 71.2%`)**, the human visual cortex adapts to high radiance ([Perception, Contrast & Irradiation](/visual/04-tonal-physics-and-color/perception-contrast-irradiation)). The moment a tiny **`0.1%` (`Zone 0`)** shadow pocket inside the extruded `Dior` bevel sits directly beside a **`100.0%`** chrome edge, Weber contrast spikes past **`ΔL > 85%`**—commanding instant first-fixation priority without adding a dark backdrop.
+Because `98.3%` of the pixel area lives in **`Mid + Light` (`27.1% + 71.2%`)**, the few dark pockets inside the extruded `Dior` bevel stand out against a mostly light frame ([Perception, Contrast & Irradiation](/visual/04-tonal-physics-and-color/perception-contrast-irradiation)). The contrast scan in section 1 agrees: the most contrasty windows cluster on the wordmark and the cap, and the frame needs no dark backdrop to get that effect.
 
 ---
 
