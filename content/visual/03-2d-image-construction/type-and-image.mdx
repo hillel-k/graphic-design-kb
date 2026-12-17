@@ -58,16 +58,41 @@ A third mode, not from Barthes but a **working term in this KB**: type and image
 
 ---
 
-## 3. A Practitioner Lineage
+## 3. A Real Packshot, With and Without Its Words
 
-| Name | Why study them | What to look for |
+The Guerlain *L'Heure Bleue, With Love* packshot carries three kinds of type: the maker's name (on the collar and the ribbon), the product name in gold, and a small frosted line, **WITH LOVE**. Switch between the original and a version with only that line removed.
+
+<BeforeAfter
+  title="Same packshot, one line removed"
+  subtitle="Switch between the two. Only 'WITH LOVE' changes."
+  a={{ src: "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", label: "Original", alt: "Guerlain L'Heure Bleue packshot with the frosted line WITH LOVE on the glass" }}
+  b={{ src: "/images/visual/cases/guerlain-without-with-love.jpg", label: "Without WITH LOVE", alt: "The same packshot with the line WITH LOVE removed from the glass" }}
+  w={1350}
+  h={1688}
+/>
+
+*The second version is a teaching edit, not Guerlain's artwork: the area behind the letters was filled by blending smoothly between the glass just above and just below it. Nothing else was changed.*
+
+<ChoiceQuiz
+  title="What do those two words do?"
+  subtitle="Decide, then reveal."
+  questions={[
+    { q: "Is 'WITH LOVE' doing anchorage, relay, illustration or collision?", options: ["Anchorage", "Relay", "Illustration (repeats the picture)", "Collision"], answer: 0, why: <>The frozen flowers, the night sky and the ribbon allow many readings: winter, magic, night, luxury. With the line, one reading wins: this is a <b>gift, sent from the maker to you</b>. That is anchorage. A little relay is mixed in, because it adds a sentiment and a sender the picture cannot show. It is not illustration (the picture shows no giving) and not collision (the line does not fight the image). Barthes' categories are tools, and a careful reader can argue for the mix. The useful habit is to name what the words add.</> },
+  ]}
+/>
+
+**The type has its own hierarchy.** Measure the two gold and white lines against each other:
+
+| Line | Capital height | Letters against what is behind them |
 | :--- | :--- | :--- |
-| **Alexey Brodovitch** (art director, *Harper's Bazaar*, from 1934) | A foundational editorial art director | Type and photograph treated as one spread |
-| **Fabien Baron** (creative director, *Harper's Bazaar* in the 1990s, and many fashion and fragrance campaigns) | Reduced, high-contrast type with luxury imagery | Scale, restraint and position |
-| **M/M (Paris)** | Type as drawn, expressive and part of the image | Hand-built letterforms for fashion houses |
-| **Robert Bringhurst**, *The Elements of Typographic Style* | The reference on how type itself works | Spacing, scale, rhythm |
+| **L'HEURE BLEUE** (gold, on deep blue) | about 90 to 100 px | **2.55 : 1** |
+| **WITH LOVE** (frosted white, on pale blue glass) | about 42 px | **1.45 : 1** |
 
-Study their work as **reading exercises**: for each layout, mark the type's job (anchorage, relay, collision) and the placement logic.
+The product name is more than twice as tall and has the stronger contrast. The sentiment is deliberately the quiet line. Both ratios are far below the 4.5 : 1 that screen-text guidelines ask of body copy (3 : 1 for large text), which is expected for large pictorial lettering. Here the ratio is a way to **compare two lines with each other**, not a pass or fail.
+
+*Method: capital heights read from the rows where the letter pixels sit in the original (full 1,350 px width). Contrast uses the WCAG relative-luminance formula, (L1 + 0.05) / (L2 + 0.05), on linear Rec. 709 luminance. For WITH LOVE, the letter pixels are the ones that changed when the line was filled in (mean luminance 0.856 against 0.574 behind them). For L'HEURE BLEUE, the letter pixels are the gold ones in a box around the two lines (mean 0.507) against the median of everything else in the box (0.169).*
+
+**Take it to a packshot:** decide the job of each line (name, quiet sentiment, claim) and give each its own size and contrast. If two lines are equally loud, neither wins.
 
 ---
 
@@ -78,13 +103,12 @@ The KB's tonal and compositional pages already contain the rules. Use them toget
 | Question | Tool | Rule of thumb |
 | :--- | :--- | :--- |
 | Is there a quiet place for it? | [Value Keys](/visual/04-tonal-physics-and-color/value-keys-and-contrast-budgets), label cradle | Put type on a calm tonal zone, not across a high-detail edge |
-| Is it legible? | [Perception & Irradiation](/visual/04-tonal-physics-and-color/perception-contrast-irradiation) | Light type on dark swells; compensate spacing. Aim at least 4.5:1 contrast for body-size text (WCAG AA) |
+| Is it legible? | [Perception & Irradiation](/visual/04-tonal-physics-and-color/perception-contrast-irradiation) | Light type on dark swells; compensate spacing. For text on screens, WCAG's 4.5 : 1 is a common starting point for body-size text. It is screen guidance, not a print rule: judge print type on a proof at reading distance |
 | Does it fight the hero? | [Saliency QC](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc) | The hero must still win the saliency test with type present |
 | Does it sit on the armature? | [Armatures](/visual/01-visual-research/reading-a-reference#4-armatures-guide-lines-optional) | Align to a column, axis or baseline of the image |
 | Does it tangent badly? | [Tangents](/visual/03-2d-image-construction/silhouette-tangents-and-depth) | Never let letters kiss the edge of the object |
 | Does it balance the frame? | [Visual Forces & Weight](/visual/03-2d-image-construction/visual-forces-arnheim-dondis) | Type has weight: size, contrast and distance from the centre |
 | Where does the eye read it? | [Gaze Choreography](/visual/03-2d-image-construction/gaze-choreography-and-saccades) | Place it at a natural stop, not an exit |
-| Does it hold across crops? | [Aspect Framing](/visual/03-2d-image-construction/camera-optics-and-aspect-framing) | Check the 4:5, 1:1 and 9:16 copy pockets |
 
 ### Type in Depth
 
@@ -105,23 +129,7 @@ Type can also be **placed in the depth stack**: behind the hero (the object over
 
 ---
 
-## 6. Worked Example: Nuit Claire
-
-Scene: a flacon on a stone block, one pool of warm light, a hand with a pipette (the fictional **Maison Aurèle** example, as in [From Brief to Visual Idea](/visual/00-concept-and-brief/brief-to-visual-idea)).
-
-| Option | Copy | Mode | Effect on the same image |
-| :--- | :--- | :--- | :--- |
-| **A** | *Nuit Claire. Sérum de nuit.* | Anchorage (product) | It is a serum. Clear, commercial, less emotional. |
-| **B** | *Dix minutes à soi.* | Anchorage (idea) | It becomes a **ritual**. The scene now means time, not product. |
-| **C** | *Dix minutes à soi.* plus a small line *Goutte après goutte.* | Anchorage and relay | The second line adds **slowness** the picture cannot show. |
-| **D** | No text; a huge cropped *NUIT* behind the flacon | Collision | A fashion-led reading; the product is an object among letters. |
-| **E** | No text at all | Open | The most ambiguous; relies on codes and context. |
-
-The best choice depends on the brief. For *Dix minutes à soi*, **B or C** keeps the idea explicit, while **D** is a viable alternative route for a younger, editorial audience.
-
----
-
-## 7. Common Failures
+## 6. Common Failures
 
 | Failure | Symptom | Fix |
 | :--- | :--- | :--- |
@@ -130,18 +138,16 @@ The best choice depends on the brief. For *Dix minutes à soi*, **B or C** keeps
 | **Text contradicts by accident** | Mood mismatch | Read image and text as a viewer would |
 | **Type on a busy edge** | Poor legibility, nervous look | Move to a quiet tonal zone or add a controlled panel |
 | **Decorative type as brand** | Typeface chosen from a trend | Tie type to codes and audit its distinctiveness |
-| **Crops lose the copy** | Missing in 9:16 or 1:1 | Verify each format's copy pocket |
 | **Claims drowned out** | Fine print unreadable | Give claims a fixed, tested position |
 
 ---
 
-## 8. Exercises
+## 7. Exercises
 
 1. **Three captions.** Take one image and write three different lines: one anchoring, one relaying, one colliding. Describe how the meaning changes.
 2. **Type-off.** Place the same line over the same image in five typefaces. Write the code each one adds.
 3. **Mode marking.** Take ten ads and mark each type element: anchorage, relay or collision.
 4. **Depth swap.** Put a headline behind, beside and in front of a hero object. Which version preserves the saliency hierarchy?
-5. **Crop test.** Check your layout at 4:5, 1:1 and 9:16. Fix the first one where copy is lost.
 
 ---
 
@@ -155,11 +161,10 @@ The best choice depends on the brief. For *Dix minutes à soi*, **B or C** keeps
       items: [
         "The job of every text element is named: anchorage, relay, collision or deliberately absent.",
         "The copy adds something the image does not already say.",
-        "Type sits on a calm tonal zone with at least 4.5:1 contrast for body-size text.",
+        "Type sits on a calm tonal zone and is legible in the real medium (a print proof, a phone screen).",
         "The hero still wins the saliency check with type present.",
         "Type aligns with the armature and avoids tangents with the object's edges.",
         "Type weight (size, contrast, position) is accounted for in the balance of the frame.",
-        "Copy pockets survive every delivery crop (4:5, 1:1, 9:16 and print).",
         "Claim lines and fine print are legible and in a fixed position.",
         "The typeface and tracking choice is a decision against the category conventions, not a default."
       ]
@@ -174,5 +179,4 @@ The best choice depends on the brief. For *Dix minutes à soi*, **B or C** keeps
 - Roland Barthes, *Rhetoric of the Image* (1964), for anchorage and relay
 - Umberto Eco, *The Open Work* (1962; English 1989)
 - Robert Bringhurst, *The Elements of Typographic Style*
-- Work of Alexey Brodovitch, Fabien Baron and M/M (Paris), as practitioner reading exercises
-- WCAG 2.x contrast guidance
+- WCAG 2.x contrast guidance (screen text), used here only as a comparison formula

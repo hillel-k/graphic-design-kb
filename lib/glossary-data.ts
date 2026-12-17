@@ -716,4 +716,20 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     remember: 'Far means soft and pale.',
     example: 'Hills far away look paler and flatter than the trees in front of them.',
   },
+
+  // ---- Batch C1: brief and semiotics terms ----
+  'visual thesis': {
+    term: 'Visual thesis',
+    match: ['visual thesis'],
+    def: 'A short list of rules, each with an "always" and a "never", that every image in a campaign must obey.',
+    remember: 'The idea turned into rules.',
+    example: 'Always one warm light source; never a cool fill. That lets ten photographers produce one voice.',
+  },
+  'swap test': {
+    term: 'Swap test',
+    match: ['swap test'],
+    def: 'Change the style of a concept (light, palette, props). If the proposition still stands it is an idea; if it dies it was only a look.',
+    remember: 'Swap the look, keep the idea?',
+    example: 'Replace frost and glitter with something else: does "the most exacting object at the softest hour" still hold?',
+  },
 };
