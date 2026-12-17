@@ -663,4 +663,34 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     remember: 'Scene to screen.',
     example: 'ACES output transform for SDR.',
   },
+
+  // --- Batch A additions ---
+  fixation: {
+    term: 'Fixation',
+    match: ['fixation', 'fixations'],
+    def: 'A short pause of the eye on one spot, while it reads detail, between two saccades.',
+    remember: 'The eye stops, then jumps.',
+    example: 'A pause on the gold collar, then a jump to the name.',
+  },
+  halation: {
+    term: 'Halation',
+    match: ['halation'],
+    def: 'A soft glow around very bright points, from light bouncing inside the film or sensor stack.',
+    remember: 'A halo around the brightest spots.',
+    example: 'A faint glow around a lit stopper edge.',
+  },
+  weber: {
+    term: 'Weber contrast',
+    match: ['weber contrast'],
+    def: 'Contrast of one feature on a uniform ground: (feature minus ground) divided by ground.',
+    remember: 'How much brighter than the ground, as a fraction of the ground.',
+    example: 'A lemon 250 times brighter than the cloth beside it gives a Weber contrast near 251.',
+  },
+  michelson: {
+    term: 'Michelson contrast',
+    match: ['michelson contrast'],
+    def: 'Contrast of a light and dark pattern: (max minus min) divided by (max plus min), from 0 to 1.',
+    remember: 'The contrast of a stripe pattern; it saturates near 1.',
+    example: 'Fine weave or type strokes.',
+  },
 };

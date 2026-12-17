@@ -1,64 +1,80 @@
 ---
-title: "Color Interaction, Area Proportions & Chromatic Semiotics"
-description: "Josef Albers' simultaneous color induction, Johannes Itten & Goethe luminance area ratios, high-chroma territorial hue ownership, and Color-Vision Deficiency (CVD) resilience."
+title: "Color Interaction: The Same Grey, Two Different Colours"
+description: "Josef Albers' lesson that a colour is never seen alone: the same patch changes with its surround. Guess first on Albers' own palette, then on a colour-blind-safe check of your own work."
 ---
 
-Color in visual direction is never an absolute RGB or Pantone number—it is a **relational perceptual event** shaped by surrounding hue fields, proportional area weight, and display gamut compression.
+A colour is never judged on its own. Your eye reads it **against whatever touches it**. This page is about that fact: first felt, then measured, then turned into one working habit.
 
 ---
 
-## 1. Josef Albers & Simultaneous Hue Induction
+## 1. The same grey, twice
 
-In *Interaction of Color* (1963), Josef Albers proved that **one physical pigment can appear as two completely different colors** depending on the hue and luminance of its enclosing field (*interaction chromatique*):
+Josef Albers taught this in *Interaction of Color* (1963). Below is his set-up rebuilt with the colours of his own painting *Homage to the Square: Apparition* (1959): **one grey patch**, on a yellow ground and on a teal ground.
 
-- **Opponent-Channel Push:** Our retinal ganglion and LGN cells encode color in **Red–Green** and **Blue–Yellow** opponent pairs. Surrounding a neutral warm gray (`#8A8580`) with a **terracotta/red** plaster backdrop pushes the gray toward cool cyan-slate; placing the exact same gray against **cobalt blue** pushes it toward warm ochre-taupe.
-- **The Bezold Effect:** Changing a single thin outline or fine ground grid across an image shifts the perceived brightness and warmth of all enclosed shapes—spreading toward the color of the dominant fine lines (*assimilation* vs. *contraste*).
-- **Packaging Consequence:** Never grade a cream jar or paper label in isolation on a neutral Photoshop canvas. Calibrate the **color balance of your hero label** inside the final lit scene surround (`L3–L4`), otherwise a "pure neutral white" label will read noticeably green against rose-amber glass or blue against warm travertine.
+<SameOrDifferent title="One grey, two grounds (colours taken from Apparition)" patch={[155, 152, 141]} grounds={[{ name: 'yellow', rgb: [217, 171, 57] }, { name: 'teal', rgb: [31, 120, 124] }]} patchName="grey" />
+
+<GuessReveal question="Look at the two grey squares without touching anything. Are they the same grey? If not, how does the left one differ from the right one?" label="Reveal, then use the slider">
+
+**They are the same pixels**: both are `155, 152, 141`. Now drag the bridge slider: when the two patches are joined, the difference you saw is gone.
+
+What you saw is the surround talking. The grey on yellow tends to look cooler and bluer, the grey on teal warmer and pinker. Albers' name for it was *interaction*: the colour you see is a **product of the patch and its neighbours**, not a property of the patch.
+
+**Take it to a packshot:** a "neutral" label or cream jar looks right on a grey Photoshop canvas and wrong in the final scene. Judge it **inside the real surround**, and when in doubt, put a small neutral patch next to it (or look at it through a hole in a grey card) so the surround stops tinting it.
+
+</GuessReveal>
+
+---
+
+## 2. Albers did this in paint
+
+The painting below is the real thing. Its middle band is **one grey**, wrapped around the yellow square and inside the teal one.
 
 <DocFigure
   aspect="natural"
   src="/images/visual/refs/albers-apparition-1959.jpg"
-  alt="Josef Albers Homage to the Square Apparition 1959 nested geometric color squares demonstrating simultaneous color interaction"
-  caption="Josef Albers, Homage to the Square: Apparition (1959): nested color fields alter perceived temperature and edge brightness purely through surround interaction"
+  alt="Josef Albers Homage to the Square Apparition 1959: a yellow square inside a grey band, inside teal, inside green"
+  caption="Josef Albers, Homage to the Square: Apparition (1959)"
   credit="Josef Albers (1959) · Solomon R. Guggenheim Museum, New York"
 />
 
----
+<GuessReveal question="Is the grey band one grey all the way around, or is it a different grey where it touches the yellow and where it touches the teal?" label="Reveal the measurements">
 
-## 2. Johannes Itten's 7 Contrasts & Goethe Area Proportions
+I sampled the band at seven places (17×17 pixel medians), some touching the yellow, some touching the teal, on all four sides:
 
-Johannes Itten (*Kunst der Farbe*, 1961) codified seven chromatic levers—of which **Contrast of Extension** (*contraste de quantité*) is the most abused in commercial campaigns. Building on Johann Wolfgang von Goethe's optical luminance scale (`Yellow = 9`, `Orange = 8`, `Red = 6`, `Green = 6`, `Blue = 4`, `Violet = 3`), luminous colors require **exponentially smaller surface areas** to balance deep complements:
+- Red between **154 and 158**
+- Green between **151 and 157**
+- Blue between **139 and 148**
 
-| Complementary Pair | Goethe Luminance Score | Balanced Area Ratio | Art-Direction Application |
-| :--- | :--- | :--- | :--- |
-| **Yellow : Violet** | `9 : 3` | **`1 : 3` (`25% : 75%`)** | Small bright gold/citrus accent (`25%`) anchored in deep plum/aubergine shadow (`75%`) |
-| **Orange : Blue** | `8 : 4` | **`1 : 2` (`33% : 67%`)** | Warm amber serum/terracotta prop (`33%`) resting against cool slate-blue sweep (`67%`) |
-| **Red : Green** | `6 : 6` | **`1 : 1` (`50% : 50%`)** | Equal chromatic weight—use **tonal value offset** (`Zone III` vs. `Zone VII`) to avoid retinal vibration |
+That is **one paint**, within the noise of the canvas texture and the photograph. If it looks different next to the yellow than next to the teal, **that difference is made in your eye, not on the canvas**. This is why the painting has lasted as a teaching tool: the colours are physically still, and your perception is what moves.
 
-<DocFigure
-  aspect="natural"
-  src="/images/visual/refs/itten-farbkreis-1961.png"
-  alt="Johannes Itten Farbkreis 1961 twelve-part color wheel illustrating primary, secondary, and tertiary chromatic relationships"
-  caption="Johannes Itten, Farbkreis (1961): structured 12-hue chromatic star governing complementary balance and Goethe area ratios"
-  credit="Johannes Itten, The Art of Color (1961) · Wikimedia Commons"
-/>
-
-<AlbersColorInteractionDiagram />
+</GuessReveal>
 
 ---
 
-## 3. High-Chroma Luxury vs. Muted Architectural Restraint
+## 3. When colour is the only difference
 
-While minimalist luxury defaults to low-chroma architectural neutrals (`OKLCH C ≤ 0.03`), iconic haute-couture and fragrance campaigns (such as Guy Bourdin or Carl Kleiner) command **high-chroma territorial hue ownership** (*monopole chromatique*) without looking cheap. The difference lies in two strict rules:
+The surround changes how you *see* a colour. A second trap works the other way: two colours that look completely different can carry **the same amount of light**. Then the only thing separating them is hue.
 
-1. **Tonal Uniformity (`ΔL < 1 stop`) Over Loud Hue:** High-chroma backgrounds look garish when combined with harsh white specular hotspots and crushed black shadows. Keep lighting **broad and even** (`ΔL < 1 stop` across the colored sweep) so saturated pigment behaves like plush velvet or lacquered gouache rather than neon plastic.
-2. **ACES 2.0 Hue-Preserving Compression:** Naive sRGB lighting blows saturated reds to orange and blues to cyan as exposure rises. Rely on **ACES 2.0 Output Transform** (CAM16/JMh path-to-white) so high-chroma packaging hues desaturate smoothly toward clean neutral highlights without ugly hue skews.
+<LumaPair a={[210, 70, 55]} b={[70, 108, 85]} aName="Red" bName="Green" />
+
+<GuessReveal question="Press the button to switch to light only. Do the red and the green still separate? Then think of a viewer who cannot tell red from green." label="Reveal">
+
+The red has luma **99** and the green **98**: the same light, so in grey they are **the same grey**. Anyone who loses the red/green hue difference (a colour-vision deficiency; commonly cited at roughly 1 in 12 men, a figure not measured here) is left with only the light, and the pair stops separating.
+
+This is the same lesson as in [the luminance page](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards): colour and light are separate jobs. **If a hero element is separated from its background by hue alone, it is fragile.** Give it a difference in light too.
+
+**Take it to a packshot:** a burgundy cap on sage-green botanicals can look strong in colour and weak in grey. Check your hero's edge in the light-only view; if it nearly disappears, add a light difference, or a texture difference (matte against glossy).
+
+</GuessReveal>
 
 ---
 
-## 4. Color-Vision Deficiency (CVD) Resilience Checks
+## 4. Size changes how loud a colour is
 
-Roughly **8% of men** (and `0.5%` of women) exhibit red–green **deuteranopia / protanopia**. If a hero product signal (e.g., burgundy bottle against sage-green botanicals, or red badge on dark green carton) relies solely on `R–G` hue separation at matched luminance:
+Johannes Itten called the third lever **contrast of extension**: a small patch of a very bright colour can balance a large area of a darker one. In *The Art of Color* he set out area ratios for complementary pairs. I have not checked those figures against the book for this page, so I do not repeat a table. Use the idea, and set the real proportion **by eye**: squint at the layout, and shrink or grow the accent until neither side dominates.
 
-- **Luminance Separation Gate (`≥ 2 stops`):** Always verify every high-chroma frame in **Rec. 709 monochrome** *and* a **Deuteranopia / Protanopia LUT simulation** before final signoff.
-- **Value + Texture Backup:** Pair any chromatic separation with clear **value contrast** (`Zone II` vs. `Zone VI`) or **surface frequency contrast** (matte stone vs. crisp specular rim) so every viewer reads the hero contour instantaneously.
+---
+
+## 5. One habit
+
+Before you sign off a colour: look at it **in its real surround**, then look at it **in light only**. The first catches the Albers shift, the second catches colour-only separation.
