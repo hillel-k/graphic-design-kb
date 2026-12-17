@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execSync } from 'node:child_process';
 
 const OUT_DIR = path.resolve(process.cwd(), 'out');
 const BASE_PATH =
@@ -39,6 +40,7 @@ for (const file of files) {
     rel === '404.html' ||
     rel === '404/index.html' ||
     rel === 'sw.js' ||
+    rel === 'version.json' ||
     rel === '.nojekyll' ||
     rel.endsWith('.map')
   ) {
@@ -182,6 +184,19 @@ if (fs.existsSync(manifestPath)) {
   }
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 }
+
+function git(cmd, fallback) {
+  try {
+    return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || fallback;
+  } catch {
+    return fallback;
+  }
+}
+const versionInfo = {
+  sha: (process.env.GITHUB_SHA || git('git rev-parse HEAD', 'dev')).slice(0, 7),
+  build: git('git rev-list --count HEAD', '0'),
+};
+fs.writeFileSync(path.join(OUT_DIR, 'version.json'), JSON.stringify(versionInfo) + '\n', 'utf8');
 
 console.log(`Generated out/sw.js with ${precacheUrls.length} precached URLs (${CACHE_NAME_LOG()})`);
 
