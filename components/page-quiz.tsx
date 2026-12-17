@@ -4,7 +4,7 @@ import React from 'react';
 
 type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
 type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; grey?: boolean; maxWidth?: number };
-type Q = { q: string; options: string[]; answer: number; why: React.ReactNode; image?: Img };
+type Q = { stage?: string; q: string; options: string[]; answer: number; why: React.ReactNode; image?: Img };
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 function QImage({ im, answered }: { im: Img; answered: boolean }) {
@@ -145,7 +145,8 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
         {run.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k < i ? 'bg-amber-400' : k === i ? 'bg-amber-400/60' : 'bg-fd-muted'}`} />)}
       </div>
       {Q.image && <QImage im={Q.image} answered={answered} />}
-      <div className="mt-3 text-[14.5px] font-semibold leading-snug text-fd-foreground">{Q.q}</div>
+      {Q.stage && <div className="mt-3"><span className="rounded-full border border-fd-border bg-fd-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-fd-muted-foreground">{Q.stage}</span></div>}
+      <div className={`${Q.stage ? 'mt-1.5' : 'mt-3'} text-[14.5px] font-semibold leading-snug text-fd-foreground`}>{Q.q}</div>
       <div className="mt-2 flex flex-col gap-1.5">
         {cur.opts.map((k) => {
           const isAns = k === Q.answer;
