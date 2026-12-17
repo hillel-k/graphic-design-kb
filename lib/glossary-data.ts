@@ -693,4 +693,27 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     remember: 'The contrast of a stripe pattern; it saturates near 1.',
     example: 'Fine weave or type strokes.',
   },
+
+  // ---- Batch B: reading-a-reference / 2D construction terms ----
+  't-junction': {
+    term: 'T-junction',
+    match: ['t-junction', 't-junctions'],
+    def: 'The spot where one contour stops against another, forming a T. The eye reads the stopped shape as being behind.',
+    remember: 'The bar of the T is in front.',
+    example: 'Where a bottle edge cuts across a ribbon, the ribbon stops at the bottle: the bottle is in front.',
+  },
+  'good continuation': {
+    term: 'Good continuation',
+    match: ['good continuation'],
+    def: 'The eye follows a line or curve through a gap and expects it to leave on the same path it entered.',
+    remember: 'Lines keep going.',
+    example: 'A ribbon passes behind a bottle; you expect it to come out on the other side along the same curve.',
+  },
+  'aerial perspective': {
+    term: 'Aerial perspective',
+    match: ['aerial perspective'],
+    def: 'Distant things look lower in contrast and hazier than near things.',
+    remember: 'Far means soft and pale.',
+    example: 'Hills far away look paler and flatter than the trees in front of them.',
+  },
 };
