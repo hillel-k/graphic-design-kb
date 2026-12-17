@@ -1,108 +1,119 @@
 ---
 title: "Luminance in Real Life, and How Rec. 709 and ITU Standards Show an Image"
-description: "What luminance actually is, real-world numbers from starlight to sunlit paper, real packshots read as luma and nits, and how Rec. 709, Rec. 2020 and BT.2100 (PQ, HLG) turn the same file into different light on a screen."
+description: "Play with luminance on real packshots: light times reflectance, a spot meter, what colour hides from a black-and-white view, then how Rec. 709, Rec. 2020 and BT.2100 turn the same file into different light."
 ---
 
-You read the word *luminance* on almost every page here. This page makes it concrete: first with **real things you have seen**, then with **two real packshots**, then with **what the ITU standards (Rec. 709, Rec. 2020, BT.2100) actually do** to an image before it reaches your eye.
-
----
-
-## 1. What Luminance Is, in Plain Words
-
-**Luminance** is the **amount of light** coming off a surface toward you, measured in **candela per square metre (cd/m²)**. People call that unit a **nit**. It is a physical quantity, like weight.
-
-**Brightness** is how bright something *looks*. It is a feeling, and it depends on the surroundings.
-
-**Luma** (written Y′) is the screen-side stand-in: a weighted sum of a pixel's R, G and B code values that approximates its brightness. It is the number used for black-and-white conversion and for the [Notan](/visual/03-2d-image-construction/flat-plane-and-notan) and [Zone](/visual/01-visual-research/luminance-maps-and-armatures) checks in this KB.
-
-The key fact, with a plain example:
-
-> **Luminance = how much light falls on a surface × how much of it the surface reflects.**
-
-So a **black** thing in strong light can send *more* light to your eye than a **white** thing in dim light.
+Luminance is easy to define and hard to *feel*. So this page starts with things you can **do**, on **real packshots**, and only then explains the standards (Rec. 709, Rec. 2020, BT.2100) that decide how an image becomes light on a screen.
 
 ---
 
-## 2. Real-Life Examples
+## 1. The One Idea: Light × Reflectance
 
-Rough, rounded numbers (cd/m²). They are estimates from typical light levels and reflectances, not measurements of one scene.
+**Luminance** is the **amount of light** coming off a surface toward your eye, in **nits** (candela per square metre). It is *not* how white or black the paint is. It is:
 
-| Situation | Approx. luminance | What it teaches |
-| :--- | :--- | :--- |
-| Ground under starlight | ≈ 0.001 | The eye can still work here, with almost no colour |
-| White page in an office (≈ 500 lux) | ≈ 140 | Normal indoor "white" |
-| **Black velvet in direct sun** (≈ 3% reflectance, ≈ 100,000 lux) | **≈ 950** | Black in sun is about **7× brighter** than the office page |
-| White paper in shade or overcast (≈ 10,000 lux) | ≈ 2,900 | Daylight is far brighter than any room |
-| White paper in direct sun | ≈ 28,600 | About **200×** the office page |
+> **luminance = light falling on the surface × how much the surface reflects**
+
+Play with it. Put a **white card (90% reflective)** in one light and a **black card (3%)** in another.
+
+<LightTimesReflectance />
+
+**Try this:**
+
+1. Press **"Office vs sunny window"**. The black card in sun sends **about 7× more light** than the white card in an office. A black coat in the sun *is brighter than* a white shirt indoors.
+2. Press **"Both in the same sun"**. Now the white card is **30× brighter** than the black, and the screen shows a normal pair. Same cards, different light.
+3. Back on the first scene, switch **"Camera exposes for"** to the black card. The white card in the office goes almost black on screen. This is exposure: **a camera or a renderer has to choose which light level becomes "normal"**. Everything else follows.
+
+This is why a packshot is mostly a *lighting* job: the bottle's colour matters less than how much light each surface returns.
+
+### Where everyday light sits
+
+Rounded estimates (cd/m²): starlit ground ≈ 0.0001, full-moon ground ≈ 0.01–0.1, a white page in an office ≈ 140, black cloth in direct sun ≈ 950, white paper in overcast shade ≈ 2,900, white paper in direct sun ≈ 28,600.
 
 <LuminanceLadderDiagram />
 
-**Three things to take from the ladder:**
-
-1. **The world spans about 8 powers of ten.** A good SDR screen shows about 2 to 3 of them. Photography and rendering are always *compressing* real light.
-2. **Black is not dark, white is not bright.** They are only *relative to the light on them*. This is why a packshot's lighting matters more than the object's colour.
-3. **Screens have a ceiling.** Rec. 709 "white" is about 100 nits; a phone can do several times that; HDR standards go far higher. Bright snow in real life is out of reach for any of them.
-
-### Everyday tests you can do now
-
-- **Black cat, white shirt.** Photograph a white shirt in a dim room and a black coat in a sunny window, in the same frame. The coat will often show brighter pixels.
-- **Phone brightness test.** Open a white image and change brightness. The *file* does not change; the *nits* do. Code value 255 means "as bright as this screen goes", not a fixed amount of light.
-- **Same luma, different colour.** A mid-blue and a mid-orange can have the same luma. Turn on the greyscale filter on your phone camera or screen and they will look identical.
-- **Sun-snow-shade.** Look at snow in sun, then at a person's dark coat in shade. Check which one a phone camera exposes for, and what happens to the other.
+The world spans **8 powers of ten**. A screen shows **2 to 3** of them. Every photo, render and grade is a **compression** of real light into a small box.
 
 ---
 
-## 3. Two Real Packshots, Read as Luminance
+## 2. Spot Meter: Read the Light in a Real Packshot
 
-These images were processed from the study files already used in the case studies ([Guerlain](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love), [Dior Addict](/visual/07-packshot-case-studies/dior-addict-melting-flacon)). For each: the original, its **Rec. 709 luma**, a **naive average**, and a **nits map** (what each pixel would emit on a standard 100-nit SDR display).
+Tap two spots on a real packshot. You get the code values, the **lightness (L\*)**, the **Zone**, and the **nits** a screen would emit.
 
-### Guerlain, a dark, blue, middle-key image
+<SpotMeter />
 
-<PackshotLumaStrip name="guerlain" title="Guerlain L'Heure Bleue, read as luminance" alt="Guerlain L'Heure Bleue packshot" />
+**Things to find** (the answers are in this footnote*):
 
-**What to look at:**
+- **Snow vs clear sky** in the Guerlain image. Which is brighter, and by how many times?
+- **The gold collar vs the blue band under it.** Do they differ in light, or only in colour?
+- **The Dior pink backdrop vs the glass.** Where does the picture spend its darkest tones?
+- **The label's frosted "WITH LOVE" vs the glass behind it.** How many L\* points separate them?
 
-- **Original vs luma:** the deep blue sky and ribbon turn very dark grey; the gold collar and frosted crystals become the lightest things on the bottle. You are seeing the image the way a black-and-white print or a squint sees it.
-- **Rec. 709 vs naive:** blues look slightly lighter in the naive version. Rec. 709 gives blue only **7.2%** of the weight, because the eye is far less sensitive to it than to green.
-- **Nits map:** most of the picture sits between **0.5 and 30 nits** (blue, teal and green bands). Only the snow, the crystal highlights and the gold collar get into the **60 to 90** and above range. The bottle foot is under 1.
-
-### Dior Addict, a pale, pink, high-key image
-
-<PackshotLumaStrip name="dior" title="Dior Addict, read as luminance" alt="Dior Addict packshot" />
-
-**What to look at:**
-
-- The **pink backdrop** becomes a **light, smooth grey ramp** in luma: a gentle gradient, with the glass reading darker than the backdrop.
-- In the **nits map** the backdrop lives mostly in the **30 to 90 nit** bands: a high-key image is bright almost everywhere, and the glass edges are where contrast is spent.
-- Compare with the Guerlain map: **same product type, opposite luminance strategy**.
-
-### Reading actual pixels (Guerlain)
-
-Eight patches (24 × 24 px) sampled from the Guerlain file. "Nits" assume the file is a Rec. 709/BT.1886 image shown on a **100-nit** display, and the sRGB column assumes an **80-nit** sRGB display. Luma is on a 0 to 255 scale.
-
-| Patch | RGB code | Luma Y′ | Nits (709, 100-nit) | Nits (sRGB, 80-nit) |
-| :--- | :--- | :--- | :--- | :--- |
-| Stopper highlight | 158, 158, 170 | 159 | 32 | 28 |
-| Gold collar (lit face) | 236, 226, 206 | 226 | 75 | 61 |
-| Lower label glass | 102, 109, 127 | 109 | 13 | 12 |
-| Mid label panel | 112, 152, 207 | 148 | 28 | 24 |
-| Flacon foot | 21, 33, 65 | 33 | 0.8 | 1.3 |
-| Snow floor | 215, 223, 234 | 222 | 72 | 58 |
-| Clear sky | 2, 45, 80 | 39 | 1.6 | 2.0 |
-| Orchid petal | 71, 131, 186 | 122 | 19 | 17 |
-
-Two surprises:
-
-1. **The "white" snow is only about 72 nits** on a 100-nit display. In a delivered SDR image, nothing is truly "as bright as the sun"; it is **a number near the top of the range**.
-2. **The gold collar is brighter than the snow** here (75 vs 72). That is part of why gold reads as the picture's warmest *and* brightest accent.
-
-*These are a JPG's code values, not measurements of the real bottle.*
+*\*Typical readings: snow ≈ 70 nits vs sky ≈ 2 nits (about 40×). The gold collar's lit face ≈ 75 nits vs the blue band under it ≈ 5 to 10 (different in light *and* colour). On the Dior image the glass reads darker than the pink backdrop; probe a few spots and see where the darkest tones are. "WITH LOVE" has only a small L\* gap to the glass, which is why it is faint.*
 
 ---
 
-## 4. How Rec. 709 Shows an Image
+## 3. What Colour Hides From a Black-and-White View
 
-**Rec. 709** (ITU-R **BT.709**) is the standard behind HD television and, in practice, most web and phone SDR images. It defines:
+Take the label of the Guerlain packshot. In colour, the gold name jumps off the blue glass. Now remove colour and keep only the **light** (Rec. 709 luma):
+
+<RealImageRow title="The same label, colour and light only" cols={2} items={[
+  { src: 'guerlain-name-colour.jpg', label: 'In colour', sub: 'Gold on blue: obvious' },
+  { src: 'guerlain-name-luma.jpg', label: 'Light only (luma)', sub: 'The letters are still readable, but the contrast is gone from some strokes' },
+]} />
+
+The letters survive, but they turn into **silver on grey**, and "BLEUE" nearly sinks into the darker lower glass. Colour is doing part of the work. If this image were printed in black and white, or viewed by someone with colour-vision deficiency, the name would be weaker.
+
+The map below marks **magenta** wherever an edge exists in **colour but not in light**. Look at where it lands:
+
+<PackshotLumaStrip name="guerlain" title="Guerlain: the same image read as light" alt="Guerlain L'Heure Bleue packshot" />
+
+- The **magenta outlines trace the gold lettering** and parts of the ribbon: those are edges carried by **colour**, not by light.
+- The **nits map** shows the real light plan: dark sky and foot (blue), mid-light label (green and teal), and hot snow, collar and crystals (orange).
+
+<PackshotLumaStrip name="dior" title="Dior Addict: the same reading" alt="Dior Addict packshot" />
+
+On the **Dior** image the magenta marks the **logo letters and the glass rim**: even in a pastel, high-key frame, the brand name is separated from the glass partly by colour.
+
+**The lesson for your own work:** check the **greyscale** view of every type lockup and product edge. If an edge shows up only in colour, it is fragile. This is the practical reason the KB tells you to judge value in black and white.
+
+### Where the "naive grey" and Rec. 709 truly disagree
+
+A simple average of R, G, B looks fine on muted packshots, which is why the two greys looked the same. They split on **pure colours**:
+
+<SaturatedChips />
+
+Pure **green** carries about **72%** of the weight in Rec. 709, pure **blue** only **7%**. So a saturated blue (like the Guerlain ultramarine band: luma 80 vs average 96) is **darker than it feels in a simple average**. The weights follow the eye's sensitivity, not arithmetic.
+
+---
+
+## 4. Three More Checks on the Real Files
+
+### Where the pixels sit
+
+<LumaHistogramDiagram />
+
+The Guerlain file is **dark and wide**: 6.4% of pixels fall below video black (luma 16) and 2.4% above video white (235). The Dior file is **high-key**: 21.3% of its pixels sit above 235, crowded against the white ceiling. That is the real cost of a bright, soft image: little headroom is left for highlights.
+
+### Luma vs lightness (L\*)
+
+**Luma (Y′)** is a quick weighted sum of encoded RGB. **Relative luminance (Y)** applies the weights to *linear* light. **Lightness (L\*)** is how light something *looks*, 0 to 100. As a rule of thumb, **luma percent is close to L\***. On the Guerlain patches: stopper luma 62% vs L\* 66, collar 89% vs 90, snow 87% vs 89, orchid 48% vs 53, sky 15% vs 18. For saturated blues and reds, prefer **L\*** (the L channel in Photoshop Lab).
+
+### The range mistake (full vs limited)
+
+Image files (JPG, PNG, EXR) use **0 to 255**. Broadcast video uses **16 to 235**. Reading one as the other gives one of these looks. The usual cause is an MP4 exported from After Effects or Resolve with the wrong *data levels* setting. **If a delivered film looks milky, check this first.**
+
+<RealImageRow title="Range mistakes, simulated on the real packshots" cols={4} items={[
+  { src: 'guerlain-range-milky.jpg', label: 'Guerlain: limited read as full', sub: 'Blacks grey, whites dull' },
+  { src: 'guerlain-range-crushed.jpg', label: 'Guerlain: full read as limited', sub: 'Shadows and highlights clip' },
+  { src: 'dior-range-milky.jpg', label: 'Dior: limited read as full' },
+  { src: 'dior-range-crushed.jpg', label: 'Dior: full read as limited', sub: 'The bright end clips first' },
+]} />
+
+---
+
+## 5. How Rec. 709 Shows an Image
+
+**Rec. 709** (ITU-R **BT.709**) is the **HD video** standard. Web images use **sRGB**, which shares its primaries and white point; phones increasingly use **Display P3**, a wider gamut with the same white and the sRGB curve. Rec. 709 defines:
 
 | Part | Rec. 709 value |
 | :--- | :--- |
@@ -112,9 +123,11 @@ Two surprises:
 | **Encoding curve** | A power curve, ≈ gamma 0.45 with a linear toe |
 | **Code range (8-bit video)** | 16 = black, 235 = white ("legal range") |
 
-It does **not** fully define the *screen* curve. That came later in **BT.1886**: a **gamma 2.4** display curve, with a **100 cd/m²** reference white. So on a reference Rec. 709 display:
+It does **not** fully define the *screen* curve. That came later in **BT.1886**, a **gamma 2.4** display curve. The usual **100 cd/m²** reference white comes from the studio viewing standard (BT.2035 / broadcast practice), not from the curve itself. For a display with a perfect black:
 
 `light = 100 nits × (signal ^ 2.4)`
+
+*Real screens have a small black level. BT.1886 then lifts the darkest tones: with a 0.1-nit black, the very dark values in this page (below about 2 nits) roughly double, and 50% signal goes from 19 to about 22 nits.*
 
 That is why **50% signal does not give 50% light**:
 
@@ -123,11 +136,11 @@ That is why **50% signal does not give 50% light**:
 
 ### Rec. 709 vs sRGB
 
-**sRGB** (web, most JPGs and PNGs) uses the **same primaries and white** as Rec. 709, but a **slightly different curve** (about gamma 2.2 with a linear toe) and a lower **80-nit** reference. The shared primaries mean colours look nearly identical. The curve difference means dark tones can shift a little between a video player and a browser.
+**sRGB** (web, most JPGs and PNGs) uses the **same primaries and white** as Rec. 709, but a **different curve**: a 2.4-exponent piecewise curve with a linear toe that behaves like gamma 2.2 overall (many displays use a plain 2.2), and a lower **80-nit** reference. The shared primaries mean colours look nearly identical. The curve difference means dark tones can shift a little between a video player and a browser.
 
 ---
 
-## 5. Rec. 2020 and BT.2100: the HDR Standards
+## 6. Rec. 2020 and BT.2100: the HDR Standards
 
 **Rec. 2020** (ITU-R **BT.2020**) is the UHD standard. It widens the **colour range** (gamut): the red, green and blue primaries move toward the edge of what the eye can see.
 
@@ -149,11 +162,11 @@ Rec. 2020 and BT.2100 use **different weights** to compute luma:
 | **Rec. 709** | 0.2126 | 0.7152 | 0.0722 |
 | **Rec. 2020 / BT.2100** | 0.2627 | 0.6780 | 0.0593 |
 
-The difference is small for most images (on the Guerlain file, about 2 grey levels out of 255 on average), but it can shift pure reds and blues noticeably. **Always say which one you used.**
+**Each set of weights is the luminance of that standard's own red, green and blue.** Use the 709 weights on Rec. 709 or sRGB files and the 2020 weights on Rec. 2020 or BT.2100 files. **Never mix them**: putting 2020 weights on a 709 file gives a wrong grey (on the Guerlain file about 2 levels out of 255 on average, up to 7). **Always say which one you used.**
 
 ---
 
-## 6. Same Number, Different Light
+## 7. Same Number, Different Light
 
 A file's numbers do not mean "this much light" until a **standard** is attached.
 
@@ -161,24 +174,50 @@ A file's numbers do not mean "this much light" until a **standard** is attached.
 
 - **50% signal:** 17 to 19 nits in sRGB and Rec. 709, but **92 nits in PQ**.
 - **100% signal:** 80 to 100 nits in SDR, but up to **1,000 to 10,000 nits** in HDR.
-- A file shown under the wrong standard looks **flat or washed out** (PQ shown as SDR) or **too dark** (SDR shown as PQ).
+- A file shown under the wrong standard looks **flat and washed out** (PQ shown as SDR: a 203-nit white lands near 27 nits) or **far too bright and harsh, with highlights blown** (SDR shown as PQ: SDR white becomes a 10,000-nit request, and an 18% grey lands near 83 nits instead of about 19).
 
 <DisplayPipelineDiagram />
 
 ---
 
-## 7. What This Means in Your Work
+## 8. The CG Pipeline (Octane, Arnold in Cinema 4D)
+
+Your renderer does **not** produce nits. It produces **scene-referred linear** values:
+
+- **0.18** is an 18% grey card, **1.0** is a perfect white surface under the scene's light, and **5.0** might be a softbox face five times brighter. There is no upper limit.
+- A **view transform** (ACES 2.0 SDR, AgX, Filmic) squeezes that open range into what a display can show.
+- A **display curve** (BT.1886 or sRGB) then turns it into code values.
+
+The nits on this page describe only the **last step**. Change the view transform and the same render gives different nits. See [Linear Radiance vs ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr).
+
+### Two different "18%" values
+
+- **18% scene grey** is a measurement of a real grey card in light.
+- **18% display light** would be 18 nits on a 100-nit screen, which sits at about **49% signal**.
+
+Through a camera or the ACES SDR transform, an 18% grey card lands near **10 nits, about 38 to 41% signal**. This darker placement is deliberate: a real viewing room needs extra contrast. That is why the Zone pages say "Zone V ≈ 38% IRE" while this page says "50% signal ≈ 19 nits". Both are correct; they describe different things.
+
+### Phones
+
+Phones are usually **Display P3 with the sRGB curve**. Their SDR white floats from about **50 to 1,000+ nits** with the brightness slider and auto-brightness, and HDR photos can go above it. A packshot's **ratios** hold on any phone; its **nits** do not. Also, nits are measured but brightness is *judged* against the surroundings: the same 30-nit grey looks light on the Guerlain dark field and dim on the Dior pink.
+
+### Why the 709 weights go on encoded values
+
+It is a 1950s television shortcut (called *non-constant luminance*): cheaper to compute, and close enough for neutral tones. It is the reason luma is only an approximation of true luminance, and is slightly wrong for saturated colours.
+
+## 9. What This Means in Your Work
 
 | Situation | Practical rule |
 | :--- | :--- |
 | **Judging value** | Convert to **Rec. 709 luma** for Notan, Zone and squint checks (as in [Luminance Maps & Armatures](/visual/01-visual-research/luminance-maps-and-armatures)). Do not judge by colour. |
-| **Delivering web/print retouch** | Work in **sRGB or Display P3**, and **check on a phone** at both low and high screen brightness. |
+| **Delivering for web** | Deliver **sRGB** (or Display P3 with an embedded profile) and **check on a phone** at low and high screen brightness. |
+| **Retouching for print** | Work in a wide RGB space (Adobe RGB or ProPhoto, 16-bit) and soft-proof to the printer's CMYK profile (for example FOGRA51). |
 | **CG render (Octane, Arnold)** | Render in **ACEScg**, view through the **ACES 2.0 SDR** transform ([Linear Radiance vs ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr)). Check the 18% grey and the highest highlight. |
 | **HDR delivery** | Know your target (PQ 1,000 nits or HLG). Grade on an HDR monitor and **always also deliver an SDR version**. |
 | **Bright highlight vs "white"** | In SDR, white is a ceiling. Do not paint large areas at maximum; keep them near **Zone VIII** and save **Zone X** for small glints. |
 | **Talking to others** | Say the standard with every file: "Rec. 709, 100-nit, gamma 2.4", "sRGB", "PQ 1,000". |
 
-## 8. Quick Self-Test
+## 10. Quick Self-Test
 
 1. A black coat in sunlight and a white shirt in a dim room: which can have more luminance, and why?
 2. What is the difference between **luminance**, **brightness** and **luma**?
@@ -189,5 +228,9 @@ A file's numbers do not mean "this much light" until a **standard** is attached.
 *Answers: 1. The coat can, because luminance = light × reflectance. 2. Luminance is physical light; brightness is how it looks; luma is the screen-side weighted number. 3. Gamma 2.4 gives 0.5^2.4 ≈ 0.19. 4. Both. 5. The snow and the gold collar (and crystal highlights): the picture spends contrast on the product's crown and the floor.*
 
 <Callout type="info" title="Sources and Accuracy">
-  Standards cited: ITU-R BT.709 (primaries, luma), BT.1886 (display curve, 100 cd/m² reference), BT.2020 (wide gamut, luma weights), BT.2100 (PQ and HLG), SMPTE ST 2084 (PQ). Real-world luminance values are order-of-magnitude estimates from typical illuminance and reflectance. Packshot nit values assume the JPG is an SDR image graded for a 100-nit display, which is an approximation. For exact work, measure with a meter or a calibrated pipeline.
+  **Checked by calculation and code:** BT.709 and BT.2020 primaries and luma weights, the BT.709 encode curve, the legal range (16 to 235), the sRGB piecewise curve, the BT.1886 form, the PQ constants (10,000-nit ceiling; 50% ≈ 92 nits; 75% ≈ 983 nits) and HLG at 1,000 nits (75% ≈ 203 nits). These were verified against the open-source `colour-science` reference library and recomputed independently.
+
+**Stated from standard practice, not independently opened here:** the 100-nit studio reference (BT.2035), HDR reference white of 203 nits (BT.2408), DCI 48 nits, the CIE chart outline, ACES mid-grey placement, and the real-world lux and reflectance figures (order-of-magnitude estimates, illuminance × reflectance ÷ π).
+
+For exact work, check the primary documents (ITU-R BT.709, BT.1886, BT.2020, BT.2100, BT.2408; SMPTE ST 2084) and measure with a meter.
 </Callout>

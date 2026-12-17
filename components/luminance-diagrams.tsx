@@ -22,12 +22,12 @@ const Shell = ({ children, label, h }: { children: React.ReactNode; label: strin
 export function LuminanceLadderDiagram() {
   const top = 30;
   const bot = 410;
-  const lo = -3;
+  const lo = -4;
   const hi = 5;
   const y = (n: number) => bot - ((Math.log10(n) - lo) / (hi - lo)) * (bot - top);
   const real: [number, string][] = [
-    [0.001, 'Ground under starlight'],
-    [0.3, 'Moonlit scene (rough)'],
+    [0.0001, 'Ground under starlight'],
+    [0.02, 'Ground under full moon'],
     [140, 'White page, office (500 lux)'],
     [950, 'Black cloth in direct sun'],
     [2900, 'White paper in shade / overcast'],
@@ -41,7 +41,7 @@ export function LuminanceLadderDiagram() {
     [1000, 'HDR peak (typical grade)'],
     [10000, 'PQ ceiling (BT.2100)'],
   ];
-  const ticks = [0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000, 100000];
+  const ticks = [0.0001, 0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000, 100000];
   return (
     <VisualDiagramFrame
       title="The Luminance Ladder"
@@ -156,7 +156,7 @@ export function GamutDiagram() {
   const ox = 40;
   const oy = 330;
   const sx = 400;
-  const sy = 380;
+  const sy = 400;
   const P = (p: [number, number]) => `${ox + p[0] * sx},${oy - p[1] * sy}`;
   const t709: [number, number][] = [[0.64, 0.33], [0.3, 0.6], [0.15, 0.06]];
   const t2020: [number, number][] = [[0.708, 0.292], [0.17, 0.797], [0.131, 0.046]];
@@ -272,9 +272,9 @@ const BANDS: [string, string][] = [
 export function PackshotLumaStrip({ name, title, alt }: { name: 'guerlain' | 'dior'; title: string; alt: string }) {
   const items: [string, string, string][] = [
     ['original', 'Original', 'The file as you see it'],
-    ['luma709', 'Rec. 709 luma', 'Y′ = 0.2126 R + 0.7152 G + 0.0722 B'],
-    ['naive', 'Naive average', '(R + G + B) ÷ 3, for comparison'],
+    ['luma709', 'Rec. 709 luma', 'The black-and-white version'],
     ['nits', 'Light map (nits)', 'If shown on a 100-nit SDR display'],
+    ['coloronly', 'Colour-only edges', 'Magenta: edges that exist only in colour, not in light'],
   ];
   return (
     <VisualDiagramFrame title={title} subtitle="Real packshot, processed from the study file. Tap Expand to see detail." defaultMobileZoom="fit" wideSvgMode={false}>
@@ -304,6 +304,305 @@ export function PackshotLumaStrip({ name, title, alt }: { name: 'guerlain' | 'di
           </span>
         ))}
       </div>
+    </VisualDiagramFrame>
+  );
+}
+
+
+const HIST: Record<string, number[]> = {"guerlain": [0.501, 0.435, 0.368, 0.345, 0.321, 0.319, 0.772, 1.0, 0.824, 0.809, 0.697, 0.625, 0.634, 0.664, 0.674, 0.596, 0.516, 0.459, 0.444, 0.423, 0.401, 0.377, 0.372, 0.361, 0.366, 0.371, 0.33, 0.339, 0.35, 0.362, 0.384, 0.383, 0.371, 0.364, 0.385, 0.377, 0.372, 0.391, 0.403, 0.387, 0.351, 0.365, 0.365, 0.364, 0.348, 0.345, 0.32, 0.308, 0.338, 0.382, 0.39, 0.36, 0.334, 0.361, 0.392, 0.385, 0.304, 0.206, 0.146, 0.135, 0.139, 0.137, 0.11, 0.063], "dior": [0.004, 0.01, 0.012, 0.01, 0.009, 0.007, 0.008, 0.008, 0.007, 0.008, 0.01, 0.01, 0.009, 0.01, 0.013, 0.016, 0.018, 0.021, 0.021, 0.023, 0.026, 0.031, 0.035, 0.043, 0.054, 0.078, 0.138, 0.174, 0.204, 0.251, 0.314, 0.303, 0.296, 0.317, 0.302, 0.288, 0.231, 0.234, 0.247, 0.247, 0.244, 0.249, 0.241, 0.236, 0.274, 0.26, 0.284, 0.274, 0.289, 0.333, 0.3, 0.373, 0.488, 0.652, 0.838, 0.956, 1.0, 0.842, 0.784, 0.913, 0.961, 0.69, 0.619, 0.046]};
+
+/** Luma histograms of the two real packshots with the 16 and 235 video-range lines. */
+export function LumaHistogramDiagram() {
+  const panels: [keyof typeof HIST, string, string][] = [
+    ['guerlain', 'Guerlain L\'Heure Bleue', '6.4% below 16 · 2.4% above 235'],
+    ['dior', 'Dior Addict', '0.2% below 16 · 21.3% above 235'],
+  ];
+  return (
+    <VisualDiagramFrame title="Where the Pixels Sit: Luma Histograms" subtitle="Real packshots. Left = black, right = white. Dashed lines mark video legal range (16 and 235 of 255).">
+      <Shell h={190} label="Two luma histograms: the Guerlain image is dark with most pixels in the low and middle range; the Dior image is high key with many pixels at the bright end">
+        {panels.map(([k, title, note], i) => {
+          const ox = 18 + i * 326;
+          const w = 300;
+          const h = 110;
+          const bars = HIST[k];
+          return (
+            <g key={k} transform={`translate(${ox}, 30)`}>
+              <text x="0" y="-12" fontSize="11" fontWeight="700" fill="#fafafa" fontFamily={FONT}>{title}</text>
+              <rect width={w} height={h} fill="#18181b" stroke="#3f3f46" />
+              {bars.map((v, j) => (
+                <rect key={j} x={(j / 64) * w} y={h - v * h} width={w / 64 - 0.5} height={v * h} fill={COOL} />
+              ))}
+              {[16, 235].map((c) => (
+                <line key={c} x1={(c / 255) * w} y1="0" x2={(c / 255) * w} y2={h} stroke={ACCENT} strokeDasharray="4 3" />
+              ))}
+              <text x={(16 / 255) * w + 3} y="10" fontSize="8.5" fill={ACCENT} fontFamily={MONO}>16</text>
+              <text x={(235 / 255) * w - 22} y="10" fontSize="8.5" fill={ACCENT} fontFamily={MONO}>235</text>
+              <text x="0" y={h + 14} fontSize="9" fill="#a1a1aa" fontFamily={FONT}>{note}</text>
+            </g>
+          );
+        })}
+      </Shell>
+    </VisualDiagramFrame>
+  );
+}
+
+/** Generic strip of real processed images with captions. */
+export function RealImageRow({ title, items, cols = 3 }: { title: string; items: { src: string; label: string; sub?: string }[]; cols?: 2 | 3 | 4 }) {
+  const grid = cols === 2 ? 'sm:grid-cols-2' : cols === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3';
+  return (
+    <VisualDiagramFrame title={title} subtitle="Real packshots, processed from the study files" defaultMobileZoom="fit" wideSvgMode={false}>
+      <div className={`grid grid-cols-2 gap-2 ${grid}`}>
+        {items.map((it) => (
+          <figure key={it.src} className="m-0">
+            <img src={`${BASE}/images/visual/luminance/${it.src}`} alt={it.label} loading="lazy" className="block h-auto w-full rounded-md border border-fd-border" />
+            <figcaption className="mt-1 text-[11px] leading-tight text-fd-muted-foreground">
+              <span className="font-semibold text-fd-foreground">{it.label}</span>
+              {it.sub && (<><br />{it.sub}</>)}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Interactive: spot meter on real packshots                          */
+/* ------------------------------------------------------------------ */
+
+const PHOTOS = {
+  guerlain: { label: 'Guerlain', src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg' },
+  dior: { label: 'Dior Addict', src: '/images/visual/cases/dior-addict-hero.jpg' },
+} as const;
+
+type Probe = { x: number; y: number; rgb: [number, number, number] };
+
+const lin = (c: number) => Math.pow(c / 255, 2.4);
+const srgbLin = (c: number) => {
+  const v = c / 255;
+  return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92;
+};
+function readout(rgb: [number, number, number]) {
+  const [r, g, b] = rgb;
+  const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const nits709 = 100 * (0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b));
+  const nitsS = 80 * (0.2126 * srgbLin(r) + 0.7152 * srgbLin(g) + 0.0722 * srgbLin(b));
+  const Y = nitsS / 80;
+  const L = Y > 216 / 24389 ? 116 * Math.cbrt(Y) - 16 : (24389 / 27) * Y;
+  const zone = Math.min(10, Math.floor(L / 10));
+  return { luma, nits709, nitsS, L, zone };
+}
+const ZONES = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const fmt = (n: number) => (n >= 100 ? Math.round(n).toString() : n >= 10 ? n.toFixed(0) : n.toFixed(1));
+
+/** Tap two points on a real packshot and compare their light. */
+export function SpotMeter() {
+  const [which, setWhich] = React.useState<keyof typeof PHOTOS>('guerlain');
+  const [probes, setProbes] = React.useState<Probe[]>([]);
+  const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
+  const imgRef = React.useRef<HTMLImageElement | null>(null);
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    setReady(false);
+    setProbes([]);
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = im.naturalWidth;
+      c.height = im.naturalHeight;
+      c.getContext('2d', { willReadFrequently: true })!.drawImage(im, 0, 0);
+      canvasRef.current = c;
+      setReady(true);
+    };
+    im.src = `${BASE}${PHOTOS[which].src}`;
+  }, [which]);
+
+  const pick = (e: React.PointerEvent<HTMLDivElement>) => {
+    const c = canvasRef.current;
+    const el = imgRef.current;
+    if (!c || !el) return;
+    const r = el.getBoundingClientRect();
+    const px = Math.max(0, Math.min(c.width - 1, Math.round(((e.clientX - r.left) / r.width) * c.width)));
+    const py = Math.max(0, Math.min(c.height - 1, Math.round(((e.clientY - r.top) / r.height) * c.height)));
+    const rad = 4;
+    const x0 = Math.max(0, px - rad);
+    const y0 = Math.max(0, py - rad);
+    const w = Math.min(c.width - x0, rad * 2 + 1);
+    const h = Math.min(c.height - y0, rad * 2 + 1);
+    const d = c.getContext('2d')!.getImageData(x0, y0, w, h).data;
+    let rr = 0, gg = 0, bb = 0;
+    const n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) { rr += d[i]; gg += d[i + 1]; bb += d[i + 2]; }
+    const p: Probe = { x: px / c.width, y: py / c.height, rgb: [Math.round(rr / n), Math.round(gg / n), Math.round(bb / n)] };
+    setProbes((prev) => (prev.length >= 2 ? [p] : [...prev, p]));
+  };
+
+  const [A, B] = probes;
+  const ra = A && readout(A.rgb);
+  const rb = B && readout(B.rgb);
+  const ratio = ra && rb ? Math.max(ra.nits709, rb.nits709) / Math.max(0.05, Math.min(ra.nits709, rb.nits709)) : null;
+
+  const Card = ({ p, r, tag, color }: { p: Probe; r: ReturnType<typeof readout>; tag: string; color: string }) => (
+    <div className="rounded-lg border border-fd-border bg-fd-background p-2.5 text-[12px]">
+      <div className="mb-1 flex items-center gap-2 font-semibold text-fd-foreground">
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-black" style={{ background: color }}>{tag}</span>
+        <span className="inline-block h-4 w-8 rounded border border-fd-border" style={{ background: `rgb(${p.rgb.join(',')})` }} />
+        <span className="font-mono text-[11px] font-normal text-fd-muted-foreground">RGB {p.rgb.join(', ')}</span>
+      </div>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-fd-muted-foreground">
+        <span>Luma Y′</span><span className="text-right font-mono text-fd-foreground">{Math.round(r.luma)} / 255</span>
+        <span>Lightness L*</span><span className="text-right font-mono text-fd-foreground">{Math.round(r.L)} / 100</span>
+        <span>Zone</span><span className="text-right font-mono text-fd-foreground">{ZONES[r.zone]}</span>
+        <span>Light, Rec. 709 (100-nit)</span><span className="text-right font-mono text-fd-foreground">{fmt(r.nits709)} nits</span>
+        <span>Light, sRGB (80-nit)</span><span className="text-right font-mono text-fd-foreground">{fmt(r.nitsS)} nits</span>
+      </div>
+    </div>
+  );
+
+  return (
+    <VisualDiagramFrame title="Spot Meter: Read the Light in a Real Packshot" subtitle="Tap or click two spots. You get the code values, the lightness, the Zone, and the light a screen would emit." defaultMobileZoom="fit" wideSvgMode={false}>
+      <div className="mb-2 flex gap-1.5">
+        {(Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).map((k) => (
+          <button key={k} type="button" onClick={() => setWhich(k)} aria-pressed={which === k}
+            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${which === k ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`}>
+            {PHOTOS[k].label}
+          </button>
+        ))}
+        <button type="button" onClick={() => setProbes([])} className="rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground">Clear</button>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
+        <div className="relative mx-auto w-full max-w-[260px] cursor-crosshair touch-none select-none overflow-hidden rounded-lg border border-fd-border" onPointerDown={pick}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={imgRef} src={`${BASE}${PHOTOS[which].src}`} alt={`${PHOTOS[which].label} packshot to probe`} className="block h-auto w-full" draggable={false} />
+          {[A, B].map((p, i) => p && (
+            <span key={i} className="pointer-events-none absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-black text-[11px] font-bold text-black" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, background: i === 0 ? ACCENT : COOL }}>{i === 0 ? 'A' : 'B'}</span>
+          ))}
+        </div>
+        <div className="space-y-2">
+          {!ready && <p className="text-[12px] text-fd-muted-foreground">Loading image…</p>}
+          {ready && !A && <p className="text-[12px] text-fd-muted-foreground">Tap the image. Try the brightest highlight, then the darkest shadow. Then try the same subject under two lights, such as snow and sky.</p>}
+          {A && ra && <Card p={A} r={ra} tag="A" color={ACCENT} />}
+          {B && rb && <Card p={B} r={rb} tag="B" color={COOL} />}
+          {ratio && ra && rb && (
+            <div className="rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] text-fd-foreground">
+              The brighter spot gives about <b>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)}×</b> more light than the other. In lightness (L*) they differ by <b>{Math.round(Math.abs(ra.L - rb.L))}</b> points: {Math.abs(ra.L - rb.L) < 10 ? 'they will merge when squinted.' : Math.abs(ra.L - rb.L) < 25 ? 'a readable but modest edge.' : 'a strong, clear edge.'}
+            </div>
+          )}
+        </div>
+      </div>
+    </VisualDiagramFrame>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Interactive: luminance = light x reflectance, and exposure          */
+/* ------------------------------------------------------------------ */
+
+const SCENES: { label: string; white: number; black: number }[] = [
+  { label: 'Office vs sunny window', white: 500, black: 100000 },
+  { label: 'Both in the same sun', white: 100000, black: 100000 },
+  { label: 'Both in the same office', white: 500, black: 500 },
+  { label: 'Overcast vs candle', white: 10000, black: 20 },
+];
+
+/** A white card and a black card, each under its own light. See real nits, then what a screen can show. */
+export function LightTimesReflectance() {
+  const [white, setWhite] = React.useState(500);
+  const [black, setBlack] = React.useState(100000);
+  const [meter, setMeter] = React.useState<'white' | 'black'>('white');
+  const RW = 0.9;
+  const RB = 0.03;
+  const nW = (white * RW) / Math.PI;
+  const nB = (black * RB) / Math.PI;
+  // exposure: the metered card lands at its natural reflectance on a 100-nit screen
+  const ref = meter === 'white' ? nW / RW : nB / RB;
+  const code = (n: number) => Math.round(255 * Math.pow(Math.min(1, n / ref), 1 / 2.4));
+  const cw = code(nW);
+  const cb = code(nB);
+  const slider = (v: number, set: (n: number) => void, label: string) => (
+    <label className="block text-[11px] text-fd-muted-foreground">
+      {label}: <span className="font-mono text-fd-foreground">{Math.round(v).toLocaleString('en-US')} lux</span>
+      <input type="range" min={1} max={5} step={0.01} value={Math.log10(v)} onChange={(e) => set(Math.pow(10, parseFloat(e.target.value)))} className="mt-1 block w-full" />
+    </label>
+  );
+  const swatch = (c: number, n: number, name: string) => (
+    <div className="flex-1 text-center">
+      <div className="mx-auto h-16 w-full max-w-[120px] rounded-md border border-fd-border" style={{ background: `rgb(${c},${c},${c})` }} />
+      <div className="mt-1 text-[11px] font-semibold text-fd-foreground">{name}</div>
+      <div className="font-mono text-[10.5px] text-fd-muted-foreground">real: {fmt(n)} nits</div>
+      <div className="font-mono text-[10.5px] text-fd-muted-foreground">on screen: code {c}</div>
+    </div>
+  );
+  return (
+    <VisualDiagramFrame title="Light × Reflectance, Then Exposure" subtitle="A white card (90%) and a black card (3%), each in its own light. Move the lights, then choose what the camera exposes for." defaultMobileZoom="fit" wideSvgMode={false}>
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {SCENES.map((s) => (
+          <button key={s.label} type="button" onClick={() => { setWhite(s.white); setBlack(s.black); }} className="rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground hover:text-fd-foreground">{s.label}</button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-2">
+          {slider(white, setWhite, 'Light on the WHITE card')}
+          {slider(black, setBlack, 'Light on the BLACK card')}
+          <div className="flex items-center gap-2 text-[11px] text-fd-muted-foreground">
+            Camera exposes for:
+            {(['white', 'black'] as const).map((m) => (
+              <button key={m} type="button" onClick={() => setMeter(m)} aria-pressed={meter === m} className={`rounded-md border px-2 py-0.5 font-medium ${meter === m ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>the {m} card</button>
+            ))}
+          </div>
+        </div>
+        <div className="flex gap-3">
+          {swatch(cw, nW, 'White card')}
+          {swatch(cb, nB, 'Black card')}
+        </div>
+      </div>
+      <p className="mt-3 rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] text-fd-foreground">
+        {nB > nW
+          ? <>The <b>black card sends {(nB / nW).toFixed(1)}× more light</b> to the eye than the white card. Luminance is light × reflectance, not "how white the paint is".</>
+          : <>The white card sends <b>{(nW / nB).toFixed(1)}×</b> more light than the black card.</>}{' '}
+        {nB > nW && cb >= cw ? 'On screen the black card looks as white as the white one: the screen cannot show that much light, so it clips.' : Math.min(cw, cb) < 8 ? 'On screen one of them is crushed to near black.' : cw === cb ? 'On this screen they look the same.' : 'Both still show on screen, as two different greys.'}
+      </p>
+    </VisualDiagramFrame>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Where naive grey and Rec. 709 luma really disagree                  */
+/* ------------------------------------------------------------------ */
+
+const CHIPS: { name: string; rgb: [number, number, number] }[] = [
+  { name: 'Pure green', rgb: [0, 255, 0] },
+  { name: 'Pure red', rgb: [255, 0, 0] },
+  { name: 'Pure blue', rgb: [0, 0, 255] },
+  { name: 'Yellow', rgb: [255, 255, 0] },
+  { name: 'Guerlain ultramarine band', rgb: [64, 78, 146] },
+  { name: 'Dior pink backdrop', rgb: [225, 177, 193] },
+];
+
+export function SaturatedChips() {
+  return (
+    <VisualDiagramFrame title="Why Weights Matter: Grey of a Colour" subtitle="Each colour, then its Rec. 709 luma grey, then a simple average grey. Pure colours are where they disagree." defaultMobileZoom="fit" wideSvgMode={false}>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {CHIPS.map((c) => {
+          const [r, g, b] = c.rgb;
+          const l = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+          const n = Math.round((r + g + b) / 3);
+          return (
+            <div key={c.name} className="text-center text-[10.5px] leading-tight text-fd-muted-foreground">
+              <div className="overflow-hidden rounded-md border border-fd-border">
+                <div className="h-10" style={{ background: `rgb(${r},${g},${b})` }} />
+                <div className="h-8" style={{ background: `rgb(${l},${l},${l})` }} />
+                <div className="h-8" style={{ background: `rgb(${n},${n},${n})` }} />
+              </div>
+              <div className="mt-1 font-semibold text-fd-foreground">{c.name}</div>
+              <div className="font-mono">709: {l}</div>
+              <div className="font-mono">avg: {n}</div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-2 text-[11px] text-fd-muted-foreground">Rows: colour · Rec. 709 luma · simple average. Pure green is about 10× lighter than pure blue to the eye; a plain average says they are equal. Real packshots use muted colours, so on them the two methods look almost the same.</p>
     </VisualDiagramFrame>
   );
 }

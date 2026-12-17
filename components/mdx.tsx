@@ -56,7 +56,7 @@ import {
 import { GuerlainConstructionPlate } from './guerlain-plate';
 import { GuerlainSlice } from './guerlain-slices';
 import { GlossaryTerm } from './glossary-term';
-import { LuminanceLadderDiagram, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip } from './luminance-diagrams';
+import { LuminanceLadderDiagram, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips } from './luminance-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -158,6 +158,11 @@ export function getMDXComponents(components?: MDXComponents) {
     GamutDiagram,
     CodeToLightDiagram,
     PackshotLumaStrip,
+    LumaHistogramDiagram,
+    RealImageRow,
+    SpotMeter,
+    LightTimesReflectance,
+    SaturatedChips,
     ...components,
   } satisfies MDXComponents;
 }
