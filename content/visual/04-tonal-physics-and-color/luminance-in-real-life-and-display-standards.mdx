@@ -92,7 +92,7 @@ Pure **green** carries about **72%** of the weight in Rec. 709, pure **blue** on
 
 <LumaHistogramDiagram />
 
-The Guerlain file is **dark and wide**: 6.4% of pixels fall below video black (luma 16) and 2.4% above video white (235). The Dior file is **high-key**: 21.3% of its pixels sit above 235, crowded against the white ceiling. That is the real cost of a bright, soft image: little headroom is left for highlights.
+The Guerlain file is **dark and wide**: 6.4% of pixels have luma below 16 and 2.4% above 235 (the legal limits of video; a full-range JPG can use them). The Dior file is **high-key**: 21.3% of its pixels sit above 235, crowded against the white ceiling. That is the real cost of a bright, soft image: little headroom is left for highlights.
 
 ### Luma vs lightness (L\*)
 
@@ -123,7 +123,7 @@ Image files (JPG, PNG, EXR) use **0 to 255**. Broadcast video uses **16 to 235**
 | **Encoding curve** | A power curve, ≈ gamma 0.45 with a linear toe |
 | **Code range (8-bit video)** | 16 = black, 235 = white ("legal range") |
 
-It does **not** fully define the *screen* curve. That came later in **BT.1886**, a **gamma 2.4** display curve. The usual **100 cd/m²** reference white comes from the studio viewing standard (BT.2035 / broadcast practice), not from the curve itself. For a display with a perfect black:
+It does **not** fully define the *screen* curve. That came later in **BT.1886**: a power-law display curve with exponent **about 2.4** (the formula uses 2.404), which names **100 cd/m²** as its reference white setting. The studio viewing standard **BT.2035** also sets reference white at **100 cd/m²** with a D65 white point. For a display with a perfect black:
 
 `light = 100 nits × (signal ^ 2.4)`
 
@@ -228,9 +228,16 @@ It is a 1950s television shortcut (called *non-constant luminance*): cheaper to 
 *Answers: 1. The coat can, because luminance = light × reflectance. 2. Luminance is physical light; brightness is how it looks; luma is the screen-side weighted number. 3. Gamma 2.4 gives 0.5^2.4 ≈ 0.19. 4. Both. 5. The snow and the gold collar (and crystal highlights): the picture spends contrast on the product's crown and the floor.*
 
 <Callout type="info" title="Sources and Accuracy">
-  **Checked by calculation and code:** BT.709 and BT.2020 primaries and luma weights, the BT.709 encode curve, the legal range (16 to 235), the sRGB piecewise curve, the BT.1886 form, the PQ constants (10,000-nit ceiling; 50% ≈ 92 nits; 75% ≈ 983 nits) and HLG at 1,000 nits (75% ≈ 203 nits). These were verified against the open-source `colour-science` reference library and recomputed independently.
+  **Read directly from the primary documents (supplied as files):**
+  - **ITU-R BT.709:** the luma weights 0.2126 / 0.7152 / 0.0722 and the encode curve (1.099 L^0.45 − 0.099, linear below 0.018).
+  - **ITU-R BT.1886:** the display curve, exponent 2.404, black-level lift, and a reference white of 100 cd/m².
+  - **ITU-R BT.2035:** reference white 100 cd/m² and a D65 white point for studio viewing.
+  - **ITU-R BT.2020:** red primary (0.708, 0.292), green primary (0.170, 0.797), and luma weights 0.2627 / 0.6780 / 0.0593.
+  - **ITU-R BT.2100:** HLG system gamma 1.2 at a 1,000 cd/m² display, adjusted as 1.2 + 0.42 log10(L_W / 1000).
+  - **ITU-R Report BT.2408:** HDR Reference White at 203 cd/m².
+  - **ARRI false colour specification:** green = 18% middle grey, pink = 1 stop above, red = 1/3 stop below clipping.
 
-**Stated from standard practice, not independently opened here:** the 100-nit studio reference (BT.2035), HDR reference white of 203 nits (BT.2408), DCI 48 nits, the CIE chart outline, ACES mid-grey placement, and the real-world lux and reflectance figures (order-of-magnitude estimates, illuminance × reflectance ÷ π).
+  **Checked by independent calculation:** PQ values (50% ≈ 92 nits, 75% ≈ 983 nits) and the packshot patch readings.
 
-For exact work, check the primary documents (ITU-R BT.709, BT.1886, BT.2020, BT.2100, BT.2408; SMPTE ST 2084) and measure with a meter.
+  **Stated from standard practice, not opened here:** the CIE chart outline, ACES mid-grey placement, and the real-world lux and reflectance figures (order-of-magnitude estimates, illuminance × reflectance ÷ π).
 </Callout>

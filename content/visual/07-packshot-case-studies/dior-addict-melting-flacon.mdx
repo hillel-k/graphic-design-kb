@@ -3,13 +3,17 @@ title: "Dior Addict — Surreal Melting Flacon (Rosy Glow)"
 description: "Complete quantitative and perceptual Visual Direction dissection of the Dior Addict melting rose-glass packshot across Notan, Barthesian semiotics, High-Key contrast budgeting, L1–L4 depth stacking, Fresnel optics, and saccadic gaze loops."
 ---
 
-Every module in this knowledge base—from **Rec. 709 luminance extraction** and **Barthesian semiotics** to **Fresnel conductor physics** and **saccadic gaze loops**—converges in production on a single decisive frame. This inaugural deep-dive dissects the **Dior — *Dior Addict (Rosy Glow / Surreal Melting Flacon)*** hero key visual (`819 × 1024`, `4:5` portrait) using verified pixel telemetry.
+Every module in this knowledge base—from **Rec. 709 luminance extraction** and **Barthesian semiotics** to **Fresnel conductor physics** and **saccadic gaze loops**—converges in production on a single decisive frame. This inaugural deep-dive dissects the **Dior — *Dior Addict (Rosy Glow / Surreal Melting Flacon)*** hero key visual (`819 × 1024`, `4:5` portrait) using simple measurements of the web file.
+
+<Callout type="info" title="Method and Provenance">
+  The source is a **web JPG**, not a master. The numbers below are **proxies** (Rec. 709 luma, simple edge magnitude, 3-band Notan) computed from that file, with hero regions drawn by eye. They describe *this file*, not the scene or what viewers fixate on. Benchmarks marked "KB heuristic" are this KB's own starting values, not industry standards. Reading statements are **judgements**, not eye-tracking results.
+</Callout>
 
 <PhotoDeconstructionFigure
   preset="diorAddict"
   src="/images/visual/cases/dior-addict-hero.jpg"
   alt="Dior Addict melting translucent rose glass fragrance flacon with extruded chrome Dior lettering dripping thick pink glaze over a Carrara marble plinth"
-  caption="Dior Addict (Rosy Glow CGI Packshot): High-Key 71.2% radiance restrained to 1.7% surgical chrome/cavitation blacks (ΔL > 85%, Sobel Ratio 9.3×)"
+  caption="Dior Addict (Rosy Glow CGI Packshot): High-Key 71.2% radiance restrained to 1.7% surgical chrome/cavitation blacks (a mostly-light frame with a few small dark accents)"
   credit="Dior / Dior Addict Rosy Glow CGI Packshot Study (User Reference)"
 />
 
@@ -23,10 +27,10 @@ Before interpreting mood or styling, run the raw frame through the studio diagno
 | :--- | :--- | :--- | :--- |
 | **Native Frame Ratio** | `819 × 1024` (`4:5`) | Social-first portrait key visual | **Pass** — generous top rose bleed for `1:1` / `4:5` crop safety |
 | **Global Rec. 709 Mean Luma (`Y'`)** | **`76.4%`** | `65–82%` (High-Key target) | **Textbook High-Key** (*haute lumière*) |
-| **3-Band Notan Split (`Dark / Mid / Light`)** | **`1.7% / 27.1% / 71.2%`** | One dominant mass `≥ 55–68%` | **Strong Light Dominance** (`71.2%`) with surgical `1.7%` blacks |
-| **Zone `0–X` Area Histogram** | `[0.3% \| 0.4% \| 0.6% \| 1.5% \| 8.6% \| 10.9% \| 9.7% \| 11.4% \| 28.5% \| 28.0% \| 0.0%]` | `Zone VIII–IX` massing; `Zone X < 0.5%` | **`Z VIII–IX = 56.5%`**, **`Z X = 0.0%`** flat clipping |
-| **Sobel Edge Density Ratio (`Hero / Bg`)** | **`13.55 / 1.46 = 9.3×`** | Target gate `≥ 3.0×` | **Nearly `100%` foveal lock** on flacon + chrome typography |
-| **Max Local Contrast (`ΔL` at `Dior`)** | **`> 85%`** (`0.1%` undercut vs. `100%` chrome rim) | Highest `ΔL` reserved strictly for Hero ROI | **Unbreakable lock** inside a pastel frame |
+| **3-Band Notan Split (`Dark / Mid / Light`)** | **`1.7% / 27.1% / 71.2%`** | One mass clearly dominates (KB heuristic) | **Light dominates** (`71.2%`) with only `1.7%` darks |
+| **Zone `0–X` Area Histogram** | `[0.3% \| 0.4% \| 0.6% \| 1.5% \| 8.6% \| 10.9% \| 9.7% \| 11.4% \| 28.5% \| 28.0% \| 0.0%]` | `Zone VIII–IX` massing; no large flat clipped areas | **`Z VIII–IX = 56.5%`**, **`Z X = 0.0%`** flat clipping |
+| **Sobel Edge Density Ratio (`Hero / Bg`)** | **`13.55 / 1.46 = 9.3×`** | Indicative only (depends on how the boxes are drawn) | Detail is concentrated on the flacon and chrome lettering; the backdrop is smooth |
+| **Max Local Contrast (`ΔL` at `Dior`)** | **`> 85%`** (`0.1%` undercut vs. `100%` chrome rim) | Two single-pixel readings, not a gate | The sharpest contrast sits on the brand letters |
 
 <Callout type="info" title="Why 0.0% Zone X Clipping Matters Here">
   Notice that **`56.5%`** of the image sits in **`Zone VIII–IX`** (`28.5%` + `28.0%`), yet **`Zone X` measures `0.0%`**. Rather than blowing out the rose glass and white Carrara marble into flat `#FFFFFF` digital clip, the tone curve compresses highlights smoothly under the white ceiling—preserving micro-translucency inside every syrup bead and glass bevel.
@@ -82,7 +86,7 @@ Compare the **High-Key** studio rule above against the measured landmarks of `di
 | **Bottle Core Pink Glass** `(405, 385)` | `82.9%` | `Zone VIII` | Transmissive rose body tone |
 | **Melted Syrup Drop Left** `(259, 518)` | `95.5%` *(max `99.1%`)* | `Zone IX` | High-viscosity specular bead |
 | **Bitten Cavitation Hollow** `(500, 375)` | `62.0%` *(14%–98.9%)* | `Zone VI` | Concave refraction anchor breaking symmetry |
-| **`Dior` Letter `O` Undercut** `(413, 704)` | **`0.1%` *(beside `100.0%`)* ** | **`Zone 0`** | **Maximum `ΔL > 85%` foveal lock on wordmark** |
+| **`Dior` Letter `O` Undercut** `(413, 704)` | **`0.1%` *(beside `100.0%`)* ** | **`Zone 0`** | **Sharpest contrast in the frame sits on the wordmark** |
 | **Marble Plinth Lit Plane** `(180, 865)` | `90.5%` | `Zone IX` | Clean mineral stage |
 | **Plinth Cast Shadow** `(405, 875)` | `64.8%` *(min `22.2%`)* | `Zone VI` | Anchors bottle base so High-Key flacon never floats |
 | **Syrup Overhang Drip** `(576, 920)` | `75.4%` | `Zone VII` | Saturated rose accent piercing foreground lip |
@@ -98,7 +102,7 @@ Audit the frame through [Silhouette, Tangents & 4-Layer Depth](/visual/03-2d-ima
 1. **`L1` Foreground Breach (`y = 842–950`):** The molten syrup stream flows forward off the bottle base, **deliberately crossing the marble horizon (`y = 833–839`)** and dripping over the front beveled plinth face (`576, 920`). Notice the placement discipline: the rigid bottle base itself clears the horizon cleanly (avoiding an awkward seam tangent), while *only* the liquid tongue breaks the plane to pull depth toward the camera.
 2. **`L2` Hero Plane (`x = 250–560`):** The glass column, spherical cap, and `Dior` monogram hold crisp plane-of-focus edges.
 3. **`L3` Midground Plinth (`y = 833–1024`):** Honed marble surface carries gentle veining and the soft `64.8% → 22.2%` contact shadow (`405, 875`).
-4. **`L4` Backdrop (`y = 0–833`):** Smooth rose-to-blush gradient (`52.0%` top → `93.0%` behind glass) with zero high-frequency pores (`Sobel = 1.46`), yielding the **`9.3×`** Hero-to-Surround edge energy concentration.
+4. **`L4` Backdrop (`y = 0–833`):** Smooth rose-to-blush gradient (`52.0%` top → `93.0%` behind glass) with zero high-frequency pores (`Sobel = 1.46`), so almost all the edge detail sits on the product (roughly `9×` more than the backdrop with our hand-drawn boxes: indicative only).
 
 ### Edge Grade Mapping (*Taxonomie des bords*)
 
@@ -123,7 +127,7 @@ Even in CGI lookdev, credibility relies on exact physical laws ([Packshot Lighti
 
 Toggle **Annotated Deconstruction** in the interactive viewer above to trace the **4-stop internal gaze circuit** ([Gaze Choreography & Saccades](/visual/03-2d-image-construction/gaze-choreography-and-saccades)):
 
-1. **Stop `1` (`435, 620`) — `Dior` Chrome Monogram Lock:** Highest local contrast (`ΔL > 85%`) and highest Sobel density snap foveal fixation immediately onto the brand mark.
+1. **Stop `1` (`435, 620`) — `Dior` Chrome Monogram Lock:** Highest local contrast and the densest edge detail make the brand mark the likely first stop (our reading, not eye-tracking data).
 2. **Stop `2` (`500, 375`) — Cavitation Bite Specular:** High-curvature glass hollow pulls the eye upward along the central spine.
 3. **Stop `3` (`410, 145`) — Spherical Cap Crown:** Architectural dome halts upward velocity cleanly below the `Zone V` upper rose ceiling (`150, 90`), deflecting gaze down the glowing left syrup drip (`259, 518`).
 4. **Stop `4` (`576, 920`) — Marble Overhang Syrup Drip:** Liquid overhang catches the eye at the lower-right lip before routing smoothly back up the `64.8%` cast shadow (`420, 865`) into Stop `1`—locking dwell inside the frame with zero corner exit traps.
@@ -143,9 +147,9 @@ Toggle **Annotated Deconstruction** in the interactive viewer above to trace the
     {
       heading: "Dior Addict High-Key Packshot Verification",
       items: [
-        "Rec. 709 global mean luma sits cleanly in High-Key register (76.4%), with 71.2% Light mass and 0.0% flat Zone X clipping.",
-        "1.7% Dark budget concentrated inside Dior chrome undercuts (L = 0.1%) and contact shadow crease (L = 22.2%) for ΔL > 85% foveal lock.",
-        "Sobel Hero/Surround edge ratio verified ≥ 3.0× (measured 9.3×) with zero background texture distraction.",
+        "Rec. 709 global mean luma sits cleanly in High-Key register (76.4%), with a mostly-light mass and no large flat clipped areas.",
+        "1.7% Dark budget concentrated inside Dior chrome undercuts (L = 0.1%) and contact shadow crease (L = 22.2%) so the brand letters carry the sharpest contrast.",
+        "Detail placement checked by eye: the busiest detail is on the product, with a smooth backdrop.",
         "Liquid asymmetry (left pendant drip + right cavitation bite + lower-right plinth overhang) breaks architectural stiffness without tilting the bottle.",
         "Dielectric glass transmission (F0 = 4%) cleanly differentiated from metallic chrome (F0 ≈ 85%) and capillary-wetting marble contact (θ < 90°)."
       ]

@@ -1,50 +1,33 @@
 ---
 title: "Forensic Critic Case Study: Before & After"
-description: "Step-by-step diagnostic teardown of a flawed luxury packshot render through Squint, Zone Histogram, Sobel, and Saliency QC passes into a clean hero frame."
+description: "An illustrative, invented example of diagnosing a flawed luxury packshot render with the core checks, and the lighting fixes that answer each finding. No measured data: a teaching walk-through."
 ---
 
-Applying all four automated QC passes and lighting fixes in sequence turns a muddy, distracted packshot into an authoritative hero image. Below is a forensic teardown of a representative **frosted cosmetic serum bottle on mineral stone**.
+<Callout type="warn" title="Illustrative Example, Not Measured Data">
+  This page describes a **representative, invented** frosted-serum packshot to show *how to reason* from a check to a fix. There is no image behind it, so it contains **no measurements**. For a real, measured reading of a real image, see the [Guerlain](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) and [Dior Addict](/visual/07-packshot-case-studies/dior-addict-melting-flacon) case studies.
+</Callout>
 
----
+A **frosted cosmetic serum bottle on mineral stone**. The render looks "photorealistic" but fails on a first review. The [core checks](/visual/checklists/pre-render-visual-audit) find four problems:
 
-## 1. Baseline Failure Audit ("Before")
-
-On initial inspection, the baseline render looks superficially "photorealistic"—yet fails three perceptual gates simultaneously:
-
-| Diagnostic Pass | Observed Baseline Failure | Root Physical / 2D Cause |
+| Check | What you would see | Likely cause |
 | :--- | :--- | :--- |
-| **Pass 1 · 3-Band Squint** | Bottle shadow flank (`Zone IV–V`) merges into the midground stone ridge (`Zone IV–V`); bright chrome cap splits into fragmented vertical stripes | Key light placed too frontally (`~15°`), while oversized fill card turned black cap into shiny mid-gray mirror |
-| **Pass 2 · Zone Histogram** | **`2.8%` `Zone X` clipping** across right chrome cap bar and corner mineral dust glints; label text loses contrast (`C_Michelson = 0.41`) | Naive linear exposure (`Y > 10.0`) + missing negative-fill flag on cap + micro-glints near bottom corner |
-| **Pass 3 · Sobel Edge Ratio** | Hero-to-Surround edge ratio only **`1.4×`**; sharp cracks in distant background rock out-pull typography | Aperture stopped to `f/16` (zero background DoF falloff) + harsh raking light grazing distant stone |
-| **Pass 4 · Itti–Koch Saliency** | Peak saliency fires on **top chrome cap bevel** and **bottom-right stone glint**, bypassing brand wordmark | Specular glare bar runs vertically over label center while corner sparkle creates an exit trap |
+| **Greyscale + squint** | The bottle's shadow side merges with the stone ridge behind it; the chrome cap breaks into stripes | Key light too frontal; a large fill card turned toward the camera |
+| **Clipping check** (histogram, false colour) | Flat blown patches on the cap bar and on dust glints; label text loses contrast | Linear exposure clipped by a hard cut-off; no negative fill on the cap |
+| **Detail placement** | Sharp cracks in the distant rock draw more attention than the wordmark | Deep focus (very small aperture) and raking light on the background |
+| **Where the eye goes** (by eye, or a saliency view as an optional aid) | The eye lands on the cap bevel and a corner glint, not on the brand name | A glare bar over the label and a sparkle near the frame edge |
 
----
+## Fixes, in order
 
-## 2. Exact Studio & Lookdev Interventions
+1. **Kill the cap glare.** Replace the broad front fill with a matte black **negative-fill flag** opposite the camera. Move narrow rim strips to the sides (around ±110°) to bracket the cylinder without flooding the centre.
+2. **Give the label a quiet cradle.** Rotate the key and its scrim well off-axis so the bright frosted glass sits on the shoulder and the type sits on an even mid-light area. Flag the stone behind the shadow side down about one stop so the dark bottle reads against a lighter ground.
+3. **Restore depth.** Open the aperture so the background stone softens while the bottle and its contact shadow stay sharp. Add a gentle edge falloff and keep peripheral glints below the highlight level of the hero.
+4. **Lock the view transform.** Use an ACES 2.0 SDR view over ACEScg scene data so frosted-glass peaks roll off smoothly instead of clipping.
 
-Fixing the frame requires **zero prop changes**—only targeted 2D value, edge, and optical adjustments:
+## How you would know it worked
 
-1. **Kill Cap Glare & Restore Architectural Crown:**
-   - Replace broad front fill with a matte black **negative-fill flag (*drapeau noir*)** opposite the camera, dropping `80%` of the cap body cleanly into **`Zone 0–I`**.
-   - Move narrow vertical rim strips to **`±112°` (key side `Zone VIII`, fill side `Zone VI`)** to bracket the cylinder contour without flooding the center.
-2. **Carve a Quiet Label Cradle & Resolve Left-Edge Merger:**
-   - Rotate key strip + scrim to **`52°` off-axis**, shifting the bright frosted-glass wrap onto the bottle shoulder while placing the central typography inside an even **`Zone VI–VII`** cradle (`C_Michelson ≥ 0.72`).
-   - Flag the midground stone slope immediately behind the bottle's shadow flank down by **`-1.0 stop` (`Zone III`)**, restoring unmistakable Light-on-Dark silhouette polarity.
-3. **Restore Depth Decay (`L1–L4`) & Eliminate Corner Traps:**
-   - Open lens aperture from `f/16` to **`f/6.3`** (at `120 mm`), keeping front bottle + contact seam sharp while dropping distant stone rock frequency (`Sobel Hero/Surround` rises from `1.4×` → **`4.1×`**).
-   - Add subtle perimeter flag falloff (`-0.7 stop` vignette) and clamp peripheral specular dust glints below `Zone VII`.
-4. **Lock ACES 2.0 SDR Tone Mapping:**
-   - Enable **`ACES 2.0 - SDR 100 nits`** transform over `ACEScg` linear scene data, rolling frosted glass peaks smoothly into **`Zone VIII` (`~0.80–0.84`)** with **`0.0%` `Zone X`** flat patches.
+- Greyscale and squint: one clear dark-on-light silhouette.
+- Histogram and false colour: highlights only on small glints, none flat on the label.
+- By eye: the sharpest, busiest detail is on the product.
+- Type: the wordmark reads at thumbnail size.
 
----
-
-## 3. Verified Passing State ("After")
-
-| Metric | Flawed Baseline | Corrected Hero | Target Gate |
-| :--- | :---: | :---: | :--- |
-| **Squint 3-Band Split (`D/M/L`)** | `14% / 49% / 37%` (fragmented) | **`19% / 64% / 17%`** (clean dominance) | `50–68%` dominant mass |
-| **Zone X Pixels (`Y ≥ 0.98`)** | `2.8%` (cap & dust clip) | **`0.08%`** (pinpoint bevel only) | `< 0.5%` |
-| **Sobel Edge Ratio (`Hero / Bg`)** | `1.4×` | **`4.1×`** | `≥ 3.0×` |
-| **Top-Decile Saliency in Hero ROI** | `41%` (drifts to top/corner) | **`78%`** (locked on wordmark + collar) | `65–75%+` |
-
-*(Inspect the live visual toggle of this 4-pass comparison inside `<AutomatedQcPipelineDiagram />` in [Automated Squint & Saliency QC](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc).)*
+*These are the same questions as in the checklist. None needs a number.*

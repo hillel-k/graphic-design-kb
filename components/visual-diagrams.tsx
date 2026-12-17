@@ -2174,8 +2174,8 @@ export function AutomatedQcPipelineDiagram() {
 
   return (
     <VisualDiagramFrame
-      title="Automated 4-Pass Pre-Signoff QC Pipeline"
-      subtitle="Raw Beauty → 3-Band Gaussian Squint → Zone 0/X Clipping Mask → Sobel Edge Energy & Itti–Koch Saliency"
+      title="Four Views of One Image (Illustrative)"
+      subtitle="Raw image → squint view → clipping view → edge and saliency views. Schematic, invented example, no measured data."
       controls={[
         { id: 'fail' as const, label: 'Failing Baseline' },
         { id: 'pass' as const, label: 'Passing Hero' },
@@ -2312,8 +2312,8 @@ export function AutomatedQcPipelineDiagram() {
             fill={status === 'fail' ? '#fca5a5' : '#86efac'}
           >
             {status === 'fail'
-              ? 'FAIL · Zone X: 3.8% (target <0.5%) · Edge Ratio: 1.4× (target ≥3×) · Corner Saliency: 0.62'
-              : 'PASS · Zone X: 0.18% (<0.5%) · Zone 0: 2.1% (<8%) · Edge Ratio: 4.6× · Corner Saliency: 0.06'}
+              ? 'FAIL (illustrative) · flat blown patches · busy background edges · eye drawn to a corner'
+              : 'PASS (illustrative) · glints only at the top end · detail sits on the product · eye lands on the label'}
           </text>
         </svg>
       </div>

@@ -1,57 +1,33 @@
 ---
 title: "Pre-Render Visual Audit Checklist"
-description: "Interactive offline pre-render and post-lookdev audit verifying 2D Notan architecture, tangent elimination, L1–L4 depth stacking, ACES 2.0 rolloff, and saliency dominance."
+description: "Six core checks before sign-off: greyscale, squint, clipping, lookdev exposure, detail placement and type legibility, plus an optional list of deeper checks. No numeric gates."
 ---
 
-Tick each gate below during lookdev and final lighting review before committing to a full-resolution studio capture or 4K/8K path-traced render. Progress saves automatically in your browser and works 100% offline.
+Tick each check during lookdev and final review. Progress saves in your browser. These six checks are the **core process**; each has real backing in photography, retouching, grading or lookdev practice (see [Optional Measurement Aids](/visual/05-studio-execution-and-critic/automated-squint-and-saliency-qc) for the sources). The numbers in earlier versions were this KB's own heuristics, so they were removed.
 
 <InteractiveChecklist
-  storageKey="pre-render-visual-audit"
+  storageKey="pre-render-visual-audit-v2"
   groups={[
     {
-      heading: "1. 2D Notan & Silhouette Gate (150 px Thumbnail Test)",
+      heading: "Core checks (do these every time)",
       items: [
-        "Viewed in Rec. 709 Monochrome (Y' = 0.2126R + 0.7152G + 0.0722B) — hero silhouette reads cleanly without relying on hue separation.",
-        "3-Value Notan blur + posterization shows one dominant area mass (55–65%) and an unmistakable hero anchor.",
-        "Zero figure-ground mergers: matte/piano-black cap separated from dark backdrop via directional rim bracket or subtle spill.",
-        "Counterchange (chiaroscuro) or clear polarity maintained — avoid uniform 100% sticker-like perimeter haloing.",
-        "Zero visual tangents: plinth horizon clears bottle neck/label border cleanly; no prop kisses the outer frame edge.",
-        "Gestalt occlusion & cadence (editorial sets): secondary props overlap cleanly (15–25% amodal occlusion) and group in A–B ... C chorus-soloist spacing.",
-        "Optics & framing verified: 85–135 mm focal length, 0° sensor pitch (parallel verticals), and 1:1 / 4:5 / 16:9 crop safe-zones free of edge tangents.",
-        "Layout-coupled safety (spreads / OOH): 10–15% magazine spine gutter clear of critical faces/labels; metered copy pocket (ΔL ≤ 0.5 stop, ≥ 4.5:1 type contrast); 48 px OOH read < 1.5 s."
+        "1. Greyscale: viewed in Rec. 709 luma (or Lab L*), the hero still separates from its surround without relying on hue.",
+        "2. Squint / thumbnail: blurred or shrunk to a small size, one mass clearly dominates and the hero reads as a single shape. No tangents with the frame edge or between planes.",
+        "3. Clipping and crush: on a histogram, waveform or false-colour view, there are no flat blown areas on the label, glass face or backdrop, and no blocked shadows that lose form. Small glints are fine.",
+        "4. Lookdev exposure: a grey card or ball sits near 0.18 in scene-linear, the brightest highlight is checked, and the image is viewed through the agreed transform (for example ACES 2.0 SDR).",
+        "5. Detail placement (by eye): the busiest, sharpest detail is on the product, not on the backdrop or props, and nothing bright or busy sits at the frame edge.",
+        "6. Type legibility (only where real copy sits on the image): measure the contrast. About 4.5:1 for body copy and 3:1 for large type is a good yardstick. This is a yardstick for overlay copy, not a legal rule for type printed on a bottle."
       ]
     },
     {
-      heading: "2. 4-Layer Depth & Gaze Choreography (L1–L4)",
+      heading: "Optional deeper checks (as the job needs)",
       items: [
-        "Depth stack (L1 Foreground Frame, L2 Hero Plane, L3 Midground Plinth, L4 Backdrop) occupies distinct luminance and spatial frequency tiers.",
-        "Primary focal anchor (label / shoulder) commands highest local contrast; supporting geological props stay compressed (1.5–2.5 stops).",
-        "Saccadic dwell loop confirmed: primary anchor → secondary accent/cap rim → return vector along cast shadow.",
-        "Zero edge or corner exit traps: outer 12–15% perimeter stays calm with no bright specular flares or sharp horizon cuts."
-      ]
-    },
-    {
-      heading: "3. Semiotics, Materiality & Optical Perception",
-      items: [
-        "Material tension verified: machined precision (glass bevels, brushed collar, crisp typography) balanced against restrained natural/geological texture.",
-        "Chromatic restraint & strategy respected: architectural neutrals (OKLCH backdrop C ≤ 0.03) OR even-lit territorial high-chroma (ΔL < 1 stop + ACES 2.0 compression), verified via Deuteranopia/Protanopia CVD & ≥ 2-stop luma checks.",
-        "Clear glass, metal & polarization check (if applicable): bright-field/dark-field edges crisp; crossed CPL at Brewster's angle (56.3°) strips dielectric plastic glare while preserving metallic foil.",
-        "Simultaneous contrast & Albers check: label stock and frosted glass value calibrated against actual bottle/backdrop surround, not in isolation.",
-        "Haptic cues & micro-entropy (editorial): capillary liquid wetting angle < 90°, motivated architectural/gobo direction, and natural Wabi-Sabi relief without dirtying brand wordmark.",
-        "Helmholtz irradiation compensated: reverse light-on-dark label typography tracking opened (+10 to +25 units) and cap rim widths kept razor-thin (1.5–3 px)."
-      ]
-    },
-    {
-      heading: "4. Tonal Physics, ACES 2.0 & Series QC",
-      items: [
-        "ACEScg working space → ACES 2.0 SDR Output Transform active (sigmoidal shoulder rolloff + CAM16/JMh hue preservation); no naive linear 1.0 hard clipping.",
-        "Zone X pixels (Y ≥ 0.98) stay below 0.5% of frame (pinpoint glints only; paper labels & frosted glass peak in Zone VII–VIII).",
-        "Grounded contact occlusion (Zone 0–I seam) + directional cast shadow physically anchor product mass to plinth.",
-        "Quiet label legibility cradle verified: zero specular glare bar crossing brand wordmark or variant typography.",
-        "Edge-energy & saliency pass: Hero ROI edge density ≥ 3× surrounding backdrop; primary Itti–Koch saliency peak lands on product/label.",
-        "Bartleson–Breneman cross-media check: soft-proofed for target surround (Dark OLED vs. Average sunlit web) and CMYK print collapse (Zone I–II dark gradations lifted cleanly for FOGRA51/52).",
-        "Multi-SKU series parity (if campaign): locked camera elevation, horizon ratio, normalized Zone V plinth exposure, and identical key/shadow azimuth.",
-        "Motion & human-scale check (if video/in-hand): 180° shutter (T = 1/(2×fps)), +20–35% broadened rim wraps against strobing, zero H.264/H.265 textile moiré, XY saccadic lock ≤ 15%, and CRI R9 ≥ 85 skin fidelity."
+        "Depth: foreground, hero, midground and backdrop are separated by tone or detail; contact shadows anchor the product.",
+        "Glass and metal: edges are crisp; reflections are motivated; a polariser or flags are used where plastic glare would otherwise show.",
+        "Materials: machined surfaces read as precise; natural textures do not dirty the wordmark.",
+        "Series: for a campaign, camera height, horizon and key-light direction match across SKUs.",
+        "Cross-media: soft-proof for the target (phone at low and high brightness, print profile) before delivery.",
+        "Motion (video only): shutter, textile moiré and compression artefacts are checked."
       ]
     }
   ]}
