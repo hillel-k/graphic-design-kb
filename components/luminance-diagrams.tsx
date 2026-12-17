@@ -606,3 +606,72 @@ export function SaturatedChips() {
     </VisualDiagramFrame>
   );
 }
+
+
+const BASE_P = process.env.NEXT_PUBLIC_BASE_PATH || '';
+type WorkSpot = { n: string; x: number; y: number; rgb: [number, number, number]; Y: number; note: string };
+const WORKS: Record<string, { src: string; w: number; h: number; alt: string; credit: string; probes: WorkSpot[] }> = {
+  heda: {
+    src: '/images/visual/refs/heda-still-life.jpg', w: 1280, h: 1002,
+    alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635',
+    credit: 'Willem Claesz. Heda, Banquet Piece with Mince Pie (1635) · National Gallery of Art / Wikimedia Commons',
+    probes: [{"n": "White satin, lit", "x": 894, "y": 780, "rgb": [231, 233, 231], "Y": 0.8104, "note": "Satin reflects most of the light it gets."}, {"n": "Silver tazza", "x": 908, "y": 465, "rgb": [215, 208, 190], "Y": 0.6328, "note": "Polished silver: a mirror, it returns the bright window."}, {"n": "Lemon peel", "x": 1114, "y": 635, "rgb": [239, 200, 96], "Y": 0.605, "note": "Bright, and saturated: colour is not darkness."}, {"n": "Pewter jug, lit edge", "x": 1044, "y": 369, "rgb": [162, 164, 158], "Y": 0.367, "note": "Pewter is mid-grey metal."}, {"n": "Grey-brown wall", "x": 489, "y": 244, "rgb": [158, 139, 123], "Y": 0.2716, "note": "The plain wall: a mid value."}, {"n": "Gilt cup", "x": 883, "y": 190, "rgb": [160, 111, 47], "Y": 0.1905, "note": "Gold looks rich but is darker than the wall."}, {"n": "White wine in the glass", "x": 777, "y": 393, "rgb": [128, 116, 61], "Y": 0.1742, "note": "Glass and liquid transmit the light and show the dark behind."}, {"n": "Pewter jug, shadow side", "x": 954, "y": 475, "rgb": [16, 17, 16], "Y": 0.0055, "note": "Same jug, turned away from the window."}, {"n": "Dark table cloth", "x": 1071, "y": 976, "rgb": [7, 8, 8], "Y": 0.0024, "note": "Black cloth absorbs almost everything."}],
+  },
+  adams: {
+    src: '/images/visual/refs/adams-tetons-1942.jpg', w: 1280, h: 1025,
+    alt: 'Ansel Adams, The Tetons and the Snake River, 1942',
+    credit: 'Ansel Adams, The Tetons and the Snake River (1942) · U.S. National Archives / Wikimedia Commons',
+    probes: [{"n": "River glare", "x": 427, "y": 791, "rgb": [230, 230, 230], "Y": 0.7913, "note": "Water mirroring the bright sky."}, {"n": "Sunlit cloud", "x": 44, "y": 198, "rgb": [219, 219, 219], "Y": 0.7084, "note": "Cloud lit by the sun."}, {"n": "Snow in sun", "x": 688, "y": 267, "rgb": [171, 171, 171], "Y": 0.4072, "note": "White snow, direct sun."}, {"n": "Sand bank in sun", "x": 946, "y": 551, "rgb": [146, 146, 146], "Y": 0.2874, "note": "Pale ground, direct sun."}, {"n": "Storm cloud", "x": 1011, "y": 48, "rgb": [30, 30, 30], "Y": 0.013, "note": "The same kind of cloud, but unlit."}, {"n": "Forest in shadow", "x": 158, "y": 861, "rgb": [11, 11, 11], "Y": 0.0033, "note": "Dark trees in shade."}, {"n": "Mountain flank, shadow", "x": 1041, "y": 410, "rgb": [9, 9, 9], "Y": 0.0027, "note": "Rock in the mountain's own shadow."}],
+  },
+};
+
+/** Famous work, real pixels: pins are measured spots, the bars are their relative luminance (log scale). */
+export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; title: string; subtitle: string }) {
+  const W = WORKS[work];
+  const [sel, setSel] = React.useState(0);
+  const [grey, setGrey] = React.useState(false);
+  const sorted = [...W.probes].map((p, i) => ({ ...p, i })).sort((a, b) => b.Y - a.Y);
+  const top = sorted[0];
+  const bot = sorted[sorted.length - 1];
+  const stops = Math.log2(top.Y / bot.Y);
+  const minY = Math.log10(bot.Y) - 0.15;
+  const maxY = Math.log10(top.Y) + 0.02;
+  const pct = (Y: number) => Math.max(3, Math.min(100, ((Math.log10(Y) - minY) / (maxY - minY)) * 100));
+  const num = (k: number) => k + 1;
+  return (
+    <VisualDiagramFrame title={title} subtitle={subtitle} defaultMobileZoom="fit" wideSvgMode={false}>
+      <div className="relative mx-auto w-full overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${W.w} / ${W.h}`, maxWidth: 640 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${BASE_P}${W.src}`} alt={W.alt} className="absolute inset-0 h-full w-full" style={{ filter: grey ? 'grayscale(1)' : 'none' }} />
+        {W.probes.map((p, i) => (
+          <button key={p.n} type="button" onClick={() => setSel(i)} aria-label={`Spot ${num(i)}: ${p.n}`}
+            className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[10px] font-bold shadow ${sel === i ? 'border-amber-400 bg-amber-400 text-black' : 'border-white bg-black/70 text-white'}`}
+            style={{ left: `${(p.x / W.w) * 100}%`, top: `${(p.y / W.h) * 100}%` }}>{num(i)}</button>
+        ))}
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
+        <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</button>
+        <span>Tap a numbered spot or a row. Bars: longer = brighter. Each stop (st) = half the light, so "−2 st" is a quarter of the brightest.</span>
+      </div>
+      <div className="mt-3 space-y-1">
+        {sorted.map((p) => (
+          <button key={p.n} type="button" onClick={() => setSel(p.i)} className={`flex w-full items-center gap-2 rounded-md border px-1.5 py-1 text-left ${sel === p.i ? 'border-amber-400 bg-amber-400/10' : 'border-transparent hover:bg-fd-muted/40'}`}>
+            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${sel === p.i ? 'bg-amber-400 text-black' : 'bg-fd-foreground text-fd-background'}`}>{num(p.i)}</span>
+            <span className="h-4 w-4 shrink-0 rounded-sm border border-fd-border" style={{ background: `rgb(${p.rgb.join(',')})` }} />
+            <span className="w-[38%] shrink-0 text-[11.5px] font-medium leading-tight text-fd-foreground">{p.n}</span>
+            <span className="relative h-3 flex-1 rounded-sm bg-fd-muted/50">
+              <span className="absolute inset-y-0 left-0 rounded-sm bg-fd-foreground/80" style={{ width: `${pct(p.Y)}%` }} />
+            </span>
+            <span className="w-14 shrink-0 text-right font-mono text-[10.5px] text-fd-muted-foreground">{p === top ? 'brightest' : `−${Math.log2(top.Y / p.Y).toFixed(1)} st`}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] leading-snug text-fd-foreground">
+        <b>{W.probes[sel].n}.</b> {W.probes[sel].note} It carries <b>{(W.probes[sel].Y / top.Y * 100).toFixed(W.probes[sel].Y / top.Y < 0.1 ? 1 : 0)}%</b> of the light of the brightest spot ({top.n}).
+        <br />
+        In this one picture, <b>{top.n}</b> is <b>{Math.round(top.Y / bot.Y)}×</b> brighter than <b>{bot.n.toLowerCase()}</b>: about <b>{stops.toFixed(1)} stops</b>.
+      </p>
+      <p className="mt-1 text-[10.5px] leading-snug text-fd-muted-foreground">Measured from this reproduction (17×17 pixel median, sRGB decoded to linear, Rec. 709 weights). Bars and stops are on a log scale, the way we see brightness. They are values in the image, not nits in the gallery. {W.credit}</p>
+    </VisualDiagramFrame>
+  );
+}
