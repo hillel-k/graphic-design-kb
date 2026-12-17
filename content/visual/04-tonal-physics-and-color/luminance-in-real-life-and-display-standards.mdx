@@ -282,15 +282,16 @@ It is a 1950s television shortcut (called *non-constant luminance*): cheaper to 
 | **Bright highlight vs "white"** | In SDR, white is a ceiling. Do not paint large areas at maximum; keep them near **Zone VIII** and save **Zone X** for small glints. |
 | **Talking to others** | Say the standard with every file: "Rec. 709, 100-nit, gamma 2.4", "sRGB", "PQ 1,000". |
 
-## 10. Quick Self-Test
+## 10. Test Yourself
 
-1. A black coat in sunlight and a white shirt in a dim room: which can have more luminance, and why?
-2. What is the difference between **luminance**, **brightness** and **luma**?
-3. Why does 50% signal give about 19 nits on a Rec. 709 display and not 50?
-4. What changes between Rec. 709 and Rec. 2020: the **colours**, the **luma weights**, or both?
-5. On the Guerlain map, which two areas reach the brightest bands, and what does that say about where the picture spends its contrast?
-
-*Answers: 1. The coat can, because luminance = light × reflectance. 2. Luminance is physical light; brightness is how it looks; luma is the screen-side weighted number. 3. Gamma 2.4 gives 0.5^2.4 ≈ 0.19. 4. Both. 5. The snow and the gold collar (and crystal highlights): the picture spends contrast on the product's crown and the floor.*
+<PageQuiz id="luminance-real-life" title="Luminance: the quiz" questions={[
+  { q: "A black coat in direct sun and a white shirt in a dim room: which can send more light to the eye?", options: ["The black coat, because luminance is light falling on the surface times how much it reflects.", "The white shirt, because white always wins.", "They are always equal.", "Neither: luminance depends only on colour."], answer: 0, why: "Black cloth in direct sun is about 955 nits against about 143 nits for a white card in an office. Luminance is light times reflectance." },
+  { q: "What is a 'stop'?", options: ["A doubling (or halving) of the light.", "An increase of 10% in brightness.", "One step of a grey ramp on a monitor.", "The aperture number on a lens."], answer: 0, why: "1 stop is 2 times the light, 3 stops is 8 times, 10 stops is 1,024 times." },
+  { q: "In Heda's painting, the gilt cup is darker than the plain wall. Why does it still read as rich?", options: ["Its saturated colour and small hard glints, not its brightness.", "It is actually brighter than the wall.", "Gold always measures brightest.", "The painter used a different light for it."], answer: 0, why: "Press 'Show in grey' on the Heda demo: the glow goes and it becomes a mid-dark brown shape. Colour and glints sell gold." },
+  { q: "In Adams's Tetons photograph, the river is brighter than the snow. Why?", options: ["Water is shiny: it mirrors the bright sky, and whatever points at the most light wins.", "Snow is not white.", "The river is lit by the sun directly and the snow is not.", "Rivers are always brighter than snow."], answer: 0, why: "Shiny surfaces show a reflection of the light source. Matte snow only scatters the light it receives." },
+  { q: "Why does a 50% signal give about 19 nits on a 100-nit Rec. 709 reference display, not 50?", options: ["The display curve is about gamma 2.4: 0.5 to the power 2.4 is about 0.19.", "The display loses half its light in the cable.", "50% is the signal for black.", "Rec. 709 defines 19 nits as middle grey."], answer: 0, why: "BT.1886 uses an exponent of about 2.4 with a reference white of 100 cd/m2. The signal is an encoded value, not light." },
+  { q: "What changes between Rec. 709 and Rec. 2020?", options: ["Both the colour primaries and the luma weights.", "Only the colours.", "Only the luma weights.", "Nothing: they differ only in resolution."], answer: 0, why: "Rec. 2020 has wider primaries and its own luma weights. Do not mix the 709 and 2020 weights." },
+]} />
 
 <Callout type="info" title="Sources and Accuracy">
   **Read directly from the primary documents (supplied as files):**

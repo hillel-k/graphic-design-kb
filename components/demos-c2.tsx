@@ -62,6 +62,7 @@ export function ChoiceQuiz({ title, subtitle, src, alt, w, h, questions, note, m
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <RevealBtn done={reveal} onClick={() => setReveal(true)} label="Reveal the reading" />
         {!reveal && <span className="text-[11px] text-fd-muted-foreground">{answered} of {questions.length} answered.</span>}
+        {reveal && <button type="button" onClick={() => { setPick(questions.map(() => undefined)); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
       </div>
       {reveal && note && <p className="mt-2 text-[10.5px] leading-snug text-fd-muted-foreground">{note}</p>}
     </VisualDiagramFrame>

@@ -160,6 +160,7 @@ export function ClassifyKey() {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-amber-400 bg-amber-400 text-black'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
+        {reveal && <button type="button" onClick={() => { setGuess({}); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
         {!reveal && <span className="text-[11px] text-fd-muted-foreground">{done ? 'All four guessed.' : 'Tap low, mid or high under each image first.'}</span>}
       </div>
       {reveal && <p className="mt-2 text-[10.5px] leading-snug text-fd-muted-foreground">Method: image shrunk to 500×500, Rec. 709 luma on encoded values. The thirds (0 to 84, 85 to 169, 170 to 255) are this page's working convention for naming the key by the median. Range = log2(95th / 5th percentile of linear luminance).</p>}
@@ -200,6 +201,7 @@ export function GazeGuess({ src, alt, w, h, saliency, model, title }: { src: str
             <button type="button" onClick={() => setReveal(true)} disabled={taps.length === 0} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${taps.length ? 'border-amber-400 bg-amber-400 text-black' : 'border-fd-border bg-fd-muted/40 opacity-60'}`}>Reveal the model</button>
           </>
         )}
+        {reveal && <button type="button" onClick={() => { setTaps([]); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
         {reveal && (
           <label className="flex items-center gap-2">Saliency overlay
             <input type="range" min={0} max={1} step={0.05} value={op} onChange={(e) => setOp(parseFloat(e.target.value))} aria-label="Overlay strength" />
