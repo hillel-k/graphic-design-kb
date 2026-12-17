@@ -2,7 +2,25 @@
 
 import React from 'react';
 
-type Q = { q: string; options: string[]; answer: number; why: React.ReactNode };
+type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
+type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; grey?: boolean; maxWidth?: number };
+type Q = { q: string; options: string[]; answer: number; why: React.ReactNode; image?: Img };
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+function QImage({ im, answered }: { im: Img; answered: boolean }) {
+  return (
+    <div className="relative mx-auto mt-3 w-full overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${im.w} / ${im.h}`, maxWidth: im.maxWidth ?? 340 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${BASE}${im.src}`} alt={im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
+      {(im.overlay || (answered && im.overlayAfter)) && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${im.overlay ?? im.overlayAfter}`} alt="" className="pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: 0.85 }} draggable={false} />}
+      {im.boxes?.map((b, k) => (
+        <span key={k} className={`pointer-events-none absolute border-2 ${b.dashed ? 'border-dashed border-white' : 'border-amber-300'} shadow`} style={{ left: `${(b.x - b.w / 2) * 100}%`, top: `${(b.y - b.h / 2) * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}>
+          {b.label && <span className="absolute -top-0.5 left-0 -translate-y-full rounded-sm bg-amber-300 px-1 text-[11px] font-bold leading-tight text-black">{b.label}</span>}
+        </span>
+      ))}
+    </div>
+  );
+}
 type Run = { qi: number; opts: number[] }; // question index + shuffled option order
 
 const shuffle = <T,>(a: T[]): T[] => {
@@ -68,7 +86,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       <div className={shell}>
         <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">🎯 Final round</div>
         <div className="mt-1 text-[17px] font-semibold text-fd-foreground">{title}</div>
-        <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{intro ?? `${questions.length} questions. Questions and answers are reshuffled every time, so you can replay as often as you like.`}</p>
+        <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{intro ?? `${questions.length} questions. Each one shows an image to analyse. Questions and answers reshuffle every time, so you can replay as often as you like.`}</p>
         {saved !== null && <p className="mt-1 text-[12px] text-fd-muted-foreground">Your best so far: <b className="text-fd-foreground">{saved}%</b></p>}
         <button type="button" className={`mt-3 ${primary}`} onClick={() => start(all)}>Start</button>
       </div>
@@ -126,6 +144,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       <div className="mt-1.5 flex gap-1" aria-hidden>
         {run.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k < i ? 'bg-amber-400' : k === i ? 'bg-amber-400/60' : 'bg-fd-muted'}`} />)}
       </div>
+      {Q.image && <QImage im={Q.image} answered={answered} />}
       <div className="mt-3 text-[14.5px] font-semibold leading-snug text-fd-foreground">{Q.q}</div>
       <div className="mt-2 flex flex-col gap-1.5">
         {cur.opts.map((k) => {
