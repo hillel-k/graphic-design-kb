@@ -625,14 +625,24 @@ const WORKS: Record<string, { src: string; w: number; h: number; alt: string; cr
   },
 };
 
+const SHINY = new Set(['Silver tazza', 'Pewter jug, lit edge', 'Pewter jug, shadow side', 'Gilt cup', 'River glare']);
+const SEE_THROUGH = new Set(['White wine in the glass']);
+const QUESTIONS: Record<string, string> = {
+  heda: 'Before you reveal: which is brighter, the gilt cup or the plain wall behind it? And how many times darker than the white satin is the black cloth: 10×, 100× or 300×?',
+  adams: 'Before you reveal: is the white snow the brightest thing in the picture? And how different are the sunlit cloud and the storm cloud, which are the same material?',
+};
+const kindOf = (n: string) => (SHINY.has(n) ? 'shiny' : SEE_THROUGH.has(n) ? 'see-through' : 'matte');
+
 /** Famous work, real pixels: pins are measured spots, the bars are their relative luminance (log scale). */
 export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; title: string; subtitle: string }) {
   const W = WORKS[work];
   const [sel, setSel] = React.useState(0);
   const [grey, setGrey] = React.useState(false);
-  const sorted = [...W.probes].map((p, i) => ({ ...p, i })).sort((a, b) => b.Y - a.Y);
-  const top = sorted[0];
-  const bot = sorted[sorted.length - 1];
+  const [reveal, setReveal] = React.useState(false);
+  const ranked = [...W.probes].map((p, i) => ({ ...p, i })).sort((a, b) => b.Y - a.Y);
+  const sorted = reveal ? ranked : [...ranked].sort((a, b) => a.n.localeCompare(b.n));
+  const top = ranked[0];
+  const bot = ranked[ranked.length - 1];
   const stops = Math.log2(top.Y / bot.Y);
   const minY = Math.log10(bot.Y) - 0.15;
   const maxY = Math.log10(top.Y) + 0.02;
@@ -651,25 +661,32 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
         <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</button>
-        <span>Tap a numbered spot or a row. Bars: longer = brighter. Each stop (st) = half the light, so "−2 st" is a quarter of the brightest.</span>
+        <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-2 py-0.5 font-medium ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-amber-400 bg-amber-400 text-black'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
+        <span>Tap a numbered spot or a row. Bars: longer = brighter. Each stop (st) = half the light, so "−2 st" is a quarter of the brightest. Tags: matte = scatters the light, shiny = mirrors the light source, see-through = passes light.</span>
       </div>
       <div className="mt-3 space-y-1">
         {sorted.map((p) => (
           <button key={p.n} type="button" onClick={() => setSel(p.i)} className={`flex w-full items-center gap-2 rounded-md border px-1.5 py-1 text-left ${sel === p.i ? 'border-amber-400 bg-amber-400/10' : 'border-transparent hover:bg-fd-muted/40'}`}>
             <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${sel === p.i ? 'bg-amber-400 text-black' : 'bg-fd-foreground text-fd-background'}`}>{num(p.i)}</span>
             <span className="h-4 w-4 shrink-0 rounded-sm border border-fd-border" style={{ background: `rgb(${p.rgb.join(',')})` }} />
-            <span className="w-[38%] shrink-0 text-[11.5px] font-medium leading-tight text-fd-foreground">{p.n}</span>
+            <span className="w-[38%] shrink-0 text-[11.5px] font-medium leading-tight text-fd-foreground">{p.n}<span className={`ml-1 rounded px-1 text-[9px] font-semibold uppercase ${kindOf(p.n) === 'shiny' ? 'bg-sky-500/20 text-sky-700 dark:text-sky-300' : kindOf(p.n) === 'see-through' ? 'bg-violet-500/20 text-violet-700 dark:text-violet-300' : 'bg-fd-muted text-fd-muted-foreground'}`}>{kindOf(p.n)}</span></span>
             <span className="relative h-3 flex-1 rounded-sm bg-fd-muted/50">
-              <span className="absolute inset-y-0 left-0 rounded-sm bg-fd-foreground/80" style={{ width: `${pct(p.Y)}%` }} />
+              <span className="absolute inset-y-0 left-0 rounded-sm bg-fd-foreground/80" style={{ width: reveal ? `${pct(p.Y)}%` : '0%' }} />
             </span>
-            <span className="w-14 shrink-0 text-right font-mono text-[10.5px] text-fd-muted-foreground">{p === top ? 'brightest' : `−${Math.log2(top.Y / p.Y).toFixed(1)} st`}</span>
+            <span className="w-14 shrink-0 text-right font-mono text-[10.5px] text-fd-muted-foreground">{!reveal ? '?' : p === top ? 'brightest' : `−${Math.log2(top.Y / p.Y).toFixed(1)} st`}</span>
           </button>
         ))}
       </div>
       <p className="mt-3 rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] leading-snug text-fd-foreground">
-        <b>{W.probes[sel].n}.</b> {W.probes[sel].note} It carries <b>{(W.probes[sel].Y / top.Y * 100).toFixed(W.probes[sel].Y / top.Y < 0.1 ? 1 : 0)}%</b> of the light of the brightest spot ({top.n}).
-        <br />
-        In this one picture, <b>{top.n}</b> is <b>{Math.round(top.Y / bot.Y)}×</b> brighter than <b>{bot.n.toLowerCase()}</b>: about <b>{stops.toFixed(1)} stops</b>.
+        {!reveal ? (
+          <>{QUESTIONS[work]}</>
+        ) : (
+          <>
+            <b>{W.probes[sel].n}</b> <i>({kindOf(W.probes[sel].n)})</i>. {W.probes[sel].note} It carries <b>{(W.probes[sel].Y / top.Y * 100).toFixed(W.probes[sel].Y / top.Y < 0.1 ? 1 : 0)}%</b> of the light of the brightest spot ({top.n}).
+            <br />
+            In this one picture, <b>{top.n}</b> is <b>{Math.round(top.Y / bot.Y)}×</b> brighter than <b>{bot.n.toLowerCase()}</b>: about <b>{stops.toFixed(1)} stops</b>.
+          </>
+        )}
       </p>
       <p className="mt-1 text-[10.5px] leading-snug text-fd-muted-foreground">Measured from this reproduction (17×17 pixel median, sRGB decoded to linear, Rec. 709 weights). Bars and stops are on a log scale, the way we see brightness. They are values in the image, not nits in the gallery. {W.credit}</p>
     </VisualDiagramFrame>
