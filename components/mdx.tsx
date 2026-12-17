@@ -60,6 +60,8 @@ import { SameOrDifferent, PolarityPair, LumaPair, ClassifyKey, GazeGuess } from 
 import { PlateRow, SquintSlider, ThreeSizes, GreyImage, TapSpots } from './demos-b';
 import { PickReveal, SortChips, RankGuess, HueBars } from './demos-c1';
 import { ChoiceQuiz, BeforeAfter, WeightGuess } from './demos-c2';
+import { SaliencyCompare } from './saliency-compare';
+import { PageQuiz } from './page-quiz';
 import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips, WorkProbe } from './luminance-diagrams';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -175,6 +177,8 @@ export function getMDXComponents(components?: MDXComponents) {
     ChoiceQuiz,
     BeforeAfter,
     WeightGuess,
+    SaliencyCompare,
+    PageQuiz,
     DisplayPipelineDiagram,
     GamutDiagram,
     CodeToLightDiagram,

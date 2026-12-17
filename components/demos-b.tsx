@@ -151,6 +151,7 @@ export function TapSpots({ src, alt, w, h, question, answers = [], radius = 0.06
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
         <span>{marks.length === 0 ? 'No marks yet.' : `${marks.length} mark${marks.length > 1 ? 's' : ''} (max ${maxMarks}; the oldest is replaced).`}</span>
         {!open && marks.length > 0 ? <button type="button" onClick={() => setMarks([])} className="rounded-md border border-fd-border bg-fd-background px-2 py-0.5 font-medium">Clear</button> : null}
+        {open ? <button type="button" onClick={() => { setMarks([]); setOpen(false); }} className=" rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button> : null}
         {!open ? <button type="button" onClick={() => setOpen(true)} className="rounded-md border border-amber-400 bg-amber-400 px-3 py-1 text-[12px] font-semibold text-black">{revealLabel}</button> : null}
       </div>
       {open ? (

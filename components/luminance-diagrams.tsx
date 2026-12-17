@@ -623,7 +623,10 @@ export function GuessReveal({ question, children, label = 'Reveal' }: { question
       <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Guess first</div>
       <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       {open ? (
-        <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">{children}</div>
+        <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
+          {children}
+          <button type="button" onClick={() => setOpen(false)} className="mt-3 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Hide the answer and try again</button>
+        </div>
       ) : (
         <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-md border border-amber-400 bg-amber-400 px-3 py-1 text-[12px] font-semibold text-black">{label}</button>
       )}

@@ -43,6 +43,7 @@ export function PickReveal({ src, alt, question, options, ours, maxWidth, childr
             <b>You chose:</b> {options[pick]}. {pick === ours ? 'That is also our reading.' : <>Our reading is <b>{options[ours]}</b>. Yours can still be defended: what matters is that you point at something in the frame.</>}
           </p>
           {children}
+          <button type="button" onClick={() => setPick(null)} className="rounded-md border border-fd-border bg-fd-background mt-2 px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
         </Reveal>
       ) : (
         <div className="mt-2 text-[11px] text-fd-muted-foreground">Tap an option to see our reading.</div>
@@ -86,6 +87,7 @@ export function SortChips({ src, alt, question, bins, items, maxWidth, children 
         <Reveal>
           <p><b>{score} of {items.length}</b> match our sorting.</p>
           {children}
+          <button type="button" onClick={() => { setAns(items.map(() => null)); setChecked(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
         </Reveal>
       )}
     </Shell>
@@ -138,6 +140,7 @@ export function RankGuess({ items, question, metricLabel, children }: { items: R
             ))}
           </div>
           {children}
+          <button type="button" onClick={() => { setOrder([]); setOpen(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
         </Reveal>
       )}
     </Shell>
