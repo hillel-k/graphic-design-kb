@@ -1,0 +1,46 @@
+'use client';
+
+import Link from 'next/link';
+import campaigns from '@/lib/campaigns.json';
+import { Shots } from './visual-library';
+import { VideoShots } from './visual-videos';
+
+/** One brand's releases, newest first. */
+export function Campaigns({ brand }: { brand: string }) {
+  return (
+    <div className="not-prose space-y-10">
+      {campaigns
+        .filter((c) => c.slug === brand)
+        .map((c) => (
+          <section key={c.id} id={c.id} className="scroll-mt-20">
+            <p className="text-xs text-fd-muted-foreground">
+              {c.type} · release dated {c.date}
+            </p>
+            <h2 className="text-lg font-semibold">{c.name}</h2>
+            <p className="mt-1">{c.idea}</p>
+            <p className="mt-1 text-sm">
+              <a href={c.page} target="_blank" rel="noreferrer" className="underline">
+                Read the press release (Japanese)
+              </a>
+            </p>
+            {c.pics.length > 0 && <Shots n={c.pics} link={false} />}
+            {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
+          </section>
+        ))}
+    </div>
+  );
+}
+
+/** Short line under a picture or film: what it was made for, linking to the campaign. */
+export function CampaignNote({ page, full }: { page: string; full?: boolean }) {
+  const c = campaigns.find((x) => x.page === page);
+  if (!c) return null;
+  return (
+    <span className="block">
+      <Link href={`/visual/campaigns/${c.slug}#${c.id}`} className="font-medium text-fd-foreground underline">
+        {c.name}
+      </Link>
+      {full && <span className="block">{c.idea}</span>}
+    </span>
+  );
+}

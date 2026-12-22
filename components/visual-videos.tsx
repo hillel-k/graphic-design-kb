@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import data from '@/lib/visual-videos.json';
+import { CampaignNote } from './campaigns';
 
 type Video = (typeof data)[number];
 
 /** One video. Loads YouTube only when tapped. */
-function VideoCard({ v }: { v: Video }) {
+function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 min-w-0">
@@ -42,21 +43,19 @@ function VideoCard({ v }: { v: Video }) {
         <a href={v.page} target="_blank" rel="noreferrer" className="underline">
           press release
         </a>
-        <span className="block" lang="ja">
-          {v.title}
-        </span>
+        {link && <CampaignNote page={v.page} full />}
       </figcaption>
     </figure>
   );
 }
 
 /** Videos picked by YouTube id, for teaching pages. */
-export function VideoShots({ ids }: { ids: string[] }) {
+export function VideoShots({ ids, link = true }: { ids: string[]; link?: boolean }) {
   const items = ids.map((id) => data.find((d) => d.yt === id)).filter((d): d is Video => Boolean(d));
   return (
     <div className="not-prose my-4 grid gap-4 sm:grid-cols-2">
       {items.map((v) => (
-        <VideoCard key={v.yt} v={v} />
+        <VideoCard key={v.yt} v={v} link={link} />
       ))}
     </div>
   );

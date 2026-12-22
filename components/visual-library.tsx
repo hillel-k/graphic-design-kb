@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import data from '@/lib/visual-library.json';
+import { CampaignNote } from './campaigns';
 import { ZoomableImage } from './lightbox';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Item = (typeof data)[number];
 
-function Card({ item }: { item: Item }) {
+function Card({ item, link = true }: { item: Item; link?: boolean }) {
   return (
     <figure className="m-0 min-w-0">
       <div className="[&>button]:my-0">
@@ -22,18 +23,19 @@ function Card({ item }: { item: Item }) {
         <a href={item.page} target="_blank" rel="noreferrer" className="underline">
           press release
         </a>
+        {link && <CampaignNote page={item.page} />}
       </figcaption>
     </figure>
   );
 }
 
 /** Pictures picked by their library number, for the lexicon. */
-export function Shots({ n }: { n: number[] }) {
+export function Shots({ n, link = true }: { n: number[]; link?: boolean }) {
   const items = n.map((k) => data.find((d) => d.n === k)).filter((d): d is Item => Boolean(d));
   return (
     <div className="not-prose my-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
       {items.map((item) => (
-        <Card key={item.id} item={item} />
+        <Card key={item.id} item={item} link={link} />
       ))}
     </div>
   );
