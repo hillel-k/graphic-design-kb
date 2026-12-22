@@ -12,7 +12,7 @@ function Card({ item }: { item: Item }) {
     <figure className="m-0 min-w-0">
       <div className="[&>button]:my-0">
         <ZoomableImage
-          src={`${basePath}/images/library/${item.id}.webp`}
+          src={`${basePath}/images/library/${item.id}.jxl`}
           alt={`${item.brand}: ${item.tags.join(', ')}`}
           className="aspect-square !object-contain bg-white"
         />

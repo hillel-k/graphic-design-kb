@@ -42,7 +42,9 @@ for (const file of files) {
     rel === 'sw.js' ||
     rel === 'version.json' ||
     rel === '.nojekyll' ||
-    rel.endsWith('.map')
+    rel.endsWith('.map') ||
+    // Large picture library: cached when viewed, not up front
+    rel.startsWith('images/library/')
   ) {
     continue;
   }

@@ -1,63 +1,93 @@
 ---
 title: "Camera Optics & Aspect Framing"
-description: "Mastering packshot focal-length compression, cylindrical label distortion limits, Scheimpflug vertical parallel control, Circle of Confusion DoF falloff, and multi-aspect reframing."
+description: "Where to stand, what lens to use, how much to keep sharp, and how the frame will be cropped. Decide these before the first light."
 ---
 
-Before placing a single light, camera geometry dictates how faithfully a vessel's industrial proportions project onto the 2D plane—and how cleanly spatial frequency decays behind the hero plane.
+The camera decides the bottle's shape before any light does.
 
----
+## 1. Look first: camera height
 
-## 1. Focal Length & Cylindrical Perspective Distortion
+<Shots n={[87, 181, 34, 1141]} />
 
-Short focal lengths exaggerate foreshortening: the cap bulges forward, the bottle tapers unnaturally toward its base, and curved cylindrical labels wrap abruptly away from the lens.
+<GuessReveal question="For each picture, where is the camera: level with the product, or above it? What does that let you see?">
 
-| Focal Length (35 mm Full-Frame Equiv.) | Optical Behavior on Cylindrical Vessels | Studio Role |
-| :--- | :--- | :--- |
-| **35–50 mm** | Noticeable barrel perspective; bottle base flares narrower than cap; aggressive cylindrical label compression | Lifestyle / wide environmental context only (avoid for hero packshots) |
-| **85–105 mm** | Balanced spatial depth; plinth planes recede naturally while keeping label typography readable across `±35°` wrap | **Standard editorial packshot range** |
-| **135–180 mm** | Orthographic architectural compression; vertical walls sit dead parallel; zero perspective keystone | **Luxury monolith standard** & macro cream/dropper detail |
+**Our reading.** The square YSL bottle is seen about level: its sides stay upright and it feels like an object to meet. The red Shiseido pair and the Prada compacts are seen from somewhat above, which shows tops and arrangement. The row of Dior lip products lies flat to the camera: a catalogue of shades, not a monument.
 
-<Callout type="info" title="Architectural Orthogonality">
-  For upright flacons and folding cartons, shoot slightly further back on **`100–150 mm`** and keep the sensor plane **strictly parallel (`0°` pitch)** to the bottle's vertical axis—or use a **Tilt-Shift lens / camera vertical lens shift** to move the horizon up or down without converging vertical edges.
-</Callout>
+</GuessReveal>
 
----
+## 2. Distance changes shape, lens changes crop
 
-## 2. Depth of Field & Circle of Confusion (`CoC`)
+- **Perspective comes from the distance** between camera and product. Close up, near parts look bigger than far parts, so a cap can swell and a base shrink.
+- To keep the same framing from further away, use a **longer lens**. That is why packshots are usually shot with longer lenses.
+- **To keep sides parallel**, keep the camera level. To move the product up or down in frame, shift the view instead of tilting.
 
-Use shallow depth of field (*profondeur de champ*) **surgically** to enforce `Spatial Frequency Decay` between `L2` (Hero) and `L4` (Backdrop), never so shallow that the bottle's curved side edges or cap bevel blur out:
+## 3. How much is sharp
 
-`DoF_total ≈ (2 · N · c · u²) / f²`
+The sharp zone gets thinner when you **open the aperture** (smaller f-number), **move closer**, or use a **longer lens from the same spot**. For a packshot, first decide what must be sharp (usually the label and the outer edges), then soften only behind it.
 
-Where **`N`** = aperture f-number, **`c`** = Circle of Confusion (`~0.025–0.030 mm` full-frame, tightened to `~0.015 mm` for 4K/print inspection), **`u`** = subject distance, and **`f`** = focal length.
+## In Houdini (Karma)
 
-- **Hero Plane (`L2`) Lock:** Stop down to **`f/8 – f/11`** (at `100–135 mm` and standard `1.2–1.8 m` working distance) so the entire front face, cap chamfer, and back outer contour stay tack-sharp—or **focus-stack** 3–5 frames if shooting macro (`1:2`–`1:1`) while keeping the background naturally soft.
-- **Scheimpflug Tilt Control:** On tilted overhead `30°–45°` tabletop flatlays, tilting the lens plane forward aligns the **plane of sharp focus** directly down the plinth surface, keeping multiple staggered bottles sharp without stopping down to diffraction (`> f/16`).
+*My addition. Check the parameter names in your version.*
 
----
+- Set the camera distance first, then change **focal length** until the framing returns.
+- Keep the camera level and move the image with the **aperture offset** (lens shift).
+- Depth of field is controlled by **f-stop** and **focus distance**.
 
-## 3. Multi-Aspect Framing (`1:1`, `4:5`, `9:16`, `16:9`)
+## 4. The crop is part of the camera
 
-Campaign deliverables rarely stay in one aspect ratio. Plan your master framing inside a **safe-zone armature** so cropping from `16:9` desktop hero to `4:5` Instagram or `1:1` e-commerce PDP never creates new edge tangents:
+The same scene may be delivered as a square, a tall story and a wide banner. **Put all the crop frames over your camera before you light**, and check that no crop cuts the cap or pushes an edge against the product.
 
-| Ratio | Primary Channel | Negative-Space Budget | Framing Rule |
-| :--- | :--- | :--- | :--- |
-| **`1:1` (Square)** | E-commerce PDP, catalog tiles | `50–60%` calm surround | Hero centered horizontally; top headroom `10–12%`, grounded base `16–22%` |
-| **`4:5` (Vertical Editorial)** | Print full-page, IG feed, lookbook | `60–70%` vertical breath | Seat label anchor on upper-third Phi line (`38.2%` from top) |
-| **`16:9` (Widescreen)** | Web hero banner, press release | `65–75%` horizontal sweep | Offset hero onto left or right Phi third (`38.2%` / `61.8%`); leave opposite side clean for display copy |
-| **`9:16` (Vertical Story)** | Mobile reel / full-bleed cover | `65–75%` vertical sky/plinth | Keep critical cap/label strictly inside center `55%` vertical band to clear UI overlays |
+## Exercise
 
-<ArmatureAndCropDiagram />
+Render your own bottle three times with the same framing: camera near with a short lens, middle, and far with a long lens. Lay them side by side and name what changed in the cap and the base.
 
 ---
 
 ## Test yourself
 
-<PageQuiz id="camera-optics-and-aspect-framing-quiz" title="Camera decisions, before the first light" intro="Six calls a photographer or 3D artist makes before lighting. Guess first, then read why. Questions and answers reshuffle every time." questions={[
-  { stage: "Camera setup", q: "You are shooting a tall upright flacon and the client wants its sides dead parallel, with no converging vertical lines. What do you do with the camera?", options: ["Keep the sensor plane parallel to the bottle's vertical axis (0° pitch), or use a tilt-shift or vertical lens shift to move the framing.", "Tilt the camera down to see the cap, then straighten the lines in post.", "Move in close with a 35 mm lens so the bottle fills the frame.", "Open the aperture fully so the edges blur and nobody notices."], answer: 0, why: "The page asks for a strictly parallel sensor plane (0° pitch) at a longer working distance, or a shift lens that moves the horizon up or down without converging the vertical edges. Pointing the camera at the bottle is what makes the walls lean." },
-  { stage: "Lens choice", q: "A lookdev review: the hero flacon was shot on a 40 mm lens and looks flared at the base, with an aggressive wrap on the label. Which focal length range does this page call the standard editorial packshot range?", options: ["85–105 mm", "35–50 mm", "24–28 mm", "300–400 mm"], answer: 0, why: "The table puts 35–50 mm in lifestyle and environmental context only, because of the barrel look on a cylinder. 85–105 mm is the standard editorial packshot range, and 135–180 mm is the 'luxury monolith' standard with dead-parallel walls." },
-  { stage: "Depth of field", q: "Same f-stop, same distance, but you swap a 100 mm lens for a 200 mm lens. The page gives DoF ≈ (2 · N · c · u²) / f². What happens to the depth of field?", options: ["It drops to a quarter.", "It halves.", "It doubles.", "It stays the same."], answer: 0, why: "The focal length f is squared in the denominator, so doubling it divides the depth of field by four. The practical lesson: a longer lens gives a thinner slice of sharpness at the same stop, so you have to stop down or move back. The formula is a rule of thumb for direction, not an exact figure." },
-  { stage: "Depth of field", q: "The hero plane has to stay tack-sharp: the front face, the cap chamfer and the curved side edges. On a 100–135 mm lens at a 1.2–1.8 m working distance, which aperture range does the page recommend?", options: ["f/8 to f/11", "f/1.8 to f/2.8, and let the background carry the look", "f/22 or smaller, as small as it goes", "f/4, and trust the retouching"], answer: 0, why: "Shallow depth of field is for separating the hero plane from the backdrop, never so shallow that the bottle's own edges blur. The page also warns about stopping down past f/16 (diffraction) and suggests focus-stacking 3 to 5 frames for macro work." },
-  { stage: "Delivery", q: "The master image will become a 16:9 web hero with display copy beside it. Where do you place the bottle?", options: ["Offset onto the left or right Phi third (38.2% or 61.8%) and keep the opposite side clean for the copy.", "Dead centre, with the headline laid across the bottle.", "Hard against the right edge so it bleeds off the frame.", "Centred, and shrink it to a fifth of the frame."], answer: 0, why: "The table asks for the hero on a Phi third and a clean opposite side for display copy. The wider frame has a larger negative-space budget (65–75% horizontal sweep) so there is room for the type. Plan the master inside a safe-zone armature so later crops do not create new edge tangents." },
-  { stage: "Delivery", q: "For the 9:16 mobile story crop, where must the cap and the label sit so the interface overlays do not cover them?", options: ["Strictly inside the centre 55% vertical band.", "In the top 10%, where the eye lands first.", "In the bottom 15%, on the plinth.", "Anywhere: the app cannot cover a bottle."], answer: 0, why: "The page's rule for 9:16 is to keep the critical cap and label strictly inside the centre 55% vertical band, clear of the interface overlays. Decide this in the master framing, not when the story crop arrives." }
+<PageQuiz id="camera-optics-and-aspect-framing-quiz" title="Camera decisions" intro="Guess first, then read why." questions={[
+ {
+  "stage": "Shape",
+  "q": "The cap looks too big for the bottle. What do you change first?",
+  "options": [
+   "The distance: move the camera back, then use a longer lens to reframe.",
+   "The light on the cap.",
+   "The exposure."
+  ],
+  "answer": 0,
+  "why": "Perspective comes from distance. The longer lens only restores the framing."
+ },
+ {
+  "stage": "Shape",
+  "q": "The sides of a tall flacon lean towards each other. Why?",
+  "options": [
+   "The camera is tilted.",
+   "The lens is too long.",
+   "The light is too hard."
+  ],
+  "answer": 0,
+  "why": "Level the camera and shift the view instead."
+ },
+ {
+  "stage": "Sharpness",
+  "q": "Part of the label falls soft. Which change helps?",
+  "options": [
+   "Close the aperture (higher f-number).",
+   "Open the aperture.",
+   "Move closer."
+  ],
+  "answer": 0,
+  "why": "A higher f-number deepens the sharp zone. Moving closer makes it thinner."
+ },
+ {
+  "stage": "Crop",
+  "q": "When do you check the tall and wide crops?",
+  "options": [
+   "Before lighting, with the frames over the camera.",
+   "After the final render.",
+   "Only if the client asks."
+  ],
+  "answer": 0,
+  "why": "A light or prop placed for one crop can be cut by another."
+ }
 ]} />

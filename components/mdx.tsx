@@ -5,6 +5,7 @@ import type { ImgHTMLAttributes } from 'react';
 import { InteractiveChecklist } from './interactive-checklist';
 import { ZoomableFigure, ZoomableImage } from './lightbox';
 import { Shots, VisualLibrary } from './visual-library';
+import { VisualVideos } from './visual-videos';
 import {
   ColorSwatchPalette,
   OverprintDiagram,
@@ -120,6 +121,7 @@ export function getMDXComponents(components?: MDXComponents) {
     DocFigure,
     Shots,
     VisualLibrary,
+    VisualVideos,
     ColorSwatchPalette,
     OverprintDiagram,
     BleedTrimDiagram,
