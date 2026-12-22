@@ -1,11 +1,15 @@
-import { docsLlms, visualLlms } from '@/lib/source';
+import { docsLlms, photoLlms, visualLlms } from '@/lib/source';
 
 export const revalidate = false;
 
 export async function GET() {
-  const [docsFull, visualFull] = await Promise.all([docsLlms.full(), visualLlms.full()]);
+  const [docsFull, visualFull, photoFull] = await Promise.all([
+    docsLlms.full(),
+    visualLlms.full(),
+    photoLlms.full(),
+  ]);
 
-  return new Response(`${docsFull}\n\n${visualFull}`, {
+  return new Response(`${docsFull}\n\n${visualFull}\n\n${photoFull}`, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }

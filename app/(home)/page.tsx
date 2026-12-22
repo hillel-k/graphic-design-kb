@@ -1,4 +1,4 @@
-import { source, visualSource } from '@/lib/source';
+import { photoSource, source, visualSource } from '@/lib/source';
 import { HomeHub } from '@/components/home-hub';
 
 export default function HomePage() {
@@ -12,5 +12,10 @@ export default function HomePage() {
     .filter((page) => page.slugs.length > 0)
     .map((page) => page.url);
 
-  return <HomeHub printUrls={printUrls} visualUrls={visualUrls} />;
+  const photoUrls = photoSource
+    .getPages()
+    .filter((page) => page.slugs.length > 0)
+    .map((page) => page.url);
+
+  return <HomeHub printUrls={printUrls} visualUrls={visualUrls} photoUrls={photoUrls} />;
 }

@@ -13,109 +13,56 @@ import {
 export interface WheelCounts {
   printUrls: string[];
   visualUrls: string[];
+  photoUrls: string[];
 }
 
-function KnowledgeWheelSvg({
-  printRatio,
-  visualRatio,
-  overallPct,
-}: {
-  printRatio: number;
-  visualRatio: number;
-  overallPct: number;
-}) {
-  // Circle centered at (40,40), r=31 -> circumference ≈ 194.78.
-  // Equal halves: each half-wheel arc spans 170° (with tiny 10° visual gap at top/bottom)
+// One equal third of the wheel per track, in this order.
+const PILLARS: { id: Pillar; label: string; short: string; stroke: string; dot: string; href: string }[] = [
+  { id: 'visual', label: 'Visual Direction', short: 'Visual', stroke: '#38bdf8', dot: 'bg-sky-400', href: '/visual' },
+  { id: 'photo', label: 'Product Photography', short: 'Photo', stroke: '#34d399', dot: 'bg-emerald-400', href: '/photography' },
+  { id: 'print', label: 'Print & Prepress', short: 'Print', stroke: '#f59e0b', dot: 'bg-amber-500', href: '/docs' },
+];
+const PILLAR = Object.fromEntries(PILLARS.map((p) => [p.id, p])) as Record<Pillar, (typeof PILLARS)[number]>;
+
+function KnowledgeWheelSvg({ ratios, overallPct }: { ratios: Record<Pillar, number>; overallPct: number }) {
+  // Circle centred at (40,40), r=31. Each track gets a 106° arc with a gap between arcs.
   const r = 31;
   const circ = 2 * Math.PI * r;
-  const halfSpan = circ * (166 / 360);
-  const printFill = halfSpan * Math.min(1, Math.max(0, printRatio));
-  const visualFill = halfSpan * Math.min(1, Math.max(0, visualRatio));
+  const span = circ * (106 / 360);
 
   return (
     <svg
       viewBox="0 0 80 80"
       className="h-16 w-16 shrink-0"
       role="img"
-      aria-label={`Knowledge Wheel progress: ${overallPct}% across Print & Prepress and Visual Direction`}
+      aria-label={`Knowledge Wheel progress: ${overallPct}% across three tracks`}
     >
-      {/* Left Half Track: Visual Direction */}
-      <circle
-        cx="40"
-        cy="40"
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeDasharray={`${halfSpan} ${circ}`}
-        transform="rotate(97 40 40)"
-        className="text-fd-muted"
-      />
-      {/* Right Half Track: Print & Prepress */}
-      <circle
-        cx="40"
-        cy="40"
-        r={r}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeDasharray={`${halfSpan} ${circ}`}
-        transform="rotate(-83 40 40)"
-        className="text-fd-muted"
-      />
-
-      {/* Left Half Progress: Visual Direction */}
-      {visualFill > 0.5 && (
-        <circle
-          cx="40"
-          cy="40"
-          r={r}
-          fill="none"
-          stroke="#38bdf8"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeDasharray={`${visualFill} ${circ}`}
-          transform="rotate(97 40 40)"
-        />
-      )}
-
-      {/* Right Half Progress: Print & Prepress */}
-      {printFill > 0.5 && (
-        <circle
-          cx="40"
-          cy="40"
-          r={r}
-          fill="none"
-          stroke="#f59e0b"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeDasharray={`${printFill} ${circ}`}
-          transform="rotate(-83 40 40)"
-        />
-      )}
-
-      <text
-        x="40"
-        y="43"
-        textAnchor="middle"
-        fontSize="13"
-        fontWeight="700"
-        className="fill-fd-foreground"
-      >
+      {PILLARS.map((p, k) => {
+        const fill = span * Math.min(1, Math.max(0, ratios[p.id]));
+        const arc = {
+          cx: 40,
+          cy: 40,
+          r,
+          fill: 'none',
+          strokeWidth: 6,
+          strokeLinecap: 'round' as const,
+          transform: `rotate(${k * 120 - 83} 40 40)`,
+        };
+        return (
+          <g key={p.id}>
+            <circle {...arc} stroke="currentColor" strokeDasharray={`${span} ${circ}`} className="text-fd-muted" />
+            {fill > 0.5 && <circle {...arc} stroke={p.stroke} strokeDasharray={`${fill} ${circ}`} />}
+          </g>
+        );
+      })}
+      <text x="40" y="43" textAnchor="middle" fontSize="13" fontWeight="700" className="fill-fd-foreground">
         {overallPct}%
       </text>
     </svg>
   );
 }
 
-const PILLAR_LABEL: Record<Pillar, string> = {
-  visual: 'Visual Direction',
-  print: 'Print & Prepress',
-};
-
-export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
+export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
   const [progress, setProgress] = useState<ReadingProgressState>({
     lastByPillar: {},
     completed: [],
@@ -137,30 +84,28 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
 
   const stats = useMemo(() => {
     const completedSet = new Set(progress.completed);
-    const printDone = printUrls.filter((u) => completedSet.has(u)).length;
-    const visualDone = visualUrls.filter((u) => completedSet.has(u)).length;
-    const total = printUrls.length + visualUrls.length;
-    const done = printDone + visualDone;
-    return {
-      printDone,
-      printTotal: printUrls.length,
-      visualDone,
-      visualTotal: visualUrls.length,
-      done,
-      total,
-      printRatio: printUrls.length ? printDone / printUrls.length : 0,
-      visualRatio: visualUrls.length ? visualDone / visualUrls.length : 0,
-      overallPct: total ? Math.round((done / total) * 100) : 0,
-    };
-  }, [progress.completed, printUrls, visualUrls]);
+    const urls: Record<Pillar, string[]> = { visual: visualUrls, photo: photoUrls, print: printUrls };
+    const counts = {} as Record<Pillar, { done: number; total: number }>;
+    const ratios = {} as Record<Pillar, number>;
+    let done = 0;
+    let total = 0;
+    for (const { id } of PILLARS) {
+      const n = urls[id].filter((u) => completedSet.has(u)).length;
+      counts[id] = { done: n, total: urls[id].length };
+      ratios[id] = urls[id].length ? n / urls[id].length : 0;
+      done += n;
+      total += urls[id].length;
+    }
+    return { counts, ratios, done, total, overallPct: total ? Math.round((done / total) * 100) : 0 };
+  }, [progress.completed, printUrls, visualUrls, photoUrls]);
 
   const last = hydrated ? progress.lastVisited : undefined;
-  const otherPillar: Pillar | undefined = last
-    ? last.pillar === 'visual'
-      ? 'print'
-      : 'visual'
+  // The most recently read page among the other tracks.
+  const otherLast = last
+    ? Object.values(progress.lastByPillar)
+        .filter((e) => e && e.pillar !== last.pillar)
+        .sort((a, b) => b!.updatedAt - a!.updatedAt)[0]
     : undefined;
-  const otherLast = otherPillar ? progress.lastByPillar[otherPillar] : undefined;
   const isLastDone = last ? progress.completed.includes(last.url) : false;
 
   return (
@@ -179,8 +124,7 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
       <section className="rounded-2xl border border-fd-border bg-fd-card p-5 shadow-xs">
         <div className="flex items-center gap-4 border-b border-fd-border pb-4">
           <KnowledgeWheelSvg
-            printRatio={hydrated ? stats.printRatio : 0}
-            visualRatio={hydrated ? stats.visualRatio : 0}
+            ratios={hydrated ? stats.ratios : { visual: 0, photo: 0, print: 0 }}
             overallPct={hydrated ? stats.overallPct : 0}
           />
           <div className="min-w-0 flex-1">
@@ -188,14 +132,12 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
               Wheel of Knowledge ({hydrated ? stats.done : 0}/{stats.total} read)
             </div>
             <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fd-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-sky-400" />
-                Visual {hydrated ? stats.visualDone : 0}/{stats.visualTotal}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                Print {hydrated ? stats.printDone : 0}/{stats.printTotal}
-              </span>
+              {PILLARS.map((p) => (
+                <span key={p.id} className="inline-flex items-center gap-1.5">
+                  <span className={`h-2 w-2 rounded-full ${p.dot}`} />
+                  {p.short} {hydrated ? stats.counts[p.id].done : 0}/{stats.counts[p.id].total}
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -205,11 +147,9 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-fd-foreground">
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    last.pillar === 'visual' ? 'bg-sky-400' : 'bg-amber-500'
-                  }`}
+                  className={`h-1.5 w-1.5 rounded-full ${PILLAR[last.pillar].dot}`}
                 />
-                {PILLAR_LABEL[last.pillar]}
+                {PILLAR[last.pillar].label}
               </span>
               <span className="text-[11px] text-fd-muted-foreground">
                 {isLastDone
@@ -248,35 +188,31 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
               </button>
             </div>
 
-            {otherLast && otherPillar && (
+            {otherLast && (
               <Link
                 href={otherLast.url}
                 className="mt-3 block truncate text-xs text-fd-muted-foreground transition-colors hover:text-fd-foreground"
               >
-                Also in {PILLAR_LABEL[otherPillar]}: <span className="underline">{otherLast.title}</span> →
+                Also in {PILLAR[otherLast.pillar].label}: <span className="underline">{otherLast.title}</span> →
               </Link>
             )}
           </div>
         ) : (
           <div className="mt-4">
             <p className="text-sm text-fd-muted-foreground">
-              Pick either spoke to begin—your reading progress and scroll bookmark save automatically on this device.
+              Pick a spoke to begin—your reading progress and scroll bookmark save automatically on this device.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <Link
-                href="/visual"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-3 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
-              >
-                <span className="h-2 w-2 rounded-full bg-sky-400" />
-                Visual
-              </Link>
-              <Link
-                href="/docs"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-3 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
-              >
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
-                Print
-              </Link>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {PILLARS.map((p) => (
+                <Link
+                  key={p.id}
+                  href={p.href}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-2 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
+                >
+                  <span className={`h-2 w-2 rounded-full ${p.dot}`} />
+                  {p.short}
+                </Link>
+              ))}
             </div>
           </div>
         )}
@@ -288,8 +224,8 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
           Quick Links
         </div>
 
-        {/* Two Equal Disciplines */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {/* Three equal disciplines */}
+        <div className="grid grid-cols-1 gap-2">
           <Link
             href="/visual"
             className="flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
@@ -301,6 +237,20 @@ export function HomeHub({ printUrls, visualUrls }: WheelCounts) {
                 <div className="text-[11px] text-fd-muted-foreground">
                   Notan · Optics · ACES · Motion
                 </div>
+              </div>
+            </div>
+            <span className="text-xs font-medium text-fd-muted-foreground">→</span>
+          </Link>
+
+          <Link
+            href="/photography"
+            className="flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
+              <div>
+                <div className="text-sm font-semibold text-fd-foreground">Product Photography</div>
+                <div className="text-[11px] text-fd-muted-foreground">Light · Materials · Texture (to do)</div>
               </div>
             </div>
             <span className="text-xs font-medium text-fd-muted-foreground">→</span>

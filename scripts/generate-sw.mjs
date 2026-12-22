@@ -161,6 +161,12 @@ self.addEventListener('fetch', (event) => {
               (await caches.match('${BASE_PATH}/'))
             );
           }
+          if (url.pathname.includes('/photography')) {
+            return (
+              (await caches.match('${BASE_PATH}/photography/')) ||
+              (await caches.match('${BASE_PATH}/'))
+            );
+          }
           return (await caches.match('${BASE_PATH}/docs/')) || (await caches.match('${BASE_PATH}/'));
         }
         return new Response('Offline', { status: 503 });

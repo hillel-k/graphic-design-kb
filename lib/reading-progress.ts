@@ -1,6 +1,6 @@
 'use client';
 
-export type Pillar = 'print' | 'visual';
+export type Pillar = 'print' | 'visual' | 'photo';
 
 export interface ReadingEntry {
   url: string;
@@ -63,7 +63,7 @@ function readCookieFallback(): ReadingEntry | undefined {
     return {
       url: normalizeKbUrl(parsed.u),
       title: String(parsed.t),
-      pillar: parsed.p === 'visual' ? 'visual' : 'print',
+      pillar: parsed.p === 'visual' || parsed.p === 'photo' ? parsed.p : 'print',
       scrollPct: typeof parsed.s === 'number' ? parsed.s : 0,
       updatedAt: typeof parsed.ts === 'number' ? parsed.ts : Date.now(),
     };

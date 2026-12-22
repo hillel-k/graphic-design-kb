@@ -1,4 +1,4 @@
-import { docsLlms, visualLlms } from '@/lib/source';
+import { docsLlms, photoLlms, visualLlms } from '@/lib/source';
 
 export const revalidate = false;
 // other paths are 404s, never cached responses
@@ -10,6 +10,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/[..
   return (
     (await docsLlms.serve(target)) ??
     (await visualLlms.serve(target)) ??
+    (await photoLlms.serve(target)) ??
     new Response(null, { status: 404 })
   );
 }
@@ -17,7 +18,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/[..
 export async function generateStaticParams() {
   const seen = new Set<string>();
   const params: { path: string[] }[] = [];
-  const allFiles = [...(await docsLlms.files()), ...(await visualLlms.files())];
+  const allFiles = [...(await docsLlms.files()), ...(await visualLlms.files()), ...(await photoLlms.files())];
 
   for (const file of allFiles) {
     // `/llms.txt` and `/llms-full.txt` have their own routes
