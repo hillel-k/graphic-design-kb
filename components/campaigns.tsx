@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import campaigns from '@/lib/campaigns.json';
+import { BrandAccounts, CampaignPosts } from './social-posts';
 import { Shots } from './visual-library';
 import { VideoShots } from './visual-videos';
 
@@ -9,6 +10,7 @@ import { VideoShots } from './visual-videos';
 export function Campaigns({ brand }: { brand: string }) {
   return (
     <div className="not-prose space-y-10">
+      <BrandAccounts brand={brand} />
       {campaigns
         .filter((c) => c.slug === brand)
         .map((c) => (
@@ -25,6 +27,7 @@ export function Campaigns({ brand }: { brand: string }) {
             </p>
             {c.pics.length > 0 && <Shots n={c.pics} link={false} />}
             {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
+            <CampaignPosts brand={brand} campaign={c.id} />
           </section>
         ))}
     </div>
