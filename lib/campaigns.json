@@ -1628,6 +1628,22 @@
   "videos": []
  },
  {
+  "id": "2026-09-18-flacons-de-table",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2026-09-18",
+  "type": "Limited edition",
+  "name": "Flacons de table",
+  "idea": "Table flacons sold in Japan for the first time, as a special item.",
+  "page": "https://prtimes.com/main/html/rd/p/000003205.000005794.html",
+  "pics": [
+   2235,
+   2236,
+   2237
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-17-bulgari-dolci-autumn-chocolates",
   "brand": "Bulgari",
   "slug": "bulgari",
@@ -2735,6 +2751,22 @@
   "videos": []
  },
  {
+  "id": "2026-05-12-musc-nuraasana",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2026-05-12",
+  "type": "New launch",
+  "name": "Musc Nurâasana",
+  "idea": "Musk as the lead, from the founder's own experience turned into scent.",
+  "page": "https://prtimes.com/main/html/rd/p/000000823.000003907.html",
+  "pics": [
+   2210,
+   2211,
+   2212
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-07-tom-hardy-films-cypress-grapevine",
   "brand": "Jo Malone London",
   "slug": "jo-malone-london",
@@ -3239,6 +3271,21 @@
   "videos": []
  },
  {
+  "id": "2026-02-24-a-new-chapter-in-brand-communication",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2026-02-24",
+  "type": "Campaign or film",
+  "name": "A new chapter in brand communication",
+  "idea": "The house opens a new chapter in how it speaks.",
+  "page": "https://prtimes.com/main/html/rd/p/000003058.000005794.html",
+  "pics": [
+   2238,
+   2239
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-02-18-kiehl-s-collapeptide-uv-april-2026",
   "brand": "Kiehl’s",
   "slug": "kiehls",
@@ -3612,6 +3659,21 @@
   "videos": []
  },
  {
+  "id": "2025-09-30-cuir-infraouge",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2025-09-30",
+  "type": "New launch",
+  "name": "Cuir Infraouge",
+  "idea": "An \"olfactory shock\" leather, made with perfumer Jordi Fernandez.",
+  "page": "https://prtimes.com/main/html/rd/p/000000759.000003907.html",
+  "pics": [
+   2213,
+   2214
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-09-25-crema-nera-cream-renewed-sept-2025",
   "brand": "Armani Beauty",
   "slug": "armani-beauty",
@@ -3913,6 +3975,22 @@
   "videos": []
  },
  {
+  "id": "2025-04-02-safran-secret",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2025-04-02",
+  "type": "New launch",
+  "name": "Safran Secret",
+  "idea": "A fully secret formula: a perfume is more beautiful with a little mystery.",
+  "page": "https://prtimes.com/main/html/rd/p/000000724.000003907.html",
+  "pics": [
+   2215,
+   2216,
+   2217
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-03-18-kento-kaku-for-cartier",
   "brand": "Cartier",
   "slug": "cartier",
@@ -3984,6 +4062,22 @@
   "videos": []
  },
  {
+  "id": "2024-11-06-two-candles",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-11-06",
+  "type": "Limited edition",
+  "name": "Two candles",
+  "idea": "Limited candles in two of the house scents, for seekers of fragrance.",
+  "page": "https://prtimes.com/main/html/rd/p/000000690.000003907.html",
+  "pics": [
+   2218,
+   2219,
+   2220
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-11-01-holiday-2024-travel-to-new-york-city",
   "brand": "Helena Rubinstein",
   "slug": "helena-rubinstein",
@@ -4023,6 +4117,22 @@
   "page": "https://prtimes.com/main/html/rd/p/000000040.000043300.html",
   "pics": [
    1399
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-04-tubereuse-astrale",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-09-04",
+  "type": "New launch",
+  "name": "Tubéreuse Astrale",
+  "idea": "A new contrast on tuberose, for the season when nights get longer.",
+  "page": "https://prtimes.com/main/html/rd/p/000000671.000003907.html",
+  "pics": [
+   2221,
+   2222,
+   2223
   ],
   "videos": []
  },
@@ -4077,6 +4187,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000016.000013399.html",
   "pics": [
    1564
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-08-01-point-du-jour",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-08-01",
+  "type": "New launch",
+  "name": "Point du Jour",
+  "idea": "A thyme scent for a noble awakening, in the Matin Lutens morning line.",
+  "page": "https://prtimes.com/main/html/rd/p/000002691.000005794.html",
+  "pics": [
+   2240
   ],
   "videos": []
  },
@@ -4153,6 +4277,21 @@
   "videos": []
  },
  {
+  "id": "2024-03-21-discovery-set",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-03-21",
+  "type": "New launch",
+  "name": "Discovery set",
+  "idea": "Eight of the house scents in one set.",
+  "page": "https://prtimes.com/main/html/rd/p/000002600.000005794.html",
+  "pics": [
+   2241,
+   2242
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-03-13-ryusei-yokohama-film-and-visuals-2024",
   "brand": "Shu Uemura",
   "slug": "shu-uemura",
@@ -4179,6 +4318,37 @@
   "videos": []
  },
  {
+  "id": "2024-03-06-lys-slaberg",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-03-06",
+  "type": "New launch",
+  "name": "Lys Sølaberg",
+  "idea": "The founder met a lily in a fjord under the midnight sun: iridescent, luminous.",
+  "page": "https://prtimes.com/main/html/rd/p/000000611.000003907.html",
+  "pics": [
+   2224,
+   2225,
+   2226
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-02-21-l-orpheline-tenth-year",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-02-21",
+  "type": "Limited edition",
+  "name": "L'Orpheline, tenth year",
+  "idea": "A limited edition of the incense scent, ten years on.",
+  "page": "https://prtimes.com/main/html/rd/p/000002573.000005794.html",
+  "pics": [
+   2243,
+   2244
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-01-11-rimmel-pink-shades-jan-2024",
   "brand": "Rimmel",
   "slug": "rimmel",
@@ -4192,6 +4362,66 @@
    "CKm0LE-Ho9k",
    "JfgIgTUSmbs"
   ]
+ },
+ {
+  "id": "2024-01-10-oud-maracuja",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-01-10",
+  "type": "New launch",
+  "name": "Oud Maracujá",
+  "idea": "A first, striking encounter with oud, paired with passion fruit.",
+  "page": "https://prtimes.com/main/html/rd/p/000000588.000003907.html",
+  "pics": [
+   2227,
+   2228
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-09-21-matin-lutens-body-lotion",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-09-21",
+  "type": "New launch",
+  "name": "Matin Lutens body lotion",
+  "idea": "A morning routine that wakes all the senses.",
+  "page": "https://prtimes.com/main/html/rd/p/000002481.000005794.html",
+  "pics": [
+   2245
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-09-15-ecrin-de-fumee",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-09-15",
+  "type": "New launch",
+  "name": "Écrin de Fumée",
+  "idea": "A tribute to people who live life freely.",
+  "page": "https://prtimes.com/main/html/rd/p/000002478.000005794.html",
+  "pics": [
+   2246,
+   2247
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-08-30-neroli-nasimba",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2023-08-30",
+  "type": "New launch",
+  "name": "Neroli Nasimba",
+  "idea": "The surprise of meeting orange blossom on a safari.",
+  "page": "https://prtimes.com/main/html/rd/p/000000549.000003907.html",
+  "pics": [
+   2229,
+   2230,
+   2231
+  ],
+  "videos": []
  },
  {
   "id": "2023-08-22-ultime8-cleansing-oil-renewed-sept-2023",
@@ -4282,6 +4512,22 @@
   "videos": []
  },
  {
+  "id": "2023-04-05-maison-crivelli-arrives-in-japan",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2023-04-05",
+  "type": "News",
+  "name": "Maison Crivelli arrives in Japan",
+  "idea": "The French house becomes permanently available after selling out at a fragrance fair.",
+  "page": "https://prtimes.com/main/html/rd/p/000000522.000003907.html",
+  "pics": [
+   2232,
+   2233,
+   2234
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-04-03-la-panthere-with-vanessa-kirby",
   "brand": "Cartier",
   "slug": "cartier",
@@ -4294,6 +4540,20 @@
    2183,
    2184,
    2185
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-03-16-at-home",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-03-16",
+  "type": "New launch",
+  "name": "At Home",
+  "idea": "The house's first home fragrance: a journey for travellers who do not move.",
+  "page": "https://prtimes.com/main/html/rd/p/000002363.000005794.html",
+  "pics": [
+   2248
   ],
   "videos": []
  },
@@ -4340,6 +4600,21 @@
   ]
  },
  {
+  "id": "2023-02-21-la-fille-de-berlin-tenth-year",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-02-21",
+  "type": "Limited edition",
+  "name": "La Fille de Berlin, tenth year",
+  "idea": "A spicy rose with a red shock, in a limited tenth-year edition.",
+  "page": "https://prtimes.com/main/html/rd/p/000002354.000005794.html",
+  "pics": [
+   2249,
+   2250
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-02-07-moisture-surge-with-ryo-nishikido-part-2",
   "brand": "Clinique",
   "slug": "clinique",
@@ -4379,6 +4654,20 @@
   "pics": [
    1626,
    1628
+  ],
+  "videos": []
+ },
+ {
+  "id": "2022-10-13-poivre-noir",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-10-13",
+  "type": "New launch",
+  "name": "Poivre Noir",
+  "idea": "A journey around black pepper: strong and calming at once.",
+  "page": "https://prtimes.com/main/html/rd/p/000002281.000005794.html",
+  "pics": [
+   2251
   ],
   "videos": []
  },
@@ -4425,6 +4714,22 @@
   "videos": []
  },
  {
+  "id": "2022-05-18-matin-lutens",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-05-18",
+  "type": "New launch",
+  "name": "Matin Lutens",
+  "idea": "A morning body care line built around time spent with water.",
+  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
+  "pics": [
+   2252,
+   2253,
+   2254
+  ],
+  "videos": []
+ },
+ {
   "id": "2022-04-12-ck-everyone-certified",
   "brand": "Calvin Klein",
   "slug": "calvin-klein",
@@ -4465,6 +4770,21 @@
   "videos": [
    "4X6-x7LvRFI"
   ]
+ },
+ {
+  "id": "2022-03-18-feminite-du-bois-at-30",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-03-18",
+  "type": "Limited edition",
+  "name": "Féminité du Bois at 30",
+  "idea": "Thirty years of the spicy wood scent that crossed rules of gender.",
+  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html",
+  "pics": [
+   2255,
+   2256
+  ],
+  "videos": []
  },
  {
   "id": "2022-02-01-scent-from-captured-carbon",

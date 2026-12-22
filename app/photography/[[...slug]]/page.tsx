@@ -12,6 +12,7 @@ import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPhotoPageImageUrl, gitConfig } from '@/lib/shared';
+import { PageNav } from '@/components/page-nav';
 import { ReadingTracker } from '@/components/reading-tracker';
 
 export default async function Page(props: PageProps<'/photography/[[...slug]]'>) {
@@ -24,7 +25,7 @@ export default async function Page(props: PageProps<'/photography/[[...slug]]'>)
   const markdownUrl = `${basePath}/llms.mdx${page.url}.md`;
 
   return (
-    <DocsPage toc={toc} full={page.data.full}>
+    <DocsPage toc={toc} full={page.data.full} footer={{ enabled: false }}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
@@ -47,6 +48,7 @@ export default async function Page(props: PageProps<'/photography/[[...slug]]'>)
           trackProgress={page.slugs.length > 0}
         />
       </DocsBody>
+      <PageNav />
     </DocsPage>
   );
 }
