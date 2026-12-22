@@ -1,14 +1,58 @@
 ---
 title: "Texture and Light Direction"
-description: "What light direction reveals or flattens."
+description: "Rake the light on pale matte things. Do the opposite on black gloss."
 ---
 
-<Callout type="warn" title="To do: not written yet">
-  This is an outline. It holds questions to answer, not answers.
-</Callout>
+## The problem
 
-## Questions this page must answer
+A light on the camera flattens every grain: the sides and tops of each bump come out the same (ch. 4, fig. 4.14).
 
-- Which direction shows a texture, and which hides it?
-- How much texture does each material need to read at final size?
-- How do you check it on a render?
+## The principle
+
+Texture is seen as a lit side and a shadow side on each bump. On a light or mid-toned matte surface, a **small light at a very low angle** gives both (ch. 4, figs. 4.15 and 4.16). Move it further away if one end gets much brighter than the other.
+
+<TextureRake />
+
+<GuessReveal question="That raking light was superb on a blue sponge. Now use it on a black leather notebook. What happens?">
+
+The grain disappears. The shadows are still there, but black leather gives almost no diffuse light for the lit side of each bump, so there is nothing to contrast with (ch. 4).
+
+<DocFigure src="/images/photography/lsm-fig4-17.jpg" alt="A black notebook rendered as an almost solid black shape" caption="Figure 4.17, Hunter, Biver &amp; Fuqua, Light: Science and Magic, 5th ed. Raking light on black leather." credit="© the authors/publisher · private study" aspect="natural" />
+
+</GuessReveal>
+
+<GuessReveal question="So how do you show the grain of black leather without raising exposure?">
+
+Use its **direct** reflection. Put a large source up where the family of angles is, big enough to cover the whole cover (ch. 4, fig. 4.18). The opposite of the sponge: large and high instead of small and low.
+
+<DocFigure src="/images/photography/lsm-fig4-19.jpg" alt="The same notebook with its grain and stamped pattern clearly visible" caption="Figure 4.19, Hunter, Biver &amp; Fuqua, Light: Science and Magic, 5th ed. Large source filling the family of angles." credit="© the authors/publisher · private study" aspect="natural" />
+
+</GuessReveal>
+
+## Which one
+
+| Surface | Light |
+| --- | --- |
+| Light or mid-toned matte: paper, sponge, pale stone | Small, low, raking |
+| Black or very dark with some sheen: leather, black plastic | Large, inside the family of angles |
+| Both colour and gloss: lacquered wood | Part of the face reflecting, part not (fig. 4.20) |
+
+## In Houdini (Karma)
+
+*My translation. The book is about physical photography and says nothing about 3D.*
+
+- Raking light on a bump or normal map can look wrong, because those change shading without casting real shadows. Use displacement when the relief has to hold up under a low light.
+- Shrink the area light for crisper grain. With Normalize Power on, the set keeps the same total light while you resize.
+- For black surfaces, roughness decides how broad the reflection is. Set roughness and light size together.
+
+## Usual failure
+
+One lighting set-up for the whole product, so either the pale label or the black cap loses its texture. Link lights separately, or find an angle that serves both.
+
+## How to check
+
+Zoom to final output size. Can you say "soft", "grainy" or "polished" without being told?
+
+## Exercise
+
+Take an embossed part of your packaging. Render it with a raking light and with a large overhead one. Note its tone and finish, and check which row of the table it fell into.

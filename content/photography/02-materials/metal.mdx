@@ -1,15 +1,67 @@
 ---
 title: "Metal"
-description: "Lighting entry for metal."
+description: "Bright, dark or in between: you choose by what the metal mirrors."
 ---
 
-<Callout type="warn" title="To do: not written yet">
-  This is an outline. It holds questions to answer, not answers.
-</Callout>
+## What the viewer should read
 
-## Questions this page must answer
+That it is polished metal, and its shape.
 
-- What should the viewer read?
-- Where does the light go?
-- What is the usual failure?
-- How do you check it?
+## The principle
+
+Polished metal gives almost only direct reflection. So a photograph of metal is a photograph of **what surrounds it** (ch. 6). Extra power from outside the family of angles does nothing to it.
+
+<GuessReveal question="A polished spatula on white paper. You light it so the blade is a clean light grey. Will the white paper still look white?">
+
+No. It renders dark grey, because the metal is mirroring the source itself and is far brighter than the paper. Exposing for the metal pushes the paper down (ch. 6). To have both, light from inside the family for the metal and from other angles for the paper (fig. 6.12).
+
+<DocFigure src="/images/photography/lsm-fig6-7.jpg" alt="Bright spatula blade on a dark grey background" caption="Figure 6.7, Hunter, Biver &amp; Fuqua, Light: Science and Magic, 5th ed. Source inside the family: bright blade." credit="© the authors/publisher · private study" aspect="natural" />
+
+<DocFigure src="/images/photography/lsm-fig6-9.jpg" alt="The same spatula with a black blade on grey" caption="Figure 6.9, Hunter, Biver &amp; Fuqua, Light: Science and Magic, 5th ed. Source outside the family: black blade, same object." credit="© the authors/publisher · private study" aspect="natural" />
+
+</GuessReveal>
+
+## Where the light goes
+
+| You want | Do |
+| --- | --- |
+| Bright metal | A source that at least fills the family. Use a bit more than the minimum. |
+| Dark metal | Lights anywhere except the family. |
+| Both (the usual choice) | A large source: part of it inside the family, the rest lighting everything else (figs. 6.13 to 6.15). |
+| A dark line for shape | A black flag reflected in an edge or across the face. The book calls it "black magic". Further behind the diffuser gives a softer gradient. |
+
+Longer lens, camera further away: the family shrinks and you get more freedom (figs. 6.18 A and B).
+
+## Boxes and compacts
+
+Each face has its own family. The front face of a box on a table mirrors **the table** (fig. 6.22). Ways out (ch. 6): a light-grey floor that acts as the source, a glass table with a card below, or glossy black acrylic that bounces light the camera cannot see (figs. 6.24 to 6.29).
+
+## Round metal: caps, collars, spheres
+
+<RoundMetal />
+
+A sphere mirrors nearly the whole room, camera included, and moving the camera back does not shrink its own reflection relative to the object (ch. 6). Options: hide it among other reflections, keep light off the camera, or build a white tent around the product. A tent still shows its hole and seams, which get retouched (figs. 6.31 to 6.33).
+
+## In Houdini (Karma)
+
+*My translation. The book is about physical photography and says nothing about 3D.*
+
+- There is no camera to hide in a render, but everything else still reflects: the floor, the dome, every card. An empty world renders as black metal.
+- Build the environment on purpose. A few large cards and one gradient usually read better than a busy HDRI, which you can check by rendering with and without it.
+- A card with a soft gradient texture gives a gradient across a cap. A black card gives the dark line.
+- A tent is just geometry around the product with a hole for the view, and no seams unless you want them.
+- For brushed or satin metal, raise roughness. The book only covers polished metal and mentions dulling spray.
+
+## Usual failure
+
+A flat grey cap: everything around it has the same tone, so it mirrors one tone.
+
+## How to check
+
+On each metal part you should be able to name what each light and dark band is a picture of.
+
+## Exercise
+
+Take your product's cap. Render it bright, dark, then with one dark line down its side.
+
+**Not covered by this source:** gold and other coloured metals, brushed and anodised finishes.
