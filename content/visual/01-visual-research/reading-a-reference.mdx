@@ -15,27 +15,29 @@ When you squint, detail blurs away and only large **masses** of light and dark r
 
 Squint two real packshots yourself. Switch between them and drag the slider:
 
-<SquintSlider title="Squint it: Guerlain and Dior" items={[
-  { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', alt: 'Guerlain L\'Heure Bleue With Love packshot', label: 'Guerlain' },
-  { src: '/images/visual/cases/dior-addict-hero.jpg', alt: 'Dior Addict packshot', label: 'Dior' },
+<SquintSlider title="Squint it: Burberry and Valentino" items={[
+  { src: '/images/visual/ex/burberry-goddess.jpg', alt: 'Burberry Goddess Amber Vanilla bottle against a sunset sky', label: 'Burberry' },
+  { src: '/images/visual/ex/valentino-compact.jpg', alt: 'White Valentino compact on white powder', label: 'Valentino' },
 ]} />
 
-<GuessReveal question="Squint until only three masses remain: dark, middle and light. Where will the biggest LIGHT mass sit: on the bottle, on the flowers, or on the snow at the bottom? And what happens to the Dior bottle, which is pale pink on a pale pink ground?" label="Reveal the 3-band maps">
+*Burberry Goddess, © Burberry. Valentino Beauty compact, © Valentino Beauty. Press releases: [Burberry](https://prtimes.com/main/html/rd/p/000000043.000156470.html), [Valentino](https://prtimes.com/main/html/rd/p/000000070.000087989.html).*
+
+<GuessReveal question="Squint until only three masses remain: dark, middle and light. Is the Burberry bottle a dark shape or a light shape? And what happens to the Valentino compact, white on white?" label="Reveal the 3-band maps">
 
 <PlateRow title="Squint maps: three bands, same rule for both" subtitle="Blur 2% of the width, then three bands at luma 85 and 170" cols={2} items={[
-  { src: '/images/visual/reading/guerlain-notan3.png', label: 'Guerlain', sub: 'dark 38% · mid 49% · light 13%' },
-  { src: '/images/visual/reading/dior-notan3.png', label: 'Dior', sub: 'dark 0% · mid 26% · light 74%' },
+  { src: '/images/visual/ex/burberry-goddess-notan3.png', label: 'Burberry', sub: 'dark 45% · mid 17% · light 38%' },
+  { src: '/images/visual/ex/valentino-compact-notan3.png', label: 'Valentino', sub: 'dark 0% · mid 5% · light 95%' },
 ]} />
 
-**Guerlain.** The light band covers only 13% of the picture, and **58% of it sits on the bottle** (inside a box drawn around the bottle from cap to base). The single largest light mass is the **upper glass body** (about 37% of the light band). The rest is the snow floor and a few frosted petals. The hero holds the lightest mass, over a dark sky and a dark base. That is a clear figure-ground structure, even though the picture is full of detail.
+**Burberry.** The bottle is a **dark shape cut out of a light sky**. Inside the bottle's box the median luma is about 90 of 255, against about 191 for the sky beside it. You can name the shape with your eyes half shut. The bottom of the bottle and the rock merge into one dark mass, so the bottle reads as standing *in* the ground.
 
-**Dior.** At the same setting, 74% of the picture falls in the light band and **nothing is dark**. The bottle's body (median luma 216 of 255) is almost the same lightness as the backdrop beside it (228). At squint level the bottle **nearly disappears**: its separation is carried by **edges and by colour**, not by a light or dark mass. Neither is wrong, but they are different strategies.
+**Valentino.** 95% of the picture falls in the light band and **nothing is dark**. The compact (median 229) and the ground beside it (235) are almost the same lightness. At squint level the product **disappears**; only a thin mid-tone L, its shadow, is left. It is separated by **edges and texture**, not by mass. Neither is wrong, but they are different strategies.
 
-**Take it to a packshot:** squint your own render before you polish it. If the hero is not the clearest mass, ask what carries it instead: a mass (Guerlain) or an edge (Dior).
+**Take it to a packshot:** squint your own render before you polish it. If the hero is not the clearest mass, ask what carries it instead: a mass (Burberry) or edges and shadow (Valentino).
 
 </GuessReveal>
 
-*How the maps were made:* luma = 0.2126 R + 0.7152 G + 0.0722 B on the encoded values (the Rec. 709 weights); Gaussian blur with a radius of 2% of the image width (27 px for Guerlain, 16 px for Dior); bands split at luma 85 and 170, which is simply thirds of the 0 to 255 range. Those thresholds are a convention chosen for this page, not a standard. Percentages are shares of the frame's pixels.
+*How the maps were made:* luma = 0.2126 R + 0.7152 G + 0.0722 B on the encoded values (the Rec. 709 weights); Gaussian blur with a radius of 2% of the image width (16 px for both); bands split at luma 85 and 170, which is simply thirds of the 0 to 255 range. Those thresholds are a convention chosen for this page, not a standard.
 
 ---
 
@@ -44,28 +46,28 @@ Squint two real packshots yourself. Switch between them and drag the slider:
 An **edge map** shows where brightness changes fastest between neighbouring pixels. The common tool is the **Sobel filter**: it measures how steeply the luma changes next to each pixel, horizontally and vertically, and combines the two. Bright on the map = a strong edge. It is a viewing aid: it tells you where the picture is busy.
 
 <PlateRow title="Two packshots, no maps yet" cols={2} items={[
-  { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', label: 'Guerlain L\'Heure Bleue' },
-  { src: '/images/visual/cases/dior-addict-hero.jpg', label: 'Dior Addict' },
+  { src: '/images/visual/ex/burberry-goddess.jpg', label: 'Burberry Goddess' },
+  { src: '/images/visual/ex/valentino-compact.jpg', label: 'Valentino compact' },
 ]} />
 
-<GuessReveal question="Take the 5% of pixels with the strongest edges in each image. What share of them lies inside a box around the product (cap to base)? Guess a percentage for each. Which picture keeps its sharpest edges closer to the hero?" label="Reveal the edge maps">
+<GuessReveal question="Take the 5% of pixels with the strongest edges in each image. What share of them lies inside a box around the product? Guess a percentage for each." label="Reveal the edge maps">
 
 <PlateRow title="Sobel edge maps, product box in blue" subtitle="Brighter = stronger edge" cols={2} items={[
-  { src: '/images/visual/reading/guerlain-edges.jpg', label: 'Guerlain', sub: '54% of the strongest edges in the box' },
-  { src: '/images/visual/reading/dior-edges.jpg', label: 'Dior', sub: '99% of the strongest edges in the box' },
+  { src: '/images/visual/ex/burberry-goddess-edges.jpg', label: 'Burberry', sub: '99% of the strongest edges in the box' },
+  { src: '/images/visual/ex/valentino-compact-edges.jpg', label: 'Valentino', sub: '68% of the strongest edges in the box' },
 ]} />
 
-**Guerlain:** **54%** of the top-5% edge pixels fall inside the bottle box, which covers **41%** of the frame. That is only **1.3×** what an even spread would give. The ribbon glitter, the frosted petals and the sparkles all carry strong edges too.
+**Burberry:** **99%** of the strongest edges fall inside a box that covers **36%** of the frame. The sky is a smooth gradient, and the hills and rock are out of focus or low in contrast.
 
-**Dior:** **99%** fall inside a box that covers **34%** of the frame: **2.9×** an even spread. The backdrop and the plinth are nearly edge-free.
+**Valentino:** **68%** fall inside a box that covers **26%** of the frame. The loose powder around the compact carries the rest: every crumb throws a small shadow.
 
-**What it means.** Dior spends its edges almost entirely on the hero: a quiet, restrained picture. Guerlain is a busy picture whose hero wins by **mass** (the lightest area, section 1) rather than by being the only place with edges. Neither is better. The question for your own work is: *did I mean the background to be this busy?*
+**What it means.** Burberry wins twice: by mass (section 1) and by keeping all its sharp detail on the bottle. Valentino has no mass to lean on, so its studs and black wordmark do the work, and the powder competes a little. The question for your own render is: *did I mean the ground to be this busy?*
 
 **Take it to a packshot:** run an edge map on your render. If something that is not the hero lights up, soften it, reduce its detail or move it out of focus, or accept it on purpose.
 
 </GuessReveal>
 
-*How the maps were made:* Sobel filter on the unblurred luma; the "top 5%" is the 95th percentile of the edge strength; the boxes were drawn by eye around each product (Guerlain 740 × 1275 px in a 1350 × 1688 frame, Dior 355 × 805 px in 819 × 1024). A different box changes the numbers a little, not the ranking. Dark-edge pixels near the box border can fall on either side.
+*How the maps were made:* Sobel filter on the unblurred luma; the "top 5%" is the 95th percentile of the edge strength; the boxes were drawn by eye around each product. A different box changes the numbers a little.
 
 ---
 
@@ -81,23 +83,23 @@ Not every contour should be equally sharp. Studios talk about four grades of edg
 Here are four real crops, shuffled.
 
 <PlateRow title="Four crops, four edge grades" subtitle="Which is hard, firm, soft, lost?" cols={4} items={[
-  { src: '/images/visual/reading/edge-A.jpg', label: 'A' },
-  { src: '/images/visual/reading/edge-B.jpg', label: 'B' },
-  { src: '/images/visual/reading/edge-C.jpg', label: 'C' },
-  { src: '/images/visual/reading/edge-D.jpg', label: 'D' },
+  { src: '/images/visual/ex/edge-A.jpg', label: 'A' },
+  { src: '/images/visual/ex/edge-B.jpg', label: 'B' },
+  { src: '/images/visual/ex/edge-C.jpg', label: 'C' },
+  { src: '/images/visual/ex/edge-D.jpg', label: 'D' },
 ]} />
 
 <GuessReveal question="Match A, B, C and D to hard, firm, soft and lost." label="Reveal the answers">
 
-**A is lost:** the dark flank of the Guerlain bottle's base melts into the dark ribbon and shadow behind it. You can feel the bottle without seeing its outline.
+**A is lost:** the lower right flank of the Burberry bottle runs into the dark hill behind it. You feel the bottle without seeing where it stops.
 
-**B is hard:** the Dior wordmark against the pink glass. A metal edge, a crisp contrast.
+**B is hard:** the Valentino wordmark, black on a pale plate.
 
-**C is soft:** the Dior drip's cast shadow on the stone plinth, fading out with no outline.
+**C is soft:** the far rock behind the Burberry bottle, blurred by depth of field.
 
-**D is firm:** the Guerlain glass scroll, where the wall of the bottle turns away from you. The edge is clear but never a cut-out.
+**D is firm:** the crest of the rock under the bottle. The line is clear, but the stone rolls over it.
 
-*(This is a reading, not a measurement: a crop with a hard edge in one corner and a lost edge in another is common. Look at the main contour.)*
+*(This is a reading, not a measurement: one crop can hold two kinds of edge. Look at the main contour.)*
 
 **Take it to a packshot:** if every contour in your render is hard (the "cut-out look"), decide which ones can be firm, soft or lost. Giving some edges away is how the others get their power.
 
@@ -122,11 +124,11 @@ An **armature** is a set of guide lines laid over a reference to find its skelet
 
 ## Try it on new pictures
 
-<Shots n={[1053, 8]} />
+<Shots n={[1384, 2106]} />
 
 <GuessReveal question="Do the four questions above on each of these, out loud, before opening.">
 
-**Our reading.** Tom Ford: the masses are dark ground, amber glow and bottle; the sharpest edges are the white name and the label. It separates the hero by light. Guerlain: the masses are the pink flower and the dark bottle against a painted ground; it separates the hero by colour and by the black label.
+**Our reading.** Helena Rubinstein: a black ground, a black jar and a column of gold light. The jar's mass would be lost against black, so a bright rim and the glow behind draw it. It separates its hero by light. Narciso Rodriguez: a pale ground, a mid-pink bottle and saturated fruit and flowers around it. It separates its hero by colour and by a short hard shadow.
 
 </GuessReveal>
 
@@ -149,96 +151,64 @@ An **armature** is a set of guide lines laid over a reference to find its skelet
  },
  {
   "stage": "Reference",
-  "q": "Squint at this Guerlain visual until only three masses remain. Where is the largest LIGHT mass?",
+  "q": "Squint at this Burberry visual until only three masses remain. What separates the bottle from the sky?",
   "options": [
-   "A: the upper glass body of the bottle.",
-   "B: the snow along the bottom.",
-   "C: the frosted flowers on the right.",
-   "The sky at the top."
+   "A dark mass against a light sky.",
+   "A light mass against a dark sky.",
+   "Colour only: the two are equally bright.",
+   "Only the gold lettering."
   ],
   "answer": 0,
-  "why": "The light band covers only 13% of the picture, and 58% of it sits on the bottle. The single largest light mass is the upper glass body, about 37% of the light band. The hero holds the lightest mass over a dark sky and dark base: a clear figure-ground structure, even though the picture is full of detail.",
+  "why": "The bottle's median luma is about 90 and the sky beside it about 191. It reads as a dark shape with your eyes half shut.",
   "image": {
-   "src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg",
-   "alt": "Guerlain L'Heure Bleue With Love holiday visual (c) Guerlain, shown for private study",
-   "w": 1350,
-   "h": 1688,
-   "maxWidth": 300,
-   "boxes": [
-    {
-     "x": 0.47,
-     "y": 0.52,
-     "w": 0.4,
-     "h": 0.2,
-     "label": "A"
-    },
-    {
-     "x": 0.5,
-     "y": 0.96,
-     "w": 0.9,
-     "h": 0.07,
-     "label": "B"
-    },
-    {
-     "x": 0.8,
-     "y": 0.22,
-     "w": 0.3,
-     "h": 0.3,
-     "label": "C"
-    }
-   ]
-  }
- },
- {
-  "stage": "Reference",
-  "q": "Dior Addict. After the same three-band squint, the bottle's body (median luma 216) is almost the lightness of the backdrop (228). What carries the hero?",
-  "options": [
-   "Edges and colour, not a light or dark mass.",
-   "A large dark mass behind it.",
-   "Nothing: the hero is lost.",
-   "Size alone."
-  ],
-  "answer": 0,
-  "why": "At squint level nothing is dark and the bottle nearly disappears. Separation is carried by edges and by colour. Guerlain separates by mass, Dior by edge. Neither is wrong, but they are different strategies, and you should know which one you are using.",
-  "image": {
-   "src": "/images/visual/cases/dior-addict-hero.jpg",
-   "alt": "Dior Addict Rosy Glow hero visual (c) Parfums Christian Dior, shown for private study",
-   "w": 819,
-   "h": 1024,
-   "maxWidth": 300,
-   "boxes": [
-    {
-     "x": 0.5,
-     "y": 0.45,
-     "w": 0.3,
-     "h": 0.5,
-     "label": "bottle"
-    }
-   ]
-  }
- },
- {
-  "stage": "Reference",
-  "q": "On Guerlain, only 54% of the strongest 5% of edge pixels are on the bottle, where an even spread would give about 41%. So how does the hero win?",
-  "options": [
-   "By mass: it holds the lightest area of the frame.",
-   "By having all of the sharp edges.",
-   "It does not win: the picture is confused.",
-   "By being the largest object."
-  ],
-  "answer": 0,
-  "why": "Ribbon glitter, frosted petals and sparkles carry strong edges too, so this is a busy picture. The hero wins by mass, not by being the only place with edges. The question for your own render: did I mean the background to be this busy?",
-  "image": {
-   "src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg",
-   "alt": "Guerlain L'Heure Bleue With Love holiday visual (c) Guerlain, shown for private study",
-   "w": 1350,
-   "h": 1688,
+   "src": "/images/visual/ex/burberry-goddess.jpg",
+   "alt": "Burberry Goddess bottle at sunset (c) Burberry, shown for private study",
+   "w": 800,
+   "h": 800,
    "maxWidth": 300
   }
  },
  {
   "stage": "Reference",
-  "q": "Which edge grade is this crop, where the dark flank of a bottle's base melts into the dark ribbon and shadow behind it?",
+  "q": "Valentino: after the same squint, the compact (median luma 229) is almost the lightness of the ground (235). What carries the hero?",
+  "options": [
+   "Edges, texture and a soft shadow, not a light or dark mass.",
+   "A large dark mass behind it.",
+   "Nothing: the hero is lost.",
+   "Size alone."
+  ],
+  "answer": 0,
+  "why": "At squint level nothing is dark and the compact nearly disappears. Its studs, wordmark and shadow separate it. Burberry separates by mass, Valentino by edge.",
+  "image": {
+   "src": "/images/visual/ex/valentino-compact.jpg",
+   "alt": "Valentino compact on powder (c) Valentino Beauty, shown for private study",
+   "w": 800,
+   "h": 452,
+   "maxWidth": 340
+  }
+ },
+ {
+  "stage": "Reference",
+  "q": "On the Valentino edge map, 68% of the strongest edges are on the compact. What carries most of the rest?",
+  "options": [
+   "The loose powder: each crumb throws a small shadow.",
+   "A hard horizon line.",
+   "A second product.",
+   "The bare ground at the frame edges."
+  ],
+  "answer": 0,
+  "why": "The powder is texture, and texture makes edges. It adds material to the story and also competes with the studs. Ask of your own ground: did I mean it to be this busy?",
+  "image": {
+   "src": "/images/visual/ex/valentino-compact.jpg",
+   "alt": "Valentino compact on powder (c) Valentino Beauty, shown for private study",
+   "w": 800,
+   "h": 452,
+   "maxWidth": 340
+  }
+ },
+ {
+  "stage": "Reference",
+  "q": "Which edge grade is this crop, where the flank of a bottle runs into the dark hill behind it?",
   "options": [
    "Lost: object and surround share a value.",
    "Hard: a crisp high-contrast boundary.",
@@ -248,10 +218,10 @@ An **armature** is a set of guide lines laid over a reference to find its skelet
   "answer": 0,
   "why": "A lost edge disappears because the object and its surround have the same value. You can feel the bottle without seeing its outline. Giving some edges away is how the others get their power; a render with every contour hard has the cut-out look.",
   "image": {
-   "src": "/images/visual/reading/edge-A.jpg",
-   "alt": "Crop of the Guerlain L'Heure Bleue visual (c) Guerlain, shown for private study",
+   "src": "/images/visual/ex/edge-A.jpg",
+   "alt": "Crop of the Burberry Goddess visual (c) Burberry, shown for private study",
    "w": 420,
-   "h": 452,
+   "h": 294,
    "maxWidth": 220
   }
  },

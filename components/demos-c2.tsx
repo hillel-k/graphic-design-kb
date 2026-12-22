@@ -97,8 +97,8 @@ export function BeforeAfter({ title, subtitle, a, b, w, h, maxWidth = 360 }: {
 
 type Centroid = { light: [number, number]; dark: [number, number] };
 const WEIGHT_ITEMS: { id: string; name: string; src: string; alt: string; w: number; h: number; c: Centroid }[] = [
-  { id: 'dior', name: 'Dior Addict', src: '/images/visual/cases/dior-addict-hero.jpg', alt: 'Dior Addict packshot, pink flacon with melting syrup on a marble block', w: 819, h: 1024, c: { light: [49.9, 53.8], dark: [50.2, 37.4] } },
-  { id: 'guerlain', name: "Guerlain L'Heure Bleue", src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', alt: "Guerlain L'Heure Bleue packshot with frosted blue flowers and ribbon", w: 1350, h: 1688, c: { light: [50.6, 55.0], dark: [49.5, 46.4] } },
+  { id: 'roadster', name: 'Cartier Roadster', src: '/images/visual/ex/cartier-roadster.jpg', alt: 'Cartier Roadster watch between two steel rings (c) Cartier', w: 800, h: 1000, c: { light: [49.5, 54.2], dark: [50.6, 44.8] } },
+  { id: 'orange', name: 'Armani Privé', src: '/images/visual/ex/armani-orange.jpg', alt: 'Armani Prive Orange Mediterranee bottle with citrus (c) Giorgio Armani', w: 800, h: 800, c: { light: [50.8, 51.8], dark: [47.6, 44.7] } },
   { id: 'heda', name: 'Heda, 1635', src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie', w: 1280, h: 1002, c: { light: [47.5, 50.6], dark: [51.4, 49.6] } },
 ];
 
@@ -145,8 +145,8 @@ export function WeightGuess() {
         <p className="mt-2 rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] leading-snug text-fd-foreground">
           <b>L</b> (light mass) sits at <b>{it.c.light[0].toFixed(1)}% across, {it.c.light[1].toFixed(1)}% down</b>: the average position of the brightness. <b>D</b> (dark mass) sits at <b>{it.c.dark[0].toFixed(1)}%, {it.c.dark[1].toFixed(1)}%</b>: the average position of the darkness.
           {g ? <> Your guess: <b>{g[0].toFixed(0)}%, {g[1].toFixed(0)}%</b>.</> : null}{' '}
-          {it.id === 'dior' && <>The light mass is {(it.c.light[1] - it.c.dark[1]).toFixed(0)} points lower than the dark mass: the bright marble and the pale backdrop pull the light mass down, while the chrome and the cap pull the dark mass up. Same frame, two different centres.</>}
-          {it.id === 'guerlain' && <>Both masses sit close to the middle of the frame but {(it.c.light[1] - it.c.dark[1]).toFixed(0)} points apart vertically: the bright snow at the bottom pulls the light mass below the centre, and the dark navy sky and ribbon at the top pull the dark mass above it.</>}
+          {it.id === 'roadster' && <>The light mass sits {(it.c.light[1] - it.c.dark[1]).toFixed(0)} points lower than the dark mass: the pale ground at the bottom pulls the light down, the dark ring and grey at the top pull the dark up.</>}
+          {it.id === 'orange' && <>The dark mass is higher and a little left: the black cap and the leaves. The light mass is close to the middle.</>}
           {it.id === 'heda' && <>Both masses are within three points of the centre: the light mass slightly left (the white cloth is the big bright shape), the dark mass slightly right (the jug and the dark ground at right). A near-centred pair like this says little by itself.</>}
         </p>
       )}

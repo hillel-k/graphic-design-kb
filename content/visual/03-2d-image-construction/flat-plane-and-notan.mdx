@@ -5,26 +5,35 @@ description: "Judge a photograph or a 3D render as a flat pattern of dark and li
 
 Whether you build a scene in a photo studio or a path-tracer, the viewer never sees a 3D world. They see a **flat rectangle of light values**. Treating your frame as a **flat pattern first** is one of the cheapest habits in visual direction.
 
-Start with a test. Here are two real packshots, forced into **only two tones** (black or white, split at the level that best separates dark from light in each picture) and shown at three sizes.
+Start with a test. Here are two real campaign pictures, a bottle and a necklace. First in colour:
 
-<ThreeSizes title="Two tones, three sizes" subtitle="The same picture at 360, 120 and 48 px wide. Real relative scale." rows={[
-  { name: 'Guerlain L\'Heure Bleue', items: [{ src: '/images/visual/reading/guerlain-bw360.png', w: 360 }, { src: '/images/visual/reading/guerlain-bw120.png', w: 120 }, { src: '/images/visual/reading/guerlain-bw48.png', w: 48 }] },
-  { name: 'Dior Addict', items: [{ src: '/images/visual/reading/dior-bw360.png', w: 360 }, { src: '/images/visual/reading/dior-bw120.png', w: 120 }, { src: '/images/visual/reading/dior-bw48.png', w: 48 }] },
+<PlateRow title="Before the test" cols={2} items={[
+  { src: '/images/visual/ex/givenchy-tokyo-mystery.jpg', label: 'Givenchy, Tokyo Mystery', sub: '© Givenchy' },
+  { src: '/images/visual/ex/cartier-necklace.jpg', label: 'Cartier high jewellery', sub: '© Cartier' },
 ]} />
 
-<GuessReveal question="Look at each row from left to right. At which size can you no longer name the product in each picture? Which picture survives smaller, and why?" label="Reveal">
+Press releases: [Givenchy](https://prtimes.com/main/html/rd/p/000000430.000002434.html), [Cartier](https://prtimes.com/main/html/rd/p/000000298.000016275.html).
 
-**Guerlain:** at 360 px you read a bottle, a label and the words *L'HEURE BLEUE*. At 120 px you still get a bottle shape, but the wording has gone. At 48 px nothing identifies it: a black-and-white speckle.
+Now forced into **only two tones** (black or white, split at the level that best separates dark from light in each picture) and shown at three sizes. **Guess first:** which one can you still name when it is tiny?
 
-**Dior:** at 360 px the bottle appears as an **outline** (the dark edges and the wordmark), with the pale body vanishing into the white ground. At 120 px the shape is still there. At 48 px it is a thin vertical form on a bright field.
+<ThreeSizes title="Two tones, three sizes" subtitle="The same picture at 360, 120 and 48 px wide. Real relative scale." rows={[
+  { name: 'Givenchy', items: [{ src: '/images/visual/ex/givenchy-tokyo-mystery-bw360.png', w: 360 }, { src: '/images/visual/ex/givenchy-tokyo-mystery-bw120.png', w: 120 }, { src: '/images/visual/ex/givenchy-tokyo-mystery-bw48.png', w: 48 }] },
+  { name: 'Cartier', items: [{ src: '/images/visual/ex/cartier-necklace-bw360.png', w: 360 }, { src: '/images/visual/ex/cartier-necklace-bw120.png', w: 120 }, { src: '/images/visual/ex/cartier-necklace-bw48.png', w: 48 }] },
+]} />
 
-Two lessons. First, **a picture can survive in two tones because of its masses (Guerlain) or because of its edges (Dior)**, and the two fall apart in different ways: Guerlain loses its wording first, Dior keeps a clean outline longer. Second, size is a real test: if your product is not named at the size it will be seen (a thumbnail, a feed tile), what you added after the Notan cannot save it.
+<GuessReveal question="Look at each row from left to right. What is left of each product at 48 px, and what has each one lost?" label="Reveal">
 
-**Take it to a packshot:** make your two-tone test at the smallest size the picture will be shown, not the largest. Fix the masses first, then the details.
+**Givenchy:** the glass vanishes into the white ground at every size. What stays is **two black squares**, the cap and the label. They are still there at 48 px. The bottle is no longer drawn, but its signature is.
+
+**Cartier:** the ring of the necklace still reads at 48 px. But the pendant at the bottom **merges with the shadow** on the right: the light fades across the gold ground, crosses the threshold, and takes part of the jewel with it. The fine stones turn into a ragged edge.
+
+Two lessons. A few **big flat darks** (a cap, a label) survive any size. And a **lighting gradient** behind the hero can swallow the part that sits in its dark half.
+
+**Take it to a packshot:** run the two-tone test at the smallest size the picture will be shown. In a render, check where your background falloff crosses the value of the product.
 
 </GuessReveal>
 
-*How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 114 for Guerlain, 179 for Dior, on the full-size image). The percentages of light pixels barely change with size (Guerlain 44 to 45%, Dior 66 to 67%).
+*How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 142 for Givenchy, 153 for Cartier, on the full-size image). Light pixels stay at about 94% (Givenchy) and 56 to 58% (Cartier) across the three sizes.
 
 ---
 
@@ -68,11 +77,11 @@ The **negative space** (the shapes of the background trapped between the object,
 
 ## Try it on new pictures
 
-<Shots n={[1382, 87, 1370]} />
+<Shots n={[1382, 221, 362]} />
 
 <GuessReveal question="Squint. In each picture, name the one biggest dark shape and the one biggest light shape. Which picture is still readable as a tiny thumbnail?">
 
-**Our reading.** The lit face on black is two clear masses: skin and ground. The square bottle on white splits into black cap, black label and a pale surround, and survives small. The green bottle is dark against a light that fades to dark, so only the middle keeps a strong edge.
+**Our reading.** The lit face on black is two clear masses: skin and ground. The gold serum on white is one dark capsule and survives small. The black tubes on black almost vanish: only the rim lines and the red bases would survive small.
 
 </GuessReveal>
 
@@ -81,10 +90,10 @@ The **negative space** (the shapes of the background trapped between the object,
 ## Test yourself
 
 <PageQuiz id="flat-plane-and-notan-quiz" title="Read it flat, in two tones" intro="Six checks on the flat pattern of a picture. Guess first, then read why. Questions and answers reshuffle every time." questions={[
-  { stage: "Review", q: "Guerlain L'Heure Bleue, forced into two tones and shown at 120 px wide. At 360 px you could read a bottle, a label and the words. Predict: what has gone first?", image: { src: '/images/visual/reading/guerlain-bw120.png', alt: "Guerlain L'Heure Bleue With Love packshot in two tones at 120 px wide (c) Guerlain, shown for private study", w: 120, h: 150, maxWidth: 240 }, options: ["The wording, L'HEURE BLEUE.", "The bottle shape.", "The dark and light masses.", "The share of light pixels."], answer: 0, why: "At 120 px the bottle shape is still there but the wording has gone; at 48 px nothing identifies the picture. The share of light pixels barely changes with size (44 to 45% for Guerlain), so it is the fine detail that goes, not the masses. Size is a real test: name the product at the size it will actually be seen." },
-  { stage: "Review", q: "Dior Addict in two tones at 360 px. The pale glass body has vanished into the white ground. What carries the reading now?", image: { src: '/images/visual/reading/dior-bw360.png', alt: "Dior Addict packshot in two tones at 360 px wide (c) Parfums Christian Dior, shown for private study", w: 360, h: 450, maxWidth: 260 }, options: ["The dark edges (the outline) and the wordmark.", "A large dark mass in the centre.", "The colour of the liquid.", "The texture of the plinth."], answer: 0, why: "Guerlain survives in two tones because of its masses, Dior because of its edges, and the two fall apart in different ways: Guerlain loses its wording first, Dior keeps a clean outline longer. When you test a frame, ask which of the two your picture depends on." },
+  { stage: "Review", q: "Givenchy in two tones at 120 px wide. The glass has gone into the white ground. What still identifies the product?", image: { src: '/images/visual/ex/givenchy-tokyo-mystery-bw120.png', alt: "Givenchy Tokyo Mystery bottle in two tones at 120 px (c) Givenchy, shown for private study", w: 120, h: 131, maxWidth: 240 }, options: ["The two black masses: cap and label.", "The outline of the glass.", "The colour of the liquid.", "The lettering on the label."], answer: 0, why: "Two flat dark shapes survive down to 48 px. The glass, the liquid and the lettering do not. Big simple darks are what a thumbnail keeps." },
+  { stage: "Review", q: "Cartier in two tones. Which part of the necklace is lost?", image: { src: '/images/visual/ex/cartier-necklace-bw360.png', alt: "Cartier necklace in two tones at 360 px (c) Cartier, shown for private study", w: 360, h: 450, maxWidth: 280, boxes: [{ x: 0.42, y: 0.12, w: 0.3, h: 0.1, label: 'A' }, { x: 0.57, y: 0.68, w: 0.25, h: 0.2, label: 'B' }] }, options: ["B: the pendant, which merges with the dark half of the background.", "A: the top of the ring.", "Both equally.", "Neither: the whole necklace stays clear."], answer: 0, why: "The background fades from light gold to shadow. Where it falls below the threshold it becomes one black mass with the pendant." },
   { stage: "Process", q: "You are building a 3D packshot scene. The grey matte clay version is done and the camera is locked. What is the next step?", options: ["Key light and negative fill, no micro-textures yet, then squint and run the two-tone test.", "Build the glass and metal shaders, then light the scene.", "Add rim cards and the plinth texture.", "Run the final denoise and compare with the clay."], answer: 0, why: "The order on the page is geometry and camera, then light and Notan, then materials and micro-light. Decide the pattern before the shaders, then check that each material supports the pattern instead of breaking it." },
   { stage: "Concept", q: "Arthur Wesley Dow named an order of dependence in Composition (1899). Which is it?", options: ["Good colour depends on good notan, and notan depends on good spacing.", "Good spacing depends on good colour, and colour on notan.", "Good notan depends on good colour, and colour on line.", "Notan, colour and spacing are independent of each other."], answer: 0, why: "Dow: 'Good color is dependent upon good notan, and that in turn is dependent upon good spacing.' The page also notes that Dow's text gives no percentages of dark, mid or light, so treat any rule that quotes them with suspicion." },
   { stage: "Critique", q: "Your comp passes the two-tone test at 360 px but falls apart at 48 px, which is the size of the feed tile. What do you fix first?", options: ["The masses: the big dark and light shapes. Details come after.", "The wordmark, so that it reads at 48 px.", "The micro-textures on the glass.", "Nothing: 360 px is the master size, so it passes."], answer: 0, why: "Make the test at the smallest size the picture will be seen, then fix the masses first and the details second. If the product is not named at the size it will be seen, what you added after the Notan cannot save it." },
-  { stage: "Framing", q: "Dior Addict: the heavy flacon should not float on the page. Which area does the page say can tie the hero to the frame?", image: { src: '/images/visual/cases/dior-addict-hero.jpg', alt: "Dior Addict packshot (c) Parfums Christian Dior, shown for private study", w: 819, h: 1024, maxWidth: 300, boxes: [{ x: 0.5, y: 0.89, w: 1, h: 0.2, label: 'A' }, { x: 0.5, y: 0.1, w: 1, h: 0.18, label: 'B' }, { x: 0.5, y: 0.62, w: 0.3, h: 0.2, label: 'C' }] }, options: ["A: the plinth edge and the cast shadow, which run out to the frame edges.", "B: the smooth pink backdrop at the top.", "C: the chrome monogram at the centre.", "None of them: a hero always floats unless it touches the frame."], answer: 0, why: "The page asks you to let the cast shadow or the plinth edge connect the hero to the frame. The negative shapes of the background are part of the design: look at the shapes between things, not only the things." }
+  { stage: "Framing", q: "In your render, a soft gradient runs across the backdrop behind a dark bottle. What should you check?", options: ["Where the gradient reaches the bottle's own value, and whether part of the silhouette disappears there.", "That the gradient is as smooth as possible, nothing else.", "That the backdrop is darker than the bottle everywhere.", "Nothing: a gradient cannot affect a silhouette."], answer: 0, why: "The Cartier picture shows it: a falloff can merge with part of the subject. Squint or run the two-tone test and move the falloff, or add a rim light there." }
 ]} />

@@ -6,8 +6,8 @@ import { VisualDiagramFrame } from './visual-diagrams';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const IMAGES: Record<string, { label: string; src: string; w: number; h: number; simple?: string }> = {
-  guerlain: { label: "Guerlain L'Heure Bleue", src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', w: 1350, h: 1688, simple: '/images/visual/saliency/guerlain-saliency.png' },
-  dior: { label: 'Dior Addict', src: '/images/visual/cases/dior-addict-hero.jpg', w: 819, h: 1024 },
+  porthole: { label: 'Cartier', src: '/images/visual/ex/cartier-porthole.jpg', w: 800, h: 1000, simple: '/images/visual/saliency/porthole-saliency.png' },
+  opium: { label: 'YSL Black Opium', src: '/images/visual/ex/ysl-black-opium.jpg', w: 800, h: 450, simple: '/images/visual/saliency/opium-saliency.png' },
   heda: { label: 'Heda, 1635', src: '/images/visual/refs/heda-still-life.jpg', w: 1280, h: 1002, simple: '/images/visual/saliency/heda-saliency.png' },
 };
 
@@ -19,7 +19,7 @@ const MODELS: { id: string; label: string; note: string }[] = [
 ];
 
 export function SaliencyCompare() {
-  const [img, setImg] = React.useState<keyof typeof IMAGES>('guerlain');
+  const [img, setImg] = React.useState<keyof typeof IMAGES>('porthole');
   const [model, setModel] = React.useState('orig');
   const I = IMAGES[img];
   const avail = MODELS.filter((m) => m.id !== 'simple' || I.simple);
@@ -35,6 +35,7 @@ export function SaliencyCompare() {
       </div>
       <div className="relative mx-auto w-full overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${I.w} / ${I.h}`, maxWidth: 520 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
+        {m === 'simple' && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${I.src}`} alt="" className="absolute inset-0 h-full w-full" />}
         <img src={`${BASE}${src}`} alt={`${I.label}: ${m}`} className="absolute inset-0 h-full w-full" />
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">

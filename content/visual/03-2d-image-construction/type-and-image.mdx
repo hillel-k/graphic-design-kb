@@ -58,41 +58,50 @@ A third mode, not from Barthes but a **working term in this KB**: type and image
 
 ---
 
-## 3. A Real Packshot, With and Without Its Words
+## 3. A Real Campaign Banner, With and Without Its Big Word
 
-The Guerlain *L'Heure Bleue, With Love* packshot carries three kinds of type: the maker's name (on the collar and the ribbon), the product name in gold, and a small frosted line, **WITH LOVE**. Switch between the original and a version with only that line removed.
+This Tom Ford *Tobacco Chocolat* banner says the maker's name twice: huge on the left, and small on the bottle's label above the product name. Switch between the original and a version with only the big word removed.
 
 <BeforeAfter
-  title="Same packshot, one line removed"
-  subtitle="Switch between the two. Only 'WITH LOVE' changes."
-  a={{ src: "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", label: "Original", alt: "Guerlain L'Heure Bleue packshot with the frosted line WITH LOVE on the glass" }}
-  b={{ src: "/images/visual/cases/guerlain-without-with-love.jpg", label: "Without WITH LOVE", alt: "The same packshot with the line WITH LOVE removed from the glass" }}
-  w={1350}
-  h={1688}
+  title="Same banner, one word removed"
+  subtitle="Switch between the two. Only the large 'TOM FORD' changes."
+  a={{ src: "/images/visual/ex/tomford-tobacco.jpg", label: "Original", alt: "Tom Ford Tobacco Chocolat banner with a large white TOM FORD left of the bottle" }}
+  b={{ src: "/images/visual/ex/tomford-tobacco-nowordmark.jpg", label: "Without the big word", alt: "The same banner with the large TOM FORD removed" }}
+  w={800}
+  h={450}
 />
 
-*The second version is a teaching edit, not Guerlain's artwork: the area behind the letters was filled by blending smoothly between the glass just above and just below it. Nothing else was changed.*
+*© Tom Ford Beauty. [Press release](https://prtimes.com/main/html/rd/p/000000085.000081674.html). The second version is our teaching edit, not Tom Ford's artwork: the letters were filled in from the black around them.*
 
 <ChoiceQuiz
-  title="What do those two words do?"
+  title="The label already says TOM FORD. What is the big one for?"
   subtitle="Decide, then reveal."
   questions={[
-    { q: "Is 'WITH LOVE' doing anchorage, relay, illustration or collision?", options: ["Anchorage", "Relay", "Illustration (repeats the picture)", "Collision"], answer: 0, why: <>The frozen flowers, the night sky and the ribbon allow many readings: winter, magic, night, luxury. With the line, one reading wins: this is a <b>gift, sent from the maker to you</b>. That is anchorage. A little relay is mixed in, because it adds a sentiment and a sender the picture cannot show. It is not illustration (the picture shows no giving) and not collision (the line does not fight the image). Barthes' categories are tools, and a careful reader can argue for the mix. The useful habit is to name what the words add.</> },
+    { q: "Which job does the large 'TOM FORD' mostly do?", options: ["Anchorage: it says whose picture this is, at a glance", "Relay: it adds a story step", "Collision: it fights the image", "Nothing: it is a duplicate"], answer: 0, why: <>Without it, the frame is a beautiful amber bottle whose owner you learn only by reading a small label. With it, you know the house <b>before you look at the bottle</b>, even on a small screen. It duplicates the label's words, but not their job.</> },
   ]}
 />
 
-**The type has its own hierarchy.** Measure the two gold and white lines against each other:
+**The type has its own hierarchy.** Measured on the 800 px wide file:
 
 | Line | Capital height | Letters against what is behind them |
 | :--- | :--- | :--- |
-| **L'HEURE BLEUE** (gold, on deep blue) | about 90 to 100 px | **2.55 : 1** |
-| **WITH LOVE** (frosted white, on pale blue glass) | about 42 px | **1.45 : 1** |
+| Large **TOM FORD** (white on black) | about 54 px | **17 : 1** |
+| Label **TOM FORD** (gold on black) | about 11 px | **5.1 : 1** |
+| Label **TOBACCO CHOCOLAT** (gold on black) | about 11 px | **5.1 : 1** |
 
-The product name is more than twice as tall and has the stronger contrast. The sentiment is deliberately the quiet line. Both ratios are far below the 4.5 : 1 that screen-text guidelines ask of body copy (3 : 1 for large text), which is expected for large pictorial lettering. Here the ratio is a way to **compare two lines with each other**, not a pass or fail.
+The big word is about five times taller and more than three times higher in contrast. There is no doubt which is read first. The label is for the person who has already stopped.
 
-*Method: capital heights read from the rows where the letter pixels sit in the original (full 1,350 px width). Contrast uses the WCAG relative-luminance formula, (L1 + 0.05) / (L2 + 0.05), on linear Rec. 709 luminance. For WITH LOVE, the letter pixels are the ones that changed when the line was filled in (mean luminance 0.856 against 0.574 behind them). For L'HEURE BLEUE, the letter pixels are the gold ones in a box around the two lines (mean 0.507) against the median of everything else in the box (0.169).*
+*Method: capital heights read from the rows the letter pixels occupy. Contrast uses the WCAG relative-luminance formula, (L1 + 0.05) / (L2 + 0.05), comparing the mean of the letter pixels with the mean of what is around them.*
 
-**Take it to a packshot:** decide the job of each line (name, quiet sentiment, claim) and give each its own size and contrast. If two lines are equally loud, neither wins.
+**Take it to a packshot:** decide the job of each line (house, product name, claim) and give each its own size and contrast. If two lines are equally loud, neither wins.
+
+---
+
+### The same release, in motion
+
+Tap to play. Note the second when the name first appears, and whether it sits on the bottle, beside it or across the whole frame. The stills above are one answer; the films may give another.
+
+<CampaignShorts brand="tom-ford-beauty" campaign="2026-08-27-tobacco-chocolat" />
 
 ---
 
@@ -176,11 +185,11 @@ Type can also be **placed in the depth stack**: behind the hero (the object over
 
 ## Try it on new pictures
 
-<Shots n={[1098, 1201, 1395]} />
+<Shots n={[1087, 1914, 1881]} />
 
 <GuessReveal question="For each: does the type name what you see, add something you cannot see, or act as part of the picture?">
 
-**Our reading.** Armani's line names the product and shade: it anchors. 'Burberry Her, the new parfum' anchors the bottle to a name, while the London skyline says the rest. The Park Avenue sign is type inside the scene, and it adds a place the product alone cannot.
+**Our reading.** The huge ARMANI crosses the top of the model's head: the word is part of the layout, not a caption under it. Marc Jacobs stacks the names in calm sky and grass: they anchor four busy bottles. Penhaligon's puts 'Gifts bound for greatness' on its own green panel: it adds what the picture of travellers cannot say, which is relay.
 
 </GuessReveal>
 
@@ -191,8 +200,8 @@ Type can also be **placed in the depth stack**: behind the hero (the object over
 <PageQuiz id="type-and-image-quiz" title="Words are part of the picture" intro="Six checks on what the type does to the image. Guess first, then read why. Questions and answers reshuffle every time." questions={[
   { stage: "Concept", q: "A headline states the idea the image illustrates, and closes off the other readings. Which of Barthes' functions is it?", options: ["Anchorage", "Relay", "Collision", "Open work"], answer: 0, why: "Images are polysemous. Text anchors one of the possible meanings and closes off the others, which is the most common function of text in press and advertising. A headline, a caption or a product name that fixes the meaning of a mysterious object are all anchorage." },
   { stage: "Concept", q: "Your brief is a launch told across four frames, each one adding a step to the story. Which mode of type and image do you plan for?", options: ["Relay", "Anchorage", "Collision", "No text"], answer: 0, why: "In relay, text and image complete each other: each supplies what the other lacks, and in a sequence each line continues the last. Anchorage suits a calm, unambiguous launch, collision a bold or ironic position, and no text an image meant to stay open." },
-  { stage: "Hierarchy", q: "Guerlain L'Heure Bleue, With Love. A is the frosted WITH LOVE, B is the gold L'HEURE BLEUE. Which statement matches the measurements on this page?", image: { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', alt: "Guerlain L'Heure Bleue With Love packshot (c) Guerlain, shown for private study", w: 1350, h: 1688, maxWidth: 300, boxes: [{ x: 0.45, y: 0.61, w: 0.22, h: 0.04, label: 'A' }, { x: 0.45, y: 0.76, w: 0.32, h: 0.13, label: 'B' }] }, options: ["B is more than twice as tall and has the stronger contrast (2.55 : 1 against 1.45 : 1): the sentiment is deliberately the quiet line.", "A is the taller and louder line, because the sentiment is the headline.", "They are equal, as they should be.", "A has the stronger contrast, B the weaker."], answer: 0, why: "Capital height is about 90 to 100 px for the name against about 42 px for the sentiment. Both ratios are far below the 4.5 : 1 guideline for body copy, which is expected for large pictorial lettering: here the ratio is a way to compare two lines, not a pass or fail. If two lines are equally loud, neither wins." },
-  { stage: "Concept", q: "The Dior letters in this frame are a chrome object standing in the syrup. This page lists 'type treated as a physical object in the scene' under which mode?", image: { src: '/images/visual/cases/dior-addict-hero.jpg', alt: "Dior Addict packshot (c) Parfums Christian Dior, shown for private study", w: 819, h: 1024, maxWidth: 280, boxes: [{ x: 0.5, y: 0.62, w: 0.3, h: 0.2, label: 'A' }] }, options: ["Collision", "Anchorage", "Relay", "None: type is never part of the scene"], answer: 0, why: "Collision is a working term in this KB, not from Barthes: type and image contradict or compete on purpose. Treating type as a physical object in the scene is one of the page's examples. The categories are tools: a careful reader could argue for a mix, and the useful habit is to name what the words do." },
+  { stage: "Hierarchy", q: "Tom Ford, Tobacco Chocolat. A is the large word, B is the label. Which statement matches the measurements on this page?", image: { src: '/images/visual/ex/tomford-tobacco.jpg', alt: "Tom Ford Tobacco Chocolat banner (c) Tom Ford Beauty, shown for private study", w: 800, h: 450, maxWidth: 380, boxes: [{ x: 0.33, y: 0.5, w: 0.47, h: 0.13, label: 'A' }, { x: 0.766, y: 0.545, w: 0.12, h: 0.15, label: 'B' }] }, options: ["A is about five times taller and higher in contrast (17 : 1 against 5.1 : 1): it is read first.", "B is read first, because it is on the product.", "They are equal, as they should be.", "A is taller but weaker in contrast than B."], answer: 0, why: "Capital height is about 54 px for the big word against about 11 px for the label. The label waits for someone who has already stopped." },
+  { stage: "Concept", q: "Here the lettering is a street sign standing in the scene. This page lists 'type treated as a physical object in the scene' under which mode?", image: { src: '/images/library/helena-rubinstein/2024-11-01-holiday-2024-travel-to-new-york-city/9d55ce3f8e.jxl', alt: "Helena Rubinstein campaign visual with a PARK AV street sign (c) Helena Rubinstein, shown for private study", w: 800, h: 800, maxWidth: 280 }, options: ["Collision", "Anchorage", "Relay", "None: type is never part of the scene"], answer: 0, why: "Collision is a working term in this KB, not from Barthes. Treating type as a physical object in the scene is one of the page's examples. The categories are tools: here you could argue the sign also relays a place, and the useful habit is to name what the words do." },
   { stage: "Depth", q: "You put the headline behind the hero, so the bottle overlaps the letters. What do you gain, and what must you watch?", options: ["It feels dimensional through occlusion, but keep enough of each letter visible to read.", "Nothing changes: depth does not affect type.", "It always improves legibility.", "It turns the text into relay."], answer: 0, why: "Type can sit behind, beside or in front of the hero. Behind uses the same occlusion cue as amodal closure in the Gestalt page. Use it deliberately, and keep enough of each letter visible." },
   { stage: "Copy", q: "For a fragrance packshot of a bottle on a plinth, which line is relay, rather than repeating the image?", options: ["Top notes: pear and bergamot", "A glass bottle on a plinth", "A beautiful bottle", "Fragrance bottle, front view"], answer: 0, why: "Product and shade names, and scent notes, are relay: they add a fact the image cannot show. A line that only says what the picture already shows ('a bottle' over a bottle) is the common failure: make the text carry something new." }
 ]} />

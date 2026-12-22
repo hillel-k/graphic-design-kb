@@ -20,15 +20,19 @@ The overlay you will see after revealing comes from the **historical model**, my
 
 ## 2. Guess first: a packshot
 
-<GazeGuess title="Guerlain L'Heure Bleue" src="/images/visual/cases/guerlain-lheure-bleue-with-love.jpg" alt="Guerlain L'Heure Bleue packshot" w={1350} h={1688} saliency="/images/visual/saliency/guerlain-saliency.png" model={[{ x: 0.52, y: 0.4, note: 'the gold collar under the stopper. Gold on blue.' }, { x: 0.5, y: 0.09, note: 'the upper-middle sky area between the ribbon and the orchid.' }, { x: 0.19, y: 0.59, note: 'the frosted left leaf.' }]} />
+<GazeGuess title="Cartier, hand at an aircraft window" src="/images/visual/ex/cartier-porthole.jpg" alt="A hand wearing a Cartier watch, raised to an aircraft window at sunset" w={800} h={1000} saliency="/images/visual/saliency/porthole-saliency.png" model={[{ x: 0.84, y: 0.81, note: 'a screw and the lower right corner of the window frame.' }, { x: 0.1, y: 0.89, note: 'the dark sleeve corner at lower left.' }, { x: 0.25, y: 0.89, note: 'just below the watch, where the sleeve meets the pale window.' }]} />
 
-<GuessReveal question="In both pictures the historical model's first choice was a warm gold object (the gilt cup, the gold collar) against a cool or neutral field. Is that where you tapped? What do you think pulls the eye there: its brightness, its colour, or its detail?" label="Reveal what drove the historical model">
+*© Cartier.*
 
-At the cell the historical model picked first, the **colour** map supplied about **two thirds or more of the pull** (79% for the gilt cup, 65% for the gold collar, as the share of the three summed conspicuity maps); brightness and orientation (edge direction) supplied the rest. Warm gold against a cool field is, to this historical model, a **colour surprise**.
+<GuessReveal question="On the painting the historical model's first choice was the gilt cup. On the Cartier picture, do you expect it to choose the watch first?" label="Reveal what drove the historical model">
 
-**What this teaches:** the first pull is often a *small colour accent*, not the biggest or brightest object. On the Guerlain that is useful: the historical model's first stop is the collar, right under the stopper, on the product. **Check your own picture the same way**: does the strongest pull land on the hero, or on something you did not mean to feature?
+**On Heda** its first pick is the gilt cup, and the **colour** map supplies about **79% of the pull** (share of the three summed conspicuity maps). Warm gold against a grey wall is, to this model, a **colour surprise**.
 
-**What it does not teach:** the historical model's second and third picks are weaker (their scores are close to each other), and they depend on the details of my implementation. Do not read the order of M2 and M3 as a ranking of what people see.
+**On Cartier it misses the watch.** Its first pick is the lower right corner of the window frame, then the dark corner of the sleeve. The whole picture is warm, so the gold watch is no colour surprise, and the hard metal corners score higher.
+
+**What this teaches:** a hand-built model has no idea what a watch or a hand is. When your hero shares its colour with everything around it, only **shape, light and meaning** can bring the eye to it. Section 3 shows what trained models do with the same picture.
+
+**What it does not teach:** the historical model's picks have scores close to each other, and they depend on the details of my implementation. Do not read their order as a ranking of what people see.
 
 </GuessReveal>
 
@@ -38,21 +42,22 @@ The model above is the **historical** one: simple and hand-built. Since then, re
 
 <SaliencyCompare />
 
-<GuessReveal question="Look at all three overlays on the Guerlain, then the Dior. Do the trained models agree with each other? Do they agree with the historical model?" label="Reveal what the comparison shows">
+<GuessReveal question="Look at all the overlays on the Cartier picture, then on the YSL one. Do the trained models find the watch? Do they find the YSL logo?" label="Reveal what the comparison shows">
 
 **What I see:**
 
-- **They agree on the product.** On the Guerlain and the Dior, both trained models put the pull on the **bottle**, not on the ribbon, the flowers or the backdrop. MSI-Net's strongest spot is the **stopper**, which is also where the historical model's first pick sat (the gold collar below it).
-- **They differ on how focused the answer is.** MSI-Net marks a few tight spots. UNISAL gives a broad **glow over the whole bottle**. On Heda they disagree more: MSI-Net lights the silver tazza and the oyster plate, UNISAL gives a wide diagonal glow toward the white cloth.
-- **How much they agree, measured:** I normalised each map to 0 to 1 at 720 px on the long side and took the pixel-by-pixel correlation. MSI-Net against UNISAL is **0.58** on the Guerlain, **0.55** on the Dior and **0.69** on Heda. That is moderate agreement, not the same answer.
-- **Both lean to the middle.** The share of each model's top 10% of pixels that sits in the central half of the frame is **69% and 80%** (Guerlain), **53% and 68%** (Dior), **90% and 93%** (Heda). Real viewers do look toward the centre of pictures, and the models learned that. Part of "the bottle is salient" is simply "the bottle is in the middle".
-- **Neither singles out the lettering** at this resolution. If the name matters, test it with people.
+- **Cartier: both trained models find the watch.** Their strongest spot is on the dial (about 21% across, 73 to 74% down), exactly where the historical model failed. MSI-Net is tight on the dial; UNISAL glows over the whole hand.
+- **YSL Black Opium: both trained models pick the strawberry, not the logo.** The peak sits on the fruit (MSI-Net at about 62% across and 25% down, UNISAL 64% and 18%). The historical model's first pick is near the top of the logo, beside the fruit.
+- **How much they agree, measured:** pixel-by-pixel correlation between the two trained maps (each normalised 0 to 1 at 720 px on the long side) is **0.61** on Cartier, **0.83** on YSL and **0.69** on Heda.
+- **Both lean to the middle.** The share of each model's top 10% of pixels in the central half of the frame is **71% and 86%** (Cartier), **79% and 69%** (YSL). Yet on Cartier the peak is near the lower left edge: the watch beats the centre.
 
-**What this teaches:** trained models are generally expected to predict human gaze better than a hand-built one (I did not verify that on these pictures), and two trained models still disagree. Use the part they **share** (the pull is on the bottle) and distrust the part they do not (exactly which spot).
+**What this teaches:** a prop that is big, red and glossy can take the first look from your brand mark. If the logo must win, make the strawberry smaller, darker or softer, and test again.
 
-**Method:** MSI-Net is the author's published model. UNISAL is a community fp16 conversion of the author's model, run on a 256 by 256 squashed copy of the picture. MSI-Net keeps the aspect ratio with padding. I did not compare either model against real eye-tracking on these pictures, and I have not checked their published benchmark scores.
+**Method:** MSI-Net is the author's published model. UNISAL is a community fp16 conversion of the author's model, run on a 256 by 256 squashed copy of the picture. MSI-Net keeps the aspect ratio with padding. I did not compare either model against real eye-tracking on these pictures.
 
 </GuessReveal>
+
+*YSL Black Opium, © YSL Beauté. Cartier, © Cartier.*
 
 ---
 
@@ -85,11 +90,11 @@ Then check with **people**: a trained model like the two above is a reasonable f
 
 ## Guess first on new pictures
 
-<Shots n={[1098, 328, 1062]} />
+<Shots n={[1554, 1424, 1830]} />
 
 <GuessReveal question="Look away, then look. What did you see first in each? Write it down before opening.">
 
-**Our reading.** We expect the face first in the Armani layout and in the NARS portrait, then the product. In the Tom Ford picture we expect the large white name or the lit label. These are guesses from habit, not measurements: if your eye did something else, trust what you noticed and ask why.
+**Our reading.** We expect the eyes first in both portraits, then the hand and cream in the first. In the Maison Margiela picture we expect the pale label, the one light rectangle on a red and brown ground. These are guesses from habit, not measurements: if your eye did something else, trust what you noticed and ask why.
 
 </GuessReveal>
 
@@ -114,7 +119,7 @@ Pause at the first shot. Where did your eye go? Then note the second when the **
 
 ## 6. Test yourself
 
-<PageQuiz id="gaze-choreography-images" title="Read the famous images" intro="Nine studied works, from paintings to current Guerlain, Dior and Chanel packshots and a Meisel editorial. Each question shows one image and asks what the models and measurements say about it. Questions and answers reshuffle every time." questions={[
+<PageQuiz id="gaze-choreography-images" title="Read the famous images" intro="Nine studied works, from paintings to Guerlain, Dior and Chanel packshots and a Meisel editorial. Each question shows one image and asks what the models and measurements say about it. Questions and answers reshuffle every time." questions={[
   { q: "Adams, The Tetons and the Snake River (1942). A trained model (MSI-Net) puts its single strongest spot on one of A, B, C. Which?", image: { src: '/images/visual/refs/adams-tetons-1942.jpg', alt: 'Ansel Adams, The Tetons and the Snake River, 1942', w: 1280, h: 1025, maxWidth: 420, boxes: [{ x: 0.6, y: 0.28, w: 0.07, h: 0.07, label: 'A' }, { x: 0.33, y: 0.77, w: 0.07, h: 0.07, label: 'B' }, { x: 0.07, y: 0.2, w: 0.07, h: 0.07, label: 'C' }], overlayAfter: '/images/visual/saliency/adams-msinet.png' }, options: ["A: the sunlit peak against the dark storm sky.", "B: the bright bend of the river.", "C: the sunlit cloud at the far left.", "None: it spreads evenly over the picture."], answer: 0, why: "The strongest spot sits on the sunlit snow peak. The river measured brighter in our probe (0.79 against 0.41 of screen white), so the pull is not simply the brightest patch: it follows a bright shape that differs from its surroundings, which is the centre-surround idea of the 1998 Itti model. This is one model on one reproduction." },
   { q: "Sugimoto, Caribbean Sea (1980): sky above, sea below, almost nothing else. Where do both MSI-Net and UNISAL put the pull (A, B or C)?", image: { src: '/images/visual/refs/sugimoto-caribbean-1980.jpg', alt: 'Hiroshi Sugimoto, Caribbean Sea, 1980', w: 847, h: 662, maxWidth: 380, boxes: [{ x: 0.5, y: 0.2, w: 0.5, h: 0.07, label: 'A' }, { x: 0.47, y: 0.5, w: 0.5, h: 0.07, label: 'B' }, { x: 0.5, y: 0.82, w: 0.5, h: 0.07, label: 'C' }], overlayAfter: '/images/visual/saliency/sugimoto-msinet.png' }, options: ["B: on the horizon, near the centre of the frame.", "C: on the dark sea at the bottom.", "A: on the bright sky at the top.", "In the four corners."], answer: 0, why: "Both peak on the horizon: MSI-Net at about 48% across and 50% down, UNISAL at about 44% and 51%. An empty picture still has a hot spot, the one edge, and here it is in the middle. UNISAL puts 99% of its strongest 10% of pixels in the central half of the frame, MSI-Net 68%." },
   { q: "Heda, Banquet Piece with Mince Pie (1635). The hand-built 1998 model sums brightness, colour and edge direction. Which spot does it pick first?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635', w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.69, y: 0.19, w: 0.07, h: 0.07, label: 'A' }, { x: 0.7, y: 0.78, w: 0.09, h: 0.09, label: 'B' }, { x: 0.87, y: 0.63, w: 0.07, h: 0.07, label: 'C' }], overlayAfter: '/images/visual/saliency/heda-saliency.png' }, options: ["A: the gilt cup.", "B: the large white satin cloth.", "C: the lemon peel.", "The dark table cloth."], answer: 0, why: "The gilt cup, driven mostly by colour: about 79% of the summed pull at that spot came from the colour channel. The satin is the biggest and brightest area, but a small warm accent on a neutral field stands out more to a centre-surround model. The paper itself says its results do not necessarily indicate similarity to human fixations." },

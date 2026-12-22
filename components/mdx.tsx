@@ -60,6 +60,7 @@ import { GuerlainConstructionPlate } from './guerlain-plate';
 import { GuerlainSlice } from './guerlain-slices';
 import { GlossaryTerm } from './glossary-term';
 import { SameOrDifferent, PolarityPair, LumaPair, ClassifyKey, GazeGuess } from './demos-a';
+import { CampaignShorts } from './social-posts';
 import { PlateRow, SquintSlider, ThreeSizes, GreyImage, TapSpots } from './demos-b';
 import { PickReveal, SortChips, RankGuess, HueBars } from './demos-c1';
 import { ChoiceQuiz, BeforeAfter, WeightGuess } from './demos-c2';
@@ -176,6 +177,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ClassifyKey,
     GazeGuess,
     PlateRow,
+    CampaignShorts,
     SquintSlider,
     ThreeSizes,
     GreyImage,
