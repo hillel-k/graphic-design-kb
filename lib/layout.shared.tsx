@@ -18,6 +18,11 @@ export function baseOptions(): BaseLayoutProps {
         url: '/visual',
         active: 'nested-url',
       },
+      {
+        text: 'Product Photography',
+        url: '/photography',
+        active: 'nested-url',
+      },
     ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };

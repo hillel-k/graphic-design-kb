@@ -1,5 +1,5 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { docsRoute, visualRoute } from './shared';
+import { docsRoute, photoRoute, visualRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
@@ -15,6 +15,16 @@ const docs = defineDocs({
 
 const visual = defineDocs({
   dir: 'content/visual',
+  docs: {
+    schema: pageSchema,
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
+
+const photo = defineDocs({
+  dir: 'content/photography',
   docs: {
     schema: pageSchema,
   },
@@ -45,6 +55,19 @@ ${await page.data.getText('processed')}`,
 });
 
 export const visualLlms = llms(visualSource, {
+  renderPage: async (page) => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
+  renderUrl: (item) => (/^\/.*\.(md|txt)$/.test(item.url) ? `/llms.mdx${item.url}` : item.url),
+});
+
+export const photoSource = loader({
+  baseUrl: photoRoute,
+  source: photo.toFumadocsSource(),
+  plugins: [],
+});
+
+export const photoLlms = llms(photoSource, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText('processed')}`,

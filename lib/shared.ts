@@ -6,6 +6,9 @@ export const docsImageRoute = '/og/docs';
 export const visualRoute = '/visual';
 export const visualImageRoute = '/og/visual';
 
+export const photoRoute = '/photography';
+export const photoImageRoute = '/og/photography';
+
 export const gitConfig = {
   user: 'hillel-k',
   repo: 'graphic-design-kb',
@@ -25,4 +28,12 @@ export function getVisualPageImageUrl(page: { slugs: string[]; locale?: string }
   const segments = [...page.slugs, 'image.png'];
 
   return { segments, url: getVisualImageUrl(segments, page.locale) };
+}
+
+const getPhotoImageUrl = createGetUrl(photoImageRoute);
+
+export function getPhotoPageImageUrl(page: { slugs: string[]; locale?: string }) {
+  const segments = [...page.slugs, 'image.png'];
+
+  return { segments, url: getPhotoImageUrl(segments, page.locale) };
 }

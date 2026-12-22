@@ -23,6 +23,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 function resolveTrackTag(pathname: string | null): string | undefined {
   if (!pathname) return undefined;
   if (pathname.startsWith('/visual')) return 'visual';
+  if (pathname.startsWith('/photography')) return 'photo';
   if (pathname.startsWith('/docs')) return 'print';
   return undefined;
 }
@@ -56,9 +57,10 @@ export default function DefaultSearchDialog(props: SharedProps) {
           <TagsList tag={tag} onTagChange={setTag} allowClear>
             <TagsListItem value="print">Print &amp; Prepress</TagsListItem>
             <TagsListItem value="visual">Visual Direction</TagsListItem>
+            <TagsListItem value="photo">Photography</TagsListItem>
           </TagsList>
           <span className="text-[11px] text-fd-muted-foreground">
-            {tag ? 'Click active tag to search all' : 'Searching both tracks'}
+            {tag ? 'Click active tag to search all' : 'Searching all tracks'}
           </span>
         </SearchDialogFooter>
       </SearchDialogContent>
