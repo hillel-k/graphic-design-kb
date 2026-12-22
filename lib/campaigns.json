@@ -2679,6 +2679,20 @@
   "videos": []
  },
  {
+  "id": "2026-05-20-marc-jacobs-beauty-returns",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2026-05-20",
+  "type": "New launch",
+  "name": "Marc Jacobs Beauty returns",
+  "idea": "A colour cosmetics line built on pleasure and playful textures: make-up should feel as good as it looks.",
+  "page": "https://www.coty.com/news/coty-launches-marc-jacobs-beauty-one-of-the-most-requested-luxury-comebacks",
+  "pics": [
+   2192
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-18-cruise-2027-guccicore-in-times-square",
   "brand": "Gucci",
   "slug": "gucci",
@@ -3310,6 +3324,20 @@
   "videos": []
  },
  {
+  "id": "2026-01-26-bridgerton-fragrance-collection",
+  "brand": "Bridgerton",
+  "slug": "bridgerton",
+  "date": "2026-01-26",
+  "type": "New launch",
+  "name": "Bridgerton fragrance collection",
+  "idea": "A first seasonal collection from the world of the series, each scent telling a new tale.",
+  "page": "https://www.coty.com/news/coty-unveils-the-bridgerton-fragrance-collection-that-will-enchant-the-ton",
+  "pics": [
+   2193
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-01-20-re-plasty-body-cream-feb-2026",
   "brand": "Helena Rubinstein",
   "slug": "helena-rubinstein",
@@ -3467,6 +3495,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000069.000100029.html",
   "pics": [
    1658
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-11-14-jawhara-collection",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2025-11-14",
+  "type": "New launch",
+  "name": "Jawhara collection",
+  "idea": "Five unisex eaux de parfum drawing on the scent heritage of the Middle East.",
+  "page": "https://www.coty.com/news/an-aura-takes-hold-coty-s-jawhara-collection-captivates-consumers-with-premium-fragrance-artistry",
+  "pics": [
+   2194
   ],
   "videos": []
  },
@@ -3644,6 +3686,21 @@
   "videos": []
  },
  {
+  "id": "2025-08-27-adidas-vibes-mists",
+  "brand": "adidas",
+  "slug": "adidas",
+  "date": "2025-08-27",
+  "type": "New launch",
+  "name": "adidas Vibes mists",
+  "idea": "Hair and body mists that extend the mood-based Vibes scents.",
+  "page": "https://www.coty.com/news/coty-pushes-fragrance-boundaries-with-daring-new-adidas-vibes-scents",
+  "pics": [
+   2195,
+   2196
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-08-25-prada-paradigme-men-s-fragrance-sept-2025",
   "brand": "Prada Beauty",
   "slug": "prada-beauty",
@@ -3742,6 +3799,20 @@
   "videos": []
  },
  {
+  "id": "2025-07-17-origen",
+  "brand": "Origen",
+  "slug": "origen",
+  "date": "2025-07-17",
+  "type": "New launch",
+  "name": "Origen",
+  "idea": "A new brand of five scents about discovery and escape, with stories from around the world.",
+  "page": "https://www.coty.com/news/introducing-origen-a-fragrance-collection-where-scent-meets-adventure",
+  "pics": [
+   2197
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-07-04-raspberry-ripple-pop-up-2025",
   "brand": "Jo Malone London",
   "slug": "jo-malone-london",
@@ -3780,6 +3851,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000059.000100029.html",
   "pics": [
    1668
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-06-04-marc-jacobs-at-maison-orveda",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2025-06-04",
+  "type": "Event",
+  "name": "Marc Jacobs at Maison Orveda",
+  "idea": "A talk marking twenty years of Marc Jacobs Illustrated, at Orveda's New York space.",
+  "page": "https://www.coty.com/news/marc-jacobs-celebrates-anniversary-at-maison-orveda",
+  "pics": [
+   2198
   ],
   "videos": []
  },
@@ -3938,6 +4023,34 @@
   "page": "https://prtimes.com/main/html/rd/p/000000040.000043300.html",
   "pics": [
    1399
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-03-jovan-modern-musk-collection",
+  "brand": "Jovan",
+  "slug": "jovan",
+  "date": "2024-09-03",
+  "type": "New launch",
+  "name": "Jovan modern musk collection",
+  "idea": "Layerable musk scents meant to lift the mood.",
+  "page": "https://www.coty.com/news/jovan-unveils-a-new-layerable-mood-boosting-modern-musk-eau-de-parfum-collection",
+  "pics": [
+   2199
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-02-adidas-vibes",
+  "brand": "adidas",
+  "slug": "adidas",
+  "date": "2024-09-02",
+  "type": "New launch",
+  "name": "adidas Vibes",
+  "idea": "Scents for moods and moments, developed with neuroscience: an attitude more than a fragrance.",
+  "page": "https://www.coty.com/news/coty-unveils-six-new-mood-fragrances",
+  "pics": [
+   2200
   ],
   "videos": []
  },
@@ -4155,6 +4268,20 @@
   "videos": []
  },
  {
+  "id": "2023-05-15-infiniment-coty-paris",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2023-05-15",
+  "type": "New launch",
+  "name": "Infiniment Coty Paris",
+  "idea": "A niche fragrance line launched with Orveda, joining art, science and sustainability.",
+  "page": "https://www.coty.com/news/coty-introduces-orveda-serum-and-infiniment-coty-paris-fragrance-as-the-company-charts-a-new-course-at-gala-event-in-cannes",
+  "pics": [
+   2201
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-04-03-la-panthere-with-vanessa-kirby",
   "brand": "Cartier",
   "slug": "cartier",
@@ -4298,6 +4425,20 @@
   "videos": []
  },
  {
+  "id": "2022-04-12-ck-everyone-certified",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2022-04-12",
+  "type": "News",
+  "name": "CK Everyone certified",
+  "idea": "CK Everyone eau de parfum is certified Cradle to Cradle for its design.",
+  "page": "https://www.coty.com/news/calvin-klein-ck-everyone-eau-de-parfum-is-cradle-to-cradle-certified-gold",
+  "pics": [
+   2202
+  ],
+  "videos": []
+ },
+ {
   "id": "2022-04-08-summer-2022-songs-of-rain",
   "brand": "ADDICTION",
   "slug": "addiction",
@@ -4324,6 +4465,20 @@
   "videos": [
    "4X6-x7LvRFI"
   ]
+ },
+ {
+  "id": "2022-02-01-scent-from-captured-carbon",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2022-02-01",
+  "type": "News",
+  "name": "Scent from captured carbon",
+  "idea": "Production starts of fragrances made with ethanol from captured carbon.",
+  "page": "https://www.coty.com/news/coty-starts-production-of-first-globally-distributed-fragrances-made-using-carbon-captured-ethanol",
+  "pics": [
+   2203
+  ],
+  "videos": []
  },
  {
   "id": "2022-01-27-sisley-cushion-foundation-2022",
@@ -4361,6 +4516,20 @@
   "idea": "The warmth and sensuality of wood.",
   "page": "https://prtimes.com/main/html/rd/p/000000008.000081674.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2021-06-18-gucci-flora-with-miley-cyrus",
+  "brand": "Gucci",
+  "slug": "gucci",
+  "date": "2021-06-18",
+  "type": "Campaign or film",
+  "name": "Gucci Flora with Miley Cyrus",
+  "idea": "Miley Cyrus fronts the Flora Gorgeous Gardenia campaign.",
+  "page": "https://www.coty.com/news/miley-cyrus-fronts-new-gucci-flora-gorgeous-gardenia-campaign",
+  "pics": [
+   2204
+  ],
   "videos": []
  },
  {
@@ -4433,6 +4602,76 @@
   "idea": "A citrus floral woody scent meant to surround you like a presence; red bottle graded from the base.",
   "page": "https://prtimes.com/main/html/rd/p/000000001.000046376.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2018-02-01-ck-one-worldwide-campaign",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2018-02-01",
+  "type": "Campaign or film",
+  "name": "CK One worldwide campaign",
+  "idea": "An international cast, directed by Zal Batmanglij and shot by Willy Vanderperre, linking fragrance and fashion.",
+  "page": "https://www.coty.com/news/calvin-klein-unveils-latest-ck-one-global-campaign",
+  "pics": [
+   2205
+  ],
+  "videos": []
+ },
+ {
+  "id": "2018-01-15-chloe-nomade-with-ariane-labed",
+  "brand": "Chloé",
+  "slug": "chloe",
+  "date": "2018-01-15",
+  "type": "Campaign or film",
+  "name": "Chloé Nomade with Ariane Labed",
+  "idea": "Ariane Labed is the face of the new Chloé fragrance.",
+  "page": "https://www.coty.com/news/ariane-labed-is-the-face-of-new-chlo-fragrance",
+  "pics": [
+   2206
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-10-05-eternity-with-jake-gyllenhaal",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2017-10-05",
+  "type": "Campaign or film",
+  "name": "Eternity with Jake Gyllenhaal",
+  "idea": "A print campaign with Jake Gyllenhaal, Liya Kebede and a child actress, shot by Willy Vanderperre.",
+  "page": "https://www.coty.com/news/jake-gyllenhaal-is-the-new-face-of-eternity-calvin-klein",
+  "pics": [
+   2207
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-09-07-tiffany-co-eau-de-parfum",
+  "brand": "Tiffany & Co.",
+  "slug": "tiffany-co",
+  "date": "2017-09-07",
+  "type": "New launch",
+  "name": "Tiffany & Co. eau de parfum",
+  "idea": "The house's fragrance launch.",
+  "page": "https://www.coty.com/news/coty-launches-tiffany-co-eau-de-parfum",
+  "pics": [
+   2208
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-08-15-gucci-bloom",
+  "brand": "Gucci",
+  "slug": "gucci",
+  "date": "2017-08-15",
+  "type": "Campaign or film",
+  "name": "Gucci Bloom",
+  "idea": "The first fragrance by Alessandro Michele.",
+  "page": "https://www.coty.com/news/gucci-bloom-debuting-the-first-fragrance-by-alessandro-michele",
+  "pics": [
+   2209
+  ],
   "videos": []
  }
 ]
