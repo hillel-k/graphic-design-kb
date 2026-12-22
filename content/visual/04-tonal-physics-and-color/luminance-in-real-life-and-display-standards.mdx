@@ -27,7 +27,12 @@ The **black coat**, by about **7×**. Try it below: press "Office vs sunny windo
 2. Press **"Both in the same sun"**. The white card is **30× brighter** than the black one (0.90 ÷ 0.03). Same cards, different light.
 3. Switch **"Camera exposes for"** to the black card in the first scene. The white card goes almost black on screen. A camera or a renderer must **choose which light level becomes "normal"**; everything else follows.
 
-*Numbers: 500 lux (office) and 100,000 lux (direct sun) are rounded typical values. A matte surface returns `light × reflectance ÷ π` nits: 500 × 0.90 ÷ π ≈ 143 nits for the white card, 100,000 × 0.03 ÷ π ≈ 955 nits for the black card, 955 ÷ 143 ≈ 6.7.*
+<details>
+<summary>Numbers and method</summary>
+
+Numbers: 500 lux (office) and 100,000 lux (direct sun) are rounded typical values. A matte surface returns `light × reflectance ÷ π` nits: 500 × 0.90 ÷ π ≈ 143 nits for the white card, 100,000 × 0.03 ÷ π ≈ 955 nits for the black card, 955 ÷ 143 ≈ 6.7.
+
+</details>
 
 ### See it in two famous works
 
@@ -245,7 +250,7 @@ A file's numbers do not mean "this much light" until a **standard** is attached.
 
 ---
 
-## 8. The CG Pipeline (Octane, Arnold in Cinema 4D)
+## 8. The CG Pipeline (Houdini, Karma)
 
 Your renderer does **not** produce nits. It produces **scene-referred linear** values:
 
@@ -266,9 +271,12 @@ Through a camera or the ACES SDR transform, an 18% grey card lands near **10 nit
 
 Phones are usually **Display P3 with the sRGB curve**. Their SDR white floats from about **50 to 1,000+ nits** with the brightness slider and auto-brightness, and HDR photos can go above it. A packshot's **ratios** hold on any phone; its **nits** do not. Also, nits are measured but brightness is *judged* against the surroundings: the same 30-nit grey looks light on the Guerlain dark field and dim on the Dior pink.
 
-### Why the 709 weights go on encoded values
+<details>
+<summary>Why the 709 weights go on encoded values</summary>
 
 It is a 1950s television shortcut (called *non-constant luminance*): cheaper to compute, and close enough for neutral tones. It is the reason luma is only an approximation of true luminance, and is slightly wrong for saturated colours.
+
+</details>
 
 ## 9. What This Means in Your Work
 
@@ -277,36 +285,33 @@ It is a 1950s television shortcut (called *non-constant luminance*): cheaper to 
 | **Judging value** | Convert to **Rec. 709 luma** for Notan, Zone and squint checks (as in [Reading a Reference](/visual/01-visual-research/reading-a-reference)). Do not judge by colour. |
 | **Delivering for web** | Deliver **sRGB** (or Display P3 with an embedded profile) and **check on a phone** at low and high screen brightness. |
 | **Retouching for print** | Work in a wide RGB space (Adobe RGB or ProPhoto, 16-bit) and soft-proof to the printer's CMYK profile (for example FOGRA51). |
-| **CG render (Octane, Arnold)** | Render in **ACEScg**, view through the **ACES 2.0 SDR** transform ([Linear Radiance vs ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr)). Check the 18% grey and the highest highlight. |
+| **CG render (Karma)** | Render in **ACEScg**, view through the **ACES 2.0 SDR** transform ([Linear Radiance vs ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr)). Check the 18% grey and the highest highlight. |
 | **HDR delivery** | Know your target (PQ 1,000 nits or HLG). Grade on an HDR monitor and **always also deliver an SDR version**. |
 | **Bright highlight vs "white"** | In SDR, white is a ceiling. Do not paint large areas at maximum; keep them near **Zone VIII** and save **Zone X** for small glints. |
 | **Talking to others** | Say the standard with every file: "Rec. 709, 100-nit, gamma 2.4", "sRGB", "PQ 1,000". |
 
 ## 10. Test Yourself
 
-<PageQuiz id="luminance-images" title="Measure the famous images" intro="Nine studied works with spots marked, from a 1635 painting to 2026 packshots. Each answer comes from the pixel measurements on this page (relative luminance, 1.0 = screen white). Questions and answers reshuffle every time." questions={[
-  { q: "Heda (1635). Which spot returns less light in this painting: A, the gilt cup, or B, the plain wall behind it?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635', w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.69, y: 0.19, w: 0.06, h: 0.06, label: 'A' }, { x: 0.38, y: 0.24, w: 0.06, h: 0.06, label: 'B' }] }, options: ["A, the gilt cup: about 0.19 against about 0.27 for the wall.", "B, the wall: gold is always the brightest thing.", "They are equal.", "It cannot be measured on a painting."], answer: 0, why: "The cup is darker than the wall behind it. It reads as rich from its saturated colour and small hard glints, not its brightness. Switch the Heda demo to grey to see the glow disappear." },
+<PageQuiz id="luminance-images" title="Measure the famous images" intro="Three checks on studied works with spots marked. Each answer comes from the pixel measurements on this page (1.0 = screen white)." questions={[
   { q: "Heda again. A is the white satin in the light, B is the black table cloth. Both are matte, under the same window. How far apart are they?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635', w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.7, y: 0.78, w: 0.09, h: 0.09, label: 'A' }, { x: 0.84, y: 0.97, w: 0.09, h: 0.05, label: 'B' }] }, options: ["About 8 stops (roughly 340 times).", "About 3 stops (8 times).", "About 5 stops (32 times).", "About 11 stops (2,000 times)."], answer: 0, why: "0.81 against 0.0024 is about 338 times, 8.4 stops, from reflectance alone. A stop is a doubling of light." },
-  { q: "Heda's pewter jug. A is the lit edge, B the side turned away. How far apart are they?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635', w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.816, y: 0.368, w: 0.05, h: 0.05, label: 'A' }, { x: 0.745, y: 0.474, w: 0.05, h: 0.05, label: 'B' }] }, options: ["About 6 stops (roughly 70 times): shiny surfaces mirror what is around them.", "About 1 stop: it is the same pewter.", "About 3 stops.", "No difference once the light is the same."], answer: 0, why: "0.367 against 0.0055 is about 67 times, 6.1 stops. A shiny object has a map of what it reflects, not one brightness." },
-  { q: "Adams (1942). Which is brighter in this print: A, the river's bright bend, or B, the sunlit snow?", image: { src: '/images/visual/refs/adams-tetons-1942.jpg', alt: 'Ansel Adams, The Tetons and the Snake River, 1942', w: 1280, h: 1025, maxWidth: 420, boxes: [{ x: 0.33, y: 0.77, w: 0.06, h: 0.06, label: 'A' }, { x: 0.54, y: 0.26, w: 0.06, h: 0.06, label: 'B' }] }, options: ["A, the river: about 0.79 against 0.41. Water mirrors the bright sky.", "B, the snow, because snow is white.", "They are equal.", "It depends only on the colour of the object."], answer: 0, why: "Whatever points at the most light wins. Matte snow scatters the light it receives, while the river mirrors the sky." },
-  { q: "Adams again. A is a sunlit cloud and B a storm cloud: the same material. How far apart are they?", image: { src: '/images/visual/refs/adams-tetons-1942.jpg', alt: 'Ansel Adams, The Tetons and the Snake River, 1942', w: 1280, h: 1025, maxWidth: 420, boxes: [{ x: 0.07, y: 0.19, w: 0.06, h: 0.06, label: 'A' }, { x: 0.79, y: 0.05, w: 0.06, h: 0.06, label: 'B' }] }, options: ["About 6 stops (more than 50 times), from the light alone.", "Under 1 stop: it is the same material.", "About 2 stops.", "About 12 stops."], answer: 0, why: "0.71 against 0.013 is about 54 times, 5.8 stops. Same cloud material, different light: this is the other half of light times reflectance." },
-  { q: "Sugimoto, Caribbean Sea (1980): sky and sea, nearly empty. Which key does it sit in, and how wide is its range?", image: { src: '/images/visual/refs/sugimoto-caribbean-1980.jpg', alt: 'Hiroshi Sugimoto, Caribbean Sea, 1980', w: 847, h: 662, maxWidth: 380 }, options: ["Mid key (median 120 of 255), with a narrow range of about 4.3 stops.", "Low key, with a range of about 8 stops.", "High key, with a range of about 8 stops.", "Mid key, with the widest range of all the images."], answer: 0, why: "Measured on a 500 by 500 copy: median luma 120, with 27% of pixels in the dark third and 50% in the bright third, and a 5th to 95th percentile range of 4.3 stops. Heda spans about 7.5 stops, so Sugimoto is a quieter picture by this measure." },
   { q: "Dior Sauvage (2026). A is the bottle body, B is the glowing sky near the horizon. Dior makes the bottle the hero. How far apart are they?", image: { src: '/images/visual/refs/dior_sauvage-edp_2026.jpg', alt: 'Dior Sauvage Eau de Parfum packshot (c) Parfums Christian Dior, shown for private study', w: 1295, h: 1400, maxWidth: 320, boxes: [{ x: 0.5, y: 0.45, w: 0.05, h: 0.05, label: 'A' }, { x: 0.8, y: 0.7, w: 0.05, h: 0.05, label: 'B' }] }, options: ["About 6 stops: the hero is about 70 times darker than the sky glow.", "About 1 stop: they are close.", "The bottle is brighter than the sky.", "About 12 stops."], answer: 0, why: "The bottle body measured 0.005 of screen white and the horizon glow 0.36: about 71 times, 6.2 stops. Even the top of the sky (0.038) is 7 times brighter than the bottle. The hero is not the brightest object: it is a dark silhouette against a bright band, with a few small bright accents (the lettering). Dark on light can carry a subject just as well as light on dark." },
-  { q: "Mon Guerlain (2017) on white. The packshot paper is screen white (1.0). How far below that is the gold collar at A?", image: { src: '/images/visual/refs/guerlain_mon-guerlain_2017.jpg', alt: 'Guerlain Mon Guerlain Eau de Parfum packshot (c) Guerlain, shown for private study', w: 1133, h: 1400, maxWidth: 280, boxes: [{ x: 0.5, y: 0.46, w: 0.06, h: 0.05, label: 'A' }] }, options: ["About 1.6 stops: it is about a third as bright as white.", "About 0.1 stops: nearly white.", "About 5 stops.", "About 9 stops."], answer: 0, why: "The collar measured 0.334 (RGB 180, 152, 117), about 1.6 stops under 1.0. This is the darkest accent on a bottle that is otherwise glass and pale pink on white, and it is also where the trained models put the pull (page on gaze). A small, only moderately dark gold ring is enough to anchor a high-key packshot." },
   { q: "Chanel N°5 (holiday 2026). A is the ribbon in the light, B is the white label. Which is brighter, and by how much?", image: { src: '/images/visual/refs/chanel_no5-edp_2026.jpg', alt: 'Chanel N°5 Eau de Parfum holiday 2026 packshot (c) Chanel, shown for private study', w: 1312, h: 1400, maxWidth: 300, boxes: [{ x: 0.72, y: 0.62, w: 0.06, h: 0.06, label: 'A' }, { x: 0.45, y: 0.76, w: 0.06, h: 0.06, label: 'B' }] }, options: ["The label, but only by 0.3 stops: they are nearly equal.", "The ribbon, by 3 stops.", "The label, by 6 stops.", "Identical to the pixel."], answer: 0, why: "The label measured 0.81 and the ribbon 0.66: a ratio of 1.2, 0.3 stops. To the eye the ribbon feels like the brighter thing, because it is large and textured, but the number says they are nearly the same. The difference that guides the eye is not brightness but edges: black type on the flat label. Never judge a tone by how large it feels." }
 ]} />
 
-<Callout type="info" title="Sources and Accuracy">
-  **Read directly from the primary documents (supplied as files):**
-  - **ITU-R BT.709:** the luma weights 0.2126 / 0.7152 / 0.0722 and the encode curve (1.099 L^0.45 − 0.099, linear below 0.018).
-  - **ITU-R BT.1886:** the display curve, exponent 2.404, black-level lift, and a reference white of 100 cd/m².
-  - **ITU-R BT.2035:** reference white 100 cd/m² and a D65 white point for studio viewing.
-  - **ITU-R BT.2020:** red primary (0.708, 0.292), green primary (0.170, 0.797), and luma weights 0.2627 / 0.6780 / 0.0593.
-  - **ITU-R BT.2100:** HLG system gamma 1.2 at a 1,000 cd/m² display, adjusted as 1.2 + 0.42 log10(L_W / 1000).
-  - **ITU-R Report BT.2408:** HDR Reference White at 203 cd/m².
-  - **ARRI false colour specification:** green = 18% middle grey, pink = 1 stop above, red = 1/3 stop below clipping.
+<details>
+<summary>How this was measured, and how far to trust it</summary>
 
-  **Checked by independent calculation:** PQ values (50% ≈ 92 nits, 75% ≈ 983 nits) and the packshot patch readings.
+**Read directly from the primary documents (supplied as files):**
+- **ITU-R BT.709:** the luma weights 0.2126 / 0.7152 / 0.0722 and the encode curve (1.099 L^0.45 − 0.099, linear below 0.018).
+- **ITU-R BT.1886:** the display curve, exponent 2.404, black-level lift, and a reference white of 100 cd/m².
+- **ITU-R BT.2035:** reference white 100 cd/m² and a D65 white point for studio viewing.
+- **ITU-R BT.2020:** red primary (0.708, 0.292), green primary (0.170, 0.797), and luma weights 0.2627 / 0.6780 / 0.0593.
+- **ITU-R BT.2100:** HLG system gamma 1.2 at a 1,000 cd/m² display, adjusted as 1.2 + 0.42 log10(L_W / 1000).
+- **ITU-R Report BT.2408:** HDR Reference White at 203 cd/m².
+- **ARRI false colour specification:** green = 18% middle grey, pink = 1 stop above, red = 1/3 stop below clipping.
 
-  **Stated from standard practice, not opened here:** the CIE chart outline, ACES mid-grey placement, and the real-world lux and reflectance figures (order-of-magnitude estimates, illuminance × reflectance ÷ π).
-</Callout>
+**Checked by independent calculation:** PQ values (50% ≈ 92 nits, 75% ≈ 983 nits) and the packshot patch readings.
+
+**Stated from standard practice, not opened here:** the CIE chart outline, ACES mid-grey placement, and the real-world lux and reflectance figures (order-of-magnitude estimates, illuminance × reflectance ÷ π).
+
+</details>

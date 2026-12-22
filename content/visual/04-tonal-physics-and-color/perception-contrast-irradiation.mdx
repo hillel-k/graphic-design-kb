@@ -9,17 +9,7 @@ A sensor records how much light there is. Your eye **compares each patch with it
 
 ## 1. One grey, two surrounds
 
-<SameOrDifferent title="The same mid-grey on a light and on a dark surround" patch={[128, 128, 128]} grounds={[{ name: 'light', rgb: [235, 235, 235] }, { name: 'dark', rgb: [20, 20, 20] }]} patchName="grey" />
-
-<GuessReveal question="Which grey square looks lighter, the one on the light ground or the one on the dark ground? Does it look a little or a lot lighter?" label="Reveal, then use the slider">
-
-Most people see the square on the **dark** ground as **lighter**, even though both are `128, 128, 128`. Slide the bridge across: when the two squares are joined, they are one grey.
-
-This is **simultaneous contrast**: a patch looks lighter against a dark surround and darker against a light one. **Lateral inhibition** is one proposed mechanism (nerve cells responding to a bright area dampen their neighbours' response), but vision science does not treat the retina alone as the full explanation, so use it as a picture, not as a law.
-
-**Take it to a packshot:** the same frosted bottle looks brighter on a dark sweep than on a pale one. If you judge it on the screen with a dark sweep and then print it on a pale page, it will look duller than you approved. Judge your hero **in the surround it will be seen in**.
-
-</GuessReveal>
+The same grey looks lighter on a dark ground than on a pale one. You can test it yourself in [Colour interaction](/visual/04-tonal-physics-and-color/color-interaction-and-chromatic-semiotics#1-the-same-grey-twice). For a frosted bottle: judge it against the ground it will really be printed on.
 
 ---
 
@@ -47,11 +37,8 @@ Two real optical effects add a soft light around very bright points. **Veiling g
 
 ## Test yourself
 
-<PageQuiz id="perception-contrast-quiz" title="Your eye compares, it does not measure" intro="Six checks on how contrast fools the eye, and what to do about it at the screen. Questions and answers reshuffle every time." questions={[
-  {"stage": "Reference", "q": "The same mid-grey (128, 128, 128) sits on a near-white ground and on a near-black ground. Which looks lighter?", "options": ["The one on the dark ground.", "The one on the light ground.", "Neither: they look identical.", "It depends only on the monitor."], "answer": 0, "why": "This is simultaneous contrast: a patch looks lighter against a dark surround and darker against a light one. When you join the two squares with the bridge slider, they become one grey."},
+<PageQuiz id="perception-contrast-quiz" title="Your eye compares, it does not measure" intro="Three checks on how contrast fools the eye, and what to do about it at the screen." questions={[
   {"stage": "Critique", "q": "You approve a frosted bottle on a dark sweep on screen, and it will print on a pale page. What do you expect?", "options": ["It will look duller than you approved, because the surround changed.", "It will look brighter, because paper reflects light.", "It will look the same.", "Only its colour will change, not its brightness."], "answer": 0, "why": "The same frosted bottle looks brighter on a dark ground than on a pale one. Judge the hero in the surround where it will be seen, or expect a surprise at the final stage."},
-  {"stage": "Framing", "q": "A white square on black and a black square on white are both 84 x 84 pixels. Which looks bigger, and what does the outline test show?", "options": ["The white one looks bigger, and the outline shows they are identical.", "The black one looks bigger, and the outline shows they differ.", "They really are different sizes.", "Neither looks bigger."], "answer": 0, "why": "This is the irradiation illusion described by Helmholtz in 1867: bright shapes on a dark ground seem to spread. How much it grows depends on the viewer and the screen, so the page gives no percentage."},
   {"stage": "Delivery", "q": "The SAUVAGE lettering is light type on a near-black bottle. What does the irradiation effect suggest you do?", "image": {"src": "/images/visual/refs/dior_sauvage-edp_2026.jpg", "alt": "Dior Sauvage Eau de Parfum packshot, (c) Parfums Christian Dior, shown for private study", "w": 1295, "h": 1400, "maxWidth": 300, "boxes": [{"x": 0.5, "y": 0.49, "w": 0.32, "h": 0.07, "label": "A"}]}, "options": ["Check it at its final size on a real screen, and open the spacing or lighten the weight only if it looks clogged to you.", "Enlarge the type by a fixed percentage.", "Nothing: reversed type always looks thinner.", "Swap to dark type."], "answer": 0, "why": "Light type on dark tends to look heavier and tighter than the same artwork dark on light. The page gives no fixed correction, because the effect varies, so the test is a look at the real size on a real screen."},
-  {"stage": "Reference", "q": "A colleague says lateral inhibition proves simultaneous contrast. What is the best reply?", "options": ["It is one proposed mechanism and a useful picture, but vision science does not treat the retina alone as the full explanation.", "Correct: it is the physical law behind it.", "Wrong: it is only a monitor artefact.", "It only applies to colour, not to grey."], "answer": 0, "why": "The page says to use lateral inhibition as a picture, not as a law. The effect is robust and you can measure it with pixels, but the full explanation is not settled, so avoid claiming more than that."},
   {"stage": "Light", "q": "You want to add a glow around a bright glass highlight in the composite. Which description and rule are right?", "options": ["Veiling glare is stray light in the lens that lifts shadows near a bright source; halation is the film glow from light bouncing off the back of the film. Match any you add to a real reference and keep it small.", "They are the same thing; add as much as looks good.", "Both only occur on digital sensors.", "Halation lifts shadows and glare is film glow."], "answer": 0, "why": "The page gives one line each. The rule is to match the effect to a real photograph of the same kind of glass, and to keep it small enough that you would not notice it at thumbnail size."}
 ]} />

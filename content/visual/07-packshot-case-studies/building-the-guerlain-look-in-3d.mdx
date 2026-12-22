@@ -1,9 +1,9 @@
 ---
 title: "Building the Guerlain Look in 3D"
-description: "A pro-level build plan for a dense, glass-led luxury fragrance key visual in Cinema 4D with Octane or Arnold: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, QA gates and failure modes."
+description: "A pro-level build plan for a dense, glass-led luxury fragrance key visual in Houdini with Karma: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, QA gates and failure modes."
 ---
 
-This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Octane and Arnold names differ; the principles do not.
+This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Written for Houdini with Karma; node and setting names are for you to check in your version.
 
 ---
 
@@ -84,7 +84,7 @@ Use **light groups** so you can rebalance in comp. Emulate polarisation by lower
 
 **Camera:** 85–120 mm equivalent, shoulder height, tilted down 3–6°, **near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
 
-**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and Cryptomatte. **Denoise glass only, never the sparkle layer.** Starting samples: Arnold AA 6–10; Octane 2–8k on glass, 1–3k elsewhere. Times are order-of-magnitude only.
+**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and Cryptomatte. **Denoise glass only, never the sparkle layer.** Set Karma samples by test renders on the glass, which is the slowest part.
 
 **Comp stack, back to front:** sky and stars → ribbon back → orchids and petals → flacon → ribbon front → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**.
 
