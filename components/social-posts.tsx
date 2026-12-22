@@ -68,9 +68,10 @@ function ShortCard({ s }: { s: Short }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`https://i.ytimg.com/vi/${s.yt}/oardefault.jpg`}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`;
+            onLoad={(e) => {
+              // YouTube answers a missing vertical thumbnail with a 120 px grey placeholder, not an error.
+              const img = e.currentTarget;
+              if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`;
             }}
             alt=""
             loading="lazy"
