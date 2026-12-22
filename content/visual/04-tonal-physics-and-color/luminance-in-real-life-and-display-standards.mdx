@@ -87,15 +87,11 @@ Colour and light are separate jobs. Colour tells you *what* something is (gold, 
   { src: 'guerlain-name-colour.jpg', label: 'In colour', sub: 'Gold letters on blue glass' },
 ]} />
 
-<GuessReveal question="The name reads instantly in colour. Now imagine removing the colour and keeping only the light. Does the name still read? What do you lose?" label="Reveal the light-only view">
+<GuessReveal question="The name reads instantly in colour. Now imagine removing the colour and keeping only the light. Does the name still read? What do you lose?" label="Reveal the light-only view" show={{"src": "/images/visual/luminance/guerlain-name-luma.jpg", "alt": "Guerlain name lockup, light only (c) Guerlain, shown for private study", "w": 560, "h": 340, "maxWidth": 420, "marks": [{"x": 0.44, "y": 0.44, "w": 0.7, "h": 0.76, "label": "The letters: still the lightest thing in the crop"}, {"x": 0.8, "y": 0.3, "w": 0.08, "h": 0.3, "label": "The glass beside them: clearly darker"}]}}>
 
-<RealImageRow title="Same crop, light only (Rec. 709 luma)" cols={2} items={[
-  { src: 'guerlain-name-luma.jpg', label: 'Light only', sub: 'Silver-grey on dark grey' },
-]} />
+**It still reads.** The letters are *lighter* than the glass behind them: the brightest parts of the letter faces reach about 250 (out of 255), while the glass around them runs from about 40 at the bottom to about 150 behind HEURE. The lockup is built on **light contrast first**, with colour on top.
 
-**It still reads.** The letters are *lighter* than the glass behind them: the brightest pixels of the letter faces reach luma 237 to 252 (out of 255), while the glass around them sits at luma 93 to 165. The lockup is built on **light contrast first**, with colour on top.
-
-**What you lose is the meaning.** The gold turns into silver. Colour carried the word *luxury*; light only carried the word *legible*. A strong design needs both, and needs to know which one is doing which job.
+**What you lose is the meaning** (our reading). The gold turns into silver. Colour carried the word *luxury*; light only carried the word *legible*. A strong design needs both, and needs to know which one is doing which job.
 
 </GuessReveal>
 
@@ -103,7 +99,7 @@ The magenta below marks edges that exist **in colour but not in light**. This is
 
 <PackshotLumaStrip name="guerlain" title="Guerlain: the same image read as light" alt="Guerlain L'Heure Bleue packshot" />
 
-The strongest magenta sits on the **gold lettering** and on the **gold collar**: these are the places where the gold-versus-blue difference is mostly a colour difference. If this were printed in black and white, or seen by someone with colour-vision deficiency, those edges would be the weakest.
+Much of the magenta is on the **gold lettering** and around the **dark foot** of the bottle, with a line along the collar band. There, part of the edge is a colour difference, so it is the part that weakens in black and white.
 
 <GuessReveal question="Pure green and pure blue, both at full strength. Which is lighter to the eye, and by how much?" label="Reveal the greys">
 
@@ -123,17 +119,23 @@ Now measure. **Tap two spots** on a real packshot. The meter gives you the **cod
 
 <SpotMeter />
 
-<GuessReveal question="On the Guerlain image: (1) the snow at the bottom versus the dark sky at the top: how many times brighter is the snow? (2) The gold collar versus the blue band right under it: same question. Guess the ratios, then probe the spots." label="Reveal my readings">
+<GuessReveal question="On the Guerlain image: the snow at the bottom versus the dark sky at the top. How many times brighter is the snow? Guess, then probe the spots." label="Reveal my reading" show={{"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L'Heure Bleue With Love key visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.519, "y": 0.975, "w": 0.111, "h": 0.041, "label": "Snow: about 71 nits"}, {"x": 0.37, "y": 0.089, "w": 0.111, "h": 0.059, "label": "Sky: about 1.7 nits"}]}}>
 
-- **Snow vs sky: about 42×.** Snow (700, 1650) reads **71 nits**; sky (500, 150) reads **1.7 nits**. That is between 5 and 6 stops.
-- **Gold collar vs blue band: about 28×.** The lit gold face (600, 672) reads **82 nits**; the blue band (670, 722) reads **2.9 nits**. They are neighbours on the object, and one is almost five stops brighter than the other. That jump is what makes the collar look like jewellery.
-- Both are 17×17-pixel medians, 709 luma weights, gamma 2.4, 100-nit white (the meter's own settings).
+**About 42×**, between 5 and 6 stops. Snow (700, 1650) reads **71 nits** (box 1); sky (500, 150) reads **1.7 nits** (box 2).
 
 </GuessReveal>
 
-<GuessReveal question="On the Dior image: the pink backdrop at the top versus the stone shelf at the bottom. Which is brighter, and what does that say about the whole picture?" label="Reveal my readings">
+<GuessReveal question="Same image: the lit gold collar versus the violet-blue band right under it. How many times brighter is the gold?" label="Reveal my reading" show={{"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L'Heure Bleue With Love key visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.452, "y": 0.396, "w": 0.081, "h": 0.021, "label": "Lit gold face: about 82 nits"}, {"x": 0.496, "y": 0.428, "w": 0.081, "h": 0.019, "label": "Blue band: about 2.9 nits"}]}}>
 
-The **stone shelf** (200, 950) reads **L\* 89** (72 nits). The **backdrop at the top** (400, 200) reads **L\* 62** (28 nits). The pink wall is a soft gradient from mid tones at the top to near-white at the bottom. That is a **high-key** picture: most of it lives in the light half of the scale. The next section shows what that does to the pixel budget.
+**About 28×.** The lit gold face (600, 672) reads **82 nits** (box 1); the band (670, 722) reads **2.9 nits** (box 2). They are neighbours on the object, almost five stops apart. That jump is what makes the collar look like jewellery (our reading).
+
+All readings: 17×17-pixel medians, 709 luma weights, gamma 2.4, 100-nit white. The meter above averages a smaller 9×9 patch, so your numbers will differ a little.
+
+</GuessReveal>
+
+<GuessReveal question="On the Dior image: the pink backdrop at the top versus the stone shelf at the bottom. Which is brighter, and what does that say about the whole picture?" label="Reveal my readings" show={{"src": "/images/visual/cases/dior-addict-hero.jpg", "alt": "Dior Addict Rosy Glow packshot study (c) Dior, shown for private study", "w": 819, "h": 1024, "maxWidth": 340, "marks": [{"x": 0.244, "y": 0.928, "w": 0.14, "h": 0.06, "label": "Stone shelf: L* 89"}, {"x": 0.183, "y": 0.195, "w": 0.16, "h": 0.08, "label": "Backdrop near the top: L* 69"}]}}>
+
+The **stone shelf** (200, 950) reads **L\* 89** (72 nits, box 1). The **backdrop near the top** (150, 200) reads **L\* 69** (37 nits, box 2). The pink wall is a soft gradient that gets much lighter as it comes down behind the bottle. That is a **high-key** picture: most of it lives in the light half of the scale. The next section shows what that does to the pixel budget.
 
 </GuessReveal>
 
@@ -167,10 +169,10 @@ Image files (JPG, PNG, EXR) use **0 to 255**. Broadcast video uses **16 to 235**
   { src: 'guerlain-range-crushed.jpg', label: 'C' },
 ]} />
 
-<GuessReveal question="Which one is correct, and what went wrong with the other two? (Look at the black of the night sky and the white of the snow.)" label="Reveal which is which">
+<GuessReveal question="Which one is correct, and what went wrong with the other two? (Look at the black of the night sky and the white of the snow.)" label="Reveal which is which" show={{"src": "/images/visual/luminance/guerlain-range-milky.jpg", "alt": "Version A: the milky export of the Guerlain visual (c) Guerlain", "w": 520, "h": 650, "maxWidth": 340, "marks": [{"x": 0.6, "y": 0.07, "w": 0.3, "h": 0.09, "label": "Version A, night sky: lifted to a greyer blue"}, {"x": 0.5, "y": 0.965, "w": 0.5, "h": 0.055, "label": "Version A, snow: dulled"}]}}>
 
 - **A: limited read as full.** Blacks are lifted to grey and whites are dull. This is the "milky" look.
-- **B: correct.** Deep night, bright snow.
+- **B: correct.** Deep night, bright snow. Measured (darkest 0.5% to brightest 0.5%): A runs about 16 to 230, B about 2 to 249, C 0 to 254.
 - **C: full read as limited.** Shadows and highlights clip and the contrast turns harsh.
 
 **If a delivered film looks milky, check this first.**
@@ -293,9 +295,9 @@ It is a 1950s television shortcut (called *non-constant luminance*): cheaper to 
 ## 10. Test Yourself
 
 <PageQuiz id="luminance-images" title="Measure the famous images" intro="Three checks on studied works with spots marked. Each answer comes from the pixel measurements on this page (1.0 = screen white)." questions={[
-  { q: "Heda again. A is the white satin in the light, B is the black table cloth. Both are matte, under the same window. How far apart are they?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635', w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.7, y: 0.78, w: 0.09, h: 0.09, label: 'A' }, { x: 0.84, y: 0.97, w: 0.09, h: 0.05, label: 'B' }] }, options: ["About 8 stops (roughly 340 times).", "About 3 stops (8 times).", "About 5 stops (32 times).", "About 11 stops (2,000 times)."], answer: 0, why: "0.81 against 0.0024 is about 338 times, 8.4 stops, from reflectance alone. A stop is a doubling of light." },
-  { q: "Dior Sauvage (2026). A is the bottle body, B is the glowing sky near the horizon. Dior makes the bottle the hero. How far apart are they?", image: { src: '/images/visual/refs/dior_sauvage-edp_2026.jpg', alt: 'Dior Sauvage Eau de Parfum packshot (c) Parfums Christian Dior, shown for private study', w: 1295, h: 1400, maxWidth: 320, boxes: [{ x: 0.5, y: 0.45, w: 0.05, h: 0.05, label: 'A' }, { x: 0.8, y: 0.7, w: 0.05, h: 0.05, label: 'B' }] }, options: ["About 6 stops: the hero is about 70 times darker than the sky glow.", "About 1 stop: they are close.", "The bottle is brighter than the sky.", "About 12 stops."], answer: 0, why: "The bottle body measured 0.005 of screen white and the horizon glow 0.36: about 71 times, 6.2 stops. Even the top of the sky (0.038) is 7 times brighter than the bottle. The hero is not the brightest object: it is a dark silhouette against a bright band, with a few small bright accents (the lettering). Dark on light can carry a subject just as well as light on dark." },
-  { q: "Chanel N°5 (holiday 2026). A is the ribbon in the light, B is the white label. Which is brighter, and by how much?", image: { src: '/images/visual/refs/chanel_no5-edp_2026.jpg', alt: 'Chanel N°5 Eau de Parfum holiday 2026 packshot (c) Chanel, shown for private study', w: 1312, h: 1400, maxWidth: 300, boxes: [{ x: 0.72, y: 0.62, w: 0.06, h: 0.06, label: 'A' }, { x: 0.45, y: 0.76, w: 0.06, h: 0.06, label: 'B' }] }, options: ["The label, but only by 0.3 stops: they are nearly equal.", "The ribbon, by 3 stops.", "The label, by 6 stops.", "Identical to the pixel."], answer: 0, why: "The label measured 0.81 and the ribbon 0.66: a ratio of 1.2, 0.3 stops. To the eye the ribbon feels like the brighter thing, because it is large and textured, but the number says they are nearly the same. The difference that guides the eye is not brightness but edges: black type on the flat label. Never judge a tone by how large it feels." }
+  {"q": "Heda again. A is the white satin in the light, B is the black table cloth. Both are matte, under the same window. How far apart are they?", "image": {"src": "/images/visual/refs/heda-still-life.jpg", "alt": "Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635", "w": 1280, "h": 1002, "maxWidth": 420, "boxes": [{"x": 0.7, "y": 0.78, "w": 0.09, "h": 0.09, "label": "A"}, {"x": 0.84, "y": 0.965, "w": 0.1, "h": 0.05, "label": "B"}], "marks": [{"x": 0.7, "y": 0.78, "w": 0.09, "h": 0.09, "label": "White satin in the light"}, {"x": 0.84, "y": 0.965, "w": 0.1, "h": 0.05, "label": "Black cloth"}]}, "options": ["About 8 stops (roughly 250 times).", "About 3 stops (8 times).", "About 5 stops (32 times).", "About 11 stops (2,000 times)."], "answer": 0, "why": "The middle of box 1 reads about 0.63 of screen white and box 2 about 0.0026: about 240 times, close to 8 stops. Both are matte and share one window, so most of that comes from reflectance. A stop is a doubling of light. Painting: Willem Claesz. Heda (1635), National Gallery of Art / Wikimedia Commons."},
+  {"q": "Dior Sauvage. A is the bare bottle body, B is the glow near the horizon. Which is lighter, and by about how much?", "image": {"src": "/images/visual/refs/dior_sauvage-edp_2026.jpg", "alt": "Dior Sauvage Eau de Parfum packshot (c) Parfums Christian Dior, shown for private study", "w": 1295, "h": 1400, "maxWidth": 340, "boxes": [{"x": 0.5, "y": 0.4, "w": 0.07, "h": 0.05, "label": "A"}, {"x": 0.81, "y": 0.7, "w": 0.08, "h": 0.06, "label": "B"}], "marks": [{"x": 0.5, "y": 0.4, "w": 0.07, "h": 0.05, "label": "Bare bottle body"}, {"x": 0.81, "y": 0.7, "w": 0.08, "h": 0.06, "label": "Horizon glow"}]}, "options": ["B, the glow, by about 6 stops (about 70 times).", "B, the glow, by about 1 stop.", "A, the bottle, by about 2 stops.", "B, the glow, by about 12 stops."], "answer": 0, "why": "The bottle body (box 1) measures about 0.005 of screen white and the horizon glow (box 2) about 0.36: around 70 times, 6 stops. Even the top of the sky is several times brighter than the bottle. Our reading: the hero is a dark silhouette against a bright band, with the lettering as its light accent. Image: Parfums Christian Dior, from the brand's product imagery, private study."},
+  {"q": "Chanel N°5. A is the fleecy ribbon in the light, B is a blank part of the white label. How do they compare?", "image": {"src": "/images/visual/refs/chanel_no5-edp_2026.jpg", "alt": "Chanel N°5 Eau de Parfum holiday 2026 packshot (c) Chanel, shown for private study", "w": 1312, "h": 1400, "maxWidth": 340, "boxes": [{"x": 0.225, "y": 0.256, "w": 0.06, "h": 0.04, "label": "A"}, {"x": 0.33, "y": 0.81, "w": 0.07, "h": 0.09, "label": "B"}], "marks": [{"x": 0.225, "y": 0.256, "w": 0.06, "h": 0.04, "label": "Ribbon in the light"}, {"x": 0.33, "y": 0.81, "w": 0.07, "h": 0.09, "label": "Blank label"}]}, "options": ["Nearly equal: within about a tenth of a stop.", "The ribbon is brighter, by about 2 stops.", "The label is brighter, by about 2 stops.", "The label is brighter, by about 1 stop."], "answer": 0, "why": "The ribbon where the light hits it (box 1) measures about 0.89 of screen white and the blank label (box 2) about 0.84: under a tenth of a stop apart. A large textured thing and a flat one can be almost the same light; here what makes the label read is the black type on it (our reading). Image: Chanel, from the brand's product imagery, private study."}
 ]} />
 
 <details>

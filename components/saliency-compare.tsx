@@ -8,7 +8,6 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const IMAGES: Record<string, { label: string; src: string; w: number; h: number; simple?: string }> = {
   porthole: { label: 'Cartier', src: '/images/visual/ex/cartier-porthole.jpg', w: 800, h: 1000, simple: '/images/visual/saliency/porthole-saliency.png' },
   opium: { label: 'YSL Black Opium', src: '/images/visual/ex/ysl-black-opium.jpg', w: 800, h: 450, simple: '/images/visual/saliency/opium-saliency.png' },
-  heda: { label: 'Heda, 1635', src: '/images/visual/refs/heda-still-life.jpg', w: 1280, h: 1002, simple: '/images/visual/saliency/heda-saliency.png' },
 };
 
 const MODELS: { id: string; label: string; note: string }[] = [

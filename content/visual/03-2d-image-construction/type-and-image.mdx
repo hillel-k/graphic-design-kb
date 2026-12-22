@@ -64,13 +64,11 @@ This Tom Ford *Tobacco Chocolat* banner says the maker's name twice: huge on the
 
 *© Tom Ford Beauty. [Press release](https://prtimes.com/main/html/rd/p/000000085.000081674.html). The second version is our teaching edit, not Tom Ford's artwork: the letters were filled in from the black around them.*
 
-<ChoiceQuiz
-  title="The label already says TOM FORD. What is the big one for?"
-  subtitle="Decide, then reveal."
-  questions={[
-    { q: "Which job does the large 'TOM FORD' mostly do?", options: ["Anchorage: it says whose picture this is, at a glance", "Relay: it adds a story step", "Collision: it fights the image", "Nothing: it is a duplicate"], answer: 0, why: <>Without it, the frame is a beautiful amber bottle whose owner you learn only by reading a small label. With it, you know the house <b>before you look at the bottle</b>, even on a small screen. It duplicates the label's words, but not their job.</> },
-  ]}
-/>
+<GuessReveal question="The label already says TOM FORD. What is the big one for: anchorage, relay, collision, or nothing?" show={{ src: "/images/visual/ex/tomford-tobacco.jpg", alt: "Tom Ford banner with the large name and the label marked", w: 800, h: 450, maxWidth: 640, marks: [{ x: 0.326, y: 0.5, w: 0.47, h: 0.15, label: "The large TOM FORD" }, { x: 0.766, y: 0.505, w: 0.15, h: 0.2, label: "The same name, small, on the label" }] }}>
+
+**Mostly anchorage.** It says whose picture this is, at a glance. Without it (box 1) the frame is an amber bottle whose owner you learn only by reading the small label (box 2). It repeats the label's words, but not their job.
+
+</GuessReveal>
 
 **The type has its own hierarchy.** Measured on the 800 px wide file:
 
@@ -108,9 +106,21 @@ Tap to play. Note the second when the name first appears, and whether it sits on
 
 <Shots n={[1087, 1914, 1881]} />
 
-<GuessReveal question="For each: does the type name what you see, add something you cannot see, or act as part of the picture?">
+<GuessReveal question="First picture (Armani): is the big word a caption, or part of the picture?" show={{ src: "/images/library/armani-beauty/2026-04-27-prisma-flash-lip-balm-may-2026/fe113342cb.jxl", alt: "Armani Prisma Flash visual with ARMANI across the head", w: 800, h: 800, marks: [{ x: 0.5, y: 0.12, w: 0.72, h: 0.18, label: "ARMANI runs across the head" }] }}>
 
-**Our reading.** The huge ARMANI crosses the top of the model's head: the word is part of the layout, not a caption under it. Marc Jacobs stacks the names in calm sky and grass: they anchor four busy bottles. Penhaligon's puts 'Gifts bound for greatness' on its own green panel: it adds what the picture of travellers cannot say, which is relay.
+**Our reading.** Part of the picture: it is laid over the model, at the scale of the face.
+
+</GuessReveal>
+
+<GuessReveal question="Second picture (Marc Jacobs): what do the stacked names do?" show={{ src: "/images/library/marc-jacobs/2026-02-26-daisy-murakami-march-2026/c01abdf70c.jxl", alt: "Marc Jacobs Daisy Murakami visual with names and bottles marked", w: 800, h: 800, marks: [{ x: 0.5, y: 0.145, w: 0.48, h: 0.23, label: "Names in the calm sky" }, { x: 0.43, y: 0.71, w: 0.66, h: 0.3, label: "Four busy bottles they belong to" }] }}>
+
+**Our reading.** Anchorage: they say what all this colour is.
+
+</GuessReveal>
+
+<GuessReveal question="Third picture (Penhaligon's): does the line name what you see, or add to it?" show={{ src: "/images/library/penhaligons/2026-10-30-penhaligon-s-holiday-2026/4e489d6b09.jxl", alt: "Penhaligon's holiday visual with the headline marked", w: 800, h: 567, maxWidth: 520, marks: [{ x: 0.165, y: 0.48, w: 0.29, h: 0.3, label: "The headline on its own green panel" }] }}>
+
+**Our reading.** Relay: "Gifts bound for greatness" adds what a picture of travellers cannot say.
 
 </GuessReveal>
 
@@ -118,11 +128,12 @@ Tap to play. Note the second when the name first appears, and whether it sits on
 
 ## Test yourself
 
-<PageQuiz id="type-and-image-quiz" title="Words are part of the picture" intro="Three checks on what the type does to the image. Guess first, then read why." questions={[
-  { stage: "Concept", q: "Here the lettering is a street sign standing in the scene. This page lists 'type treated as a physical object in the scene' under which mode?", image: { src: '/images/library/helena-rubinstein/2024-11-01-holiday-2024-travel-to-new-york-city/9d55ce3f8e.jxl', alt: "Helena Rubinstein campaign visual with a PARK AV street sign (c) Helena Rubinstein, shown for private study", w: 800, h: 800, maxWidth: 280 }, options: ["Collision", "Anchorage", "Relay", "None: type is never part of the scene"], answer: 0, why: "Collision is a working term in this KB, not from Barthes. Treating type as a physical object in the scene is one of the page's examples. The categories are tools: here you could argue the sign also relays a place, and the useful habit is to name what the words do." },
-  { stage: "Depth", q: "You put the headline behind the hero, so the bottle overlaps the letters. What do you gain, and what must you watch?", options: ["It feels dimensional through occlusion, but keep enough of each letter visible to read.", "Nothing changes: depth does not affect type.", "It always improves legibility.", "It turns the text into relay."], answer: 0, why: "Type can sit behind, beside or in front of the hero. Behind uses the same occlusion cue as amodal closure in the Gestalt page. Use it deliberately, and keep enough of each letter visible." },
-  { stage: "Copy", q: "For a fragrance packshot of a bottle on a plinth, which line is relay, rather than repeating the image?", options: ["Top notes: pear and bergamot", "A glass bottle on a plinth", "A beautiful bottle", "Fragrance bottle, front view"], answer: 0, why: "Product and shade names, and scent notes, are relay: they add a fact the image cannot show. A line that only says what the picture already shows ('a bottle' over a bottle) is the common failure: make the text carry something new." }
+<PageQuiz id="type-and-image-quiz" title="Words are part of the picture" intro="Two new pictures. Guess first, then see where to look." questions={[
+  { stage: "Concept", q: "What job does the four-line list at the top right do?", image: { src: "/images/library/calvin-klein/2026-02-25-ck-hair-and-body-perfume-mists/43a8a8ff2b.jxl", alt: "Calvin Klein hair and body mists with a Spanish list of qualities (c) Calvin Klein, shown for private study", w: 1600, h: 1600, maxWidth: 340, marks: [{ x: 0.78, y: 0.125, w: 0.34, h: 0.2, label: "The list of qualities" }] }, options: ["Relay: it adds qualities the picture cannot show.", "Anchorage: it tells you which object to look at.", "Collision: it fights the image.", "It only repeats what you can see."], answer: 0, why: "Box 1 says, in Spanish: hydrating, humectant, mood-lifting, light texture. None of that is visible in a bottle." },
+  { stage: "Depth", q: "The man’s hair overlaps the word BOSS. Why does the word still read?", image: { src: "/images/library/hugo-boss/2025-11-26-boss-bottled-beyond/0e9680d8ea.jxl", alt: "Boss Bottled Beyond ad with the middle head overlapping the word BOSS (c) Hugo Boss, shown for private study", w: 1500, h: 1500, maxWidth: 340, marks: [{ x: 0.56, y: 0.185, w: 0.18, h: 0.065, label: "Hair over the bottom of the letters" }] }, options: ["Only the bottom of two letters is covered, so you complete them.", "White type always reads, whatever covers it.", "The word is in front of the head.", "The name is on the bottle too, so this one need not read."], answer: 0, why: "Box 1: the head is in front and hides only a little of the middle letters. You get depth from the overlap while each letter keeps its identifying shape." }
 ]} />
+
+*Quiz pictures: © Calvin Klein ([source](https://prtimes.jp/main/html/rd/p/000000084.000070412.html)); © Hugo Boss ([source](https://prtimes.jp/main/html/rd/p/000000079.000070412.html)). Shown for private study.*
 
 ---
 

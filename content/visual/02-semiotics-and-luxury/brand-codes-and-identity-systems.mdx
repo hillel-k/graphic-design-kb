@@ -23,6 +23,7 @@ Here are four visuals from one YSL Libre release, side by side. Before reading o
   src="/images/visual/ex/ysl-libre-four.jpg"
   alt="Four YSL Libre visuals: the gold monogram close up on wood, purple flowers, vanilla pods and white blossom"
   maxWidth={420}
+  marks={[{"x": 0.21, "y": 0.26, "w": 0.3, "h": 0.4, "label": "Held: the monogram, gold and cut off by the frame"}, {"x": 0.6, "y": 0.39, "w": 0.18, "h": 0.2, "label": "Changes: the material, here purple flowers"}, {"x": 0.07, "y": 0.82, "w": 0.12, "h": 0.3, "label": "and here vanilla pods"}]}
   question={<>For each element, is it <b>held</b> across all four, or does it <b>change</b>?</>}
   bins={['Held in all four', 'Changes']}
   items={[
@@ -31,7 +32,6 @@ Here are four visuals from one YSL Libre release, side by side. Before reading o
     { text: 'The very close crop', bin: 0, why: 'All four are macro views: you never see a whole monogram or a whole bottle.' },
     { text: 'The dominant colour of the ground', bin: 1, why: 'Brown, violet, near-black, cream. It follows the material.' },
     { text: 'Glossy metal with long warm highlights', bin: 0, why: 'The metal is lit the same way, so it reads as one object moved between sets.' },
-    { text: 'The tilt of the monogram', bin: 1, why: 'Each frame sets it at a different angle, always off the straight axis.' },
   ]}
 >
 
@@ -91,6 +91,7 @@ A brand with only practical codes feels clinical. One with only utopian codes ca
   src="/images/visual/ex/ysl-libre-four.jpg"
   alt="Four YSL Libre visuals"
   maxWidth={320}
+  marks={[{"x": 0.05, "y": 0.175, "w": 0.1, "h": 0.31, "label": "Ludic: wood you can almost feel"}, {"x": 0.6, "y": 0.39, "w": 0.18, "h": 0.2, "label": "Ludic: velvet petals"}, {"x": 0.21, "y": 0.26, "w": 0.3, "h": 0.4, "label": "Utopian layer: the gold monogram"}]}
   question={<>Which kind of value does this image mostly sell?</>}
   options={[
     'Practical: it works',
@@ -172,9 +173,11 @@ This test needs **real audience data**. Without it, a code may only feel distinc
 
 <Shots n={[1124, 1140, 1142]} />
 
-<GuessReveal question="Three pictures from one brand. What stays the same, and what changes?">
+<GuessReveal question="Three pictures from one brand. What stays the same, and what changes?" show={{ src: "/images/visual/ex/trio-prada-triangle.jpg", alt: "Three Prada Beauty pictures side by side, the triangles outlined", w: 2432, h: 800, maxWidth: 600, marks: [{"x": 0.118, "y": 0.28, "w": 0.132, "h": 0.36, "label": "Triangle: the closed lid"}, {"x": 0.508, "y": 0.48, "w": 0.128, "h": 0.16, "label": "Triangle: the lid in a field of pans"}, {"x": 0.753, "y": 0.835, "w": 0.112, "h": 0.29, "label": "Triangle: the compact in the hand"}] }}>
 
-**Our reading.** The triangle stays in every one: the compact, its pan, the pattern of many. Colour, angle and whether a person appears all change. That is a code held while the rest flexes.
+**Our reading.** The triangle stays in every one: the closed lid (box 1), the field of compacts (box 2), the one in the hand (box 3). Colour, angle and whether a person appears all change. That is a code held while the rest flexes.
+
+*© Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000081.000090819.html)); © Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000072.000090819.html)); © Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000069.000090819.html)). Private study.*
 
 </GuessReveal>
 
@@ -200,44 +203,12 @@ Mute the sound. Pause each film on a frame with no name or logo. Could you still
 
 ## Test yourself
 
-<PageQuiz id="brand-codes-quiz" title="Audit the house" intro="Three moves from a brand-code audit. Decide before you reveal." questions={[
-  {
-  "stage": "Audit",
-  "q": "You remove the logo from ten assets and viewers still say 'that is the house'. What carried it?",
-  "options": [
-   "Other codes: chromatic, formal, material, photographic. A logo is only one code.",
-   "The logo, which they remembered.",
-   "The product name alone.",
-   "Luck."
-  ],
-  "answer": 0,
-  "why": "A code is a repeatable cue the audience has learned to link to the house. A logo is one code; the others keep working when it is absent. That is the point of the blind test."
- },
-  {
-  "stage": "Distinctiveness",
-  "q": "Gold, flowers and vanilla pods appear in many fragrance campaigns. According to the page, what does that mean for them as brand assets?",
-  "options": [
-   "Famous but shared: they help the whole category, not you. Only audience data on fame and uniqueness can settle it.",
-   "They are distinctive because they are famous.",
-   "They are core because they repeat.",
-   "They are worthless because they are common."
-  ],
-  "answer": 0,
-  "why": "Romaniuk and Sharp test a code on fame (how many link it to you) and uniqueness (how few link it to anyone else). Without real audience data, a code may only feel distinctive to the people who work on the brand."
- },
-  {
-  "stage": "Audit",
-  "q": "You count codes across 40 assets. One appears in 'nearly every' asset and survives the logo-off test. Where does 'nearly' fall?",
-  "options": [
-   "It is a judgement call: there is no standard threshold.",
-   "At 90%.",
-   "At 75%.",
-   "At 100%: anything less is flex."
-  ],
-  "answer": 0,
-  "why": "The page gives no number because no standard exists. A code that appears in nearly every asset and survives the logo-off test is a core candidate; you decide where the line is, write it down, and check for drift later."
- }
+<PageQuiz id="brand-codes-quiz" title="Audit the house" intro="Two moves from a brand-code audit. Decide before you reveal." questions={[
+  { stage: "Logo off", q: "Cover every word PRADA on these two gift sets. What still says they belong to one house family?", image: { src: "/images/visual/ex/pair-prada-gift-sets.jpg", alt: "Two Prada Beauty holiday gift sets, one red and one green (c) Prada Beauty, shown for private study", w: 1616, h: 800, maxWidth: 520, marks: [{"x": 0.178, "y": 0.675, "w": 0.158, "h": 0.43, "label": "The same repeated shape on the left box"}, {"x": 0.657, "y": 0.675, "w": 0.136, "h": 0.43, "label": "and on the right box, in another colour"}] }, options: ["The repeated geometric pattern on the two boxes.", "The colour of the liquid.", "The pure white background.", "The height of the spray pens alone."], answer: 0, why: "The same shape repeats on both boxes (boxes 1 and 2) while the colour changes: shape held, colour flexed. A white ground is shared by countless packshots. Whether people link the pattern to Prada would need audience data." },
+  { stage: "Distinctiveness", q: "Which of these is most likely shared with rival houses, and so should not be called yours without audience data?", image: { src: "/images/visual/ex/ysl-libre-four.jpg", alt: "Four YSL Libre visuals (c) YSL Beauté, shown for private study", w: 1200, h: 1200, maxWidth: 420, marks: [{"x": 0.07, "y": 0.82, "w": 0.12, "h": 0.3, "label": "Vanilla pods"}, {"x": 0.58, "y": 0.625, "w": 0.16, "h": 0.21, "label": "White blossom"}, {"x": 0.21, "y": 0.26, "w": 0.3, "h": 0.4, "label": "Compare: the interlocking monogram"}] }, options: ["The vanilla pods and white blossom.", "The interlocking YSL monogram.", "Neither can be shared: both appear in the campaign.", "Both are proven unique because they repeat."], answer: 0, why: "Ingredients such as pods and blossom (boxes 1 and 2) are common in fragrance advertising. The monogram (box 3) is the likelier asset. Romaniuk and Sharp test fame and uniqueness with real audiences; this is our expectation, not a result." }
 ]} />
+
+*Quiz pictures: © Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000085.000090819.html)); © Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000085.000090819.html)); © YSL Beauté ([press release](https://prtimes.com/main/html/rd/p/000000460.000032072.html)). Private study.*
 
 ## Sources
 

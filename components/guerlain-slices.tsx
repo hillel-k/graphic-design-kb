@@ -12,34 +12,34 @@ type Slice = { x: number; y: number; w: number; h: number; pins: Pin[]; alt: str
 /** Crops in source-image pixels (1350 x 1688). Pin coordinates are source pixels too. */
 const SLICES: Record<string, Slice> = {
   crown: {
-    x: 400, y: 340, w: 560, h: 520, alt: 'Crystal stopper, gold collar and volutes',
+    x: 400, y: 340, w: 560, h: 660, alt: 'Crystal stopper, gold collar and volutes',
     pins: [
       { x: 690, y: 430, label: 'A' },
       { x: 600, y: 650, label: 'B' },
-      { x: 520, y: 800, label: 'C' },
+      { x: 850, y: 880, label: 'C' },
     ],
   },
   panel: {
     x: 380, y: 880, w: 560, h: 620, alt: 'Label panel with gold name and frosted WITH LOVE',
     pins: [
       { x: 650, y: 985, label: 'A' },
-      { x: 550, y: 1370, label: 'B' },
+      { x: 835, y: 1330, label: 'B' },
       { x: 800, y: 1130, label: 'C' },
       { x: 480, y: 1090, label: 'D' },
     ],
   },
   shoulder: {
-    x: 760, y: 420, w: 480, h: 480, alt: 'Right shoulder where the orchid is seen through glass',
+    x: 720, y: 680, w: 400, h: 340, alt: 'Right shoulder where the orchid is seen through glass',
     pins: [
-      { x: 880, y: 560, label: 'A' },
-      { x: 1020, y: 700, label: 'B' },
+      { x: 935, y: 780, label: 'A' },
+      { x: 990, y: 855, label: 'B' },
     ],
   },
   ribbon: {
     x: 0, y: 0, w: 560, h: 800, alt: 'Upper-left ribbon and its edge against the collar',
     pins: [
-      { x: 150, y: 330, label: 'A' },
-      { x: 520, y: 650, label: 'B' },
+      { x: 215, y: 490, label: 'A' },
+      { x: 527, y: 695, label: 'B' },
     ],
   },
   foot: {

@@ -99,7 +99,6 @@ type Centroid = { light: [number, number]; dark: [number, number] };
 const WEIGHT_ITEMS: { id: string; name: string; src: string; alt: string; w: number; h: number; c: Centroid }[] = [
   { id: 'roadster', name: 'Cartier Roadster', src: '/images/visual/ex/cartier-roadster.jpg', alt: 'Cartier Roadster watch between two steel rings (c) Cartier', w: 800, h: 1000, c: { light: [49.5, 54.2], dark: [50.6, 44.8] } },
   { id: 'orange', name: 'Armani Privé', src: '/images/visual/ex/armani-orange.jpg', alt: 'Armani Prive Orange Mediterranee bottle with citrus (c) Giorgio Armani', w: 800, h: 800, c: { light: [50.8, 51.8], dark: [47.6, 44.7] } },
-  { id: 'heda', name: 'Heda, 1635', src: '/images/visual/refs/heda-still-life.jpg', alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie', w: 1280, h: 1002, c: { light: [47.5, 50.6], dark: [51.4, 49.6] } },
 ];
 
 /** Tap where you feel the weight of the picture sits; then see two pixel-mass proxies. */
@@ -147,7 +146,6 @@ export function WeightGuess() {
           {g ? <> Your guess: <b>{g[0].toFixed(0)}%, {g[1].toFixed(0)}%</b>.</> : null}{' '}
           {it.id === 'roadster' && <>The light mass sits {(it.c.light[1] - it.c.dark[1]).toFixed(0)} points lower than the dark mass: the pale ground at the bottom pulls the light down, the dark ring and grey at the top pull the dark up.</>}
           {it.id === 'orange' && <>The dark mass is higher and a little left: the black cap and the leaves. The light mass is close to the middle.</>}
-          {it.id === 'heda' && <>Both masses are within three points of the centre: the light mass slightly left (the white cloth is the big bright shape), the dark mass slightly right (the jug and the dark ground at right). A near-centred pair like this says little by itself.</>}
         </p>
       )}
       <p className="mt-1 text-[10.5px] leading-snug text-fd-muted-foreground">Method: Rec. 709 luma on the encoded pixel values at full resolution; L weights each pixel by its luma, D by 255 minus its luma; positions are the weighted average as a percentage of width and height. This is one rough proxy for visual weight. Arnheim's balance also depends on size, isolation, colour, interest and the frame, none of which a pixel average captures.</p>

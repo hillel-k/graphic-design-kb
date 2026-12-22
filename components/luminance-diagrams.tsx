@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
+import { MarkedImage } from './marked-image';
 
 const FONT = 'ui-sans-serif, system-ui, sans-serif';
 const MONO = 'ui-monospace, monospace';
@@ -616,7 +617,7 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
 
 
 /** Guess first: the question is always visible, the answer (any content) stays hidden until the reader commits. */
-export function GuessReveal({ question, children, label = 'Reveal' }: { question: React.ReactNode; children: React.ReactNode; label?: string }) {
+export function GuessReveal({ question, children, label = 'Reveal', show }: { question: React.ReactNode; children: React.ReactNode; label?: string; show?: React.ComponentProps<typeof MarkedImage> }) {
   const [open, setOpen] = React.useState(false);
   return (
     <div className="not-prose my-4 rounded-xl border border-amber-400/60 bg-amber-400/5 p-3">
@@ -624,6 +625,7 @@ export function GuessReveal({ question, children, label = 'Reveal' }: { question
       <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       {open ? (
         <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
+          {show && <div className="mb-3"><MarkedImage {...show} /></div>}
           {children}
           <button type="button" onClick={() => setOpen(false)} className="mt-3 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Hide the answer and try again</button>
         </div>

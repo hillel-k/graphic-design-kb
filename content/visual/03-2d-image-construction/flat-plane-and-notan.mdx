@@ -21,19 +21,23 @@ Now forced into **only two tones** (black or white, split at the level that best
   { name: 'Cartier', items: [{ src: '/images/visual/ex/cartier-necklace-bw360.png', w: 360 }, { src: '/images/visual/ex/cartier-necklace-bw120.png', w: 120 }, { src: '/images/visual/ex/cartier-necklace-bw48.png', w: 48 }] },
 ]} />
 
-<GuessReveal question="Look at each row from left to right. What is left of each product at 48 px, and what has each one lost?" label="Reveal">
+<GuessReveal question="Look at the Givenchy row from left to right. What is left of the bottle at 48 px?" label="Reveal" show={{ src: "/images/visual/ex/givenchy-tokyo-mystery-bw360.png", alt: "Givenchy bottle in two tones with cap and label marked", w: 360, h: 392, maxWidth: 300, marks: [{ x: 0.5, y: 0.215, w: 0.21, h: 0.21, label: "The cap" }, { x: 0.5, y: 0.49, w: 0.22, h: 0.2, label: "The label" }] }}>
 
-**Givenchy:** the glass vanishes into the white ground at every size. What stays is **two black squares**, the cap and the label. They are still there at 48 px. The bottle is no longer drawn, but its signature is.
+The glass vanishes into the white ground at every size. What stays is **two black squares**, boxes 1 and 2. They are still there at 48 px. The bottle is no longer drawn, but its signature is.
 
-**Cartier:** the ring of the necklace still reads at 48 px. But the pendant at the bottom **merges with the shadow** on the right: the light fades across the gold ground, crosses the threshold, and takes part of the jewel with it. The fine stones turn into a ragged edge.
+</GuessReveal>
 
-Two lessons. A few **big flat darks** (a cap, a label) survive any size. And a **lighting gradient** behind the hero can swallow the part that sits in its dark half.
+<GuessReveal question="Now the Cartier row. Which part of the necklace is lost?" label="Reveal" show={{ src: "/images/visual/ex/cartier-necklace-bw360.png", alt: "Cartier necklace in two tones with the pendant marked", w: 360, h: 450, maxWidth: 300, marks: [{ x: 0.55, y: 0.73, w: 0.22, h: 0.28, label: "The pendant, merging with the shadow" }] }}>
+
+The ring still reads at 48 px. The pendant **merges with the shadow** on the right (box 1): the light fades across the gold ground, crosses the threshold and takes part of the jewel with it.
+
+Two lessons. A few **big flat darks** (a cap, a label) survive any size. A **lighting gradient** behind the hero can swallow the part that sits in its dark half.
 
 **Take it to a packshot:** run the two-tone test at the smallest size the picture will be shown. In a render, check where your background falloff crosses the value of the product.
 
 </GuessReveal>
 
-*How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 142 for Givenchy, 153 for Cartier, on the full-size image). Light pixels stay at about 94% (Givenchy) and 56 to 58% (Cartier) across the three sizes.
+*How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 142 to 143 for Givenchy, 153 for Cartier, on the full-size image). Light pixels stay at about 94% (Givenchy) and 56 to 58% (Cartier) across the three sizes.
 
 ---
 
@@ -79,9 +83,21 @@ The **negative space** (the shapes of the background trapped between the object,
 
 <Shots n={[1382, 221, 362]} />
 
-<GuessReveal question="Squint. In each picture, name the one biggest dark shape and the one biggest light shape. Which picture is still readable as a tiny thumbnail?">
+<GuessReveal question="Squint at the first picture (the face). Name the big light shape and the big dark shape." show={{ src: "/images/library/helena-rubinstein/2025-08-19-new-60-minute-facial/4693a9f1eb.jxl", alt: "Helena Rubinstein face and hand lit against black", w: 750, h: 1000, maxWidth: 300, marks: [{ x: 0.43, y: 0.5, w: 0.54, h: 0.82, label: "One light mass: face, hand and neck. Everything around it is the dark mass" }] }}>
 
-**Our reading.** The lit face on black is two clear masses: skin and ground. The gold serum on white is one dark capsule and survives small. The black tubes on black almost vanish: only the rim lines and the red bases would survive small.
+**Our reading.** Two clear masses, so it still reads tiny.
+
+</GuessReveal>
+
+<GuessReveal question="The second picture (gold serum on white): does it survive as a thumbnail?" show={{ src: "/images/library/clarins/2026-06-18-double-serum-eye-aug-2026/2aa4d55ba0.jxl", alt: "Clarins serum bottle on white", w: 800, h: 533, marks: [{ x: 0.5, y: 0.5, w: 0.31, h: 0.93, label: "One dark capsule on a white ground" }] }}>
+
+**Our reading.** Yes. One closed shape (box 1).
+
+</GuessReveal>
+
+<GuessReveal question="The third picture (black tubes on black): what would survive as a thumbnail?" show={{ src: "/images/library/pola/2026-12-01-b-a-lip-contour-essence-2027/a1e29a2550.jxl", alt: "Pola tubes on black with the red bases marked", w: 707, h: 1000, maxWidth: 300, marks: [{ x: 0.51, y: 0.84, w: 0.74, h: 0.16, label: "The red bases" }] }}>
+
+**Our reading.** The tubes almost vanish. Mainly the thin rim lines and the red bases (box 1) would survive.
 
 </GuessReveal>
 
@@ -89,8 +105,8 @@ The **negative space** (the shapes of the background trapped between the object,
 
 ## Test yourself
 
-<PageQuiz id="flat-plane-and-notan-quiz" title="Read it flat, in two tones" intro="Three checks on the flat pattern of a picture. Guess first, then read why." questions={[
-  { stage: "Process", q: "You are building a 3D packshot scene. The grey matte clay version is done and the camera is locked. What is the next step?", options: ["Key light and negative fill, no micro-textures yet, then squint and run the two-tone test.", "Build the glass and metal shaders, then light the scene.", "Add rim cards and the plinth texture.", "Run the final denoise and compare with the clay."], answer: 0, why: "The order on the page is geometry and camera, then light and Notan, then materials and micro-light. Decide the pattern before the shaders, then check that each material supports the pattern instead of breaking it." },
-  { stage: "Critique", q: "Your comp passes the two-tone test at 360 px but falls apart at 48 px, which is the size of the feed tile. What do you fix first?", options: ["The masses: the big dark and light shapes. Details come after.", "The wordmark, so that it reads at 48 px.", "The micro-textures on the glass.", "Nothing: 360 px is the master size, so it passes."], answer: 0, why: "Make the test at the smallest size the picture will be seen, then fix the masses first and the details second. If the product is not named at the size it will be seen, what you added after the Notan cannot save it." },
-  { stage: "Framing", q: "In your render, a soft gradient runs across the backdrop behind a dark bottle. What should you check?", options: ["Where the gradient reaches the bottle's own value, and whether part of the silhouette disappears there.", "That the gradient is as smooth as possible, nothing else.", "That the backdrop is darker than the bottle everywhere.", "Nothing: a gradient cannot affect a silhouette."], answer: 0, why: "The Cartier picture shows it: a falloff can merge with part of the subject. Squint or run the two-tone test and move the falloff, or add a rim light there." }
+<PageQuiz id="flat-plane-and-notan-quiz" title="Read it flat, in two tones" intro="One check on the flat pattern of a picture. Guess first, then see where to look." questions={[
+  { stage: "Framing", q: "A soft glow sits behind this black tube. Where does its outline hold, and where does it nearly vanish?", image: { src: "/images/library/pola/2026-11-20-b-a-eye-cream-awards/a26eb30bf3.jxl", alt: "Pola black eye-cream tube in front of a soft radial glow (c) Pola, shown for private study", w: 707, h: 1000, maxWidth: 280, boxes: [{ x: 0.5, y: 0.52, w: 0.17, h: 0.2, label: "A" }, { x: 0.5, y: 0.205, w: 0.2, h: 0.07, label: "B" }], marks: [{ x: 0.5, y: 0.52, w: 0.17, h: 0.2, label: "Holds: black on the glow" }, { x: 0.5, y: 0.205, w: 0.2, h: 0.07, label: "Nearly lost: black on black" }] }, options: ["It holds at A and nearly vanishes at B.", "It holds at B and vanishes at A.", "It holds equally at A and B."], answer: 0, why: "Box 1: the black tube against the lit part of the gradient (about 3.7 : 1 in our measurement). Box 2: the cap against near-black (about 1.3 : 1). A gradient decides which part of the silhouette you keep, so check where it falls to the value of the product." }
 ]} />
+
+*Quiz pictures: © Pola ([source](https://prtimes.com/main/html/rd/p/000000763.000036737.html)). Shown for private study.*

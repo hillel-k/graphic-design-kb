@@ -47,6 +47,7 @@ There is a second dial. Colour can be **abundant but narrow**: lots of it, all i
 <GuessReveal
   question={<>Which of the four images uses the <b>most different hues</b>? And which uses <b>just one family</b>?</>}
   label="Reveal the hue measurements"
+  show={{ src: "/images/visual/refs/bourdin-archive.jpg", alt: "Bourdin frame with the red hair and the green grass outlined", w: 2000, h: 1332, maxWidth: 480, marks: [{"x": 0.69, "y": 0.36, "w": 0.54, "h": 0.34, "label": "Reds and oranges: one family"}, {"x": 0.5, "y": 0.8, "w": 0.9, "h": 0.32, "label": "Green: the opposed family"}] }}
 >
 
 <HueBars items={[
@@ -56,7 +57,7 @@ There is a second dial. Colour can be **abundant but narrow**: lots of it, all i
   { label: 'Sugimoto, Caribbean Sea', bins: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], note: 'no hue at all' },
 ]} />
 
-**Armani and Jil Sander each stay inside a single hue family.** Armani is coral red from the ground to the product. Jil Sander's only colour is the yellow of the liquid. **Bourdin uses two opposed families**, reds, oranges and skin tones against greens: it works by hue contrast rather than by narrowness. Sugimoto has none.
+**Armani and Jil Sander each stay inside a single hue family.** Armani is coral red from the ground to the product. Jil Sander's only colour is the yellow of the liquid. **Bourdin uses two opposed families**, reds, oranges and skin tones (box 1, above) against greens (box 2): it works by hue contrast rather than by narrowness. Sugimoto has none.
 
 **So restraint is two dials.** Armani is not restrained at all in how much colour it spends. It is very restrained in how many hues it allows. Jil Sander holds both dials low.
 
@@ -90,9 +91,11 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
 
 <Shots n={[1063, 1062]} />
 
-<GuessReveal question="The same bottle twice. What did the second picture add? What would you take away from it and lose nothing?">
+<GuessReveal question="The same bottle twice. What did the second picture add? What would you take away from it and lose nothing?" show={{ src: "/images/library/tom-ford-beauty/2026-03-23-taormina-orange-may-2026/70865d9b22.jxl", alt: "Tom Ford Taormina Orange campaign visual with the added elements outlined", w: 800, h: 600, maxWidth: 480, marks: [{"x": 0.29, "y": 0.19, "w": 0.26, "h": 0.34, "label": "Warm and cool burst"}, {"x": 0.52, "y": 0.32, "w": 0.2, "h": 0.48, "label": "Coral-like form"}, {"x": 0.273, "y": 0.5, "w": 0.475, "h": 0.14, "label": "Very large brand name"}] }}>
 
-**Our reading.** The first gives shape, glass colour and label. The second adds a warm and cool burst, a coral-like form and a very large brand name. The burst carries the idea of orange and sea; the name is the part you could shrink first, unless it is the only thing that says whose picture this is at a glance, as on the [Tom Ford banner](/visual/03-2d-image-construction/type-and-image#3-a-real-campaign-banner-with-and-without-its-big-word). Restraint is not emptiness: it is keeping only what says something.
+**Our reading.** The first gives shape, glass colour and label. The second adds a warm and cool burst (box 1), a coral-like form (box 2) and a very large brand name (box 3). The burst carries the idea of orange and sea; the name is the part you could shrink first, unless it is the only thing that says whose picture this is at a glance, as on the [Tom Ford banner](/visual/03-2d-image-construction/type-and-image#3-a-real-campaign-banner-with-and-without-its-big-word). Restraint is not emptiness: it is keeping only what says something.
+
+*© Tom Ford Beauty ([press release](https://prtimes.com/main/html/rd/p/000000078.000081674.html)). Private study.*
 
 </GuessReveal>
 
@@ -101,57 +104,12 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
 ## Test yourself
 
 <PageQuiz id="restraint-quiz" title="Is luxury quiet?" intro="Three calls about colour, measured on real images. Predict first." questions={[
-  {
-  "stage": "Colour",
-  "q": "Which spends more colour overall: Bourdin's frame with its strong red hair, or Jil Sander's pale frame?",
-  "options": [
-   "Bourdin, about four times more (0.041 against 0.009).",
-   "They are the same.",
-   "Jil Sander, because it has more white.",
-   "Neither: both are greyscale."
-  ],
-  "answer": 0,
-  "why": "Bourdin's reds cover a small area but are strong. Jil Sander's only colour is a pale yellow liquid, so its median pixel is almost grey.",
-  "image": {
-   "src": "/images/visual/ex/jilsander-salt.jpg",
-   "alt": "Jil Sander Salt bottle with white quartz (c) Jil Sander, shown for private study",
-   "w": 800,
-   "h": 969,
-   "maxWidth": 300
-  }
- },
-  {
-  "stage": "Colour",
-  "q": "Armani's coral frame is very saturated. Where does its restraint live?",
-  "options": [
-   "In how many hues it allows: its coloured pixels sit in one 60° window of reds.",
-   "In how little colour it spends.",
-   "In its black caps only.",
-   "Nowhere: it is not restrained in any way."
-  ],
-  "answer": 0,
-  "why": "Armani spends the most colour of the four (median chroma 0.124) but stays in one hue family. It is restrained on the second dial, not the first.",
-  "image": {
-   "src": "/images/visual/ex/armani-lip.jpg",
-   "alt": "Armani lip campaign, five tubes on a coral ground (c) Giorgio Armani, shown for private study",
-   "w": 800,
-   "h": 800,
-   "maxWidth": 300
-  }
- },
-  {
-  "stage": "Workflow",
-  "q": "Your guidelines need a 'correct chroma ceiling' for the campaign. What does the page offer?",
-  "options": [
-   "None: it found no source. Choose your hue family first, measure your own render, and compare with the frames you admire.",
-   "A ceiling of 0.10 in OKLCH chroma.",
-   "A ceiling of 0.26.",
-   "Use the Armani value (0.124) as the rule."
-  ],
-  "answer": 0,
-  "why": "The page measures median chroma and the share of coloured pixels inside one 60° slice, then says to compare your render with frames you admire, not with a threshold. An invented ceiling would look like a rule and would not be one."
- }
+  { stage: "Colour", q: "This frame has vivid red hair and deep green grass, yet its median chroma is only 0.041, against 0.124 for the Armani lip frame. Why?", image: { src: "/images/visual/refs/bourdin-archive.jpg", alt: "Guy Bourdin editorial frame: a model with red hair lying in grass, shown for private study", w: 2000, h: 1332, maxWidth: 480, marks: [{"x": 0.69, "y": 0.36, "w": 0.54, "h": 0.34, "label": "The strong reds cover a small area"}, {"x": 0.5, "y": 0.8, "w": 0.9, "h": 0.32, "label": "Dark grass fills most of the frame, low in chroma"}] }, options: ["The strong reds cover a small area, and most of the frame is dark or muted.", "The file is close to greyscale.", "It uses only one hue family.", "Chroma does not count reds."], answer: 0, why: "The median is the middle pixel. The vivid reds (box 1) are a minority: only 4.5% of pixels exceed C 0.10. Dark grass (box 2) has little room for chroma." },
+  { stage: "Colour", q: "This Armani frame is very saturated. Where does its restraint live?", image: { src: "/images/visual/ex/armani-lip.jpg", alt: "Armani lip campaign, five tubes on a coral ground (c) Giorgio Armani, shown for private study", w: 800, h: 800, maxWidth: 300, marks: [{"x": 0.09, "y": 0.46, "w": 0.16, "h": 0.52, "label": "Ground: coral red"}, {"x": 0.77, "y": 0.47, "w": 0.12, "h": 0.7, "label": "Even the odd tube out is a plum, next door to the reds"}] }, options: ["In how many hues it allows: its coloured pixels sit in one 60° window of reds.", "In how little colour it spends.", "In a narrow range of lightness, with nothing very dark.", "Nowhere: a saturated frame cannot be restrained."], answer: 0, why: "Median chroma 0.124 is the highest of the four on this page, but the ground (box 1) and even the plum tube (box 2) stay in neighbouring hues. The black caps rule out a narrow lightness range." },
+  { stage: "Colour", q: "Only 16% of the pixels here have any real colour (C above 0.04). Where are they, mostly?", image: { src: "/images/visual/ex/jilsander-salt.jpg", alt: "Jil Sander Salt bottle with white quartz (c) Jil Sander, shown for private study", w: 800, h: 969, maxWidth: 300, marks: [{"x": 0.48, "y": 0.635, "w": 0.46, "h": 0.33, "label": "The only real colour: the pale yellow liquid"}] }, options: ["In the liquid inside the bottle.", "In the quartz crystals.", "In the silver spray cap.", "Spread evenly over the background."], answer: 0, why: "The pale yellow liquid (box 1) is the only colour in the frame. Quartz, metal, wall and floor are close to grey, so the eye has one place to find colour." }
 ]} />
+
+*Quiz pictures: Guy Bourdin, from the KB reference set; Armani and Jil Sander, press releases linked above. Private study.*
 
 ## Sources
 
