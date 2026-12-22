@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import campaigns from '@/lib/campaigns.json';
-import { BrandAccounts, CampaignPosts } from './social-posts';
+import { BrandAccounts, CampaignPosts, CampaignShorts } from './social-posts';
 import { Shots } from './visual-library';
 import { VideoShots } from './visual-videos';
 
@@ -27,6 +27,7 @@ export function Campaigns({ brand }: { brand: string }) {
             </p>
             {c.pics.length > 0 && <Shots n={c.pics} link={false} />}
             {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
+            <CampaignShorts brand={brand} campaign={c.id} />
             <CampaignPosts brand={brand} campaign={c.id} />
           </section>
         ))}

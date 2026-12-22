@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import posts from '@/lib/social-posts.json';
+import shorts from '@/lib/campaign-shorts.json';
 import accounts from '@/lib/social-accounts.json';
 
 type Post = (typeof posts)[number];
@@ -39,6 +40,63 @@ function PostCard({ p }: { p: Post }) {
         </a>
       </figcaption>
     </figure>
+  );
+}
+
+type Short = (typeof shorts)[number];
+
+/** One vertical film from the brand's YouTube channel. Plays when tapped. */
+function ShortCard({ s }: { s: Short }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="m-0 min-w-0">
+      {playing ? (
+        <iframe
+          className="aspect-[9/16] w-full rounded-lg border border-fd-border"
+          src={`https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&playsinline=1`}
+          title={s.title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play ${s.title}`}
+          className="relative block w-full overflow-hidden rounded-lg border border-fd-border"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://i.ytimg.com/vi/${s.yt}/oardefault.jpg`}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`;
+            }}
+            alt=""
+            loading="lazy"
+            className="aspect-[9/16] w-full bg-zinc-900 object-cover"
+          />
+          <span className="absolute inset-0 m-auto h-fit w-fit rounded-full bg-zinc-950/75 px-4 py-2 text-sm text-white">
+            ▶ Play
+          </span>
+        </button>
+      )}
+      <figcaption className="mt-1 text-xs text-fd-muted-foreground">
+        © {s.channel} · {s.title}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function CampaignShorts({ brand, campaign }: { brand: string; campaign: string }) {
+  const list = shorts.filter((s) => s.brand === brand && s.campaign === campaign);
+  if (!list.length) return null;
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {list.map((s) => (
+        <ShortCard key={s.yt} s={s} />
+      ))}
+    </div>
   );
 }
 
