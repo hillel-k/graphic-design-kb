@@ -224,6 +224,20 @@
   "videos": []
  },
  {
+  "id": "2026-12-09-supreme-line-lotion-and-day-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-12-09",
+  "type": "New launch",
+  "name": "Supreme line lotion and day cream",
+  "idea": "The high-performance ageing care line gains a basic lotion and cream.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003254.000005794.html",
+  "pics": [
+   2168
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-12-07-fig-erotique-collection",
   "brand": "Tom Ford Beauty",
   "slug": "tom-ford-beauty",
@@ -1197,6 +1211,20 @@
   ]
  },
  {
+  "id": "2026-10-16-le-chur-des-pierres-chapter-2",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-10-16",
+  "type": "Event",
+  "name": "Le Chœur des Pierres, chapter 2",
+  "idea": "The second chapter of the high jewellery collection, a tribute to gemstones, shown in Kyoto.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000319.000016275.html",
+  "pics": [
+   2133
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-10-15-la-collection-privee-holiday-editions",
   "brand": "Dior",
   "slug": "dior",
@@ -1716,6 +1744,22 @@
   "videos": []
  },
  {
+  "id": "2026-09-14-holiday-2026-courage-to-wish",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-09-14",
+  "type": "Holiday",
+  "name": "Holiday 2026, Courage to Wish",
+  "idea": "Shooting stars grant wishes around the world and light it up as one, illustrated by Yukiko Noritake.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003196.000005794.html",
+  "pics": [
+   2169,
+   2170,
+   2171
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-11-autumn-scent-wardrobe-styling-event",
   "brand": "YSL Beauté",
   "slug": "ysl-beaute",
@@ -1818,6 +1862,20 @@
   "videos": []
  },
  {
+  "id": "2026-09-02-the-panther-takes-the-city",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-09-02",
+  "type": "Campaign or film",
+  "name": "The panther takes the city",
+  "idea": "The panther, the house emblem, appears at huge scale on city screens, built as portraits in marquetry, ceramic, lacquer and mosaic.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000314.000016275.html",
+  "pics": [
+   2134
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-01-holiday-2026-glow-bigger-gift-better",
   "brand": "Clarins",
   "slug": "clarins",
@@ -1907,6 +1965,22 @@
   "videos": []
  },
  {
+  "id": "2026-08-28-myst-de-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-08-28",
+  "type": "New launch",
+  "name": "Myst de Cartier",
+  "idea": "A jewellery watch treated as sculpture, showing the tie between the house's jewellery and watchmaking.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000312.000016275.html",
+  "pics": [
+   2135,
+   2136,
+   2137
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-27-serum-silk-foundation-sept-2026",
   "brand": "Bobbi Brown",
   "slug": "bobbi-brown",
@@ -1933,6 +2007,22 @@
    1053,
    1054,
    1055
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-27-tank-americaine-two-new-pieces",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-08-27",
+  "type": "New launch",
+  "name": "Tank Américaine, two new pieces",
+  "idea": "Skeleton and Art Deco versions of the long rectangular Tank.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000311.000016275.html",
+  "pics": [
+   2138,
+   2139,
+   2140
   ],
   "videos": []
  },
@@ -2256,6 +2346,20 @@
   ]
  },
  {
+  "id": "2026-07-21-supreme-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-07-21",
+  "type": "New launch",
+  "name": "Supreme cream",
+  "idea": "A firming cream from the high-performance ageing care line.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003155.000005794.html",
+  "pics": [
+   2172
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-07-10-genifique-ultimate-campaign-with-akari-takaishi",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -2353,6 +2457,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000109.000032296.html",
   "pics": [
    1487
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-30-pre-makeup-that-plays-with-light",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-06-30",
+  "type": "New launch",
+  "name": "Pre-makeup that plays with light",
+  "idea": "A make-up base that uses light to make the complexion stand out.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003143.000005794.html",
+  "pics": [
+   2173
   ],
   "videos": []
  },
@@ -2547,6 +2665,20 @@
   "videos": []
  },
  {
+  "id": "2026-05-20-synactif-body-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-05-20",
+  "type": "New launch",
+  "name": "Synactif body cream",
+  "idea": "A body cream from the top Synactif line, for firm, hydrated skin.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003113.000005794.html",
+  "pics": [
+   2174
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-18-cruise-2027-guccicore-in-times-square",
   "brand": "Gucci",
   "slug": "gucci",
@@ -2661,6 +2793,22 @@
   "page": "https://prtimes.com/main/html/rd/p/000000179.000032312.html",
   "pics": [
    1423
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-04-24-clash-de-cartier-portraits",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-04-24",
+  "type": "Campaign or film",
+  "name": "Clash de Cartier portraits",
+  "idea": "A collection that joins opposing elements, worn by five sets of Japanese and Korean personalities.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000292.000016275.html",
+  "pics": [
+   2141,
+   2142,
+   2143
   ],
   "videos": []
  },
@@ -2873,6 +3021,20 @@
   "videos": []
  },
  {
+  "id": "2026-03-17-fireworks-gift-collection",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-03-17",
+  "type": "Limited edition",
+  "name": "Fireworks gift collection",
+  "idea": "A limited gift design: happiness that blooms like fireworks.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003071.000005794.html",
+  "pics": [
+   2175
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-03-16-re-plasty-gr-day-cream-april-2026",
   "brand": "Helena Rubinstein",
   "slug": "helena-rubinstein",
@@ -3031,6 +3193,20 @@
   "pics": [
    274,
    275
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-02-25-ck-hair-and-body-perfume-mists",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2026-02-25",
+  "type": "New launch",
+  "name": "CK hair and body perfume mists",
+  "idea": "Four light scents for hair and skin, each for a mood, for anyone.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000084.000070412.html",
+  "pics": [
+   2160
   ],
   "videos": []
  },
@@ -3266,6 +3442,21 @@
   "videos": []
  },
  {
+  "id": "2025-11-26-boss-bottled-beyond",
+  "brand": "Hugo Boss",
+  "slug": "hugo-boss",
+  "date": "2025-11-26",
+  "type": "New launch",
+  "name": "BOSS Bottled Beyond",
+  "idea": "A stronger ginger and leather version of BOSS Bottled.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000079.000070412.html",
+  "pics": [
+   2161,
+   2162
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-11-18-ipsa-with-maison-special-part-2",
   "brand": "IPSA",
   "slug": "ipsa",
@@ -3304,6 +3495,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000049.000043300.html",
   "pics": [
    1379
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-10-29-tiffany-rose-gold-holiday-set",
+  "brand": "Tiffany & Co.",
+  "slug": "tiffany-co",
+  "date": "2025-10-29",
+  "type": "Holiday",
+  "name": "Tiffany Rose Gold holiday set",
+  "idea": "A numbered holiday gift set in the Tiffany Blue Box.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000078.000070412.html",
+  "pics": [
+   2163
   ],
   "videos": []
  },
@@ -3423,6 +3628,22 @@
   "videos": []
  },
  {
+  "id": "2025-09-01-panthere-around-the-world",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-09-01",
+  "type": "Campaign or film",
+  "name": "Panthère around the world",
+  "idea": "A campaign on the bond between the house and its panther, rolled out on screens in major cities.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000267.000016275.html",
+  "pics": [
+   2144,
+   2145,
+   2146
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-08-25-prada-paradigme-men-s-fragrance-sept-2025",
   "brand": "Prada Beauty",
   "slug": "prada-beauty",
@@ -3494,6 +3715,21 @@
   "videos": []
  },
  {
+  "id": "2025-07-30-daisy-wild-eau-so-intense",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2025-07-30",
+  "type": "New launch",
+  "name": "Daisy Wild Eau So Intense",
+  "idea": "A more intense Daisy Wild: travel, nature and a free spirit.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000076.000070412.html",
+  "pics": [
+   2164,
+   2165
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-07-22-renergie-crx-serum-2025",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -3548,6 +3784,22 @@
   "videos": []
  },
  {
+  "id": "2025-05-26-en-equilibre-high-jewellery",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-05-26",
+  "type": "New launch",
+  "name": "En Équilibre high jewellery",
+  "idea": "Balance between opposites: full and empty, symmetry and asymmetry, soft shades and bright colour.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000246.000016275.html",
+  "pics": [
+   2147,
+   2148,
+   2149
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-04-28-anatomy-of-dreams-layering-fragrances-2025",
   "brand": "Valentino Beauty",
   "slug": "valentino-beauty",
@@ -3572,6 +3824,22 @@
   "page": "https://prtimes.com/main/html/rd/p/000000045.000043300.html",
   "pics": [
    1387
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-03-18-kento-kaku-for-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-03-18",
+  "type": "Campaign or film",
+  "name": "Kento Kaku for Cartier",
+  "idea": "Portraits showing the breadth of the house's creations, worn without rules about who or how.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000234.000016275.html",
+  "pics": [
+   2150,
+   2151,
+   2152
   ],
   "videos": []
  },
@@ -3613,6 +3881,21 @@
   "idea": "His favourite scent told in ASMR.",
   "page": "https://prtimes.com/main/html/rd/p/000000059.000090124.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2025-01-28-olfactory-series-1",
+  "brand": "Jil Sander",
+  "slug": "jil-sander",
+  "date": "2025-01-28",
+  "type": "New launch",
+  "name": "Olfactory Series 1",
+  "idea": "Six unisex scents, the house's first premium fragrance collection, with bottles that carry its craft and idea of luxury.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000067.000070412.html",
+  "pics": [
+   2166,
+   2167
+  ],
   "videos": []
  },
  {
@@ -3699,6 +3982,22 @@
   ]
  },
  {
+  "id": "2024-05-28-nature-sauvage-high-jewellery",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-05-28",
+  "type": "New launch",
+  "name": "Nature Sauvage high jewellery",
+  "idea": "Animals caught in a single moment, appearing where you do not expect them.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000211.000016275.html",
+  "pics": [
+   2153,
+   2154,
+   2155
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-05-17-ryo-nishikido-collaboration-second-round",
   "brand": "Clinique",
   "slug": "clinique",
@@ -3711,6 +4010,22 @@
   "videos": [
    "Zlu74jSRIsw"
   ]
+ },
+ {
+  "id": "2024-03-28-trinity-at-100",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-03-28",
+  "type": "Campaign or film",
+  "name": "Trinity at 100",
+  "idea": "A hundred years of the three interlocked rings, a symbol of mixing and unity.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000206.000016275.html",
+  "pics": [
+   2156,
+   2157,
+   2158
+  ],
+  "videos": []
  },
  {
   "id": "2024-03-26-suhada-chaya-online-teahouse-2024",
@@ -3734,6 +4049,20 @@
   "idea": "Key colour black: all-black styling and black eyeliner.",
   "page": "https://prtimes.com/main/html/rd/p/000000124.000032312.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2024-03-12-tank-francaise-for-japan",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-03-12",
+  "type": "Limited edition",
+  "name": "Tank Française for Japan",
+  "idea": "A Japan-only Tank Française for fifty years since the first boutique there.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000201.000016275.html",
+  "pics": [
+   2159
+  ],
   "videos": []
  },
  {
@@ -3761,6 +4090,84 @@
   "idea": "Cleansing and biodegradability improved; used by Ryusei Yokohama.",
   "page": "https://prtimes.com/main/html/rd/p/000000115.000032312.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2023-07-19-v-for-panthere-de-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-07-19",
+  "type": "Ambassador",
+  "name": "V for Panthère de Cartier",
+  "idea": "BTS singer V becomes ambassador and fronts the Panthère campaign.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000182.000016275.html",
+  "pics": [
+   2176
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-06-26-lou-doillon-and-the-baignoire",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-06-26",
+  "type": "Campaign or film",
+  "name": "Lou Doillon and the Baignoire",
+  "idea": "The French artist Lou Doillon presents the new Baignoire watch, at times tiny beside it.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000180.000016275.html",
+  "pics": [
+   2177,
+   2178,
+   2179
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-06-01-grain-de-cafe-with-elle-fanning",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-06-01",
+  "type": "Campaign or film",
+  "name": "Grain de Café with Elle Fanning",
+  "idea": "Jewellery born from a coffee bean: beauty found in everyday things. Photographed by Alex Prager.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000177.000016275.html",
+  "pics": [
+   2180,
+   2181,
+   2182
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-05-24-le-voyage-recommence",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-05-24",
+  "type": "New launch",
+  "name": "Le Voyage Recommencé",
+  "idea": "High jewellery as a voyage that starts again with each collection.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000175.000016275.html",
+  "pics": [
+   2186,
+   2187,
+   2188
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-04-03-la-panthere-with-vanessa-kirby",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-04-03",
+  "type": "Campaign or film",
+  "name": "La Panthère with Vanessa Kirby",
+  "idea": "A film by Nathalie Canguilhem returns to the panther's origin in the rainforest.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000167.000016275.html",
+  "pics": [
+   2183,
+   2184,
+   2185
+  ],
   "videos": []
  },
  {
@@ -3872,6 +4279,22 @@
   "idea": "An NFT makeup campaign to widen representation online.",
   "page": "https://prtimes.com/main/html/rd/p/000000066.000004359.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2022-06-14-beautes-du-monde",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2022-06-14",
+  "type": "New launch",
+  "name": "Beautés du Monde",
+  "idea": "The house finds beauty everywhere in the world, through line, geometry and abstraction.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000135.000016275.html",
+  "pics": [
+   2189,
+   2190,
+   2191
+  ],
   "videos": []
  },
  {
