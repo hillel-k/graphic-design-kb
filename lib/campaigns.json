@@ -224,6 +224,51 @@
   "videos": []
  },
  {
+  "id": "2026-12-10-acetate-hand-mirror",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-12-10",
+  "type": "News",
+  "name": "Acetate hand mirror",
+  "idea": "A curved pocket mirror, shot with one hard light and its shadow.",
+  "page": "https://buly1803.com/products/miroir-a-main-en-acetate",
+  "pics": [
+   2349,
+   2350,
+   2351
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-09-supreme-line-lotion-and-day-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-12-09",
+  "type": "New launch",
+  "name": "Supreme line lotion and day cream",
+  "idea": "The high-performance ageing care line gains a basic lotion and cream.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003254.000005794.html",
+  "pics": [
+   2168
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-08-beechwood-safety-razor",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-12-08",
+  "type": "News",
+  "name": "Beechwood safety razor",
+  "idea": "A wooden safety razor, its shadow doing half the picture.",
+  "page": "https://buly1803.com/products/rasoir-de-surete-en-bois-de-hetre",
+  "pics": [
+   2354,
+   2355
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-12-07-fig-erotique-collection",
   "brand": "Tom Ford Beauty",
   "slug": "tom-ford-beauty",
@@ -425,6 +470,22 @@
   "videos": []
  },
  {
+  "id": "2026-11-30-octagonal-gift-boxes",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-11-30",
+  "type": "Holiday",
+  "name": "Octagonal gift boxes",
+  "idea": "Leather-look eight-sided boxes made for the art of giving.",
+  "page": "https://buly1803.com/products/rose-colorama",
+  "pics": [
+   2346,
+   2347,
+   2348
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-11-27-milano-collection-2027-powder-90th-anniversary",
   "brand": "Kanebo",
   "slug": "kanebo",
@@ -483,6 +544,20 @@
   "videos": []
  },
  {
+  "id": "2026-11-26-vital-perfection-essence-lotion",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-11-26",
+  "type": "New launch",
+  "name": "Vital Perfection essence lotion",
+  "idea": "Three million retinol capsules in one bottle, to make fine dry lines less visible.",
+  "page": "https://prtimes.com/main/html/rd/p/000003246.000005794.html",
+  "pics": [
+   2257
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-11-25-shiseido-zen-essence-2027",
   "brand": "Shiseido",
   "slug": "shiseido",
@@ -493,6 +568,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000003240.000005794.html",
   "pics": [
    2131
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-25-tone-up-serum-primer",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-11-25",
+  "type": "New launch",
+  "name": "Tone-up serum primer",
+  "idea": "Serum-level skin care with a clear, even finish, as a make-up base.",
+  "page": "https://prtimes.com/main/html/rd/p/000003242.000005794.html",
+  "pics": [
+   2258
   ],
   "videos": []
  },
@@ -593,6 +682,21 @@
   "pics": [
    1405,
    1406
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-20-shiseido-men-black-gel-cleanser",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-11-20",
+  "type": "New launch",
+  "name": "SHISEIDO MEN black gel cleanser",
+  "idea": "A no-lather black gel that breaks down clogged pores.",
+  "page": "https://prtimes.com/main/html/rd/p/000003237.000005794.html",
+  "pics": [
+   2259,
+   2260
   ],
   "videos": []
  },
@@ -767,6 +871,36 @@
   "pics": [
    1860,
    1862
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-10-eau-triple-verveine-des-andes-et-basilic-d-ulu",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-11-10",
+  "type": "New launch",
+  "name": "Eau Triple Verveine des Andes et Basilic d'Ulu",
+  "idea": "A new verbena and basil scent in the water-based perfume line.",
+  "page": "https://buly1803.com/products/eau-triple-verveine-des-andes-et-basilic-d-ulu",
+  "pics": [
+   2337,
+   2338
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-06-eau-triple-yuzu-de-kiso",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-11-06",
+  "type": "New launch",
+  "name": "Eau Triple Yuzu de Kiso",
+  "idea": "A yuzu scent in the water-based perfume line.",
+  "page": "https://buly1803.com/products/eau-triple-eau-triple-yuzu-de-kiso",
+  "pics": [
+   2339,
+   2340
   ],
   "videos": []
  },
@@ -1197,6 +1331,20 @@
   ]
  },
  {
+  "id": "2026-10-16-le-chur-des-pierres-chapter-2",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-10-16",
+  "type": "Event",
+  "name": "Le Chœur des Pierres, chapter 2",
+  "idea": "The second chapter of the high jewellery collection, a tribute to gemstones, shown in Kyoto.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000319.000016275.html",
+  "pics": [
+   2133
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-10-15-la-collection-privee-holiday-editions",
   "brand": "Dior",
   "slug": "dior",
@@ -1430,6 +1578,20 @@
   "videos": []
  },
  {
+  "id": "2026-10-01-ultimune-treatment-oil-returns",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-10-01",
+  "type": "Renewal",
+  "name": "Ultimune treatment oil returns",
+  "idea": "A multi-use oil that carries serum ingredients for firm, glowing skin.",
+  "page": "https://prtimes.com/main/html/rd/p/000003210.000005794.html",
+  "pics": [
+   2261
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-30-l-occitane-2026-advent-calendars",
   "brand": "L’Occitane",
   "slug": "loccitane",
@@ -1600,6 +1762,37 @@
   "videos": []
  },
  {
+  "id": "2026-09-18-flacons-de-table",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2026-09-18",
+  "type": "Limited edition",
+  "name": "Flacons de table",
+  "idea": "Table flacons sold in Japan for the first time, as a special item.",
+  "page": "https://prtimes.com/main/html/rd/p/000003205.000005794.html",
+  "pics": [
+   2235,
+   2236,
+   2237
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-18-a-fleeting-mysterious-fragrance",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-09-18",
+  "type": "New launch",
+  "name": "A fleeting, mysterious fragrance",
+  "idea": "A perfume expressing a beauty that is brief and mysterious.",
+  "page": "https://prtimes.com/main/html/rd/p/000003204.000005794.html",
+  "pics": [
+   2262,
+   2263
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-17-bulgari-dolci-autumn-chocolates",
   "brand": "Bulgari",
   "slug": "bulgari",
@@ -1716,6 +1909,22 @@
   "videos": []
  },
  {
+  "id": "2026-09-14-holiday-2026-courage-to-wish",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-09-14",
+  "type": "Holiday",
+  "name": "Holiday 2026, Courage to Wish",
+  "idea": "Shooting stars grant wishes around the world and light it up as one, illustrated by Yukiko Noritake.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003196.000005794.html",
+  "pics": [
+   2169,
+   2170,
+   2171
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-11-autumn-scent-wardrobe-styling-event",
   "brand": "YSL Beauté",
   "slug": "ysl-beaute",
@@ -1818,6 +2027,20 @@
   "videos": []
  },
  {
+  "id": "2026-09-02-the-panther-takes-the-city",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-09-02",
+  "type": "Campaign or film",
+  "name": "The panther takes the city",
+  "idea": "The panther, the house emblem, appears at huge scale on city screens, built as portraits in marquetry, ceramic, lacquer and mosaic.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000314.000016275.html",
+  "pics": [
+   2134
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-01-holiday-2026-glow-bigger-gift-better",
   "brand": "Clarins",
   "slug": "clarins",
@@ -1893,6 +2116,21 @@
   "videos": []
  },
  {
+  "id": "2026-08-31-eau-triple-oud-de-medine",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-08-31",
+  "type": "New launch",
+  "name": "Eau Triple Oud de Médine",
+  "idea": "An oud scent in the water-based perfume line.",
+  "page": "https://buly1803.com/products/eau-triple-oud-de-medine",
+  "pics": [
+   2341,
+   2342
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-28-serum-touch-up-concealer-sept-2026",
   "brand": "ADDICTION",
   "slug": "addiction",
@@ -1903,6 +2141,22 @@
   "page": "https://prtimes.com/main/html/rd/p/000000055.000046376.html",
   "pics": [
    1616
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-28-myst-de-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-08-28",
+  "type": "New launch",
+  "name": "Myst de Cartier",
+  "idea": "A jewellery watch treated as sculpture, showing the tie between the house's jewellery and watchmaking.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000312.000016275.html",
+  "pics": [
+   2135,
+   2136,
+   2137
   ],
   "videos": []
  },
@@ -1933,6 +2187,22 @@
    1053,
    1054,
    1055
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-27-tank-americaine-two-new-pieces",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-08-27",
+  "type": "New launch",
+  "name": "Tank Américaine, two new pieces",
+  "idea": "Skeleton and Art Deco versions of the long rectangular Tank.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000311.000016275.html",
+  "pics": [
+   2138,
+   2139,
+   2140
   ],
   "videos": []
  },
@@ -2017,6 +2287,21 @@
   "page": "https://prtimes.com/main/html/rd/p/000000185.000023409.html",
   "pics": [
    1457
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-21-ginza-wonder-tomo-koizumi",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-08-21",
+  "type": "Holiday",
+  "name": "Ginza Wonder × Tomo Koizumi",
+  "idea": "The holiday collection: a vivid dream world, full of surprise.",
+  "page": "https://prtimes.com/main/html/rd/p/000003178.000005794.html",
+  "pics": [
+   2264,
+   2265
   ],
   "videos": []
  },
@@ -2133,6 +2418,22 @@
   "pics": [
    1830,
    1831
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-06-future-solution-lx-fukagawa-eiko",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-08-06",
+  "type": "Limited edition",
+  "name": "Future Solution LX × Fukagawa Eiko",
+  "idea": "An art collaboration on beauty handed down through time, with a porcelain artist.",
+  "page": "https://prtimes.com/main/html/rd/p/000003172.000005794.html",
+  "pics": [
+   2266,
+   2267,
+   2268
   ],
   "videos": []
  },
@@ -2256,6 +2557,20 @@
   ]
  },
  {
+  "id": "2026-07-21-supreme-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-07-21",
+  "type": "New launch",
+  "name": "Supreme cream",
+  "idea": "A firming cream from the high-performance ageing care line.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003155.000005794.html",
+  "pics": [
+   2172
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-07-10-genifique-ultimate-campaign-with-akari-takaishi",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -2269,6 +2584,22 @@
    "AVCGJn3oGZU",
    "3YfwMCFU_xk"
   ]
+ },
+ {
+  "id": "2026-07-10-scented-ballpoint-pens",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-07-10",
+  "type": "New launch",
+  "name": "Scented ballpoint pens",
+  "idea": "Perfume in a pen that glides on wrist or neck.",
+  "page": "https://buly1803.com/products/stylo-odoriferant-iris-de-malte",
+  "pics": [
+   2343,
+   2344,
+   2345
+  ],
+  "videos": []
  },
  {
   "id": "2026-07-09-lunasol-online-only-shade-sales-record",
@@ -2353,6 +2684,35 @@
   "page": "https://prtimes.com/main/html/rd/p/000000109.000032296.html",
   "pics": [
    1487
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-30-pre-makeup-that-plays-with-light",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-06-30",
+  "type": "New launch",
+  "name": "Pre-makeup that plays with light",
+  "idea": "A make-up base that uses light to make the complexion stand out.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003143.000005794.html",
+  "pics": [
+   2173
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-24-rose-de-mai-face-oil",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2026-06-24",
+  "type": "News",
+  "name": "Rose de Mai face oil",
+  "idea": "A light rose macerate for the face, shown with dropper and box.",
+  "page": "https://buly1803.com/products/rose-de-mai",
+  "pics": [
+   2352,
+   2353
   ],
   "videos": []
  },
@@ -2445,6 +2805,21 @@
   "videos": []
  },
  {
+  "id": "2026-06-01-ultimune-verdy",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-06-01",
+  "type": "Campaign or film",
+  "name": "Ultimune × VERDY",
+  "idea": "The artist VERDY draws his characters onto the Ultimune serum.",
+  "page": "https://prtimes.com/main/html/rd/p/000003125.000005794.html",
+  "pics": [
+   2269,
+   2270
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-29-santos-dumont-with-metal-bracelet",
   "brand": "Cartier",
   "slug": "cartier",
@@ -2503,6 +2878,36 @@
   "videos": []
  },
  {
+  "id": "2026-05-26-vital-perfection-lift",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-05-26",
+  "type": "New launch",
+  "name": "Vital Perfection lift",
+  "idea": "A rich, clinging texture and a face-muscle method to lift.",
+  "page": "https://prtimes.com/main/html/rd/p/000003119.000005794.html",
+  "pics": [
+   2271,
+   2272
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-05-26-serum-foundation",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-05-26",
+  "type": "New launch",
+  "name": "Serum foundation",
+  "idea": "A foundation serum for a smooth, noise-free finish.",
+  "page": "https://prtimes.com/main/html/rd/p/000003118.000005794.html",
+  "pics": [
+   2273,
+   2274
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-25-chloe-counter-in-shibuya",
   "brand": "Chloé",
   "slug": "chloe",
@@ -2547,6 +2952,34 @@
   "videos": []
  },
  {
+  "id": "2026-05-20-synactif-body-cream",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-05-20",
+  "type": "New launch",
+  "name": "Synactif body cream",
+  "idea": "A body cream from the top Synactif line, for firm, hydrated skin.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003113.000005794.html",
+  "pics": [
+   2174
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-05-20-marc-jacobs-beauty-returns",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2026-05-20",
+  "type": "New launch",
+  "name": "Marc Jacobs Beauty returns",
+  "idea": "A colour cosmetics line built on pleasure and playful textures: make-up should feel as good as it looks.",
+  "page": "https://www.coty.com/news/coty-launches-marc-jacobs-beauty-one-of-the-most-requested-luxury-comebacks",
+  "pics": [
+   2192
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-05-18-cruise-2027-guccicore-in-times-square",
   "brand": "Gucci",
   "slug": "gucci",
@@ -2585,6 +3018,22 @@
   "page": "https://prtimes.com/main/html/rd/p/000000298.000016275.html",
   "pics": [
    1317
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-05-12-musc-nuraasana",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2026-05-12",
+  "type": "New launch",
+  "name": "Musc Nurâasana",
+  "idea": "Musk as the lead, from the founder's own experience turned into scent.",
+  "page": "https://prtimes.com/main/html/rd/p/000000823.000003907.html",
+  "pics": [
+   2210,
+   2211,
+   2212
   ],
   "videos": []
  },
@@ -2665,6 +3114,22 @@
   "videos": []
  },
  {
+  "id": "2026-04-24-clash-de-cartier-portraits",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2026-04-24",
+  "type": "Campaign or film",
+  "name": "Clash de Cartier portraits",
+  "idea": "A collection that joins opposing elements, worn by five sets of Japanese and Korean personalities.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000292.000016275.html",
+  "pics": [
+   2141,
+   2142,
+   2143
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-04-23-cypress-grapevine-additions-and-men-s-grooming",
   "brand": "Jo Malone London",
   "slug": "jo-malone-london",
@@ -2705,6 +3170,20 @@
   "videos": [
    "J6L-5yaAJ54"
   ]
+ },
+ {
+  "id": "2026-04-21-shiseido-men-matte-serum",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-04-21",
+  "type": "New launch",
+  "name": "SHISEIDO MEN matte serum",
+  "idea": "For shine: a clean, matte look in nine seconds, says the brand.",
+  "page": "https://prtimes.com/main/html/rd/p/000003102.000005794.html",
+  "pics": [
+   2275
+  ],
+  "videos": []
  },
  {
   "id": "2026-04-16-harajuku-only-yuzu-zest-bottle-with-shogo-sekine",
@@ -2761,6 +3240,22 @@
    1141,
    1142,
    1143
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-04-02-shiseido-cfcl",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-04-02",
+  "type": "Campaign or film",
+  "name": "SHISEIDO × CFCL",
+  "idea": "A first collaboration with the fashion label: the moment your colour wakes up.",
+  "page": "https://prtimes.com/main/html/rd/p/000003088.000005794.html",
+  "pics": [
+   2276,
+   2277,
+   2278
   ],
   "videos": []
  },
@@ -2869,6 +3364,20 @@
    1,
    2,
    3
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-17-fireworks-gift-collection",
+  "brand": "Clé de Peau Beauté",
+  "slug": "cle-de-peau-beaute",
+  "date": "2026-03-17",
+  "type": "Limited edition",
+  "name": "Fireworks gift collection",
+  "idea": "A limited gift design: happiness that blooms like fireworks.",
+  "page": "https://prtimes.jp/main/html/rd/p/000003071.000005794.html",
+  "pics": [
+   2175
   ],
   "videos": []
  },
@@ -3035,6 +3544,20 @@
   "videos": []
  },
  {
+  "id": "2026-02-25-ck-hair-and-body-perfume-mists",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2026-02-25",
+  "type": "New launch",
+  "name": "CK hair and body perfume mists",
+  "idea": "Four light scents for hair and skin, each for a mood, for anyone.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000084.000070412.html",
+  "pics": [
+   2160
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-02-24-rare-earth-primer-feb-2026",
   "brand": "Kiehl’s",
   "slug": "kiehls",
@@ -3045,6 +3568,21 @@
   "page": "https://prtimes.com/main/html/rd/p/000000177.000023409.html",
   "pics": [
    1467
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-02-24-a-new-chapter-in-brand-communication",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2026-02-24",
+  "type": "Campaign or film",
+  "name": "A new chapter in brand communication",
+  "idea": "The house opens a new chapter in how it speaks.",
+  "page": "https://prtimes.com/main/html/rd/p/000003058.000005794.html",
+  "pics": [
+   2238,
+   2239
   ],
   "videos": []
  },
@@ -3130,6 +3668,35 @@
   "page": "https://prtimes.com/main/html/rd/p/000000092.000090124.html",
   "pics": [
    279
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-01-26-bridgerton-fragrance-collection",
+  "brand": "Bridgerton",
+  "slug": "bridgerton",
+  "date": "2026-01-26",
+  "type": "New launch",
+  "name": "Bridgerton fragrance collection",
+  "idea": "A first seasonal collection from the world of the series, each scent telling a new tale.",
+  "page": "https://www.coty.com/news/coty-unveils-the-bridgerton-fragrance-collection-that-will-enchant-the-ton",
+  "pics": [
+   2193
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-01-22-the-perfect-pink-lipsticks",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2026-01-22",
+  "type": "Limited edition",
+  "name": "The Perfect Pink lipsticks",
+  "idea": "A limited lip collection on the theme of pink, with a nod to a 1961 campaign.",
+  "page": "https://prtimes.com/main/html/rd/p/000003033.000005794.html",
+  "pics": [
+   2279,
+   2280
   ],
   "videos": []
  },
@@ -3266,6 +3833,50 @@
   "videos": []
  },
  {
+  "id": "2025-11-26-boss-bottled-beyond",
+  "brand": "Hugo Boss",
+  "slug": "hugo-boss",
+  "date": "2025-11-26",
+  "type": "New launch",
+  "name": "BOSS Bottled Beyond",
+  "idea": "A stronger ginger and leather version of BOSS Bottled.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000079.000070412.html",
+  "pics": [
+   2161,
+   2162
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-11-26-skincare-face-colour",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2025-11-26",
+  "type": "New launch",
+  "name": "Skincare face colour",
+  "idea": "Colour and gloss that seem to rise from the bare skin.",
+  "page": "https://prtimes.com/main/html/rd/p/000003000.000005794.html",
+  "pics": [
+   2281,
+   2282
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-11-26-sun-care-spray",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2025-11-26",
+  "type": "New launch",
+  "name": "Sun care spray",
+  "idea": "A clear spray protector for skin and hair: come to like the sun.",
+  "page": "https://prtimes.com/main/html/rd/p/000002996.000005794.html",
+  "pics": [
+   2283
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-11-18-ipsa-with-maison-special-part-2",
   "brand": "IPSA",
   "slug": "ipsa",
@@ -3276,6 +3887,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000069.000100029.html",
   "pics": [
    1658
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-11-14-jawhara-collection",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2025-11-14",
+  "type": "New launch",
+  "name": "Jawhara collection",
+  "idea": "Five unisex eaux de parfum drawing on the scent heritage of the Middle East.",
+  "page": "https://www.coty.com/news/an-aura-takes-hold-coty-s-jawhara-collection-captivates-consumers-with-premium-fragrance-artistry",
+  "pics": [
+   2194
   ],
   "videos": []
  },
@@ -3304,6 +3929,20 @@
   "page": "https://prtimes.com/main/html/rd/p/000000049.000043300.html",
   "pics": [
    1379
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-10-29-tiffany-rose-gold-holiday-set",
+  "brand": "Tiffany & Co.",
+  "slug": "tiffany-co",
+  "date": "2025-10-29",
+  "type": "Holiday",
+  "name": "Tiffany Rose Gold holiday set",
+  "idea": "A numbered holiday gift set in the Tiffany Blue Box.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000078.000070412.html",
+  "pics": [
+   2163
   ],
   "videos": []
  },
@@ -3365,6 +4004,21 @@
   "videos": []
  },
  {
+  "id": "2025-09-30-cuir-infraouge",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2025-09-30",
+  "type": "New launch",
+  "name": "Cuir Infraouge",
+  "idea": "An \"olfactory shock\" leather, made with perfumer Jordi Fernandez.",
+  "page": "https://prtimes.com/main/html/rd/p/000000759.000003907.html",
+  "pics": [
+   2213,
+   2214
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-09-25-crema-nera-cream-renewed-sept-2025",
   "brand": "Armani Beauty",
   "slug": "armani-beauty",
@@ -3419,6 +4073,52 @@
   "pics": [
    1594,
    1595
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-09-01-panthere-around-the-world",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-09-01",
+  "type": "Campaign or film",
+  "name": "Panthère around the world",
+  "idea": "A campaign on the bond between the house and its panther, rolled out on screens in major cities.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000267.000016275.html",
+  "pics": [
+   2144,
+   2145,
+   2146
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-09-01-holiday-collection-ginza-wonder",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2025-09-01",
+  "type": "Holiday",
+  "name": "Holiday collection, Ginza Wonder",
+  "idea": "A reward for your skin after the year.",
+  "page": "https://prtimes.com/main/html/rd/p/000002936.000005794.html",
+  "pics": [
+   2284,
+   2285
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-08-27-adidas-vibes-mists",
+  "brand": "adidas",
+  "slug": "adidas",
+  "date": "2025-08-27",
+  "type": "New launch",
+  "name": "adidas Vibes mists",
+  "idea": "Hair and body mists that extend the mood-based Vibes scents.",
+  "page": "https://www.coty.com/news/coty-pushes-fragrance-boundaries-with-daring-new-adidas-vibes-scents",
+  "pics": [
+   2195,
+   2196
   ],
   "videos": []
  },
@@ -3494,6 +4194,21 @@
   "videos": []
  },
  {
+  "id": "2025-07-30-daisy-wild-eau-so-intense",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2025-07-30",
+  "type": "New launch",
+  "name": "Daisy Wild Eau So Intense",
+  "idea": "A more intense Daisy Wild: travel, nature and a free spirit.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000076.000070412.html",
+  "pics": [
+   2164,
+   2165
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-07-22-renergie-crx-serum-2025",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -3503,6 +4218,35 @@
   "idea": "Vitamin C and retinol in one: \"make the impossible possible\".",
   "page": "https://prtimes.com/main/html/rd/p/000000276.000012459.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2025-07-17-origen",
+  "brand": "Origen",
+  "slug": "origen",
+  "date": "2025-07-17",
+  "type": "New launch",
+  "name": "Origen",
+  "idea": "A new brand of five scents about discovery and escape, with stories from around the world.",
+  "page": "https://www.coty.com/news/introducing-origen-a-fragrance-collection-where-scent-meets-adventure",
+  "pics": [
+   2197
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-07-09-ultimune-sheena-ringo-stress-release",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2025-07-09",
+  "type": "Campaign or film",
+  "name": "Ultimune × Sheena Ringo, stress release",
+  "idea": "A campaign and song with the singer Sheena Ringo.",
+  "page": "https://prtimes.com/main/html/rd/p/000002899.000005794.html",
+  "pics": [
+   2286,
+   2287
+  ],
   "videos": []
  },
  {
@@ -3548,6 +4292,36 @@
   "videos": []
  },
  {
+  "id": "2025-06-04-marc-jacobs-at-maison-orveda",
+  "brand": "Marc Jacobs",
+  "slug": "marc-jacobs",
+  "date": "2025-06-04",
+  "type": "Event",
+  "name": "Marc Jacobs at Maison Orveda",
+  "idea": "A talk marking twenty years of Marc Jacobs Illustrated, at Orveda's New York space.",
+  "page": "https://www.coty.com/news/marc-jacobs-celebrates-anniversary-at-maison-orveda",
+  "pics": [
+   2198
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-05-26-en-equilibre-high-jewellery",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-05-26",
+  "type": "New launch",
+  "name": "En Équilibre high jewellery",
+  "idea": "Balance between opposites: full and empty, symmetry and asymmetry, soft shades and bright colour.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000246.000016275.html",
+  "pics": [
+   2147,
+   2148,
+   2149
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-04-28-anatomy-of-dreams-layering-fragrances-2025",
   "brand": "Valentino Beauty",
   "slug": "valentino-beauty",
@@ -3576,6 +4350,38 @@
   "videos": []
  },
  {
+  "id": "2025-04-02-safran-secret",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2025-04-02",
+  "type": "New launch",
+  "name": "Safran Secret",
+  "idea": "A fully secret formula: a perfume is more beautiful with a little mystery.",
+  "page": "https://prtimes.com/main/html/rd/p/000000724.000003907.html",
+  "pics": [
+   2215,
+   2216,
+   2217
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-03-18-kento-kaku-for-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2025-03-18",
+  "type": "Campaign or film",
+  "name": "Kento Kaku for Cartier",
+  "idea": "Portraits showing the breadth of the house's creations, worn without rules about who or how.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000234.000016275.html",
+  "pics": [
+   2150,
+   2151,
+   2152
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-03-07-helena-powers-women-founders-project",
   "brand": "Helena Rubinstein",
   "slug": "helena-rubinstein",
@@ -3586,6 +4392,21 @@
   "page": "https://prtimes.com/main/html/rd/p/000000043.000043300.html",
   "pics": [
    1390
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-02-27-ultimune-with-masami-nagasawa",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2025-02-27",
+  "type": "Campaign or film",
+  "name": "Ultimune with Masami Nagasawa",
+  "idea": "\"I remove. This alone will do for the future\": keeping only what matters.",
+  "page": "https://prtimes.com/main/html/rd/p/000002818.000005794.html",
+  "pics": [
+   2288,
+   2289
   ],
   "videos": []
  },
@@ -3613,6 +4434,68 @@
   "idea": "His favourite scent told in ASMR.",
   "page": "https://prtimes.com/main/html/rd/p/000000059.000090124.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2025-01-28-olfactory-series-1",
+  "brand": "Jil Sander",
+  "slug": "jil-sander",
+  "date": "2025-01-28",
+  "type": "New launch",
+  "name": "Olfactory Series 1",
+  "idea": "Six unisex scents, the house's first premium fragrance collection, with bottles that carry its craft and idea of luxury.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000067.000070412.html",
+  "pics": [
+   2166,
+   2167
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-11-22-future-solution-lx-uv-cream",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2024-11-22",
+  "type": "New launch",
+  "name": "Future Solution LX UV cream",
+  "idea": "A luxury texture that protects while adding to skin care.",
+  "page": "https://prtimes.com/main/html/rd/p/000002753.000005794.html",
+  "pics": [
+   2301,
+   2302
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-11-21-a-well-scented-home",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-11-21",
+  "type": "Campaign or film",
+  "name": "A well-scented home",
+  "idea": "Home scents shot as still lifes: the burner, the dried materials.",
+  "page": "https://buly1803.com/blogs/bulytheque/il-est-plus-agreable-de-vivre-dans-une-maison-bien-parfumee",
+  "pics": [
+   2334,
+   2335,
+   2336
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-11-06-two-candles",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-11-06",
+  "type": "Limited edition",
+  "name": "Two candles",
+  "idea": "Limited candles in two of the house scents, for seekers of fragrance.",
+  "page": "https://prtimes.com/main/html/rd/p/000000690.000003907.html",
+  "pics": [
+   2218,
+   2219,
+   2220
+  ],
   "videos": []
  },
  {
@@ -3645,6 +4528,21 @@
   "videos": []
  },
  {
+  "id": "2024-09-20-holiday-collection-braided-cord",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2024-09-20",
+  "type": "Holiday",
+  "name": "Holiday collection, braided cord",
+  "idea": "Infinite beauty woven from one thread, after Japanese braided cord.",
+  "page": "https://prtimes.com/main/html/rd/p/000002719.000005794.html",
+  "pics": [
+   2290,
+   2291
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-09-05-clinic-collaboration-menu-2024",
   "brand": "Helena Rubinstein",
   "slug": "helena-rubinstein",
@@ -3655,6 +4553,50 @@
   "page": "https://prtimes.com/main/html/rd/p/000000040.000043300.html",
   "pics": [
    1399
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-04-tubereuse-astrale",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-09-04",
+  "type": "New launch",
+  "name": "Tubéreuse Astrale",
+  "idea": "A new contrast on tuberose, for the season when nights get longer.",
+  "page": "https://prtimes.com/main/html/rd/p/000000671.000003907.html",
+  "pics": [
+   2221,
+   2222,
+   2223
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-03-jovan-modern-musk-collection",
+  "brand": "Jovan",
+  "slug": "jovan",
+  "date": "2024-09-03",
+  "type": "New launch",
+  "name": "Jovan modern musk collection",
+  "idea": "Layerable musk scents meant to lift the mood.",
+  "page": "https://www.coty.com/news/jovan-unveils-a-new-layerable-mood-boosting-modern-musk-eau-de-parfum-collection",
+  "pics": [
+   2199
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-09-02-adidas-vibes",
+  "brand": "adidas",
+  "slug": "adidas",
+  "date": "2024-09-02",
+  "type": "New launch",
+  "name": "adidas Vibes",
+  "idea": "Scents for moods and moments, developed with neuroscience: an attitude more than a fragrance.",
+  "page": "https://www.coty.com/news/coty-unveils-six-new-mood-fragrances",
+  "pics": [
+   2200
   ],
   "videos": []
  },
@@ -3685,6 +4627,66 @@
   "videos": []
  },
  {
+  "id": "2024-08-01-point-du-jour",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-08-01",
+  "type": "New launch",
+  "name": "Point du Jour",
+  "idea": "A thyme scent for a noble awakening, in the Matin Lutens morning line.",
+  "page": "https://prtimes.com/main/html/rd/p/000002691.000005794.html",
+  "pics": [
+   2240
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-07-22-shiseido-hunter-schafer",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2024-07-22",
+  "type": "Limited edition",
+  "name": "SHISEIDO × Hunter Schafer",
+  "idea": "A limited collection made with Hunter Schafer.",
+  "page": "https://prtimes.com/main/html/rd/p/000002681.000005794.html",
+  "pics": [
+   2292,
+   2293,
+   2294
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-07-15-scented-paper-herbarium",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-07-15",
+  "type": "Campaign or film",
+  "name": "Scented paper herbarium",
+  "idea": "A book of flowers and plants whose paper carries scent.",
+  "page": "https://buly1803.com/blogs/bulytheque/l-herbier-odoriferant",
+  "pics": [
+   2332,
+   2333
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-07-01-ultimune-at-ten-with-yuni-yoshida",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2024-07-01",
+  "type": "Campaign or film",
+  "name": "Ultimune at ten, with Yuni Yoshida",
+  "idea": "Ten years of Ultimune, with the art director Yuni Yoshida.",
+  "page": "https://prtimes.com/main/html/rd/p/000002670.000005794.html",
+  "pics": [
+   2295,
+   2296
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-06-27-ecological-compound-lantern-bottle-2024",
   "brand": "Sisley",
   "slug": "sisley",
@@ -3697,6 +4699,53 @@
   "videos": [
    "OlUEAdseNb0"
   ]
+ },
+ {
+  "id": "2024-06-25-skin-concierge",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-06-25",
+  "type": "Campaign or film",
+  "name": "Skin concierge",
+  "idea": "The shop imagines its own concierge service for skin.",
+  "page": "https://buly1803.com/blogs/bulytheque/le-grand-guide-de-la-peau-skin-concierge",
+  "pics": [
+   2330,
+   2331
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-05-28-nature-sauvage-high-jewellery",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-05-28",
+  "type": "New launch",
+  "name": "Nature Sauvage high jewellery",
+  "idea": "Animals caught in a single moment, appearing where you do not expect them.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000211.000016275.html",
+  "pics": [
+   2153,
+   2154,
+   2155
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-05-24-aboard-the-buly-express",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-05-24",
+  "type": "Campaign or film",
+  "name": "Aboard the Buly Express",
+  "idea": "Travel light: kits and a train carriage, after a line by Saint-Exupéry.",
+  "page": "https://buly1803.com/blogs/bulytheque/a-bord-du-buly-express",
+  "pics": [
+   2325,
+   2326,
+   2327
+  ],
+  "videos": []
  },
  {
   "id": "2024-05-17-ryo-nishikido-collaboration-second-round",
@@ -3713,6 +4762,38 @@
   ]
  },
  {
+  "id": "2024-05-15-spring-table-elegance",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-05-15",
+  "type": "Campaign or film",
+  "name": "Spring table elegance",
+  "idea": "Perfume tasted and taste perfumed: food used as the prop.",
+  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire",
+  "pics": [
+   2322,
+   2323,
+   2324
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-03-28-trinity-at-100",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-03-28",
+  "type": "Campaign or film",
+  "name": "Trinity at 100",
+  "idea": "A hundred years of the three interlocked rings, a symbol of mixing and unity.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000206.000016275.html",
+  "pics": [
+   2156,
+   2157,
+   2158
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-03-26-suhada-chaya-online-teahouse-2024",
   "brand": "IPSA",
   "slug": "ipsa",
@@ -3725,6 +4806,53 @@
   "videos": []
  },
  {
+  "id": "2024-03-25-the-officine-does-spring",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-03-25",
+  "type": "Campaign or film",
+  "name": "The Officine does spring",
+  "idea": "Spring edit: bottles among flowers, and the shop's own cabinets.",
+  "page": "https://buly1803.com/blogs/bulytheque/lofficine-fait-le-printemps",
+  "pics": [
+   2318,
+   2319,
+   2320,
+   2321
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-03-21-discovery-set",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-03-21",
+  "type": "New launch",
+  "name": "Discovery set",
+  "idea": "Eight of the house scents in one set.",
+  "page": "https://prtimes.com/main/html/rd/p/000002600.000005794.html",
+  "pics": [
+   2241,
+   2242
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-03-19-plant-oil-macerate-and-butter",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-03-19",
+  "type": "Campaign or film",
+  "name": "Plant oil, macerate and butter",
+  "idea": "Three plant ingredients shown with their botanical drawings.",
+  "page": "https://buly1803.com/blogs/bulytheque/les-grandes-lecons-de-l-officine-universelle-buly-lecon-premiere",
+  "pics": [
+   2328,
+   2329
+  ],
+  "videos": []
+ },
+ {
   "id": "2024-03-13-ryusei-yokohama-film-and-visuals-2024",
   "brand": "Shu Uemura",
   "slug": "shu-uemura",
@@ -3734,6 +4862,80 @@
   "idea": "Key colour black: all-black styling and black eyeliner.",
   "page": "https://prtimes.com/main/html/rd/p/000000124.000032312.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2024-03-12-tank-francaise-for-japan",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2024-03-12",
+  "type": "Limited edition",
+  "name": "Tank Française for Japan",
+  "idea": "A Japan-only Tank Française for fifty years since the first boutique there.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000201.000016275.html",
+  "pics": [
+   2159
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-03-07-immunity-for-life",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2024-03-07",
+  "type": "Campaign or film",
+  "name": "Immunity for life",
+  "idea": "A Women's Day campaign backing the strength to believe in yourself.",
+  "page": "https://prtimes.com/main/html/rd/p/000002589.000005794.html",
+  "pics": [
+   2297,
+   2298
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-03-06-lys-slaberg",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-03-06",
+  "type": "New launch",
+  "name": "Lys Sølaberg",
+  "idea": "The founder met a lily in a fjord under the midnight sun: iridescent, luminous.",
+  "page": "https://prtimes.com/main/html/rd/p/000000611.000003907.html",
+  "pics": [
+   2224,
+   2225,
+   2226
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-02-21-l-orpheline-tenth-year",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2024-02-21",
+  "type": "Limited edition",
+  "name": "L'Orpheline, tenth year",
+  "idea": "A limited edition of the incense scent, ten years on.",
+  "page": "https://prtimes.com/main/html/rd/p/000002573.000005794.html",
+  "pics": [
+   2243,
+   2244
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-02-15-a-day-for-always",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2024-02-15",
+  "type": "Campaign or film",
+  "name": "A day, for always",
+  "idea": "A wedding story built from film moments and a few objects.",
+  "page": "https://buly1803.com/blogs/bulytheque/un-jour-pour-toujours",
+  "pics": [
+   2317
+  ],
   "videos": []
  },
  {
@@ -3752,6 +4954,111 @@
   ]
  },
  {
+  "id": "2024-01-10-oud-maracuja",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2024-01-10",
+  "type": "New launch",
+  "name": "Oud Maracujá",
+  "idea": "A first, striking encounter with oud, paired with passion fruit.",
+  "page": "https://prtimes.com/main/html/rd/p/000000588.000003907.html",
+  "pics": [
+   2227,
+   2228
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-12-21-the-table-is-a-feast",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2023-12-21",
+  "type": "Campaign or film",
+  "name": "The table is a feast",
+  "idea": "Holiday hosting: the shop hands on beauty heritage through the art of the table.",
+  "page": "https://buly1803.com/blogs/bulytheque/l-art-de-recevoir-la-table-est-une-fete",
+  "pics": [
+   2303
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-12-15-allegory-of-feeling",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2023-12-15",
+  "type": "Campaign or film",
+  "name": "Allegory of feeling",
+  "idea": "A story on the face, told with combs, stones and face oil.",
+  "page": "https://buly1803.com/blogs/bulytheque/allegorie-du-sentiment",
+  "pics": [
+   2304,
+   2305,
+   2306
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-11-21-vital-perfection-relaunch",
+  "brand": "Shiseido",
+  "slug": "shiseido",
+  "date": "2023-11-21",
+  "type": "New launch",
+  "name": "Vital Perfection relaunch",
+  "idea": "Resolve to firm: a new Vital Perfection for tomorrow.",
+  "page": "https://prtimes.com/main/html/rd/p/000002517.000005794.html",
+  "pics": [
+   2299,
+   2300
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-09-21-matin-lutens-body-lotion",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-09-21",
+  "type": "New launch",
+  "name": "Matin Lutens body lotion",
+  "idea": "A morning routine that wakes all the senses.",
+  "page": "https://prtimes.com/main/html/rd/p/000002481.000005794.html",
+  "pics": [
+   2245
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-09-15-ecrin-de-fumee",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-09-15",
+  "type": "New launch",
+  "name": "Écrin de Fumée",
+  "idea": "A tribute to people who live life freely.",
+  "page": "https://prtimes.com/main/html/rd/p/000002478.000005794.html",
+  "pics": [
+   2246,
+   2247
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-08-30-neroli-nasimba",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2023-08-30",
+  "type": "New launch",
+  "name": "Neroli Nasimba",
+  "idea": "The surprise of meeting orange blossom on a safari.",
+  "page": "https://prtimes.com/main/html/rd/p/000000549.000003907.html",
+  "pics": [
+   2229,
+   2230,
+   2231
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-08-22-ultime8-cleansing-oil-renewed-sept-2023",
   "brand": "Shu Uemura",
   "slug": "shu-uemura",
@@ -3761,6 +5068,144 @@
   "idea": "Cleansing and biodegradability improved; used by Ryusei Yokohama.",
   "page": "https://prtimes.com/main/html/rd/p/000000115.000032312.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2023-07-19-v-for-panthere-de-cartier",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-07-19",
+  "type": "Ambassador",
+  "name": "V for Panthère de Cartier",
+  "idea": "BTS singer V becomes ambassador and fronts the Panthère campaign.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000182.000016275.html",
+  "pics": [
+   2176
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-06-30-from-kitchen-garden-to-orchard",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2023-06-30",
+  "type": "Campaign or film",
+  "name": "From kitchen garden to orchard",
+  "idea": "A scent story from the garden, \"the smallest parcel of the world\".",
+  "page": "https://buly1803.com/blogs/bulytheque/du-potager-au-verger-un-absolu-de-jardin",
+  "pics": [
+   2307,
+   2308,
+   2309
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-06-26-lou-doillon-and-the-baignoire",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-06-26",
+  "type": "Campaign or film",
+  "name": "Lou Doillon and the Baignoire",
+  "idea": "The French artist Lou Doillon presents the new Baignoire watch, at times tiny beside it.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000180.000016275.html",
+  "pics": [
+   2177,
+   2178,
+   2179
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-06-01-grain-de-cafe-with-elle-fanning",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-06-01",
+  "type": "Campaign or film",
+  "name": "Grain de Café with Elle Fanning",
+  "idea": "Jewellery born from a coffee bean: beauty found in everyday things. Photographed by Alex Prager.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000177.000016275.html",
+  "pics": [
+   2180,
+   2181,
+   2182
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-05-24-le-voyage-recommence",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-05-24",
+  "type": "New launch",
+  "name": "Le Voyage Recommencé",
+  "idea": "High jewellery as a voyage that starts again with each collection.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000175.000016275.html",
+  "pics": [
+   2186,
+   2187,
+   2188
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-05-15-infiniment-coty-paris",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2023-05-15",
+  "type": "New launch",
+  "name": "Infiniment Coty Paris",
+  "idea": "A niche fragrance line launched with Orveda, joining art, science and sustainability.",
+  "page": "https://www.coty.com/news/coty-introduces-orveda-serum-and-infiniment-coty-paris-fragrance-as-the-company-charts-a-new-course-at-gala-event-in-cannes",
+  "pics": [
+   2201
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-04-05-maison-crivelli-arrives-in-japan",
+  "brand": "Maison Crivelli",
+  "slug": "maison-crivelli",
+  "date": "2023-04-05",
+  "type": "News",
+  "name": "Maison Crivelli arrives in Japan",
+  "idea": "The French house becomes permanently available after selling out at a fragrance fair.",
+  "page": "https://prtimes.com/main/html/rd/p/000000522.000003907.html",
+  "pics": [
+   2232,
+   2233,
+   2234
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-04-03-la-panthere-with-vanessa-kirby",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2023-04-03",
+  "type": "Campaign or film",
+  "name": "La Panthère with Vanessa Kirby",
+  "idea": "A film by Nathalie Canguilhem returns to the panther's origin in the rainforest.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000167.000016275.html",
+  "pics": [
+   2183,
+   2184,
+   2185
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-03-16-at-home",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-03-16",
+  "type": "New launch",
+  "name": "At Home",
+  "idea": "The house's first home fragrance: a journey for travellers who do not move.",
+  "page": "https://prtimes.com/main/html/rd/p/000002363.000005794.html",
+  "pics": [
+   2248
+  ],
   "videos": []
  },
  {
@@ -3806,6 +5251,21 @@
   ]
  },
  {
+  "id": "2023-02-21-la-fille-de-berlin-tenth-year",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2023-02-21",
+  "type": "Limited edition",
+  "name": "La Fille de Berlin, tenth year",
+  "idea": "A spicy rose with a red shock, in a limited tenth-year edition.",
+  "page": "https://prtimes.com/main/html/rd/p/000002354.000005794.html",
+  "pics": [
+   2249,
+   2250
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-02-07-moisture-surge-with-ryo-nishikido-part-2",
   "brand": "Clinique",
   "slug": "clinique",
@@ -3818,6 +5278,22 @@
   "videos": [
    "tSnSOv1KgAM"
   ]
+ },
+ {
+  "id": "2023-01-30-the-art-of-the-good-recommendation",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2023-01-30",
+  "type": "Campaign or film",
+  "name": "The art of the good recommendation",
+  "idea": "January advice: brushes marked with initials, and calligraphy.",
+  "page": "https://buly1803.com/blogs/bulytheque/lart-de-suivre-la-bonne-recommandation",
+  "pics": [
+   2310,
+   2311,
+   2312
+  ],
+  "videos": []
  },
  {
   "id": "2023-01-18-new-tank-francaise-watch-and-global-campaign-jan",
@@ -3849,6 +5325,35 @@
   "videos": []
  },
  {
+  "id": "2022-10-13-poivre-noir",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-10-13",
+  "type": "New launch",
+  "name": "Poivre Noir",
+  "idea": "A journey around black pepper: strong and calming at once.",
+  "page": "https://prtimes.com/main/html/rd/p/000002281.000005794.html",
+  "pics": [
+   2251
+  ],
+  "videos": []
+ },
+ {
+  "id": "2022-08-28-teeth-were-not-always-in-tubes",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2022-08-28",
+  "type": "Campaign or film",
+  "name": "Teeth were not always in tubes",
+  "idea": "Five thousand years of brushing, told around the toothpaste tubes.",
+  "page": "https://buly1803.com/blogs/bulytheque/la-beaute-des-dents-na-pas-toujours-ete-en-tubes",
+  "pics": [
+   2313,
+   2314
+  ],
+  "videos": []
+ },
+ {
   "id": "2022-07-22-eyeshadow-palettes-be-timeless",
   "brand": "ADDICTION",
   "slug": "addiction",
@@ -3872,6 +5377,52 @@
   "idea": "An NFT makeup campaign to widen representation online.",
   "page": "https://prtimes.com/main/html/rd/p/000000066.000004359.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2022-06-14-beautes-du-monde",
+  "brand": "Cartier",
+  "slug": "cartier",
+  "date": "2022-06-14",
+  "type": "New launch",
+  "name": "Beautés du Monde",
+  "idea": "The house finds beauty everywhere in the world, through line, geometry and abstraction.",
+  "page": "https://prtimes.jp/main/html/rd/p/000000135.000016275.html",
+  "pics": [
+   2189,
+   2190,
+   2191
+  ],
+  "videos": []
+ },
+ {
+  "id": "2022-05-18-matin-lutens",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-05-18",
+  "type": "New launch",
+  "name": "Matin Lutens",
+  "idea": "A morning body care line built around time spent with water.",
+  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
+  "pics": [
+   2252,
+   2253,
+   2254
+  ],
+  "videos": []
+ },
+ {
+  "id": "2022-04-12-ck-everyone-certified",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2022-04-12",
+  "type": "News",
+  "name": "CK Everyone certified",
+  "idea": "CK Everyone eau de parfum is certified Cradle to Cradle for its design.",
+  "page": "https://www.coty.com/news/calvin-klein-ck-everyone-eau-de-parfum-is-cradle-to-cradle-certified-gold",
+  "pics": [
+   2202
+  ],
   "videos": []
  },
  {
@@ -3901,6 +5452,35 @@
   "videos": [
    "4X6-x7LvRFI"
   ]
+ },
+ {
+  "id": "2022-03-18-feminite-du-bois-at-30",
+  "brand": "Serge Lutens",
+  "slug": "serge-lutens",
+  "date": "2022-03-18",
+  "type": "Limited edition",
+  "name": "Féminité du Bois at 30",
+  "idea": "Thirty years of the spicy wood scent that crossed rules of gender.",
+  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html",
+  "pics": [
+   2255,
+   2256
+  ],
+  "videos": []
+ },
+ {
+  "id": "2022-02-01-scent-from-captured-carbon",
+  "brand": "Coty",
+  "slug": "coty",
+  "date": "2022-02-01",
+  "type": "News",
+  "name": "Scent from captured carbon",
+  "idea": "Production starts of fragrances made with ethanol from captured carbon.",
+  "page": "https://www.coty.com/news/coty-starts-production-of-first-globally-distributed-fragrances-made-using-carbon-captured-ethanol",
+  "pics": [
+   2203
+  ],
+  "videos": []
  },
  {
   "id": "2022-01-27-sisley-cushion-foundation-2022",
@@ -3938,6 +5518,35 @@
   "idea": "The warmth and sensuality of wood.",
   "page": "https://prtimes.com/main/html/rd/p/000000008.000081674.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2021-06-18-gucci-flora-with-miley-cyrus",
+  "brand": "Gucci",
+  "slug": "gucci",
+  "date": "2021-06-18",
+  "type": "Campaign or film",
+  "name": "Gucci Flora with Miley Cyrus",
+  "idea": "Miley Cyrus fronts the Flora Gorgeous Gardenia campaign.",
+  "page": "https://www.coty.com/news/miley-cyrus-fronts-new-gucci-flora-gorgeous-gardenia-campaign",
+  "pics": [
+   2204
+  ],
+  "videos": []
+ },
+ {
+  "id": "2021-05-17-cosmetics-in-agatha-christie-novels",
+  "brand": "Officine Universelle Buly",
+  "slug": "officine-universelle-buly",
+  "date": "2021-05-17",
+  "type": "Campaign or film",
+  "name": "Cosmetics in Agatha Christie novels",
+  "idea": "The queen of crime meets beauty: products set against book covers.",
+  "page": "https://buly1803.com/blogs/bulytheque/petit-voyage-cosmetique-dans-les-romans-dagatha-christie",
+  "pics": [
+   2315,
+   2316
+  ],
   "videos": []
  },
  {
@@ -4010,6 +5619,76 @@
   "idea": "A citrus floral woody scent meant to surround you like a presence; red bottle graded from the base.",
   "page": "https://prtimes.com/main/html/rd/p/000000001.000046376.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2018-02-01-ck-one-worldwide-campaign",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2018-02-01",
+  "type": "Campaign or film",
+  "name": "CK One worldwide campaign",
+  "idea": "An international cast, directed by Zal Batmanglij and shot by Willy Vanderperre, linking fragrance and fashion.",
+  "page": "https://www.coty.com/news/calvin-klein-unveils-latest-ck-one-global-campaign",
+  "pics": [
+   2205
+  ],
+  "videos": []
+ },
+ {
+  "id": "2018-01-15-chloe-nomade-with-ariane-labed",
+  "brand": "Chloé",
+  "slug": "chloe",
+  "date": "2018-01-15",
+  "type": "Campaign or film",
+  "name": "Chloé Nomade with Ariane Labed",
+  "idea": "Ariane Labed is the face of the new Chloé fragrance.",
+  "page": "https://www.coty.com/news/ariane-labed-is-the-face-of-new-chlo-fragrance",
+  "pics": [
+   2206
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-10-05-eternity-with-jake-gyllenhaal",
+  "brand": "Calvin Klein",
+  "slug": "calvin-klein",
+  "date": "2017-10-05",
+  "type": "Campaign or film",
+  "name": "Eternity with Jake Gyllenhaal",
+  "idea": "A print campaign with Jake Gyllenhaal, Liya Kebede and a child actress, shot by Willy Vanderperre.",
+  "page": "https://www.coty.com/news/jake-gyllenhaal-is-the-new-face-of-eternity-calvin-klein",
+  "pics": [
+   2207
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-09-07-tiffany-co-eau-de-parfum",
+  "brand": "Tiffany & Co.",
+  "slug": "tiffany-co",
+  "date": "2017-09-07",
+  "type": "New launch",
+  "name": "Tiffany & Co. eau de parfum",
+  "idea": "The house's fragrance launch.",
+  "page": "https://www.coty.com/news/coty-launches-tiffany-co-eau-de-parfum",
+  "pics": [
+   2208
+  ],
+  "videos": []
+ },
+ {
+  "id": "2017-08-15-gucci-bloom",
+  "brand": "Gucci",
+  "slug": "gucci",
+  "date": "2017-08-15",
+  "type": "Campaign or film",
+  "name": "Gucci Bloom",
+  "idea": "The first fragrance by Alessandro Michele.",
+  "page": "https://www.coty.com/news/gucci-bloom-debuting-the-first-fragrance-by-alessandro-michele",
+  "pics": [
+   2209
+  ],
   "videos": []
  }
 ]
