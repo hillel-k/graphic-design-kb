@@ -1,63 +1,72 @@
 ---
 title: "Layout-Coupled Art Direction (Print Spreads & OOH)"
-description: "Designing photography and 3D renders as layout architecture: magazine spine gutter dead zones, metered low-frequency copy pockets, bleed tolerance, and 30 m OOH distance MTF."
+description: "Shoot or render the picture knowing where the words, the fold and the viewer will be."
 ---
 
-A studio photograph is rarely finished when the shutter closes; it is finished only when **typography, fold mechanics, and viewing distance** lock cleanly onto the image plane. **Layout-coupled art direction** bridges Visual Direction lookdev directly into Print & Prepress InDesign production.
+A campaign picture has to hold a name, survive a crop and read from where people stand.
 
----
+## 1. Look first: where do the words go?
 
-## 1. Double-Page Magazine Spreads & Spine Gutter Safety
+<Shots n={[1201, 1053, 1062, 1098]} />
 
-In perfect-bound editorial magazines, gloss catalogs, and sewn lookbooks, the center fold (*pli central / fond de cahier*) physically swallows `8–15 mm` of visual real estate into curvature and glue shadow:
+<GuessReveal question="For each: where did the words go, and was room made for them in the picture or added on top?">
 
-- **Spine Gutter Dead Zone (`10–15%` Center Band):** Keep the central **`10–15%`** of any double-page spread strictly free of hero bottles, wordmarks, human eyes, or diagonal label seams. Let calm negative-space plinths, continuous cyclorama gradients, or low-contrast stone sweep across the gutter.
-- **Full-Bleed Margin Tolerance:** Never place a delicate rim highlight or prop edge closer than **`6–8%`** to the trim line (*coupe nette*), and shoot wide enough to supply **`+3 to +5 mm` of photographic bleed** (*fond perdu*) on every outer edge—matching [Print Bleed & Trim Standards](/docs/02-print-production/prepress-and-brochures).
+**Our reading.** Burberry leaves a calm stretch of sky beside the bottle for its name. Tom Ford's amber picture leaves dark ground on the left, so white letters read at once. In the orange one the name crosses a busy background and has to be very large. Armani splits the frame in two: face on one side, product and name on the other.
 
----
+</GuessReveal>
 
-## 2. Metering Explicit Copy Pockets (*Zones de réserve typographique*)
+## 2. Leave a quiet area
 
-When art-directing hero images for print spreads, web banners, or packaging cartons, **shoot the copy pocket directly in-camera** instead of forcing the graphic designer to slap an ugly translucent scrim over busy stone texture later.
+Plan the space for copy **in the scene**, with light: a plain, soft stretch, evenly darker or lighter than the type. If you need a box behind the words afterwards, the space was not planned. For small text on screens, the web accessibility standard (WCAG) asks for a contrast of at least **4.5 : 1**.
 
-| Metric | Target Inside Copy Pocket | Verification Method |
-| :--- | :--- | :--- |
-| **Local Tonal Variance (`ΔL`)** | **`≤ 0.5 stop`** across text block | Meter sweep with spot meter or 10% Gaussian preview |
-| **Michelson Contrast (`C_M`)** | **`C_M ≤ 0.10`** behind text | `(L_max − L_min) / (L_max + L_min) ≤ 0.10` inside pocket |
-| **Type Contrast Ratio (WCAG / Print)** | **`≥ 4.5 : 1`** (headline `≥ 7 : 1`) | Dark `#111` ink on `Zone VII–VIII` pocket, or crisp reverse white on `Zone I–II` |
-| **Spatial Frequency** | **Low-frequency only** (*défocalisé / lisse*) | Out-of-focus `L4` plaster or soft key falloff; zero crisp pores/caustics |
+## 3. The fold
 
-<Callout type="tip" title="Art-Directing the Copy Pocket with Cutters">
-  To carve an intentional dark copy pocket on a `4:5` or `16:9` frame, angle a matte black **cutter / flag** (*coupe-flux*) across the upper-left or opposite Phi third of the backdrop, dropping that quadrant smoothly into **`Zone II`** while the hero bottle remains illuminated on the opposing golden third.
-</Callout>
+In a double page, the middle curves into the binding. Keep the product, faces and words **out of the middle**, and ask the printer how much is lost for that binding.
 
----
+## 4. The distance
 
-## 3. Viewing-Distance MTF: `30 m` OOH vs. `35 cm` Mobile PDP
+A poster across the street and a phone in the hand are different pictures. **Test both ways:** shrink your layout to a thumbnail and glance at it. Can you still say the product and the brand? Then zoom in: is there something to enjoy up close?
 
-Human visual acuity peaks around `3–5 cycles/degree` and drops sharply above `30 cycles/degree` (the ocular **Contrast Sensitivity Function / CSF**). An image that looks intoxicating at **`35 cm`** on a calibrated Retina screen can turn into unreadable gray soup at **`30 m`** on a city billboard or transit shelter:
+## Exercise
 
-| Channel & Distance | Angular Frequency Behavior | Mandatory Visual Direction Rule |
-| :--- | :--- | :--- |
-| **`35 cm` Mobile PDP / Print Handout** | High frequencies (`20–30 c/deg`) resolve cleanly | Linen weave, frosted glass grain, condensation droplets, and `6–8 pt` serif embossing add haptic proof |
-| **`3–6 m` Retail Lightbox / Vitrine** | Mid frequencies (`8–15 c/deg`) dominate | Separate hero from plinth by **`≥ 2.5 stops`**; simplify prop count to max `1–2` anchors |
-| **`30 m` OOH Billboard (`< 1.5 s` Read)** | Eye acts as an aggressive low-pass filter; micro-textures vanish | Frame **single monolithic silhouette**, zero subtle props, high-impact **2-value Notan** polarity, and bold headline |
-
-<LayoutGutterAndOOHDiagram />
-
-<Callout type="info" title="The 48-Pixel OOH Stress Test">
-  Before approving an Out-Of-Home hero visual, downsample the layout mockup (image + headline) to **`48 px` tall** on screen and glance at it for **`1.0 second`**. If the silhouette polarity and brand wordmark do not register instantaneously, strip background clutter and push hero-to-ground value separation.
-</Callout>
+Take one of your renders. Draw three layouts over it: a single page, a double page with the fold marked, and a tall phone screen. Where one fails, change the **scene or camera**, not only the type.
 
 ---
 
 ## Test yourself
 
-<PageQuiz id="layout-coupled-art-direction-quiz" title="Image meets layout" intro="Six checks on how a photograph locks onto the page, the fold and the viewing distance. Guess first, then read why. Questions and answers reshuffle every time. The numbers are this page's working rules; confirm real figures with your printer." questions={[
-  { stage: "Layout", q: "Your hero will run across a double-page spread. The centre fold swallows a band of the picture. Which of these must stay out of the central 10–15%?", options: ["Hero bottles, wordmarks, human eyes and diagonal label seams.", "A continuous cyclorama gradient.", "A low-contrast stone sweep.", "Calm negative space."], answer: 0, why: "The gutter dead zone should hold calm material only: negative space, a gradient or a low-contrast surface can sweep across it. Anything the reader must see whole has to stay out of the fold." },
-  { stage: "Prepress", q: "The layout has the image bleeding off the outer edges. What do you do on set?", options: ["Shoot wide enough for +3 to +5 mm of photographic bleed, and keep delicate rim highlights 6 to 8% away from the trim.", "Shoot exactly to the final crop.", "Shoot tight and stretch the edges in retouching.", "Leave a white border and let the printer decide."], answer: 0, why: "Bleed must be photographed, not invented later, and anything delicate placed too close to the trim can be cut off. Match your numbers to the print bleed and trim standards the page links to." },
-  { stage: "Copy zone", q: "A headline must sit inside this Dior Sauvage frame. Which region makes the best copy pocket? Measured over each box: A spans 0.9 stops between its 5th and 95th percentile of luminance, B 6.1 stops, C 7.1 stops.", image: { src: '/images/visual/refs/dior_sauvage-edp_2026.jpg', alt: "Dior Sauvage Eau de Parfum packshot (c) Parfums Christian Dior, shown for private study", w: 1295, h: 1400, maxWidth: 320, boxes: [{ x: 0.15, y: 0.1, w: 0.3, h: 0.2, label: 'A' }, { x: 0.15, y: 0.52, w: 0.3, h: 0.33, label: 'B' }, { x: 0.5, y: 0.9, w: 1, h: 0.2, label: 'C' }] }, options: ["A: the smooth sky at the top left.", "B: the Joshua tree and the hill on the left.", "C: the textured foreground hill.", "Across the bottle: it is dark and uniform."], answer: 0, why: "The page asks for a calm, low-frequency pocket shot in camera, not a scrim added later: soft out-of-focus or smooth gradient areas, no crisp detail behind the type. Only the sky is calm; the tree and the foreground hill carry silhouettes and texture. The numbers measure how much the tone moves inside each box; they are not the page's own pass mark." },
-  { stage: "Light", q: "How do you make a dark copy pocket in camera on a 4:5 or 16:9 frame while the hero stays lit?", options: ["Angle a matte black cutter across the upper-left or the opposite Phi third, dropping that area into Zone II while the hero is lit on the other third.", "Add a translucent scrim in layout later.", "Raise the key light until everything is bright.", "Add crisp texture so the type has something to bite on."], answer: 0, why: "A cutter (flag) carves the pocket with light, so the designer does not have to cover busy stone with a scrim afterwards. The hero stays on the lit third, the type sits on the quiet dark third." },
-  { stage: "Delivery", q: "The same hero must work at 35 cm on a phone and at 30 m on a billboard, read in under 1.5 seconds. What changes for the billboard?", options: ["One monolithic silhouette, no subtle props, a 2-value Notan polarity and a bold headline.", "More micro-texture so it looks rich.", "Several small props to tell a story.", "Subtle mid-tone steps for elegance."], answer: 0, why: "At that distance the eye acts as a strong low-pass filter, so micro-textures vanish. Before approval, shrink the mock-up (image plus headline) to 48 px tall and glance at it for 1 second. If the silhouette and wordmark do not register, strip clutter and push the hero-to-ground separation." },
-  { stage: "Critique", q: "A retail lightbox is viewed from 3 to 6 m. Your hero looks muddy against its plinth and the scene has four props. What does the page ask for?", options: ["Separate hero and plinth by at least 2.5 stops, and cut to one or two anchor props.", "Add more fine texture and keep the four props.", "Raise the contrast by half a stop and keep the props.", "Move the hero into the gutter."], answer: 0, why: "At mid distance the mid spatial frequencies dominate. The page's rule is a clear tonal gap between hero and plinth (2.5 stops or more) and a short prop list. Treat the exact figure as a starting point to check on a real print at the real distance." }
+<PageQuiz id="layout-coupled-art-direction-quiz" title="Picture and page" intro="Guess first, then read why." questions={[
+ {
+  "stage": "Copy",
+  "q": "The headline is unreadable over your stone texture. What is the better fix?",
+  "options": [
+   "Change the light or set so that area is calm.",
+   "Add a translucent box behind the words.",
+   "Make the headline thinner."
+  ],
+  "answer": 0,
+  "why": "Plan the quiet area in the scene."
+ },
+ {
+  "stage": "Fold",
+  "q": "In a double page, where should the bottle not sit?",
+  "options": [
+   "Across the middle.",
+   "On the right page.",
+   "Near the lower third."
+  ],
+  "answer": 0,
+  "why": "The binding swallows and bends the middle."
+ },
+ {
+  "stage": "Distance",
+  "q": "How do you check a billboard idea on your desk?",
+  "options": [
+   "Shrink it to thumbnail size and glance.",
+   "Zoom to 200%.",
+   "Print one corner."
+  ],
+  "answer": 0,
+  "why": "Small and brief stands in for far and passing."
+ }
 ]} />

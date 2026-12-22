@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Make sure JPEG XL is served with its own type
+[[headers]]
+  for = "/images/library/*"
+  [headers.values]
+    Content-Type = "image/jxl"

@@ -4,6 +4,8 @@ import type { MDXComponents } from 'mdx/types';
 import type { ImgHTMLAttributes } from 'react';
 import { InteractiveChecklist } from './interactive-checklist';
 import { ZoomableFigure, ZoomableImage } from './lightbox';
+import { Shots, VisualLibrary } from './visual-library';
+import { VideoShots, VisualVideos } from './visual-videos';
 import {
   ColorSwatchPalette,
   OverprintDiagram,
@@ -64,6 +66,8 @@ import { SaliencyCompare } from './saliency-compare';
 import { PageQuiz } from './page-quiz';
 import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips, WorkProbe } from './luminance-diagrams';
 
+import { DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, GlassFields, LiquidCard, RoundMetal, BoxFamilies, TextureRake } from './photo-diagrams';
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 function prefixSrc(src?: string) {
@@ -115,6 +119,10 @@ export function getMDXComponents(components?: MDXComponents) {
     InteractiveChecklist,
     img: MdxImage,
     DocFigure,
+    Shots,
+    VisualLibrary,
+    VisualVideos,
+    VideoShots,
     ColorSwatchPalette,
     OverprintDiagram,
     BleedTrimDiagram,
@@ -189,6 +197,7 @@ export function getMDXComponents(components?: MDXComponents) {
     LightTimesReflectance,
     WorkProbe,
     SaturatedChips,
+    DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, GlassFields, LiquidCard, RoundMetal, BoxFamilies, TextureRake,
     ...components,
   } satisfies MDXComponents;
 }

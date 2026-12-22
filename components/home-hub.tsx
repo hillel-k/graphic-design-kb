@@ -250,7 +250,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
               <div>
                 <div className="text-sm font-semibold text-fd-foreground">Product Photography</div>
-                <div className="text-[11px] text-fd-muted-foreground">Light · Materials · Texture (to do)</div>
+                <div className="text-[11px] text-fd-muted-foreground">Light · Materials · Texture</div>
               </div>
             </div>
             <span className="text-xs font-medium text-fd-muted-foreground">→</span>
