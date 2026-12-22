@@ -17,11 +17,13 @@ The method is category-neutral. Examples lean on **luxury cosmetics and fragranc
 
 ## Start here: who is looking at you?
 
-<Shots n={[328, 1019, 1143, 1586]} />
+<Shots n={[328, 1019, 1143, 1498]} />
 
-<GuessReveal question="Sort these four into two groups: the person asks something of you, or lets you watch.">
+<GuessReveal question="Compare the first and third pictures. Which person asks something of you, and which lets you watch?" show={{ src: "/images/visual/ex/pair-contact-nars-prada.jpg", alt: "The first and third pictures side by side with the eyes outlined", w: 1456, h: 800, maxWidth: 520, marks: [{"x": 0.224, "y": 0.295, "w": 0.158, "h": 0.08, "label": "Left: eyes into the lens, a demand"}, {"x": 0.835, "y": 0.135, "w": 0.275, "h": 0.16, "label": "Right: eyes turned away, an offer"}] }}>
 
-**Our reading.** The first two look into the lens: a <b>demand</b>. The profile and the woman in the meadow look elsewhere: an <b>offer</b>. Much of this page is choices of this kind.
+**Our reading.** The first picture looks into the lens (box 1): a <b>demand</b>. The third looks off to the side (box 2): an <b>offer</b>. Much of this page is choices of this kind.
+
+*© NARS ([press release](https://prtimes.com/main/html/rd/p/000000515.000022808.html)); © Prada Beauty ([press release](https://prtimes.com/main/html/rd/p/000000069.000090819.html)). Private study.*
 
 </GuessReveal>
 
@@ -132,13 +134,19 @@ Before you read how the grammar handles the Dior frame, read a different picture
   h={800}
   questions={[
     { q: "Contact: does the image demand something from you, or offer itself?", options: ["Demand", "Offer"], answer: 0, why: <>She looks straight into the lens. That is a <b>demand</b>: the picture asks you to respond to a person.</> },
-    { q: "Distance: how close does the picture stand?", options: ["Close (head and hands)", "Whole figure", "Far (small in a world)"], answer: 0, why: <>Head and hands fill the frame. This is <b>close distance</b>, the space of someone you know.</> },
-    { q: "Centre and margin: what is the nucleus, and where is the product?", options: ["The face is the nucleus; the product sits low, at the margin of the face", "The product is the nucleus", "There is no nucleus"], answer: 0, why: <>The eyes hold the upper centre. The case is small, low and to the right, joined to the face by the hands. The person sells; the product is attached to her.</> },
+    { q: "Distance: how close does the picture stand?", options: ["Close (head and hands)", "Medium (down to the waist)", "Far (small in a world)"], answer: 0, why: <>Head and hands fill the frame. This is <b>close distance</b>, the space of someone you know.</> },
+    { q: "Centre and margin: what is the nucleus, and where is the product?", options: ["Face is nucleus, case is at the edge", "Case is nucleus, face is the margin", "Two equal halves, no nucleus"], answer: 0, why: <>The eyes hold the upper centre. The case is small, low and to the right, joined to the face by the hands. The person sells; the product is attached to her.</> },
   ]}
   note="Given and new is left out on purpose: it is the weakest part of the grammar (see the callout above)."
 />
 
 *Valentino Beauty, © Valentino.*
+
+<GuessReveal question="Point at the two pieces of evidence for those answers." label="Show me" show={{ src: "/images/visual/ex/valentino-model.jpg", alt: "The Valentino portrait with the eyes and the case outlined", w: 800, h: 800, maxWidth: 340, marks: [{"x": 0.39, "y": 0.385, "w": 0.44, "h": 0.11, "label": "Contact and nucleus: eyes straight into the lens"}, {"x": 0.765, "y": 0.785, "w": 0.21, "h": 0.31, "label": "The product: small, low and to the right, held by the hand"}] }}>
+
+Box 1 carries contact and centre. Box 2 is the product: attached to the face by the hand, not competing with it.
+
+</GuessReveal>
 
 **Take it to a packshot:** before shooting, say these three answers aloud for the image you intend to make: contact, distance, centre. If one is not what the brief wants, change the picture, not the caption.
 
@@ -222,44 +230,13 @@ These examples use a made-up brief: **Maison Aurèle, Nuit Claire**, a night ser
 
 ## Test yourself
 
-<PageQuiz id="visual-grammar-quiz" title="Read the grammar" intro="Three decisions about contact, angle, weight and modality, as an art director would make them." questions={[
-  {
-  "stage": "Brief",
-  "q": "The Maison Aurèle idea is 'the ten minutes that belong only to you'. The visual thesis says 'never eye contact'. How do you defend that rule?",
-  "options": [
-   "As a grammar choice: offer (profile or closed eyes) creates privacy and contemplation. A demand creates a bond and a request.",
-   "As a taste preference.",
-   "Because eye contact is outdated.",
-   "Because objects always demand."
-  ],
-  "answer": 0,
-  "why": "Contact is demand (a gaze into the lens) or offer (no gaze at the viewer). The rule follows from the idea, not from taste. Objects always offer; a person can demand or offer."
- },
-  {
-  "stage": "Interactive",
-  "q": "You shoot the hero flacon, meant as a monolith, from a high angle 'for variety'. What does the grammar warn about?",
-  "options": [
-   "A high angle diminishes the object. It suits a flat-lay (a ritual laid out), not a hero monolith.",
-   "Nothing: angle carries no meaning.",
-   "A high angle adds reverence.",
-   "It only changes the distance."
-  ],
-  "answer": 0,
-  "why": "For luxury, a slightly low or level angle on the product is the default grammar of reverence. A high angle gives the viewer power over the object."
- },
-  {
-  "stage": "Compositional",
-  "q": "A client says: 'Put the product on the right: left is given, right is new. It is a rule.' What is the right reply?",
-  "options": [
-   "It is a hypothesis to test: it assumes left-to-right readers, and eye-tracking support is mixed.",
-   "They are right: it is a law.",
-   "Left is always new.",
-   "Top and bottom are less reliable than left and right."
-  ],
-  "answer": 0,
-  "why": "The top/bottom (ideal/real) and centre/margin distinctions are more widely supported than given/new. Be especially careful with right-to-left audiences and campaigns in several scripts."
- }
+<PageQuiz id="visual-grammar-quiz" title="Read the grammar" intro="Three decisions about contact, angle and layout, as an art director would make them." questions={[
+  { stage: "Brief", q: "The Maison Aurèle brief says 'never eye contact'. Which frame can go on the board?", image: { src: "/images/visual/ex/pair-jomalone-bobbibrown.jpg", alt: "A: two people with a giant Jo Malone London bottle. B: a close portrait for Bobbi Brown. (c) the brands, shown for private study", w: 1334, h: 691, maxWidth: 520, marks: [{"x": 0.325, "y": 0.5, "w": 0.069, "h": 0.12, "label": "A: the wearer looks up at the bottle"}, {"x": 0.135, "y": 0.645, "w": 0.09, "h": 0.11, "label": "A: the second person looks across at the bottle, not at us"}, {"x": 0.887, "y": 0.31, "w": 0.217, "h": 0.12, "label": "B: eyes straight into the lens, a demand"}] }, options: ["A, on the left: nobody looks into the lens, so it is an offer.", "B, on the right: the face is calm, so it is an offer.", "Both: neither person smiles.", "Neither: any picture with a face is a demand."], answer: 0, why: "In A both look at the bottle (boxes 1 and 2), so you are left to watch. B looks straight at you (box 3): calm, but still a demand. Contact is about where the eyes go, not about mood." },
+  { stage: "Interactive", q: "A client wants the hero flacon to feel like a monolith and sends this as the camera reference. Why is this viewpoint the wrong one?", image: { src: "/images/library/addiction/2026-09-04-holiday-2026-with-toga-fluid-identity/7a096ff683.jxl", alt: "ADDICTION x TOGA holiday products photographed from above (c) ADDICTION, shown for private study", w: 707, h: 1000, maxWidth: 300, marks: [{"x": 0.385, "y": 0.37, "w": 0.43, "h": 0.3, "label": "Seen from above: the pouch lies on the ground"}, {"x": 0.815, "y": 0.715, "w": 0.25, "h": 0.23, "label": "and so does every other object, laid out to be looked down on"}] }, options: ["Looking down diminishes the object and reads as things laid out: good for a ritual, not for a monolith.", "Looking down adds reverence, which is too much.", "Camera angle carries no meaning in this grammar.", "It only changes the social distance, not the power relation."], answer: 0, why: "Everything lies under your eye (boxes 1 and 2), so the viewer has power over it. For reverence the page proposes a level or slightly low camera." },
+  { stage: "Compositional", q: "Pointing at this banner, a client says: 'Product on the right, because right is New. It is a rule, always do it.' What is the right reply?", image: { src: "/images/library/burberry-beauty/2026-05-14-brit-shine-new-neutral-shades-june-2026/2f01e2add6.jxl", alt: "Burberry Brit banner: brand name left, wearer centre right, lipsticks bottom right (c) Burberry Beauty, shown for private study", w: 800, h: 450, maxWidth: 520, marks: [{"x": 0.25, "y": 0.5, "w": 0.38, "h": 0.22, "label": "Left: the brand name, the \"given\" reading"}, {"x": 0.925, "y": 0.785, "w": 0.13, "h": 0.35, "label": "Right: the lipsticks, the \"new\" reading"}] }, options: ["It is a hypothesis to test: it assumes left-to-right readers, and eye-tracking support is mixed.", "They are right: it is a law of layout.", "The opposite is the law: new goes on the left.", "Given and new only applies to top and bottom."], answer: 0, why: "The banner fits the pattern (boxes 1 and 2), and one fit proves nothing. The top/bottom and centre/margin readings are more widely supported than given/new." }
 ]} />
+
+*Quiz pictures: © Jo Malone London ([press release](https://prtimes.com/main/html/rd/p/000000089.000090124.html)); © Bobbi Brown ([press release](https://prtimes.com/main/html/rd/p/000000025.000013399.html)); © ADDICTION ([press release](https://prtimes.com/main/html/rd/p/000000057.000046376.html)); © Burberry Beauty ([press release](https://prtimes.com/main/html/rd/p/000000040.000156470.html)). Private study.*
 
 ## Sources
 

@@ -9,9 +9,29 @@ The camera decides the bottle's shape before any light does.
 
 <Shots n={[87, 181, 34, 1141]} />
 
-<GuessReveal question="For each picture, where is the camera: level with the product, or above it? What does that let you see?">
+<GuessReveal question="First picture (the square YSL bottle): is the camera level with it, or above?" show={{ src: "/images/library/ysl-beaute/2026-11-04-le-vestiaire-candle-and-35-ml-sizes/cba8bdd125.jxl", alt: "YSL bottle with the cap top and the two glass sides marked", w: 800, h: 800, marks: [{ x: 0.5, y: 0.04, w: 0.37, h: 0.075, label: "The top of the cap: a flat edge, no top surface in view" }, { x: 0.29, y: 0.72, w: 0.05, h: 0.5, label: "Left side: upright" }, { x: 0.71, y: 0.72, w: 0.05, h: 0.5, label: "Right side: upright" }] }}>
 
-**Our reading.** The square YSL bottle is seen about level: its sides stay upright and it feels like an object to meet. The red Shiseido pair is close to level too, on a white corner that lifts it like a monument. The Prada compacts are seen from above, which shows tops and arrangement. The row of Dior lip products lies flat to the camera: a catalogue of shades, not a monument.
+**Our reading.** About level. The bottle feels like an object you meet face to face.
+
+</GuessReveal>
+
+<GuessReveal question="Second picture (the red Shiseido pair): level, low or high?" show={{ src: "/images/library/shiseido/2026-11-26-ultimune-microtension-cream-march-2027/07063c46df.jxl", alt: "Shiseido serum and cream on a white block, the block marked", w: 800, h: 800, marks: [{ x: 0.48, y: 0.925, w: 0.6, h: 0.14, label: "The white block shows its side faces but no top, and its edges fall away to both sides" }] }}>
+
+**Our reading.** Low: the lens sits a little below the top of the block (box 1). The pair is lifted like a monument.
+
+</GuessReveal>
+
+<GuessReveal question="Third picture (the row of Dior lip products): what view is this?" show={{ src: "/images/library/dior/2026-12-21-dior-addict-lip-maximisers-and-vanilla-glow-scen/93350d9925.jxl", alt: "Two rows of Dior lip glosses laid flat on pink, the rows outlined (c) Dior", w: 800, h: 582, maxWidth: 420, marks: [{ x: 0.495, y: 0.505, w: 0.62, h: 0.88, label: "Fronts only: no tube shows a side or a top face" }] }}>
+
+**Our reading.** Square-on to a flat lay. You see fronts only (box 1): a catalogue of shades, not a monument.
+
+*© Parfums Christian Dior ([press release](https://prtimes.com/main/html/rd/p/000000682.000014810.html)). Private study.*
+
+</GuessReveal>
+
+<GuessReveal question="Fourth picture (the Prada compacts): where is the camera?" show={{ src: "/images/library/prada-beauty/2026-04-02-prada-touch-cream-to-powder-blush/3d09fedf6a.jxl", alt: "Prada blush compacts with one open compact marked", w: 800, h: 450, marks: [{ x: 0.445, y: 0.59, w: 0.19, h: 0.25, label: "You look down into the open compact" }] }}>
+
+**Our reading.** Above. It shows tops and how the pieces are arranged (box 1).
 
 </GuessReveal>
 
@@ -45,38 +65,10 @@ Render your own bottle three times with the same framing: camera near with a sho
 
 ## Test yourself
 
-<PageQuiz id="camera-optics-and-aspect-framing-quiz" title="Camera decisions" intro="Guess first, then read why." questions={[
-  {
-  "stage": "Shape",
-  "q": "The cap looks too big for the bottle. What do you change first?",
-  "options": [
-   "The distance: move the camera back, then use a longer lens to reframe.",
-   "The light on the cap.",
-   "The exposure."
-  ],
-  "answer": 0,
-  "why": "Perspective comes from distance. The longer lens only restores the framing."
- },
-  {
-  "stage": "Shape",
-  "q": "The sides of a tall flacon lean towards each other. Why?",
-  "options": [
-   "The camera is tilted.",
-   "The lens is too long.",
-   "The light is too hard."
-  ],
-  "answer": 0,
-  "why": "Level the camera and shift the view instead."
- },
-  {
-  "stage": "Sharpness",
-  "q": "Part of the label falls soft. Which change helps?",
-  "options": [
-   "Close the aperture (higher f-number).",
-   "Open the aperture.",
-   "Move closer."
-  ],
-  "answer": 0,
-  "why": "A higher f-number deepens the sharp zone. Moving closer makes it thinner."
- }
+<PageQuiz id="camera-optics-and-aspect-framing-quiz" title="Camera decisions" intro="Three pictures. Guess first, then see where to look." questions={[
+  { stage: "Shape", q: "Where is the camera, compared with these compacts?", image: { src: "/images/library/prada-beauty/2026-09-15-prada-lip-jelly/60581754e5.jxl", alt: "Stacked Prada lip compacts on a mirrored surface (c) Prada Beauty, shown for private study", w: 800, h: 800, maxWidth: 340, marks: [{ x: 0.68, y: 0.695, w: 0.42, h: 0.17, label: "The open rim, seen from above" }] }, options: ["Above them, looking down.", "Level with the middle of the stack.", "Below them, looking up."], answer: 0, why: "Box 1: you see the whole triangular rim of the open compact from the top. From rim height that triangle would flatten to a thin band." },
+  { stage: "Shape", q: "This box stands with its sides parallel. You want the same on a tall flacon, placed lower in the frame. What do you do?", image: { src: "/images/library/officine-universelle-buly/2026-11-06-eau-triple-yuzu-de-kiso/4727ac233c.jxl", alt: "Buly Eau Triple box on white with a hard shadow (c) Officine Universelle Buly, shown for private study", w: 1600, h: 1600, maxWidth: 340, marks: [{ x: 0.272, y: 0.545, w: 0.04, h: 0.76, label: "Left edge" }, { x: 0.712, y: 0.545, w: 0.04, h: 0.76, label: "Right edge" }] }, options: ["Keep the camera level and shift the view.", "Tilt the camera down until the flacon sits low enough.", "Move the camera closer.", "Open the aperture."], answer: 0, why: "Boxes 1 and 2: the edges run parallel. A level camera keeps verticals parallel, and a shift moves the product in the frame without tilting; a tilt makes the sides lean. We do not know how this photograph itself was set up." },
+  { stage: "Sharpness", q: "The centre bottle is sharp, the pieces around it are soft. You now want those sharp too. Which single change helps?", image: { src: "/images/library/sabrina-carpenter/2026-11-17-sabrina-carpenter-mini-chocolate-bar-perfumes/2974294b2e.jxl", alt: "Sabrina Carpenter mini perfume in a pink chocolate-square bottle with soft boxes around it (c) Sabrina Carpenter, shown for private study", w: 800, h: 800, maxWidth: 340, marks: [{ x: 0.485, y: 0.53, w: 0.29, h: 0.49, label: "Sharp: the centre bottle" }, { x: 0.855, y: 0.72, w: 0.29, h: 0.32, label: "Soft: in front" }, { x: 0.745, y: 0.43, w: 0.2, h: 0.23, label: "Soft: behind" }] }, options: ["Close the aperture (higher f-number).", "Open the aperture.", "Move closer.", "Use a longer lens from the same spot."], answer: 0, why: "Box 1 is inside the sharp zone, boxes 2 and 3 are outside it. A higher f-number deepens the zone. The other three changes make it thinner." }
 ]} />
+
+*Quiz pictures: © Prada Beauty ([source](https://prtimes.com/main/html/rd/p/000000081.000090819.html)); © Officine Universelle Buly ([source](https://buly1803.com/products/eau-triple-eau-triple-yuzu-de-kiso)); © Sabrina Carpenter ([source](https://prtimes.com/main/html/rd/p/000000213.000015815.html)). Shown for private study.*

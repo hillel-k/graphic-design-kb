@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
+import { MarkLegend, Marks, type Mark } from './marked-image';
 
 type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
-type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; grey?: boolean; maxWidth?: number };
+type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; marks?: Mark[]; grey?: boolean; maxWidth?: number };
 type Q = { stage?: string; q: string; options: string[]; answer: number; why: React.ReactNode; image?: Img };
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -13,7 +14,8 @@ function QImage({ im, answered }: { im: Img; answered: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`${BASE}${im.src}`} alt={im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
       {(im.overlay || (answered && im.overlayAfter)) && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${im.overlay ?? im.overlayAfter}`} alt="" className="pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: 0.85 }} draggable={false} />}
-      {im.boxes?.map((b, k) => (
+      {answered && im.marks && <Marks marks={im.marks} />}
+      {!(answered && im.marks) && im.boxes?.map((b, k) => (
         <span key={k} className={`pointer-events-none absolute border-2 ${b.dashed ? 'border-dashed border-white' : 'border-amber-300'} shadow`} style={{ left: `${(b.x - b.w / 2) * 100}%`, top: `${(b.y - b.h / 2) * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}>
           {b.label && <span className="absolute -top-0.5 left-0 -translate-y-full rounded-sm bg-amber-300 px-1 text-[11px] font-bold leading-tight text-black">{b.label}</span>}
         </span>
@@ -161,6 +163,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       {answered && (
         <div className="mt-3 rounded-lg border border-fd-border bg-fd-background/70 p-2.5 text-[12.5px] leading-snug text-fd-foreground">
           <b>{right ? 'Yes.' : 'Not quite.'}</b> {Q.why}
+          {Q.image?.marks && <MarkLegend marks={Q.image.marks} />}
           <div className="mt-2"><button type="button" className={primary} onClick={next}>{i + 1 >= run.length ? 'See my result' : 'Next question →'}</button></div>
         </div>
       )}

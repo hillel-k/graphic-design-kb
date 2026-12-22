@@ -15,13 +15,13 @@ Heda's table does this. Pin **A** is on the right edge of the pewter jug. Pin **
 
 <GreyImage src="/images/visual/refs/heda-still-life.jpg" alt="Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635" w={1280} h={1002} title="Heda: two edges, opposite polarity" subtitle="Press the grey button to read only the light." pins={[{ x: 1186, y: 480, label: 'A' }, { x: 1068, y: 820, label: 'B' }]} />
 
-<GuessReveal question="At A, is the jug lighter or darker than the wall behind it? At B, is the napkin lighter or darker than the dark cloth beside it? Which edge has the bigger jump, and how many times brighter or darker is it?" label="Reveal the numbers">
+<GuessReveal question="At A, is the jug lighter or darker than the wall behind it? At B, is the napkin lighter or darker than the dark cloth beside it? Which edge has the bigger jump, and how many times brighter or darker is it?" label="Reveal the numbers" show={{ src: "/images/visual/refs/heda-still-life.jpg", alt: "Heda still life with the two measured edges marked", w: 1280, h: 1002, maxWidth: 560, marks: [{ x: 0.925, y: 0.48, w: 0.07, h: 0.09, label: "A: dark jug on a lighter wall" }, { x: 0.834, y: 0.818, w: 0.07, h: 0.09, label: "B: light napkin on a dark cloth" }] }}>
 
-**A, jug edge:** the jug is **darker** than the wall: relative luminance about **0.008 against 0.067**, the wall **9× brighter** (3.1 stops). Dark on light.
+**A, jug edge:** the jug is **darker** than the wall: relative luminance about **0.007 against 0.067**, the wall about **9× brighter** (3.2 stops). Dark on light.
 
-**B, napkin edge:** the napkin is **lighter** than the cloth: about **0.57 against 0.003**, **172×** (7.4 stops). Light on dark.
+**B, napkin edge:** the napkin is **lighter** than the cloth: about **0.54 against 0.004**, about **140×** (7.1 stops). Light on dark.
 
-So the table's two big objects have **opposite polarity**, and the second jump is more than twice as large in stops. That alternation is one way the painter keeps a crowded table from reading as one grey lump. (Numbers: relative luminance, 1.0 = pure white, from the median of 9 × 9 pixels on each side of the edge; stops = log₂ of the ratio. For what a stop is, see [Luminance in Real Life](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards).)
+So the table's two big objects have **opposite polarity**, and the second jump is more than twice as large in stops. That alternation is one way the painter keeps a crowded table from reading as one grey lump. (Numbers: relative luminance, 1.0 = pure white, from the median of 9 × 9 pixels about 12 px on each side of the edge; stops = log₂ of the ratio. For what a stop is, see [Luminance in Real Life](/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards).)
 
 **Take it to a packshot:** if the bottle is dark on a light ground, let a prop or a shadow be light on a dark ground somewhere else, so the frame trades light and dark across its width.
 
@@ -95,9 +95,21 @@ Heda's table shows it: the napkin and the dark cloth hold the front, the tazza, 
 
 <Shots n={[1842, 1886, 1370]} />
 
-<GuessReveal question="For each: is the subject lighter or darker than what is directly behind it? Find one edge that nearly disappears.">
+<GuessReveal question="First picture (hand and bottle against the sun): darker or lighter than what is behind? Which edge nearly disappears?" show={{ src: "/images/library/maison-margiela/2026-04-30-replica-chasing-sunsets-may-2026/7f3e596ff2.jxl", alt: "Maison Margiela bottle held against the sun", w: 767, h: 600, marks: [{ x: 0.56, y: 0.2, w: 0.2, h: 0.24, label: "The glare eats the top of the bottle" }, { x: 0.27, y: 0.36, w: 0.24, h: 0.5, label: "The hand stays dark on light" }] }}>
 
-**Our reading.** The hand and bottle against the sun are dark on light, except where the glare eats the top of the bottle. The two figures are pure silhouette, dark on a lit ground. The green bottle stands out clearly at the cap and shoulders, dark on a pale ground; lower down, its sides run into the dark green band and nearly disappear.
+**Our reading.** Dark on light, except where the sun is.
+
+</GuessReveal>
+
+<GuessReveal question="Second picture (the two figures): where is the edge clear, and where is it lost?" show={{ src: "/images/library/maison-crivelli/2026-10-26-maison-crivelli-tobacco-carnaval/4d7c1ab621.jxl", alt: "Two silhouetted figures against orange light", w: 800, h: 1000, maxWidth: 300, marks: [{ x: 0.5, y: 0.6, w: 0.62, h: 0.22, label: "Clear: arms against the lit ground" }, { x: 0.26, y: 0.82, w: 0.34, h: 0.26, label: "Lost: the lower body runs into the black" }] }}>
+
+**Our reading.** Pure silhouette where the ground is lit.
+
+</GuessReveal>
+
+<GuessReveal question="Third picture (green bottle): which edge nearly disappears?" show={{ src: "/images/library/helena-rubinstein/2026-08-04-p-c-skinmunity-exo-serum-aug-2026/befd6ea6ea.jxl", alt: "Helena Rubinstein green serum bottle before a green band", w: 800, h: 513, maxWidth: 480, marks: [{ x: 0.5, y: 0.31, w: 0.19, h: 0.32, label: "Clear: cap and shoulders on a pale ground" }, { x: 0.5, y: 0.67, w: 0.2, h: 0.2, label: "Nearly lost: lower sides in the dark green band" }] }}>
+
+**Our reading.** Same bottle, two edges: the ground behind it decides.
 
 </GuessReveal>
 
@@ -105,8 +117,9 @@ Heda's table shows it: the napkin and the dark cloth hold the front, the tazza, 
 
 ## Test yourself
 
-<PageQuiz id="silhouette-tangents-and-depth-quiz" title="Separate, overlap, layer" intro="Three checks on silhouettes, tangents and depth layers." questions={[
-  { stage: "Critique", q: "Three candidate spots on Heda's table. Which one is a tangent, rather than a clear overlap?", image: { src: '/images/visual/refs/heda-still-life.jpg', alt: "Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635", w: 1280, h: 1002, maxWidth: 420, boxes: [{ x: 0.681, y: 0.035, w: 0.07, h: 0.07, label: 'A' }, { x: 0.746, y: 0.499, w: 0.07, h: 0.07, label: 'B' }, { x: 0.887, y: 0.634, w: 0.07, h: 0.08, label: 'C' }] }, options: ["A: the spear of the gilt cup touches the top edge of the picture.", "B: the tazza in front of the jug.", "C: the lemon in front of the dark glass.", "None of them."], answer: 0, why: "B (the tazza in front of the jug) and C (the lemon in front of the dark glass) are T-junctions: one contour stops against another, so the depth order is clear. A is the loudest tangent: an object grazing the frame edge pulls the eye out of the picture. Whether a near touch counts as a tangent is a judgement, not a number." },
-  { stage: "Critique", q: "In review you notice the background slab ends at exactly the same vertical line as the hero's side. Which classic offender is this, and what is the cure?", options: ["Equal-edge alignment: overlap clearly or separate clearly.", "Corner pinning: crop tighter.", "Value merger: lighten the background.", "Frame graze: shrink the bottle."], answer: 0, why: "Edges that line up read as fused, and depth collapses. The same cure applies to all tangents: overlap clearly, or separate clearly. The other offenders on the page are a horizon through a feature, frame graze, value merger and corner pinning." },
-  { stage: "Light", q: "You light the bottle with a bright rim all the way round its silhouette. What is the risk, and the fix?", options: ["It looks like a glowing sticker: keep at least one side soft, or let it be lost.", "It darkens the label.", "It creates a tangent with the frame.", "It removes the polarity between hero and ground."], answer: 0, why: "A rim on every edge makes the hero look cut out and pasted. A lost or soft edge on one side lets the shape melt into its ground and feels more natural." }
+<PageQuiz id="silhouette-tangents-and-depth-quiz" title="Separate and trade values" intro="Two new pictures. Guess first, then see where to look." questions={[
+  { stage: "Silhouette", q: "Which of these three areas is closest to a value merger?", image: { src: "/images/library/calvin-klein/2026-06-10-ck-one-night-essence-july-2026/1edd4f0a03.jxl", alt: "CK One Night Essence dark blue bottle on a dark blue ground with a stone and iris (c) Calvin Klein, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.325, y: 0.47, w: 0.07, h: 0.36, label: "A" }, { x: 0.8, y: 0.74, w: 0.32, h: 0.26, label: "B" }, { x: 0.49, y: 0.53, w: 0.22, h: 0.3, label: "C" }], marks: [{ x: 0.325, y: 0.47, w: 0.07, h: 0.36, label: "Glass and ground almost the same value" }] }, options: ["A: the left side of the bottle against the blue ground.", "B: the edge of the white stone.", "C: the lettering on the bottle."], answer: 0, why: "Box 1: at mid-height the glass and the ground beside it are almost the same value (about 0.011 and 0.014 relative luminance), so only a thin highlight keeps the outline. Stone and lettering stand out clearly. A rim, or a lighter ground on that side, would fix it." },
+  { stage: "Polarity", q: "Which polarity strategy does this layout use?", image: { src: "/images/library/serge-lutens/2022-10-13-poivre-noir/db9464d0b4.jxl", alt: "Serge Lutens Poivre Noir bottle lying along a black and white diagonal (c) Serge Lutens, shown for private study", w: 1200, h: 1600, maxWidth: 320, marks: [{ x: 0.575, y: 0.245, w: 0.23, h: 0.12, label: "Dark on light: the name in black on white" }, { x: 0.45, y: 0.45, w: 0.16, h: 0.14, label: "Light on dark: the white name on the black label" }] }, options: ["Counterchange.", "Light on dark only.", "Dark on light only."], answer: 0, why: "The diagonal swaps black and white. Box 1 is dark on light, box 2 is light on dark: the picture trades the two." }
 ]} />
+
+*Quiz pictures: © Calvin Klein ([source](https://prtimes.com/main/html/rd/p/000000092.000070412.html)); © Serge Lutens ([source](https://prtimes.com/main/html/rd/p/000002281.000005794.html)). Shown for private study.*

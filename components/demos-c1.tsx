@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { MarkLegend, Marks, type Mark } from './marked-image';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const url = (s: string) => `${BASE}${s}`;
@@ -16,17 +17,20 @@ const Reveal = ({ children }: { children: React.ReactNode }) => (
   <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_li]:my-1">{children}</div>
 );
 
-const Img = ({ src, alt, maxWidth = 420 }: { src: string; alt: string; maxWidth?: number }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img src={url(src)} alt={alt} loading="lazy" className="mx-auto mt-2 block h-auto w-full rounded-md border border-fd-border" style={{ maxWidth }} />
+const Img = ({ src, alt, maxWidth = 420, marks }: { src: string; alt: string; maxWidth?: number; marks?: Mark[] }) => (
+  <div className="relative mx-auto mt-2 w-full overflow-hidden rounded-md border border-fd-border" style={{ maxWidth }}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={url(src)} alt={alt} loading="lazy" className="block h-auto w-full" />
+    {marks && <Marks marks={marks} />}
+  </div>
 );
 
 /** One image, one interpretive question with several defensible answers. Picking reveals OUR reading, never "the" answer. */
-export function PickReveal({ src, alt, question, options, ours, maxWidth, children }: { src: string; alt: string; question: React.ReactNode; options: string[]; ours: number; maxWidth?: number; children: React.ReactNode }) {
+export function PickReveal({ src, alt, question, options, ours, maxWidth, marks, children }: { marks?: Mark[]; src: string; alt: string; question: React.ReactNode; options: string[]; ours: number; maxWidth?: number; children: React.ReactNode }) {
   const [pick, setPick] = React.useState<number | null>(null);
   return (
     <Shell>
-      <Img src={src} alt={alt} maxWidth={maxWidth} />
+      <Img src={src} alt={alt} maxWidth={maxWidth} marks={pick === null ? undefined : marks} />
       <div className="mt-2 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       <div className="mt-2 flex flex-col gap-1.5">
         {options.map((o, i) => (
@@ -42,6 +46,7 @@ export function PickReveal({ src, alt, question, options, ours, maxWidth, childr
           <p>
             <b>You chose:</b> {options[pick]}. {pick === ours ? 'That is also our reading.' : <>Our reading is <b>{options[ours]}</b>. Yours can still be defended: what matters is that you point at something in the frame.</>}
           </p>
+          {marks && <MarkLegend marks={marks} />}
           {children}
           <button type="button" onClick={() => setPick(null)} className="rounded-md border border-fd-border bg-fd-background mt-2 px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
         </Reveal>
@@ -55,14 +60,14 @@ export function PickReveal({ src, alt, question, options, ours, maxWidth, childr
 type SortItem = { text: string; bin: 0 | 1; why: React.ReactNode };
 
 /** Sort statements into two bins, then check. Each item has a short reason shown after checking. */
-export function SortChips({ src, alt, question, bins, items, maxWidth, children }: { src?: string; alt?: string; question: React.ReactNode; bins: [string, string]; items: SortItem[]; maxWidth?: number; children?: React.ReactNode }) {
+export function SortChips({ src, alt, question, bins, items, maxWidth, marks, children }: { marks?: Mark[]; src?: string; alt?: string; question: React.ReactNode; bins: [string, string]; items: SortItem[]; maxWidth?: number; children?: React.ReactNode }) {
   const [ans, setAns] = React.useState<(0 | 1 | null)[]>(() => items.map(() => null));
   const [checked, setChecked] = React.useState(false);
   const done = ans.every((a) => a !== null);
   const score = ans.filter((a, i) => a === items[i].bin).length;
   return (
     <Shell>
-      {src ? <Img src={src} alt={alt ?? ''} maxWidth={maxWidth} /> : null}
+      {src ? <Img src={src} alt={alt ?? ''} maxWidth={maxWidth} marks={checked ? marks : undefined} /> : null}
       <div className="mt-2 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       <ul className="mt-2 space-y-2 p-0">
         {items.map((it, i) => (
@@ -86,6 +91,7 @@ export function SortChips({ src, alt, question, bins, items, maxWidth, children 
       ) : (
         <Reveal>
           <p><b>{score} of {items.length}</b> match our sorting.</p>
+          {marks && <MarkLegend marks={marks} />}
           {children}
           <button type="button" onClick={() => { setAns(items.map(() => null)); setChecked(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
         </Reveal>
