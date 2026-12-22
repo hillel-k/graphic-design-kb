@@ -1,21 +1,22 @@
 {
-  "title": "Visual Direction",
-  "pages": [
-    "index",
-    "00-concept-and-brief",
-    "01-visual-research",
-    "02-semiotics-and-luxury",
-    "03-2d-image-construction",
-    "04-tonal-physics-and-color",
-    "05-studio-execution-and-critic",
-    "06-motion-and-campaigns",
-    "07-packshot-case-studies",
-    "08-visual-culture-and-iconology",
-    "09-shoot-and-image-direction",
-    "10-critique-and-judgement",
-    "11-presenting-and-leading",
-    "12-drills",
-    "checklists",
-    "resources"
-  ]
+ "title": "Visual Direction",
+ "pages": [
+  "index",
+  "00-concept-and-brief",
+  "01-visual-research",
+  "02-semiotics-and-luxury",
+  "03-2d-image-construction",
+  "04-tonal-physics-and-color",
+  "05-studio-execution-and-critic",
+  "06-motion-and-campaigns",
+  "07-packshot-case-studies",
+  "08-visual-culture-and-iconology",
+  "09-shoot-and-image-direction",
+  "10-critique-and-judgement",
+  "11-presenting-and-leading",
+  "12-drills",
+  "checklists",
+  "campaigns",
+  "resources"
+ ]
 }

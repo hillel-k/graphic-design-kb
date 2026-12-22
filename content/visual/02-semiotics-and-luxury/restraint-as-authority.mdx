@@ -17,22 +17,22 @@ Rank these four images from **most** colourful to **least**. Tap them in order.
   question={<>Tap the images in order, from the one that spends the <b>most colour</b> to the one that spends the least.</>}
   metricLabel="Median OKLCH chroma of every pixel (higher = more colour)"
   items={[
-    { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', label: "Guerlain, L'Heure Bleue", value: 0.075, valueLabel: 'C 0.075 · 14% > 0.10' },
+    { src: '/images/visual/ex/armani-lip.jpg', label: 'Armani lip campaign', value: 0.124, valueLabel: 'C 0.124 · 81% > 0.10' },
     { src: '/images/visual/refs/bourdin-archive.jpg', label: 'Bourdin, editorial', value: 0.041, valueLabel: 'C 0.041 · 4.5% > 0.10' },
-    { src: '/images/visual/cases/dior-addict-hero.jpg', label: 'Dior Addict', value: 0.038, valueLabel: 'C 0.038 · 6.4% > 0.10' },
+    { src: '/images/visual/ex/jilsander-salt.jpg', label: 'Jil Sander fragrance', value: 0.009, valueLabel: 'C 0.009 · 0% > 0.10' },
     { src: '/images/visual/refs/sugimoto-caribbean-1980.jpg', label: 'Sugimoto, Caribbean Sea', value: 0, valueLabel: 'C 0.000 (grey)' },
   ]}
 >
 
-**The loudest-looking luxury frame is the Guerlain, and it spends the most colour of the four.** About one pixel in seven is more colourful than C 0.10. Dior's glaze and Bourdin's red hair look strong, but both frames have a lot of pale or dark pixels, which carry little chroma.
+**The Armani frame spends by far the most colour.** Eight pixels in ten are more colourful than C 0.10: ground, water and lacquer are all coral red. **The Jil Sander frame spends almost none**: a pale yellow liquid against white quartz.
 
 **Why Bourdin is lower than it looks:** the grass is dark, and dark colours have little room for chroma inside the sRGB gamut. The saturated reds sit in a small area.
 
-Bourdin and Dior are close (0.041 and 0.038), so do not read much into their order.
-
 **Sugimoto's file is a true greyscale**: every pixel has R = G = B, so chroma is zero.
 
-So the idea "luxury means a low chroma ceiling" does not survive this set. **Strong colour is not what separates these frames.**
+Armani and Jil Sander are both luxury houses selling in this way, at opposite ends of the first dial. So the idea "luxury means a low chroma ceiling" does not survive this set.
+
+*Armani Beauty, © Giorgio Armani ([press release](https://prtimes.com/main/html/rd/p/000000178.000031444.html)). Jil Sander, © Jil Sander ([press release](https://prtimes.com/main/html/rd/p/000000096.000070412.html)).*
 
 **How we measured:** each image was shrunk to 500 pixels on its long side (box filter), converted from sRGB to linear light, then to OKLab with Björn Ottosson's published matrices, and chroma is C = √(a² + b²). The number shown is the median over all pixels. Our conversion reproduces the known values for sRGB red (L 0.628, C 0.258, h 29°) and for green and blue. Repeating the measurement at 1000 pixels changes the median chroma by 0.001 at most.
 
@@ -50,17 +50,17 @@ There is a second dial. Colour can be **abundant but narrow**: lots of it, all i
 >
 
 <HueBars items={[
-  { label: "Guerlain, L'Heure Bleue", bins: [0.3, 0.3, 1.6, 0.2, 0, 0, 0, 7.6, 79.6, 10, 0.3, 0], note: '96% within one 60° window (blues)' },
-  { label: 'Dior Addict', bins: [12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 87.9], note: '100% within one 60° window (pinks)' },
+  { label: 'Armani lip campaign', bins: [98.2, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.2], note: '100% within one 60° window (coral reds)' },
+  { label: 'Jil Sander fragrance', bins: [0, 0, 8.8, 91.2, 0, 0, 0, 0, 0, 0, 0, 0], note: '100% within one 60° window (pale yellow), on only 16% of pixels' },
   { label: 'Bourdin, editorial', bins: [40.6, 1.6, 0.1, 0.1, 7, 49, 0.1, 0, 0, 0.3, 0.3, 1], note: '56% in the best 60° window: two families' },
   { label: 'Sugimoto, Caribbean Sea', bins: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], note: 'no hue at all' },
 ]} />
 
-**Guerlain and Dior each stay inside a single hue family.** Guerlain is blue from the sky to the bottle to the orchid (about 96% of its coloured pixels fall in one 60° slice of the wheel). Dior is pink (all of its coloured pixels). **Bourdin uses two opposed families**, reds, oranges and skin tones against greens, which is a different strategy: it works by hue contrast rather than by narrowness. Sugimoto has none.
+**Armani and Jil Sander each stay inside a single hue family.** Armani is coral red from the ground to the product. Jil Sander's only colour is the yellow of the liquid. **Bourdin uses two opposed families**, reds, oranges and skin tones against greens: it works by hue contrast rather than by narrowness. Sugimoto has none.
 
-**So "restraint" in these frames is mostly the second dial.** Guerlain is *not* restrained in how much colour it spends. It is restrained in how many hues it allows.
+**So restraint is two dials.** Armani is not restrained at all in how much colour it spends. It is very restrained in how many hues it allows. Jil Sander holds both dials low.
 
-**How we measured:** "coloured" pixels are those with C above 0.04, a cutoff we chose to skip near-greys. The hue histogram uses twelve 30° bins. The window figure slides a 60° slice around the wheel and keeps the best position. Moving the cutoff between 0.02 and 0.06 keeps Dior at 100%, Guerlain between 92% and 98%, and Bourdin between 56% and 62%.
+**How we measured:** "coloured" pixels are those with C above 0.04, a cutoff we chose to skip near-greys. The hue histogram uses twelve 30° bins. The window figure slides a 60° slice around the wheel and keeps the best position. Moving the cutoff between 0.02 and 0.06 keeps Armani between 98% and 100%, Jil Sander at 100%, and Bourdin between 56% and 62%.
 
 **Take it to a packshot:** choose your hue family before you choose a chroma budget. Then measure your own render the same way (median C and the share of coloured pixels inside one 60° slice) and compare it with the frames you admire, not with a threshold. We found no source for a "correct" chroma ceiling, so this page gives none.
 
@@ -103,21 +103,21 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
 <PageQuiz id="restraint-quiz" title="Is luxury quiet?" intro="Six calls about colour, measured on real images. Predict first. Questions and answers reshuffle every time." questions={[
  {
   "stage": "Colour",
-  "q": "Bourdin's frame, with its strong red hair, looks louder than Dior Addict's pink. What does the median chroma say?",
+  "q": "Which spends more colour overall: Bourdin's frame with its strong red hair, or Jil Sander's pale frame?",
   "options": [
-   "They are close (0.041 and 0.038): do not read much into the order.",
-   "Bourdin is three times more colourful.",
-   "Dior is much more colourful.",
-   "Bourdin is greyscale."
+   "Bourdin, about four times more (0.041 against 0.009).",
+   "They are the same.",
+   "Jil Sander, because it has more white.",
+   "Neither: both are greyscale."
   ],
   "answer": 0,
-  "why": "Both frames have a lot of pale or dark pixels, which carry little chroma, and in Bourdin the saturated reds sit in a small area. A picture can look strong without spending much colour overall.",
+  "why": "Bourdin's reds cover a small area but are strong. Jil Sander's only colour is a pale yellow liquid, so its median pixel is almost grey.",
   "image": {
-   "src": "/images/visual/refs/bourdin-archive.jpg",
-   "alt": "Guy Bourdin editorial: a woman with red hair lying in green grass (c) Guy Bourdin, Guy Bourdin Archive, shown for private study",
-   "w": 2000,
-   "h": 1332,
-   "maxWidth": 420
+   "src": "/images/visual/ex/jilsander-salt.jpg",
+   "alt": "Jil Sander Salt bottle with white quartz (c) Jil Sander, shown for private study",
+   "w": 800,
+   "h": 969,
+   "maxWidth": 300
   }
  },
  {
@@ -141,20 +141,20 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
  },
  {
   "stage": "Colour",
-  "q": "Guerlain's L'Heure Bleue holiday visual is one of the loudest-looking luxury frames. Where does its 'restraint' actually live?",
+  "q": "Armani's coral frame is very saturated. Where does its restraint live?",
   "options": [
-   "In how many hues it allows: about 96% of its coloured pixels fall in one 60° window of blues.",
-   "In how little colour it spends: it has the lowest chroma of the four.",
-   "In its black-and-white areas.",
+   "In how many hues it allows: its coloured pixels sit in one 60° window of reds.",
+   "In how little colour it spends.",
+   "In its black caps only.",
    "Nowhere: it is not restrained in any way."
   ],
   "answer": 0,
-  "why": "Guerlain spends the most colour of the four images (median chroma 0.075). It is restrained in the second dial, how many hues, not the first, how much colour. 'Luxury means a low chroma ceiling' does not survive this set.",
+  "why": "Armani spends the most colour of the four (median chroma 0.124) but stays in one hue family. It is restrained on the second dial, not the first.",
   "image": {
-   "src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg",
-   "alt": "Guerlain L'Heure Bleue With Love holiday visual (c) Guerlain, shown for private study",
-   "w": 1350,
-   "h": 1688,
+   "src": "/images/visual/ex/armani-lip.jpg",
+   "alt": "Armani lip campaign, five tubes on a coral ground (c) Giorgio Armani, shown for private study",
+   "w": 800,
+   "h": 800,
    "maxWidth": 300
   }
  },
@@ -164,11 +164,11 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
   "options": [
    "It works by hue contrast, not by narrowness. Strong colour is not automatically cheap.",
    "As careless: it breaks restraint.",
-   "As restrained: it has fewer hues than Guerlain.",
+   "As restrained: it has fewer hues than Armani.",
    "As a greyscale picture with accents."
   ],
   "answer": 0,
-  "why": "Reds, oranges and skin tones against greens: 56% of its coloured pixels sit in the best 60° window. That is a different strategy from Guerlain's or Dior's single family, and nobody would call it careless."
+  "why": "Reds, oranges and skin tones against greens: 56% of its coloured pixels sit in the best 60° window. That is a different strategy from Armani's single family, and nobody would call it careless."
  },
  {
   "stage": "Workflow",
@@ -177,7 +177,7 @@ Sugimoto is the far end of the first dial: zero colour, and a picture that is st
    "None: it found no source. Choose your hue family first, measure your own render, and compare with the frames you admire.",
    "A ceiling of 0.10 in OKLCH chroma.",
    "A ceiling of 0.26.",
-   "Use the Guerlain value (0.075) as the rule."
+   "Use the Armani value (0.124) as the rule."
   ],
   "answer": 0,
   "why": "The page measures median chroma and the share of coloured pixels inside one 60° slice, then says to compare your render with frames you admire, not with a threshold. An invented ceiling would look like a rule and would not be one."
