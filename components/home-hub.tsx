@@ -218,8 +218,16 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
         )}
       </section>
 
+      <Link
+        href="/reference"
+        className="mt-6 flex min-h-11 items-center justify-between px-1 text-sm font-semibold text-fd-foreground underline-offset-4 hover:underline"
+      >
+        <span>Reference</span>
+        <span className="text-fd-muted-foreground">→</span>
+      </Link>
+
       {/* Quick Links */}
-      <nav aria-label="Quick Links" className="mt-6">
+      <nav aria-label="Quick Links" className="mt-4">
         <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-fd-muted-foreground">
           Quick Links
         </div>
@@ -270,21 +278,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               </div>
             </div>
             <span className="text-xs font-medium text-fd-muted-foreground">→</span>
-          </Link>
-          <Link
-            href="/reference"
-            className="flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-zinc-400" />
-              <div>
-                <div className="text-sm font-semibold text-fd-foreground">Reference</div>
-                <div className="text-[11px] text-fd-muted-foreground">Glossary · Books · Campaigns · Artists</div>
-              </div>
-            </div>
-            <span className="text-xs font-medium text-fd-muted-foreground">→</span>
-          </Link>
-        </div>
+          </Link>        </div>
 
         {/* Compact Utility Links */}
         <div className="mt-2 grid grid-cols-2 gap-2">
