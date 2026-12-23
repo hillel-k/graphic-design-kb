@@ -1,5 +1,6 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { MarkLegend, Marks, type Mark } from './marked-image';
 
@@ -7,14 +8,14 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const url = (s: string) => `${BASE}${s}`;
 
 const Shell = ({ children, tag = 'Guess first' }: { children: React.ReactNode; tag?: string }) => (
-  <div className="not-prose my-4 rounded-xl border border-amber-400/60 bg-amber-400/5 p-3">
-    <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">{tag}</div>
+  <div className="not-prose my-4 rounded-xl border border-fd-border bg-fd-card p-3">
+    <div className="text-[11px] font-bold uppercase tracking-wide text-fd-muted-foreground">{tag}</div>
     {children}
   </div>
 );
 
 const Reveal = ({ children }: { children: React.ReactNode }) => (
-  <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_li]:my-1">{children}</div>
+  <div className="mt-3 border-t border-fd-border pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_li]:my-1">{children}</div>
 );
 
 const Img = ({ src, alt, maxWidth = 420, marks }: { src: string; alt: string; maxWidth?: number; marks?: Mark[] }) => (
@@ -35,7 +36,7 @@ export function PickReveal({ src, alt, question, options, ours, maxWidth, marks,
       <div className="mt-2 flex flex-col gap-1.5">
         {options.map((o, i) => (
           <button key={o} type="button" onClick={() => setPick(i)} aria-pressed={pick === i}
-            className={`rounded-md border px-2.5 py-1.5 text-left text-[12.5px] font-medium ${pick === i ? 'border-amber-500 bg-amber-400 text-black' : 'border-fd-border bg-fd-background text-fd-foreground hover:border-amber-400'}`}>
+            className={`rounded-md border px-2.5 py-1.5 text-left text-[12.5px] font-medium ${pick === i ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-foreground hover:border-fd-foreground/40'}`}>
             {o}
             {pick !== null && i === ours ? <span className="ml-2 rounded bg-black/10 px-1.5 text-[10px] font-bold uppercase">our reading</span> : null}
           </button>
@@ -48,7 +49,7 @@ export function PickReveal({ src, alt, question, options, ours, maxWidth, marks,
           </p>
           {marks && <MarkLegend marks={marks} />}
           {children}
-          <button type="button" onClick={() => setPick(null)} className="rounded-md border border-fd-border bg-fd-background mt-2 px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
+          <button type="button" onClick={() => setPick(null)} className="rounded-md border border-fd-border bg-fd-background mt-2 px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>
         </Reveal>
       ) : (
         <div className="mt-2 text-[11px] text-fd-muted-foreground">Tap an option to see our reading.</div>
@@ -87,13 +88,13 @@ export function SortChips({ src, alt, question, bins, items, maxWidth, marks, ch
         ))}
       </ul>
       {!checked ? (
-        <button type="button" disabled={!done} onClick={() => setChecked(true)} className={`mt-3 rounded-md border px-3 py-1 text-[12px] font-semibold ${done ? 'border-amber-400 bg-amber-400 text-black' : 'border-fd-border bg-fd-muted/40 text-fd-muted-foreground'}`}>{done ? 'Check my sorting' : `Sort all ${items.length} first`}</button>
+        <button type="button" disabled={!done} onClick={() => setChecked(true)} className={`mt-3 rounded-md border px-3 py-1 text-[12px] font-semibold ${done ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-muted/40 text-fd-muted-foreground'}`}>{done ? 'Check my sorting' : `Sort all ${items.length} first`}</button>
       ) : (
         <Reveal>
           <p><b>{score} of {items.length}</b> match our sorting.</p>
           {marks && <MarkLegend marks={marks} />}
           {children}
-          <button type="button" onClick={() => { setAns(items.map(() => null)); setChecked(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
+          <button type="button" onClick={() => { setAns(items.map(() => null)); setChecked(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>
         </Reveal>
       )}
     </Shell>
@@ -119,14 +120,14 @@ export function RankGuess({ items, question, metricLabel, children }: { items: R
             <img src={url(it.src)} alt={it.label} loading="lazy" className="block h-28 w-full rounded object-cover" />
             <span className="mt-1 block text-[11px] font-semibold leading-tight text-fd-foreground">{it.label}</span>
             {order.includes(i) ? (
-              <span className="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-[12px] font-bold text-black shadow">{order.indexOf(i) + 1}</span>
+              <span className="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-fd-foreground text-[12px] font-bold text-fd-background shadow">{order.indexOf(i) + 1}</span>
             ) : null}
           </button>
         ))}
       </div>
       {!open ? (
         <div className="mt-2 flex items-center gap-2">
-          <button type="button" onClick={() => setOpen(true)} disabled={order.length < items.length} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${order.length < items.length ? 'border-fd-border bg-fd-muted/40 text-fd-muted-foreground' : 'border-amber-400 bg-amber-400 text-black'}`}>{order.length < items.length ? `Rank all ${items.length} first (tap in order)` : 'Reveal the measurements'}</button>
+          <button type="button" onClick={() => setOpen(true)} disabled={order.length < items.length} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${order.length < items.length ? 'border-fd-border bg-fd-muted/40 text-fd-muted-foreground' : 'border-fd-foreground bg-fd-foreground text-fd-background'}`}>{order.length < items.length ? `Rank all ${items.length} first (tap in order)` : 'Reveal the measurements'}</button>
           {order.length > 0 ? <button type="button" onClick={() => setOrder([])} className="text-[11px] text-fd-muted-foreground underline">clear</button> : null}
         </div>
       ) : (
@@ -146,7 +147,7 @@ export function RankGuess({ items, question, metricLabel, children }: { items: R
             ))}
           </div>
           {children}
-          <button type="button" onClick={() => { setOrder([]); setOpen(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>
+          <button type="button" onClick={() => { setOrder([]); setOpen(false); }} className="mt-2 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>
         </Reveal>
       )}
     </Shell>

@@ -1,5 +1,6 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
 
@@ -129,8 +130,8 @@ export function TapSpots({ src, alt, w, h, question, answers = [], radius = 0.06
   const insideTruth = truth && marks.length > 0 ? marks.some((m) => m.x >= truth.x0 && m.x <= truth.x1 && m.y >= truth.y0 && m.y <= truth.y1) : false;
   const pct = (v: number, d: number) => `${(v / d) * 100}%`;
   return (
-    <div className="not-prose my-4 rounded-xl border border-amber-400/60 bg-amber-400/5 p-3">
-      <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Guess first: tap the image</div>
+    <div className="not-prose my-4 rounded-xl border border-fd-border bg-fd-card p-3">
+      <div className="text-[11px] font-bold uppercase tracking-wide text-fd-muted-foreground">Guess first: tap the image</div>
       <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       <div ref={ref} onClick={place} className="relative mx-auto mt-3 w-full cursor-crosshair overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${w} / ${h}`, maxWidth: 560 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,17 +146,17 @@ export function TapSpots({ src, alt, w, h, question, answers = [], radius = 0.06
           <span key={a.label} className={`absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold shadow ${a.kind === 'kiss' ? 'border-red-300 bg-red-600 text-white' : 'border-emerald-200 bg-emerald-600 text-white'}`} style={{ left: pct(a.x, w), top: pct(a.y, h) }}>{a.label}</span>
         ))}
         {marks.map((m, i) => (
-          <span key={i} className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-amber-300 bg-amber-400/70 shadow" style={{ left: pct(m.x, w), top: pct(m.y, h) }} />
+          <span key={i} className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-black/60 ring-1 ring-black shadow" style={{ left: pct(m.x, w), top: pct(m.y, h) }} />
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
         <span>{marks.length === 0 ? 'No marks yet.' : `${marks.length} mark${marks.length > 1 ? 's' : ''} (max ${maxMarks}; the oldest is replaced).`}</span>
         {!open && marks.length > 0 ? <button type="button" onClick={() => setMarks([])} className="rounded-md border border-fd-border bg-fd-background px-2 py-0.5 font-medium">Clear</button> : null}
-        {open ? <button type="button" onClick={() => { setMarks([]); setOpen(false); }} className=" rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button> : null}
-        {!open ? <button type="button" onClick={() => setOpen(true)} className="rounded-md border border-amber-400 bg-amber-400 px-3 py-1 text-[12px] font-semibold text-black">{revealLabel}</button> : null}
+        {open ? <button type="button" onClick={() => { setMarks([]); setOpen(false); }} className=" rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button> : null}
+        {!open ? <button type="button" onClick={() => setOpen(true)} className="rounded-md border border-fd-foreground bg-fd-foreground px-3 py-1 text-[12px] font-semibold text-fd-background">{revealLabel}</button> : null}
       </div>
       {open ? (
-        <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
+        <div className="mt-3 border-t border-fd-border pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
           {answers.length > 0 ? (
             <p className="rounded-md bg-fd-muted/50 p-2 text-[12px]">You marked <b>{marks.length}</b>; you found <b>{found}</b> of <b>{targets.length}</b> tangents. {legend}</p>
           ) : null}
