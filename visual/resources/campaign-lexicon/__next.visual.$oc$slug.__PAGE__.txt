@@ -1,0 +1,111 @@
+3:"$Sreact.fragment"
+4:"/graphic-design-kb/_next/static/chunks/452_xrbrar1un.js"
+5:"/graphic-design-kb/_next/static/chunks/3z5pfyczf7mcd.js"
+6:"/graphic-design-kb/_next/static/chunks/2wwhm2crhamcy.js"
+7:"/graphic-design-kb/_next/static/chunks/2jb8ue6utokcf.js"
+8:"/graphic-design-kb/_next/static/chunks/1qheps3wor_65.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/graphic-design-kb/_next/static/chunks/3x_suo_i5rur7.js"
+10:"/graphic-design-kb/_next/static/chunks/3tigcnl3mn6l3.js"
+11:"/graphic-design-kb/_next/static/chunks/18ktcyw-e6g-k.js"
+12:"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js"
+13:"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js"
+14:"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js"
+15:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:"MarkdownCopyButton"
+19:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$18"]
+1a:"ViewOptionsPopover"
+1b:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$1a"]
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsBody"]
+1d:I[94157,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"Heading"]
+5d:"ViewportBoundary"
+5e:I[97367,["$4","$5","$6","$7","$8"],"$5d"]
+5f:"MetadataBoundary"
+60:I[97367,["$4","$5","$6","$7","$8"],"$5f"]
+61:"$Sreact.suspense"
+62:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#the-product-alone","title":"The product alone"},{"depth":3,"url":"#packshot--packshot-visuel-produit","title":["Packshot · ",["$","em",null,{"children":"Packshot, visuel produit"}]]},{"depth":3,"url":"#product-still-life--nature-morte-produit","title":["Product still life · ",["$","em",null,{"children":"Nature morte produit"}]]},{"depth":3,"url":"#line-up--visuel-de-gamme","title":["Line-up · ",["$","em",null,{"children":"Visuel de gamme"}]]},{"depth":2,"url":"#the-campaign","title":"The campaign"},{"depth":3,"url":"#key-visual--visuel-clé-kv","title":["Key visual · ",["$","em",null,{"children":"Visuel clé (KV)"}]]},{"depth":3,"url":"#muse-campaign--campagne-égérie","title":["Muse campaign · ",["$","em",null,{"children":"Campagne égérie"}]]},{"depth":3,"url":"#holiday-campaign--campagne-de-fêtes-noël","title":["Holiday campaign · ",["$","em",null,{"children":"Campagne de fêtes (Noël)"}]]},{"depth":3,"url":"#limited-edition-collaboration--édition-limitée-collaboration","title":["Limited edition, collaboration · ",["$","em",null,{"children":"Édition limitée, collaboration"}]]},{"depth":3,"url":"#gift-set--coffret","title":["Gift set · ",["$","em",null,{"children":"Coffret"}]]},{"depth":2,"url":"#skin-and-hand","title":"Skin and hand"},{"depth":3,"url":"#beauty-shot--beauty-shot-portrait-beauté","title":["Beauty shot · ",["$","em",null,{"children":"Beauty shot, portrait beauté"}]]},{"depth":3,"url":"#application-gesture--geste-dapplication","title":["Application gesture · ",["$","em",null,{"children":"Geste d'application"}]]},{"depth":2,"url":"#matter","title":"Matter"},{"depth":3,"url":"#texture-shot--visuel-texture-visuel-matière","title":["Texture shot · ",["$","em",null,{"children":"Visuel texture, visuel matière"}]]},{"depth":3,"url":"#swatch--swatch-touche-de-teinte","title":["Swatch · ",["$","em",null,{"children":"Swatch, touche de teinte"}]]},{"depth":3,"url":"#ingredient-visual--visuel-ingrédient-matière-première","title":["Ingredient visual · ",["$","em",null,{"children":"Visuel ingrédient, matière première"}]]},{"depth":3,"url":"#splash-pour--splash-coulure","title":["Splash, pour · ",["$","em",null,{"children":"Splash, coulure"}]]},{"depth":3,"url":"#technology-visual--visuel-technologie-preuve-defficacité","title":["Technology visual · ",["$","em",null,{"children":"Visuel technologie, preuve d'efficacité"}]]},{"depth":2,"url":"#in-the-shop","title":"In the shop"},{"depth":3,"url":"#display--plv-publicité-sur-le-lieu-de-vente-théâtralisation","title":["Display · ",["$","em",null,{"children":"PLV (publicité sur le lieu de vente), théâtralisation"}]]},{"depth":2,"url":"#in-motion","title":"In motion"},{"depth":3,"url":"#campaign-film--film-publicitaire","title":["Campaign film · ",["$","em",null,{"children":"Film publicitaire"}]]}],"footer":{"enabled":false},"children":[["$","$L16",null,{"children":"Campaign Visual Lexicon · Lexique des visuels"}],["$","$L17",null,{"className":"mb-0","children":"The kinds of visual in a cosmetics campaign, with French and English names and real examples."}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L19",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/campaign-lexicon.md"}],["$","$L1b",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/campaign-lexicon.md","githubUrl":"https://github.com/hillel-k/graphic-design-kb/blob/main/content/visual/resources/campaign-lexicon.mdx"}]]}],["$","$L1c",null,{"children":[[["$","p",null,{"children":"Names as commonly used in studios and agencies. This is our own compilation, not an official standard, and teams vary. Many French teams keep the English word."}],"\n",["$","$L1d",null,{"as":"h2","id":"the-product-alone","children":"The product alone"}],"\n",["$","$L1d",null,{"as":"h3","id":"packshot--packshot-visuel-produit","children":["Packshot · ",["$","em",null,{"children":"Packshot, visuel produit"}]]}],"\n",["$","p",null,{"children":["The product clearly shown, plain ground. ","$L1e"," recognise and buy."]}],"\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55"],"$L56"]}],"$L57"]}],["$L58","$L59","$L5a"],"$L5b"]}],"p":"$@5c","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"resources/campaign-lexicon","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"visual","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L5e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#09090b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L60",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$61",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Campaign Visual Lexicon · Lexique des visuels · Graphic Design KB"}],["$","meta","1",{"name":"description","content":"The kinds of visual in a cosmetics campaign, with French and English names and real examples."}],["$","link","2",{"rel":"manifest","href":"/graphic-design-kb/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"Design KB"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","6",{"property":"og:title","content":"Campaign Visual Lexicon · Lexique des visuels · Graphic Design KB"}],["$","meta","7",{"property":"og:description","content":"The kinds of visual in a cosmetics campaign, with French and English names and real examples."}],["$","meta","8",{"property":"og:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/campaign-lexicon/image.png"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Campaign Visual Lexicon · Lexique des visuels · Graphic Design KB"}],["$","meta","11",{"name":"twitter:description","content":"The kinds of visual in a cosmetics campaign, with French and English names and real examples."}],["$","meta","12",{"name":"twitter:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/campaign-lexicon/image.png"}],["$","link","13",{"rel":"icon","href":"/graphic-design-kb/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","14",{"rel":"icon","href":"/graphic-design-kb/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","15",{"rel":"apple-touch-icon","href":"/graphic-design-kb/icons/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L62","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@63","v":null,"s":"$d"}},"u":"$@64","b":"n4eYdqZE36kSw7CBgxE9L"}
+65:I[8351,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"Shots"]
+66:I[71506,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"VideoShots"]
+67:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+68:I[81818,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"ReadingTracker"]
+69:I[51275,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PageNav"]
+6a:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+1e:["$","strong",null,{"children":"Job:"}]
+1f:["$","$L65",null,{"n":[87,180,221]}]
+20:["$","$L1d",null,{"as":"h3","id":"product-still-life--nature-morte-produit","children":["Product still life · ",["$","em",null,{"children":"Nature morte produit"}]]}]
+21:["$","p",null,{"children":["The product staged with surfaces or props. ",["$","strong",null,{"children":"Job:"}]," give it a mood."]}]
+22:["$","$L65",null,{"n":[2,98,274]}]
+23:["$","$L1d",null,{"as":"h3","id":"line-up--visuel-de-gamme","children":["Line-up · ",["$","em",null,{"children":"Visuel de gamme"}]]}]
+24:["$","p",null,{"children":["Several products of one range together. ",["$","strong",null,{"children":"Job:"}]," show the family and the choice."]}]
+25:["$","$L65",null,{"n":[129,34,28]}]
+26:["$","$L1d",null,{"as":"h2","id":"the-campaign","children":"The campaign"}]
+27:["$","$L1d",null,{"as":"h3","id":"key-visual--visuel-clé-kv","children":["Key visual · ",["$","em",null,{"children":"Visuel clé (KV)"}]]}]
+28:["$","p",null,{"children":["The main image that every other format is cut from. ",["$","strong",null,{"children":"Job:"}]," carry the idea."]}]
+29:["$","$L65",null,{"n":[4,208,7]}]
+2a:["$","$L1d",null,{"as":"h3","id":"muse-campaign--campagne-égérie","children":["Muse campaign · ",["$","em",null,{"children":"Campagne égérie"}]]}]
+2b:["$","p",null,{"children":["A face that stands for the brand or the product. ",["$","strong",null,{"children":"Job:"}]," someone to identify with."]}]
+2c:["$","$L65",null,{"n":[6,282]}]
+2d:["$","$L1d",null,{"as":"h3","id":"holiday-campaign--campagne-de-fêtes-noël","children":["Holiday campaign · ",["$","em",null,{"children":"Campagne de fêtes (Noël)"}]]}]
+2e:["$","p",null,{"children":["The seasonal version. ",["$","strong",null,{"children":"Job:"}]," sell it as a present."]}]
+2f:["$","$L65",null,{"n":[104,43,210]}]
+30:["$","$L1d",null,{"as":"h3","id":"limited-edition-collaboration--édition-limitée-collaboration","children":["Limited edition, collaboration · ",["$","em",null,{"children":"Édition limitée, collaboration"}]]}]
+31:["$","p",null,{"children":["New dress for a known product, often with an artist. ",["$","strong",null,{"children":"Job:"}]," a reason to buy now."]}]
+32:["$","$L65",null,{"n":[170,272,8]}]
+33:["$","$L1d",null,{"as":"h3","id":"gift-set--coffret","children":["Gift set · ",["$","em",null,{"children":"Coffret"}]]}]
+34:["$","p",null,{"children":["Products boxed together. ",["$","strong",null,{"children":"Job:"}]," show what is inside and how it feels to give."]}]
+35:["$","$L65",null,{"n":[134,94]}]
+36:["$","$L1d",null,{"as":"h2","id":"skin-and-hand","children":"Skin and hand"}]
+37:["$","$L1d",null,{"as":"h3","id":"beauty-shot--beauty-shot-portrait-beauté","children":["Beauty shot · ",["$","em",null,{"children":"Beauty shot, portrait beauté"}]]}]
+38:["$","p",null,{"children":["Close on the face. ",["$","strong",null,{"children":"Job:"}]," show the result."]}]
+39:["$","$L65",null,{"n":[328,324,149]}]
+3a:["$","$L1d",null,{"as":"h3","id":"application-gesture--geste-dapplication","children":["Application gesture · ",["$","em",null,{"children":"Geste d'application"}]]}]
+3b:["$","p",null,{"children":["A hand using or holding the product. ",["$","strong",null,{"children":"Job:"}]," show how, and the size."]}]
+3c:["$","$L65",null,{"n":[212,103,149]}]
+3d:["$","$L1d",null,{"as":"h2","id":"matter","children":"Matter"}]
+3e:["$","$L1d",null,{"as":"h3","id":"texture-shot--visuel-texture-visuel-matière","children":["Texture shot · ",["$","em",null,{"children":"Visuel texture, visuel matière"}]]}]
+3f:["$","p",null,{"children":["The formula enlarged. ",["$","strong",null,{"children":"Job:"}]," make the viewer feel it."]}]
+40:["$","$L65",null,{"n":[151,196,150]}]
+41:["$","$L1d",null,{"as":"h3","id":"swatch--swatch-touche-de-teinte","children":["Swatch · ",["$","em",null,{"children":"Swatch, touche de teinte"}]]}]
+42:["$","p",null,{"children":["A flat sample of colour or formula. ",["$","strong",null,{"children":"Job:"}]," show the true shade."]}]
+43:["$","$L65",null,{"n":[214,177,254]}]
+44:["$","$L1d",null,{"as":"h3","id":"ingredient-visual--visuel-ingrédient-matière-première","children":["Ingredient visual · ",["$","em",null,{"children":"Visuel ingrédient, matière première"}]]}]
+45:["$","p",null,{"children":["The raw material. ",["$","strong",null,{"children":"Job:"}]," say what is in it or what it smells of."]}]
+46:["$","$L65",null,{"n":[114,115,157]}]
+47:["$","$L1d",null,{"as":"h3","id":"splash-pour--splash-coulure","children":["Splash, pour · ",["$","em",null,{"children":"Splash, coulure"}]]}]
+48:["$","p",null,{"children":["Liquid in movement. ",["$","strong",null,{"children":"Job:"}]," freshness, richness, energy."]}]
+49:["$","$L65",null,{"n":[147,218]}]
+4a:["$","$L1d",null,{"as":"h3","id":"technology-visual--visuel-technologie-preuve-defficacité","children":["Technology visual · ",["$","em",null,{"children":"Visuel technologie, preuve d'efficacité"}]]}]
+4b:["$","p",null,{"children":["An image of how it works. ",["$","strong",null,{"children":"Job:"}]," make a claim believable."]}]
+4c:["$","$L65",null,{"n":[285,161,223]}]
+4d:["$","$L1d",null,{"as":"h2","id":"in-the-shop","children":"In the shop"}]
+4e:["$","$L1d",null,{"as":"h3","id":"display--plv-publicité-sur-le-lieu-de-vente-théâtralisation","children":["Display · ",["$","em",null,{"children":"PLV (publicité sur le lieu de vente), théâtralisation"}]]}]
+4f:["$","p",null,{"children":["The campaign built at the counter. ",["$","strong",null,{"children":"Job:"}]," stop someone walking past."]}]
+50:["$","$L65",null,{"n":[20,264]}]
+51:["$","$L1d",null,{"as":"h2","id":"in-motion","children":"In motion"}]
+52:["$","$L1d",null,{"as":"h3","id":"campaign-film--film-publicitaire","children":["Campaign film · ",["$","em",null,{"children":"Film publicitaire"}]]}]
+53:["$","p",null,{"children":["The campaign as a short film. ",["$","strong",null,{"children":"Job:"}]," carry the idea with time and sound."]}]
+54:["$","$L66",null,{"ids":["Er3H4SyOP2U","sRFyOvuwI7A","z7r22Wje4x8","FEeCAAVLYLg"]}]
+55:["$","p",null,{"children":["Chosen from their release titles; we have not watched them. More in the ",["$","$L67",null,{"href":"/visual/resources/video-library","children":"Video Library"}],"."]}]
+56:["$","$L68",null,{"url":"/visual/resources/campaign-lexicon","title":"Campaign Visual Lexicon · Lexique des visuels","pillar":"visual","trackProgress":true}]
+57:["$","$L69",null,{}]
+58:["$","script","script-0",{"src":"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js","async":true}]
+59:["$","script","script-1",{"src":"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js","async":true}]
+5a:["$","script","script-2",{"src":"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js","async":true}]
+5b:["$","$L6a",null,{"children":["$","$61",null,{"name":"Next.MetadataOutlet","children":"$@6b"}]}]
+64:true
+d:300
+6b:null
+d:C
+b:"$undefined"
+63:"$undefined"
+5c:"$undefined"

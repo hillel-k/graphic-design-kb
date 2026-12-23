@@ -1,0 +1,55 @@
+3:"$Sreact.fragment"
+4:"/graphic-design-kb/_next/static/chunks/452_xrbrar1un.js"
+5:"/graphic-design-kb/_next/static/chunks/3z5pfyczf7mcd.js"
+6:"/graphic-design-kb/_next/static/chunks/2wwhm2crhamcy.js"
+7:"/graphic-design-kb/_next/static/chunks/2jb8ue6utokcf.js"
+8:"/graphic-design-kb/_next/static/chunks/1qheps3wor_65.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/graphic-design-kb/_next/static/chunks/3x_suo_i5rur7.js"
+10:"/graphic-design-kb/_next/static/chunks/3tigcnl3mn6l3.js"
+11:"/graphic-design-kb/_next/static/chunks/18ktcyw-e6g-k.js"
+12:"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js"
+13:"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js"
+14:"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js"
+15:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:"MarkdownCopyButton"
+19:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$18"]
+1a:"ViewOptionsPopover"
+1b:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$1a"]
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsBody"]
+1d:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+1e:I[94157,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"Heading"]
+1f:I[89717,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+28:"ViewportBoundary"
+29:I[97367,["$4","$5","$6","$7","$8"],"$28"]
+2a:"MetadataBoundary"
+2b:I[97367,["$4","$5","$6","$7","$8"],"$2a"]
+2c:"$Sreact.suspense"
+2d:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#where-no-good-book-exists","title":"Where no good book exists"}],"footer":{"enabled":false},"children":[["$","$L16",null,{"children":"J. 3D and CGI production"}],["$","$L17",null,{"className":"mb-0","children":"Lighting, rendering, compositing, simulation and pipeline."}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L19",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/reading-list/j-3d-and-cgi-production.md"}],["$","$L1b",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/reading-list/j-3d-and-cgi-production.md","githubUrl":"https://github.com/hillel-k/graphic-design-kb/blob/main/content/visual/resources/reading-list/j-3d-and-cgi-production.mdx"}]]}],["$","$L1c",null,{"children":[[["$","p",null,{"children":["Lighting, rendering, compositing, simulation and pipeline. Level: ",["$","strong",null,{"children":"Core"}]," = read first, ",["$","strong",null,{"children":"Classic"}]," = the foundational original, ",["$","strong",null,{"children":"Deep"}]," = for when you want the full depth."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Key:"}]," Core · Classic · Deep  |  epub works · print or fixed-layout · PDF or print · free online"]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Digital Lighting and Rendering"}],["$","br",null,{}],"\n","Jeremy Birn, 2000 (3rd ed. 2013)",["$","br",null,{}],"\n","Core · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","Lighting and shading for 3D, written for working artists.",["$","br",null,{}],"\n","Feeds: ",["$","$L1d",null,{"href":"/visual/07-packshot-case-studies/building-the-guerlain-look-in-3d","children":"Building the Guerlain Look in 3D"}]]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"The VES Handbook of Visual Effects"}],["$","br",null,{}],"\n","Jeffrey A. Okun and Susan Zwerman, 2010 (3rd ed. 2020)",["$","br",null,{}],"\n","Deep · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","The reference for the film VFX pipeline, including colour."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"The Art and Science of Digital Compositing"}],["$","br",null,{}],"\n","Ron Brinkmann, 1999 (2nd ed. 2008)",["$","br",null,{}],"\n","Deep · Epub works well",["$","br",null,{}],"\n","How compositing works, pass by pass."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Fluid Simulation for Computer Graphics"}],["$","br",null,{}],"\n","Robert Bridson, 2008 (2nd ed. 2015)",["$","br",null,{}],"\n","Deep · Equation-heavy: PDF or print",["$","br",null,{}],"\n","The maths of liquid and smoke simulation. Heavy."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Production Pipeline Fundamentals for Film and Games"}],["$","br",null,{}],"\n","Renee Dunlop, 2014",["$","br",null,{}],"\n","Deep · Epub works well",["$","br",null,{}],"\n","How a production pipeline is organised."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"The Art of 3D Computer Animation and Effects"}],["$","br",null,{}],"\n","Isaac Victor Kerlow, 1996 (4th ed. 2009)",["$","br",null,{}],"\n","Deep · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","An overview of the whole 3D production process."]}],"\n",["$","$L1e",null,{"as":"h2","id":"where-no-good-book-exists","children":"Where no good book exists"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":"For Octane, Arnold and Cinema 4D, the vendor documentation is the real reference, not a book."}],"\n"]}],"\n",["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-info, var(--color-fd-muted))"},"children":[["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}],["$","$L1f",null,{"icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}],"$L20"]}]],"$L21"]}],"$L22"]}],["$L23","$L24","$L25"],"$L26"]}],"p":"$@27","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"resources/reading-list/j-3d-and-cgi-production","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"visual","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L29",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#09090b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L2b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"J. 3D and CGI production · Graphic Design KB"}],["$","meta","1",{"name":"description","content":"Lighting, rendering, compositing, simulation and pipeline."}],["$","link","2",{"rel":"manifest","href":"/graphic-design-kb/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"Design KB"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","6",{"property":"og:title","content":"J. 3D and CGI production · Graphic Design KB"}],["$","meta","7",{"property":"og:description","content":"Lighting, rendering, compositing, simulation and pipeline."}],["$","meta","8",{"property":"og:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/reading-list/j-3d-and-cgi-production/image.png"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"J. 3D and CGI production · Graphic Design KB"}],["$","meta","11",{"name":"twitter:description","content":"Lighting, rendering, compositing, simulation and pipeline."}],["$","meta","12",{"name":"twitter:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/reading-list/j-3d-and-cgi-production/image.png"}],["$","link","13",{"rel":"icon","href":"/graphic-design-kb/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","14",{"rel":"icon","href":"/graphic-design-kb/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","15",{"rel":"apple-touch-icon","href":"/graphic-design-kb/icons/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L2d","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2e","v":null,"s":"$d"}},"u":"$@2f","b":"n4eYdqZE36kSw7CBgxE9L"}
+30:I[81818,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"ReadingTracker"]
+31:I[51275,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PageNav"]
+32:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+20:["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"Check before you buy"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":["$","p",null,{"children":"Titles, authors and first-publication years are written from knowledge and were not checked against a bibliographic database. Confirm the exact edition and whether an epub exists in your store."}]}]]}]
+21:["$","$L30",null,{"url":"/visual/resources/reading-list/j-3d-and-cgi-production","title":"J. 3D and CGI production","pillar":"visual","trackProgress":true}]
+22:["$","$L31",null,{}]
+23:["$","script","script-0",{"src":"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js","async":true}]
+24:["$","script","script-1",{"src":"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js","async":true}]
+25:["$","script","script-2",{"src":"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js","async":true}]
+26:["$","$L32",null,{"children":["$","$2c",null,{"name":"Next.MetadataOutlet","children":"$@33"}]}]
+2f:true
+d:300
+33:null
+d:C
+b:"$undefined"
+2e:"$undefined"
+27:"$undefined"

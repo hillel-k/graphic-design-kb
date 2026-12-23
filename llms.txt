@@ -1,0 +1,192 @@
+# Documentation
+
+- [Graphic Design Knowledge Base](/llms.mdx/docs.md): Modular, evergreen reference library for print production, cosmetic packaging, Adobe InDesign, Adobe Illustrator, and multi-channel design systems.
+- 01 · Foundations
+  - [Color Management: Print & Digital](/llms.mdx/docs/01-foundations/color-management-print-digital.md)
+  - [Resolution & Asset Hygiene](/llms.mdx/docs/01-foundations/resolution-and-assets.md)
+  - [Typography for Print & Micro-Text](/llms.mdx/docs/01-foundations/typography-for-print.md): Reverse type (défonce) hazards, minimum print sizes, INCI micro-type legibility, French Code typographique rules, and font licensing for brand redesigns.
+- 02 · Print Production
+  - [Prepress & Brochures](/llms.mdx/docs/02-print-production/prepress-and-brochures.md)
+  - [Packaging & Finishes (Including Cosmetic Industry Standards)](/llms.mdx/docs/02-print-production/packaging-and-finishes.md)
+  - [Primary Packaging, Substrates & Cosmetic Production](/llms.mdx/docs/02-print-production/primary-packaging-and-substrates.md): Prepress rules for tubes, glass silkscreen (sérigraphie), flexo roll labels, White Underprint (blanc de soutien), lamination shift, spine math, and EU 2023/1545 allergens.
+  - [Working with Printers (Imprimeurs & Fabricants)](/llms.mdx/docs/02-print-production/working-with-printers.md)
+- 03 · Tools — InDesign
+  - [InDesign: Workspace & Layout Architecture](/llms.mdx/docs/03-tools-indesign/workspace-and-layout.md)
+  - [InDesign: Styles & Typography](/llms.mdx/docs/03-tools-indesign/styles-and-typography.md)
+  - [InDesign: Multi-SKU & Long Documents](/llms.mdx/docs/03-tools-indesign/multi-sku-and-long-docs.md)
+  - [InDesign: Preflight, Export & File Handoff (Assemblage)](/llms.mdx/docs/03-tools-indesign/preflight-export-packaging.md)
+- 03 · Tools — Illustrator
+  - [Illustrator: Packaging & Prepress Workflow](/llms.mdx/docs/03-tools-illustrator/packaging-and-prepress.md): Daily Adobe Illustrator prepress habits for folding cartons, labels, tubes, dielines, Pantone spot swatches, and safe PDF/X handoffs.
+- 04 · Workflows & Systems
+  - [Print & Digital Bridge (Multi-Channel Workflow)](/llms.mdx/docs/04-workflows-and-systems/print-digital-bridge.md)
+  - [Brand Systems, Audits & High-SKU Templates](/llms.mdx/docs/04-workflows-and-systems/brand-systems-and-templates.md)
+  - [Proofing, Color Consistency & PDF/X Troubleshooting](/llms.mdx/docs/04-workflows-and-systems/proofing-and-pdf-troubleshooting.md): Cross-substrate color matching (Color Bridge, drawdowns, D50), BAT legal liability, Acrobat Compare Files, and fixes for the top 5 printer rejections.
+- Checklists
+  - [Pre-Export Checklist: Brochures & Catalogs](/llms.mdx/docs/checklists/pre-export-brochure.md): Interactive desk-ready checklist to verify geometry, typography, links, colors, and PDF/X export before sending brochures to press.
+  - [Pre-Export Checklist: Packaging & Labels (Cosmetics)](/llms.mdx/docs/checklists/pre-export-packaging.md): Interactive desk-ready checklist for folding cartons, primary containers, luxury finishes, EU/France cosmetic regulations, and EAN-13 barcodes.
+- Resources
+  - [EN / FR Prepress & Packaging Glossary](/llms.mdx/docs/resources/glossary-en-fr.md): Quick searchable dictionary of everyday French and English print, prepress, InDesign, and cosmetic packaging terminology.
+  - [Curated Online References](/llms.mdx/docs/resources/curated-references.md)
+
+# Visual Direction
+
+- [Visual Direction & Image Architecture](/llms.mdx/visual.md): Reference library covering visual research, luxury semiotics, 2D Notan & Gestalt construction, perceptual optics, ACES 2.0 & Albers color theory, and motion campaigns.
+- 00 · Concept & Brief
+  - [From Brief to Visual Idea](/llms.mdx/visual/00-concept-and-brief/brief-to-visual-idea.md): Practise on one real brief, the Absolut bottle campaign: write your own idea first, compare it with what the agency did, then do the same for your product.
+  - [How practitioners actually work](/llms.mdx/visual/00-concept-and-brief/how-practitioners-work.md): What named art directors, photographers and CGI studios say about their own process, with a working order for your next shot.
+- 01 · Visual Research
+  - [Reading a Reference](/llms.mdx/visual/01-visual-research/reading-a-reference.md): Stop collecting references by mood. Squint at it, find where its sharpest edges live, and name its edges. Three checks on real packshots, each with a guess first.
+- 02 · Semiotics & Luxury
+  - [Signifiers & Material Tension](/llms.mdx/visual/02-semiotics-and-luxury/signifiers-and-material-tension.md): Turn a bare packshot into a picture that says something, and check that the viewer can see it.
+  - [Restraint as Authority](/llms.mdx/visual/02-semiotics-and-luxury/restraint-as-authority.md): Is luxury quiet? Measure the colour in four real images, then see that restraint is two separate dials: how much colour, and how many hues.
+  - [Visual Grammar: Kress & van Leeuwen Applied](/llms.mdx/visual/02-semiotics-and-luxury/visual-grammar-kress-van-leeuwen.md): How layout, gaze, distance, angle, salience and modality produce meaning in an image, applied as a reading and design tool, with a full re-reading of the Dior Addict case study.
+  - [Brand Codes & Identity Systems](/llms.mdx/visual/02-semiotics-and-luxury/brand-codes-and-identity-systems.md): How a house builds and protects its visual codes: spot the repeating elements in a real campaign, sort them into core and flex, and read what a single image sells.
+- 03 · 2D Image Construction
+  - [1 · Frame: idea, hero, crop, camera](/llms.mdx/visual/03-2d-image-construction/camera-optics-and-aspect-framing.md): Before placing anything: one sentence, one hero, the crops to deliver, and where the camera stands.
+  - [2 · Place: where the hero goes, and what answers it](/llms.mdx/visual/03-2d-image-construction/placement-and-balance.md): Three grey thumbnails: centred, off centre with a counterweight, diagonal in the props. Pick one and say why.
+  - [3 · Values: dark, mid and light before lighting](/llms.mdx/visual/03-2d-image-construction/flat-plane-and-notan.md): Give the hero, the props and the ground each a value, test it small, and only then light to match.
+  - [4 · Eye path: first look, second look, name, exit](/llms.mdx/visual/03-2d-image-construction/gaze-choreography-and-saccades.md): Plan four stops, then use contrast, sharpness, lines and faces to make them happen.
+  - [5 · Check: touching edges, words, fold, small size](/llms.mdx/visual/03-2d-image-construction/check-the-frame.md): Five checks before the final render, on your own scene and on a real painting.
+- 04 · Tonal Physics & Color
+  - [Luminance in Real Life, and How Rec. 709 and ITU Standards Show an Image](/llms.mdx/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards.md): Play with luminance on real packshots: light times reflectance, a spot meter, what colour hides from a black-and-white view, then how Rec. 709, Rec. 2020 and BT.2100 turn the same file into different light.
+  - [Value Keys: Where the Picture Sits, and How Far It Reaches](/llms.mdx/visual/04-tonal-physics-and-color/value-keys-and-contrast-budgets.md): Low-key, mid-key and high-key are about where most of the picture sits between dark and bright. Classify four real images, then see why key and range are different things.
+  - [Perception: Contrast & Irradiation](/llms.mdx/visual/04-tonal-physics-and-color/perception-contrast-irradiation.md): Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type.
+  - [Linear Radiance vs. ACES 2.0 SDR](/llms.mdx/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr.md): Comparing linear scene-referred radiance against the ACES 2.0 SDR output transform sigmoidal shoulder rolloff, CAM16/JMh hue preservation, and Zone squint testing.
+  - [Chromatic Harmony, Temperature & Fresnel Physics](/llms.mdx/visual/04-tonal-physics-and-color/chromatic-harmony-and-temperature-contrast.md): Using warm/cool color temperature counterchange, OKLCH chroma rationing, Fresnel/IOR specular wrap physics, and CRI/TLCI spectral accuracy for restrained luxury color.
+  - [Color Interaction: The Same Grey, Two Different Colours](/llms.mdx/visual/04-tonal-physics-and-color/color-interaction-and-chromatic-semiotics.md): Josef Albers' lesson that a colour is never seen alone: the same patch changes with its surround. Guess first on Albers' own palette, then on a colour-blind-safe check of your own work.
+  - [Surround Adaptation & Cross-Media Tone Mapping](/llms.mdx/visual/04-tonal-physics-and-color/surround-adaptation-and-cross-media.md): Bartleson–Breneman surround effect, CIECAM16 viewing states (Dark OLED vs. Average sunlit retail), print vs. screen contrast collapse (500:1 to 40:1), and Zone I–II shadow protection for FOGRA51/52.
+- 06 · Motion & Campaigns
+  - [Temporal Pacing, Shutter Physics & Motion Continuity](/llms.mdx/visual/06-motion-and-campaigns/temporal-pacing-and-motion-continuity.md): Kuleshov & Eisenstein sequential montage contrast, temporal saccadic anchoring (10–15% XY lock), 180° shutter angle physics, motion-safe specular wraps (+20–35%), and H.264/H.265 moiré prevention.
+  - [Campaign Narrative, Human Scale & Suite Architecture](/llms.mdx/visual/06-motion-and-campaigns/campaign-narrative-and-human-scale.md): Human-scale anthropometry, hand modeling & gesture lines, natural grip tension, skin subsurface CRI R9 fidelity, wardrobe/prop hierarchy, and pacing a multi-frame campaign suite.
+- 07 · Packshot Case Studies
+  - [Dior Addict — Surreal Melting Flacon (Rosy Glow)](/llms.mdx/visual/07-packshot-case-studies/dior-addict-melting-flacon.md): One high-key packshot read closely: Dior Addict's melting rose-glass bottle.
+  - [Guerlain L'Heure Bleue: With Love (Holiday Key Visual)](/llms.mdx/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love.md): A measured, critic-corrected study of a dense, middle-key luxury fragrance packshot: squint structure, detail distribution, two blue families, depth by occlusion, type on glass, and what to learn versus what not to copy.
+  - [Case Studies Beyond the Packshot](/llms.mdx/visual/07-packshot-case-studies/beyond-the-packshot-case-studies.md): Breadth: faces, campaigns, type-led and documentary work.
+  - [Building the Guerlain Look in 3D](/llms.mdx/visual/07-packshot-case-studies/building-the-guerlain-look-in-3d.md): A pro-level build plan for a dense, glass-led luxury fragrance key visual in Houdini with Karma: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, QA gates and failure modes.
+- 08 · Visual Culture & Iconology
+  - [Panofsky's Three Levels as a Reading Protocol](/llms.mdx/visual/08-visual-culture-and-iconology/panofsky-reading-protocol.md): A repeatable method for reading any image, from old-master still life to a luxury beauty ad: describe, identify conventions, interpret, then check. With diagrams and two worked readings.
+  - [Representation & the Gaze](/llms.mdx/visual/08-visual-culture-and-iconology/representation-and-the-gaze.md): Who is looking, who is being looked at, and what the image says about both.
+  - [Reading Zeitgeist Without Chasing Trends](/llms.mdx/visual/08-visual-culture-and-iconology/zeitgeist-without-trend-chasing.md): Separating signal from fashion cycles when building a visual position.
+- 09 · Shoot & Image Direction
+  - [Casting & Directing Subjects](/llms.mdx/visual/09-shoot-and-image-direction/casting-and-directing-subjects.md): Choosing and directing models, hands and subjects toward a precise meaning.
+  - [Writing a Retouch Brief](/llms.mdx/visual/09-shoot-and-image-direction/writing-a-retouch-brief.md): A precise written and visual brief for retouch: what to specify, what to leave to the retoucher, how to mark up an image, how to cap rounds, and the limits that matter in luxury cosmetics.
+  - [Directing Generative Imagery](/llms.mdx/visual/09-shoot-and-image-direction/directing-generative-imagery.md): Art-directing AI-generated images: intent, judgement and provenance.
+- 10 · Critique & Judgement
+  - [Running and Surviving a Crit](/llms.mdx/visual/10-critique-and-judgement/running-and-surviving-a-crit.md): Critique as a senior skill: how a crit differs from QC, how to open it, how to separate taste from error, and how to give, receive and steer feedback, with a luxury-cosmetics lens.
+  - [Inclusive Image Direction](/llms.mdx/visual/10-critique-and-judgement/inclusive-image-direction.md): Accessibility beyond colour-vision deficiency.
+- 11 · Presenting & Leading
+  - [Selling the Idea: Presentation Architecture](/llms.mdx/visual/11-presenting-and-leading/selling-the-idea.md): How to structure and defend a creative presentation: opening, presenting three routes so the decision is easy, handling a no, and what luxury clients accept as proof.
+  - [Directing Creatives](/llms.mdx/visual/11-presenting-and-leading/directing-creatives.md): Leading photographers, designers and writers.
+- 12 · Drills
+  - [Deliberate Practice Drills](/llms.mdx/visual/12-drills/deliberate-practice-drills.md): Daily and weekly exercises to train the eye.
+- Checklists
+  - [Pre-Render Visual Audit Checklist](/llms.mdx/visual/checklists/pre-render-visual-audit.md): Six core checks before sign-off: greyscale, squint, clipping, lookdev exposure, detail placement and type legibility, plus an optional list of deeper checks. No numeric gates.
+  - [Optional Measurement Aids: Squint, Clipping, Detail and Saliency Views](/llms.mdx/visual/checklists/measurement-aids.md): Optional scripts that make the core checks visible: a 3-band squint view, a clipping view, an edge-magnitude map and a saliency model. Starting values are KB heuristics, not industry standards.
+- Campaigns
+  - [Campaigns](/llms.mdx/visual/campaigns.md): Each release in one place: what it is for, the idea behind it, its pictures and films.
+  - [ADDICTION](/llms.mdx/visual/campaigns/addiction.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [adidas](/llms.mdx/visual/campaigns/adidas.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Armani Beauty](/llms.mdx/visual/campaigns/armani-beauty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Bobbi Brown](/llms.mdx/visual/campaigns/bobbi-brown.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Bridgerton](/llms.mdx/visual/campaigns/bridgerton.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Bulgari](/llms.mdx/visual/campaigns/bulgari.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Burberry Beauty](/llms.mdx/visual/campaigns/burberry-beauty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Calvin Klein](/llms.mdx/visual/campaigns/calvin-klein.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Cartier](/llms.mdx/visual/campaigns/cartier.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Chloé](/llms.mdx/visual/campaigns/chloe.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Clarins](/llms.mdx/visual/campaigns/clarins.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Clinique](/llms.mdx/visual/campaigns/clinique.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Clé de Peau Beauté](/llms.mdx/visual/campaigns/cle-de-peau-beaute.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Coty](/llms.mdx/visual/campaigns/coty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Coty (survey)](/llms.mdx/visual/campaigns/coty-survey.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Dior](/llms.mdx/visual/campaigns/dior.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Equipe group](/llms.mdx/visual/campaigns/equipe-group.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Givenchy](/llms.mdx/visual/campaigns/givenchy.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Gucci](/llms.mdx/visual/campaigns/gucci.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Guerlain](/llms.mdx/visual/campaigns/guerlain.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Helena Rubinstein](/llms.mdx/visual/campaigns/helena-rubinstein.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Hugo Boss](/llms.mdx/visual/campaigns/hugo-boss.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [IPSA](/llms.mdx/visual/campaigns/ipsa.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Issey Miyake](/llms.mdx/visual/campaigns/issey-miyake.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Jil Sander](/llms.mdx/visual/campaigns/jil-sander.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Jo Malone London](/llms.mdx/visual/campaigns/jo-malone-london.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Jovan](/llms.mdx/visual/campaigns/jovan.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Kanebo](/llms.mdx/visual/campaigns/kanebo.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Kiehl’s](/llms.mdx/visual/campaigns/kiehls.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Kosé](/llms.mdx/visual/campaigns/kose.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Lacoste](/llms.mdx/visual/campaigns/lacoste.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Lancôme](/llms.mdx/visual/campaigns/lancome.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Louboutin](/llms.mdx/visual/campaigns/louboutin.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [L’Occitane](/llms.mdx/visual/campaigns/loccitane.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Maison Crivelli](/llms.mdx/visual/campaigns/maison-crivelli.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Maison Margiela](/llms.mdx/visual/campaigns/maison-margiela.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Marc Jacobs](/llms.mdx/visual/campaigns/marc-jacobs.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Narciso Rodriguez](/llms.mdx/visual/campaigns/narciso-rodriguez.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [NARS](/llms.mdx/visual/campaigns/nars.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Nuxe](/llms.mdx/visual/campaigns/nuxe.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Officine Universelle Buly](/llms.mdx/visual/campaigns/officine-universelle-buly.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Origen](/llms.mdx/visual/campaigns/origen.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Paul & Joe](/llms.mdx/visual/campaigns/paul-joe.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Penhaligon’s](/llms.mdx/visual/campaigns/penhaligons.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Pola](/llms.mdx/visual/campaigns/pola.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Prada Beauty](/llms.mdx/visual/campaigns/prada-beauty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Rimmel](/llms.mdx/visual/campaigns/rimmel.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [RMK](/llms.mdx/visual/campaigns/rmk.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Roger & Gallet](/llms.mdx/visual/campaigns/roger-gallet.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Sabrina Carpenter](/llms.mdx/visual/campaigns/sabrina-carpenter.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Serge Lutens](/llms.mdx/visual/campaigns/serge-lutens.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Shiseido](/llms.mdx/visual/campaigns/shiseido.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Shu Uemura](/llms.mdx/visual/campaigns/shu-uemura.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Sisley](/llms.mdx/visual/campaigns/sisley.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Solférino](/llms.mdx/visual/campaigns/solferino.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Tiffany & Co.](/llms.mdx/visual/campaigns/tiffany-co.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Tom Ford Beauty](/llms.mdx/visual/campaigns/tom-ford-beauty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Tommy Hilfiger](/llms.mdx/visual/campaigns/tommy-hilfiger.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [Valentino Beauty](/llms.mdx/visual/campaigns/valentino-beauty.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+  - [YSL Beauté](/llms.mdx/visual/campaigns/ysl-beaute.md): Releases, newest first: what each is for, the idea behind it, its pictures and films.
+- Resources
+  - [Cosmetics CGI artists to study](/llms.mdx/visual/resources/cgi-beauty-artists.md): Portfolios for beauty, skincare and fragrance. Anthony Braga first, with client work and personal studies kept apart.
+  - [Visual Direction Glossary (EN / FR)](/llms.mdx/visual/resources/visual-direction-glossary.md): Searchable bilingual reference of English and French studio terms across visual direction, lighting, perceptual optics, composition, and colorimetry.
+  - [Master References & Canon](/llms.mdx/visual/resources/master-references.md): Authoritative canon spanning master still-life photographers, perceptual vision science, semiotic theory, compositional treatises, and ACES 2.0 colorimetry.
+  - [Domain Map and Gaps](/llms.mdx/visual/resources/domain-map.md): The whole field of visual direction mapped into 15 domains, with an honest coverage status for every topic: deep, partial, stub or absent.
+  - Reading List
+    - [Reading List](/llms.mdx/visual/resources/reading-list.md): The books behind visual direction, grouped by the 15 domains of the field, with the level, the format and the KB pages each one feeds.
+    - [A. Strategy, concept and brief](/llms.mdx/visual/resources/reading-list/a-strategy-concept-brief.md): Turning a brief into an idea: positioning, ideation and the craft of advertising thinking.
+    - [B. Visual research and history](/llms.mdx/visual/resources/reading-list/b-visual-research-and-history.md): The history that gives references depth: photography, still life, design and art.
+    - [C. Meaning, culture and ethics](/llms.mdx/visual/resources/reading-list/c-meaning-culture-ethics.md): Semiotics, social meaning, luxury theory, gaze and the cultural weight of colour.
+    - [D. Composition and design principles](/llms.mdx/visual/resources/reading-list/d-composition-and-design.md): Forces, balance, Notan, grids, proportion, type and cinematic framing.
+    - [E. Light, tone and exposure](/llms.mdx/visual/resources/reading-list/e-light-tone-exposure.md): How light behaves on surfaces, how to see it, and how to expose and light for it.
+    - [F. Colour](/llms.mdx/visual/resources/reading-list/f-colour.md): Colour interaction, harmony, colour science, reproduction and grading.
+    - [G. Perception and cognition](/llms.mdx/visual/resources/reading-list/g-perception-and-cognition.md): How vision works: contrast, attention, faces, materials and beauty preference.
+    - [H. Materials, surfaces and product form](/llms.mdx/visual/resources/reading-list/h-materials-and-form.md): How light and materials are modelled, and how material choice shapes product character.
+    - [I. Photography and set craft](/llms.mdx/visual/resources/reading-list/i-photography-and-set-craft.md): The practice of the shoot and the retouch, through masters and working texts.
+    - [J. 3D and CGI production](/llms.mdx/visual/resources/reading-list/j-3d-and-cgi-production.md): Lighting, rendering, compositing, simulation and pipeline.
+    - [K. Motion and film](/llms.mdx/visual/resources/reading-list/k-motion-and-film.md): Editing, montage, cinematography, animation, motion design, sound and sequence.
+    - [L. Campaign, systems and channels](/llms.mdx/visual/resources/reading-list/l-campaign-and-channels.md): Retail behaviour, display, attention measurement and creative leadership.
+    - [M. Packaging and print](/llms.mdx/visual/resources/reading-list/m-packaging-and-print.md): Packaging structure, type for print and the craft of the printed object. The print production pages are in the docs section.
+    - [N. Direction, leadership and business](/llms.mdx/visual/resources/reading-list/n-direction-and-business.md): Leading creative teams, directing people, rights, licensing and the business of the work.
+    - [O. Drawing and making](/llms.mdx/visual/resources/reading-list/o-drawing-and-making.md): Fast sketching and drawing, so you can make rough images, not only judge finished ones.
+  - [Campaign Visual Lexicon · Lexique des visuels](/llms.mdx/visual/resources/campaign-lexicon.md): The kinds of visual in a cosmetics campaign, with French and English names and real examples.
+  - [Visual Library](/llms.mdx/visual/resources/visual-library.md): Official cosmetics and fragrance visuals, sorted by what you can study in them.
+  - [Video Library](/llms.mdx/visual/resources/video-library.md): Campaign and product films that brands embedded in their press releases.
+
+# Product Photography
+
+- [Product Photography](/llms.mdx/photography.md): Which reflection, where the light goes, how big, and what to show less. Built on Light: Science and Magic.
+- 01 · Principles
+  - [Reflection and Transmission](/llms.mdx/photography/01-principles/reflection-and-transmission.md): The three reflections, and how to pick the one that describes your surface.
+  - [Family of Angles](/llms.mdx/photography/01-principles/family-of-angles.md): The set of light positions that produce a mirror reflection toward this camera.
+  - [Light Size and Distance](/llms.mdx/photography/01-principles/light-size-and-distance.md): What a bigger, smaller, nearer or further source changes.
+  - [Form and Shadow](/llms.mdx/photography/01-principles/form-and-shadow.md): Where the key goes to show volume, and what to let fall into shadow.
+  - [Counterchange](/llms.mdx/photography/01-principles/counterchange.md): Light against dark at one end, dark against light at the other.
+  - [Tone on Tone: White on White, Black on Black](/llms.mdx/photography/01-principles/tone-on-tone.md): Keeping the edge of a pale or dark product from disappearing.
+- 02 · Materials
+  - [Clear Glass](/llms.mdx/photography/02-materials/clear-glass.md): Draw the edges first, then add one clean highlight.
+  - [Liquid and Frosted Glass](/llms.mdx/photography/02-materials/frosted-glass-and-liquid.md): Keeping the juice the right colour. Frosted bottles are not covered.
+  - [Metal](/llms.mdx/photography/02-materials/metal.md): Bright, dark or in between: you choose by what the metal mirrors.
+  - [Glossy Plastic, Labels and Boxes](/llms.mdx/photography/02-materials/plastic-paper-and-card.md): Keep the printing readable while the surface still looks glossy.
+  - [Skin, Leather and Soft Goods](/llms.mdx/photography/02-materials/skin-fabric-powder-and-cream.md): Skin and leather from the book. Powder, cream and fabric still need a source.
+- 03 · Texture
+  - [Texture and Light Direction](/llms.mdx/photography/03-texture/texture-and-light-direction.md): Rake the light on pale matte things. Do the opposite on black gloss.
+- 04 · Series
+  - [Multi-SKU Series Consistency](/llms.mdx/photography/04-series/multi-sku-series-consistency.md): Standardizing camera elevation, focal length, horizon placement, plinth Zone V exposure, and key azimuth across 5–15 SKU cosmetic packshot families.

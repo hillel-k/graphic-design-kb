@@ -1,0 +1,61 @@
+3:"$Sreact.fragment"
+4:"/graphic-design-kb/_next/static/chunks/452_xrbrar1un.js"
+5:"/graphic-design-kb/_next/static/chunks/3z5pfyczf7mcd.js"
+6:"/graphic-design-kb/_next/static/chunks/2wwhm2crhamcy.js"
+7:"/graphic-design-kb/_next/static/chunks/2jb8ue6utokcf.js"
+8:"/graphic-design-kb/_next/static/chunks/1qheps3wor_65.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/graphic-design-kb/_next/static/chunks/3x_suo_i5rur7.js"
+10:"/graphic-design-kb/_next/static/chunks/3tigcnl3mn6l3.js"
+11:"/graphic-design-kb/_next/static/chunks/18ktcyw-e6g-k.js"
+12:"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js"
+13:"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js"
+14:"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js"
+15:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:"MarkdownCopyButton"
+19:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$18"]
+1a:"ViewOptionsPopover"
+1b:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$1a"]
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsBody"]
+1d:I[94157,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"Heading"]
+1e:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+1f:I[64883,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PolarityPair"]
+20:I[35434,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"GuessReveal"]
+2c:"ViewportBoundary"
+2d:I[97367,["$4","$5","$6","$7","$8"],"$2c"]
+2e:"MetadataBoundary"
+2f:I[97367,["$4","$5","$6","$7","$8"],"$2e"]
+30:"$Sreact.suspense"
+31:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#1-one-grey-two-surrounds","title":"1. One grey, two surrounds"},{"depth":2,"url":"#2-light-shapes-look-bigger","title":"2. Light shapes look bigger"},{"depth":2,"url":"#3-glare-and-halation-in-one-line-each","title":"3. Glare and halation, in one line each"},{"depth":2,"url":"#test-yourself","title":"Test yourself"}],"footer":{"enabled":false},"children":[["$","$L16",null,{"children":"Perception: Contrast & Irradiation"}],["$","$L17",null,{"className":"mb-0","children":"Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type."}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L19",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/04-tonal-physics-and-color/perception-contrast-irradiation.md"}],["$","$L1b",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/04-tonal-physics-and-color/perception-contrast-irradiation.md","githubUrl":"https://github.com/hillel-k/graphic-design-kb/blob/main/content/visual/04-tonal-physics-and-color/perception-contrast-irradiation.mdx"}]]}],["$","$L1c",null,{"children":[[["$","p",null,{"children":["A sensor records how much light there is. Your eye ",["$","strong",null,{"children":"compares each patch with its neighbours"}],". This page shows two classic results of that comparison, on pixels you can inspect."]}],"\n",["$","hr",null,{}],"\n",["$","$L1d",null,{"as":"h2","id":"1-one-grey-two-surrounds","children":"1. One grey, two surrounds"}],"\n",["$","p",null,{"children":["The same grey looks lighter on a dark ground than on a pale one. You can test it yourself in ",["$","$L1e",null,{"href":"/visual/04-tonal-physics-and-color/color-interaction-and-chromatic-semiotics#1-the-same-grey-twice","children":"Colour interaction"}],". For a frosted bottle: judge it against the ground it will really be printed on."]}],"\n",["$","hr",null,{}],"\n",["$","$L1d",null,{"as":"h2","id":"2-light-shapes-look-bigger","children":"2. Light shapes look bigger"}],"\n",["$","$L1f",null,{}],"\n",["$","$L20",null,{"question":"Which looks bigger: the white square on black, or the black square on white? Does the white word look bolder than the black one?","label":"Reveal","children":[["$","p",null,{"children":["Most people see the ",["$","strong",null,{"children":"white"}]," shape as slightly larger and the white word as bolder. Press \"Outline the squares\": both are ",["$","strong",null,{"children":"exactly 84 × 84 pixels"}],", and both words are set in the same font and size."]}],["$","p",null,{"children":["Hermann von Helmholtz described this as the ",["$","strong",null,{"children":"irradiation illusion"}]," in his ",["$","em",null,{"children":"Treatise on Physiological Optics"}]," (1867): bright shapes on a dark ground seem to spread. Light scattering inside the eye is one commonly named contributor. ",["$","strong",null,{"children":"How much"}]," it grows depends on the viewer and the screen, so this page gives no percentage."]}],["$","p",null,{"children":[["$","strong",null,{"children":"Take it to a packshot:"}]," type and thin rim lines that are white on a dark cap or label can look heavier and tighter than the same artwork in black on white. Check reversed type ",["$","strong",null,{"children":"at its final size on a real screen"}],", and open the spacing or lighten the weight only if it looks clogged ",["$","em",null,{"children":"to you"}],", not because a rule says so."]}]]}],"\n",["$","hr",null,{}],"\n",["$","$L1d",null,{"as":"h2","id":"3-glare-and-halation-in-one-line-each","children":"3. Glare and halation, in one line each"}],"\n","$L21","\n","$L22","\n","$L23","\n","$L24"],"$L25"]}],"$L26"]}],["$L27","$L28","$L29"],"$L2a"]}],"p":"$@2b","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"04-tonal-physics-and-color/perception-contrast-irradiation","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"visual","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#09090b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L2f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$30",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Perception: Contrast & Irradiation · Graphic Design KB"}],["$","meta","1",{"name":"description","content":"Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type."}],["$","link","2",{"rel":"manifest","href":"/graphic-design-kb/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"Design KB"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","6",{"property":"og:title","content":"Perception: Contrast & Irradiation · Graphic Design KB"}],["$","meta","7",{"property":"og:description","content":"Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type."}],["$","meta","8",{"property":"og:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/04-tonal-physics-and-color/perception-contrast-irradiation/image.png"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Perception: Contrast & Irradiation · Graphic Design KB"}],["$","meta","11",{"name":"twitter:description","content":"Your eye does not measure light, it compares. Guess first on a same-grey illusion and a bright-on-dark illusion, then see what they mean for packshot lighting and reversed type."}],["$","meta","12",{"name":"twitter:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/04-tonal-physics-and-color/perception-contrast-irradiation/image.png"}],["$","link","13",{"rel":"icon","href":"/graphic-design-kb/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","14",{"rel":"icon","href":"/graphic-design-kb/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","15",{"rel":"apple-touch-icon","href":"/graphic-design-kb/icons/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L31","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@32","v":null,"s":"$d"}},"u":"$@33","b":"n4eYdqZE36kSw7CBgxE9L"}
+34:I[2742,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"GlossaryTerm"]
+35:I[862,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PageQuiz"]
+36:I[81818,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"ReadingTracker"]
+37:I[51275,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PageNav"]
+38:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+21:["$","p",null,{"children":["Two real optical effects add a soft light around very bright points. ",["$","strong",null,{"children":["$","$L34",null,{"id":"veiling glare","children":"Veiling glare"}]}]," is stray light inside a lens that lifts the shadows near a bright source. ",["$","strong",null,{"children":["$","$L34",null,{"id":"halation","children":"Halation"}]}]," is the glow that film shows around bright highlights, because light bounces off the back of the film. If you add either one in a composite, match it to a real reference photograph of the same kind of glass, and keep it small enough that you would not notice it at thumbnail size."]}]
+22:["$","hr",null,{}]
+23:["$","$L1d",null,{"as":"h2","id":"test-yourself","children":"Test yourself"}]
+24:["$","$L35",null,{"id":"perception-contrast-quiz","title":"Your eye compares, it does not measure","intro":"One check: reversed type on a real jar.","questions":[{"stage":"Delivery","q":"Box A: white lettering on a black glass jar. This artwork is about to be used small. What does the irradiation effect tell you to do?","image":{"src":"/images/library/armani-beauty/2025-09-25-crema-nera-cream-renewed-sept-2025/116d363075.jxl","alt":"Armani Crema Nera jar with white lettering (c) Giorgio Armani, shown for private study","w":800,"h":800,"maxWidth":340,"boxes":[{"x":0.615,"y":0.827,"w":0.23,"h":0.13,"label":"A"}],"marks":[{"x":0.615,"y":0.827,"w":0.23,"h":0.13,"label":"White type on black glass"}]},"options":["Check it at its final size on a real screen, and open the spacing or lighten the weight only if it looks clogged to you.","Make all reversed type bolder by a fixed percentage.","Nothing: light type on dark always looks thinner, so it cannot clog.","Swap every light-on-dark label to dark-on-light."],"answer":0,"why":"Light shapes on a dark ground tend to look larger and heavier (box 1). How much depends on the viewer and the screen, so this page gives no correction figure: look at the real size. Image: Armani Beauty press image, prtimes.com."}]}]
+25:["$","$L36",null,{"url":"/visual/04-tonal-physics-and-color/perception-contrast-irradiation","title":"Perception: Contrast & Irradiation","pillar":"visual","trackProgress":true}]
+26:["$","$L37",null,{}]
+27:["$","script","script-0",{"src":"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js","async":true}]
+28:["$","script","script-1",{"src":"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js","async":true}]
+29:["$","script","script-2",{"src":"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js","async":true}]
+2a:["$","$L38",null,{"children":["$","$30",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+33:true
+d:300
+39:null
+d:C
+b:"$undefined"
+32:"$undefined"
+2b:"$undefined"

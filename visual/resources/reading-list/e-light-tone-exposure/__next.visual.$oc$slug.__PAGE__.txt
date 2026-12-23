@@ -1,0 +1,57 @@
+3:"$Sreact.fragment"
+4:"/graphic-design-kb/_next/static/chunks/452_xrbrar1un.js"
+5:"/graphic-design-kb/_next/static/chunks/3z5pfyczf7mcd.js"
+6:"/graphic-design-kb/_next/static/chunks/2wwhm2crhamcy.js"
+7:"/graphic-design-kb/_next/static/chunks/2jb8ue6utokcf.js"
+8:"/graphic-design-kb/_next/static/chunks/1qheps3wor_65.js"
+9:I[39756,["$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$4","$5","$6","$7","$8"],"default"]
+f:"/graphic-design-kb/_next/static/chunks/3x_suo_i5rur7.js"
+10:"/graphic-design-kb/_next/static/chunks/3tigcnl3mn6l3.js"
+11:"/graphic-design-kb/_next/static/chunks/18ktcyw-e6g-k.js"
+12:"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js"
+13:"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js"
+14:"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js"
+15:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:"MarkdownCopyButton"
+19:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$18"]
+1a:"ViewOptionsPopover"
+1b:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"$1a"]
+1c:I[98330,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"DocsBody"]
+1d:I[47873,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+1e:I[2742,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"GlossaryTerm"]
+29:"ViewportBoundary"
+2a:I[97367,["$4","$5","$6","$7","$8"],"$29"]
+2b:"MetadataBoundary"
+2c:I[97367,["$4","$5","$6","$7","$8"],"$2b"]
+2d:"$Sreact.suspense"
+2e:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+c:X
+c:C
+d:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[],"footer":{"enabled":false},"children":[["$","$L16",null,{"children":"E. Light, tone and exposure"}],["$","$L17",null,{"className":"mb-0","children":"How light behaves on surfaces, how to see it, and how to expose and light for it."}],["$","div",null,{"className":"flex flex-row gap-2 items-center border-b pb-6","children":[["$","$L19",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/reading-list/e-light-tone-exposure.md"}],["$","$L1b",null,{"markdownUrl":"/graphic-design-kb/llms.mdx/visual/resources/reading-list/e-light-tone-exposure.md","githubUrl":"https://github.com/hillel-k/graphic-design-kb/blob/main/content/visual/resources/reading-list/e-light-tone-exposure.mdx"}]]}],["$","$L1c",null,{"children":[[["$","p",null,{"children":["How light behaves on surfaces, how to see it, and how to expose and light for it. Level: ",["$","strong",null,{"children":"Core"}]," = read first, ",["$","strong",null,{"children":"Classic"}]," = the foundational original, ",["$","strong",null,{"children":"Deep"}]," = for when you want the full depth."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Key:"}]," Core · Classic · Deep  |  epub works · print or fixed-layout · PDF or print · free online"]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Light: Science and Magic"}],["$","br",null,{}],"\n","Fil Hunter, Steven Biver and Paul Fuqua, 1990 (5th ed. 2015)",["$","br",null,{}],"\n","Core · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","Lighting by the physics of reflection: how to light glass, metal and matte.",["$","br",null,{}],"\n","Feeds: ",["$","$L1d",null,{"href":"/photography","children":"Product Photography"}]]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Color and Light: A Guide for the Realist Painter"}],["$","br",null,{}],"\n","James Gurney, 2010",["$","br",null,{}],"\n","Core · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","How light behaves on surfaces and how to see it."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Understanding Exposure"}],["$","br",null,{}],"\n","Bryan Peterson, 1990 (4th ed. 2016)",["$","br",null,{}],"\n","Core · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","Aperture, shutter and ISO as one exposure decision."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"The Camera, The Negative, The Print"}],["$","br",null,{}],"\n","Ansel Adams, 1948 (trilogy, 1980–83)",["$","br",null,{}],"\n","Classic · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","The ",["$","$L1e",null,{"id":"zone system","children":"Zone System"}]," and the discipline of exposure and tone.",["$","br",null,{}],"\n","Feeds: ",["$","$L1d",null,{"href":"/visual/04-tonal-physics-and-color/luminance-in-real-life-and-display-standards","children":"Luminance in Real Life, and How Rec. 709 and ITU Standards Show an Image"}]]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Painting with Light"}],["$","br",null,{}],"\n","John Alton, 1949",["$","br",null,{}],"\n","Classic · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","A cinematographer’s practical guide to lighting for mood."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Light and Color in Nature and Art"}],["$","br",null,{}],"\n","Samuel Williamson and Herman Cummins, 1983",["$","br",null,{}],"\n","Deep · Epub works well",["$","br",null,{}],"\n","The physics behind everyday colour and light effects."]}],"\n",["$","p",null,{"children":[["$","strong",null,{"children":"Motion Picture and Video Lighting"}],["$","br",null,{}],"\n","Blain Brown, 2007 (2nd ed.)",["$","br",null,{}],"\n","Deep · Image-heavy: print or fixed-layout",["$","br",null,{}],"\n","Film lighting in depth: sources, units, controls and set practice."]}],"\n",["$","div",null,{"className":"flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground","style":{"--callout-color":"var(--color-fd-info, var(--color-fd-muted))"},"children":["$L1f","$L20","$L21"]}]],"$L22"]}],"$L23"]}],["$L24","$L25","$L26"],"$L27"]}],"p":"$@28","v":null,"s":"$d"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"resources/reading-list/e-light-tone-exposure","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+1:[["children",{"s":"visual","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L2a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#09090b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L2c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"E. Light, tone and exposure · Graphic Design KB"}],["$","meta","1",{"name":"description","content":"How light behaves on surfaces, how to see it, and how to expose and light for it."}],["$","link","2",{"rel":"manifest","href":"/graphic-design-kb/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"Design KB"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","6",{"property":"og:title","content":"E. Light, tone and exposure · Graphic Design KB"}],["$","meta","7",{"property":"og:description","content":"How light behaves on surfaces, how to see it, and how to expose and light for it."}],["$","meta","8",{"property":"og:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/reading-list/e-light-tone-exposure/image.png"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"E. Light, tone and exposure · Graphic Design KB"}],["$","meta","11",{"name":"twitter:description","content":"How light behaves on surfaces, how to see it, and how to expose and light for it."}],["$","meta","12",{"name":"twitter:image","content":"https://hillel-k.github.io/graphic-design-kb/og/visual/resources/reading-list/e-light-tone-exposure/image.png"}],["$","link","13",{"rel":"icon","href":"/graphic-design-kb/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","14",{"rel":"icon","href":"/graphic-design-kb/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","15",{"rel":"apple-touch-icon","href":"/graphic-design-kb/icons/apple-touch-icon.png","sizes":"180x180","type":"image/png"}],["$","$L2e","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2f","v":null,"s":"$d"}},"u":"$@30","b":"n4eYdqZE36kSw7CBgxE9L"}
+31:I[89717,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"default"]
+32:I[81818,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"ReadingTracker"]
+33:I[51275,["$4","$5","$6","$7","$8","$f","$10","$11","$12","$13","$14"],"PageNav"]
+34:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
+1f:["$","div",null,{"role":"none","className":"w-0.5 bg-(--callout-color)/50 rounded-sm"}]
+20:["$","$L31",null,{"icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"size-5 -me-0.5 fill-(--callout-color) text-fd-card"}]
+21:["$","div",null,{"className":"flex flex-col gap-2 min-w-0 flex-1","children":[["$","p",null,{"className":"font-medium my-0!","children":"Check before you buy"}],["$","div",null,{"className":"text-fd-muted-foreground prose-no-margin empty:hidden","children":["$","p",null,{"children":"Titles, authors and first-publication years are written from knowledge and were not checked against a bibliographic database. Confirm the exact edition and whether an epub exists in your store."}]}]]}]
+22:["$","$L32",null,{"url":"/visual/resources/reading-list/e-light-tone-exposure","title":"E. Light, tone and exposure","pillar":"visual","trackProgress":true}]
+23:["$","$L33",null,{}]
+24:["$","script","script-0",{"src":"/graphic-design-kb/_next/static/chunks/1o6i3g6fp22j8.js","async":true}]
+25:["$","script","script-1",{"src":"/graphic-design-kb/_next/static/chunks/1dg78x2b23nbq.js","async":true}]
+26:["$","script","script-2",{"src":"/graphic-design-kb/_next/static/chunks/1ynxlz2b87167.js","async":true}]
+27:["$","$L34",null,{"children":["$","$2d",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+30:true
+d:300
+35:null
+d:C
+b:"$undefined"
+2f:"$undefined"
+28:"$undefined"
