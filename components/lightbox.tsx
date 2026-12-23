@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useBackToClose } from '@/lib/use-back-to-close';
@@ -32,6 +32,26 @@ export function LightboxModal({
   const [zoom, setZoom] = useState<ZoomLevel>('fit');
 
   useBackToClose(open, onClose);
+
+  const viewport = useRef<HTMLDivElement>(null);
+  // Where to look after a zoom change, as fractions of the content; the middle unless a double-tap chose a spot.
+  const focus = useRef({ x: 0.5, y: 0.5 });
+  useEffect(() => {
+    const v = viewport.current;
+    if (!v) return;
+    v.scrollTo(focus.current.x * v.scrollWidth - v.clientWidth / 2, focus.current.y * v.scrollHeight - v.clientHeight / 2);
+    focus.current = { x: 0.5, y: 0.5 };
+  }, [zoom]);
+  const onDoubleTap = (e: React.MouseEvent) => {
+    const v = viewport.current;
+    if (!v || (e.target as Element).closest('button, a, input')) return;
+    const r = v.getBoundingClientRect();
+    focus.current = {
+      x: (v.scrollLeft + e.clientX - r.left) / v.scrollWidth,
+      y: (v.scrollTop + e.clientY - r.top) / v.scrollHeight,
+    };
+    setZoom(zoom === 'fit' ? '2.4' : 'fit');
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -70,7 +90,8 @@ export function LightboxModal({
 
   return createPortal(
     <div
-      className="kb-viewer fixed inset-0 z-50 flex flex-col bg-zinc-950/95 text-zinc-100 backdrop-blur-sm"
+      data-zoomed={zoom === 'fit' ? undefined : true}
+      className="kb-viewer fixed inset-0 z-[1100] flex flex-col bg-zinc-950/95 text-zinc-100 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title || 'Expanded visual viewer'}
@@ -79,8 +100,9 @@ export function LightboxModal({
       }}
     >
       {/* Top Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950/90 px-3 py-2.5 sm:px-5">
-        <div className="min-w-0 flex-1 pr-2">
+      <div className="order-last flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-zinc-800 bg-zinc-950/90 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:order-none sm:border-t-0 sm:border-b sm:px-5 sm:pb-2.5">
+        {/* The caption already names the picture on a phone. */}
+        <div className={`min-w-0 flex-1 pr-2 ${footer ? 'hidden sm:block' : ''}`}>
           {title && (
             <div className="truncate text-xs font-semibold text-zinc-100 sm:text-sm">
               {title}
@@ -91,7 +113,7 @@ export function LightboxModal({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1.5">
           {(
             [
               { id: 'fit', label: 'Fit' },
@@ -122,7 +144,7 @@ export function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="ml-1 inline-flex min-h-8 min-w-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-zinc-800 hover:text-white"
+            className="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-zinc-800 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -138,7 +160,9 @@ export function LightboxModal({
 
       {/* Scrollable / Pannable Viewport */}
       <div
-        className="flex-1 overflow-auto p-3 sm:p-6"
+        ref={viewport}
+        onDoubleClick={onDoubleTap}
+        className="flex-1 touch-manipulation overflow-auto p-3 sm:p-6"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -159,7 +183,7 @@ export function LightboxModal({
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-zinc-800 bg-zinc-950/90 px-3 py-2 text-[11px] text-zinc-400 sm:px-5">
         <div className="min-w-0 flex-1">{footer}</div>
         <span className="shrink-0 opacity-75">
-          {zoom === 'fit' ? 'Tap 1.6× / 2.4× to zoom' : 'Drag to pan · Esc to close'}
+          {zoom === 'fit' ? 'Double-tap to zoom' : 'Drag to move · double-tap to fit'}
         </span>
       </div>
     </div>,
