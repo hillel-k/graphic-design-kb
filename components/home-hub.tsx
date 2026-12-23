@@ -109,7 +109,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
   const isLastDone = last ? progress.completed.includes(last.url) : false;
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 sm:py-14">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pt-8 pb-24 sm:px-6 sm:pt-14">
       {/* Compact Header */}
       <header className="mb-5">
         <p className="text-[11px] font-medium uppercase tracking-widest text-fd-muted-foreground">
@@ -180,7 +180,9 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               </Link>
               <button
                 type="button"
-                onClick={() => setProgress(clearReadingProgress())}
+                onClick={() => {
+                  if (window.confirm('Erase your reading progress on this device?')) setProgress(clearReadingProgress());
+                }}
                 title="Reset saved reading progress"
                 className="inline-flex min-h-11 items-center justify-center rounded-xl border border-fd-border px-3 text-xs font-medium text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
               >
@@ -200,36 +202,30 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
         ) : (
           <div className="mt-4">
             <p className="text-sm text-fd-muted-foreground">
-              Pick a spoke to begin—your reading progress and scroll bookmark save automatically on this device.
+              Pick a section below. Your reading progress saves on this device.
             </p>
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {PILLARS.map((p) => (
-                <Link
-                  key={p.id}
-                  href={p.href}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-2 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
-                >
-                  <span className={`h-2 w-2 rounded-full ${p.dot}`} />
-                  {p.short}
-                </Link>
-              ))}
-            </div>
           </div>
         )}
       </section>
 
       <Link
         href="/reference"
-        className="mt-6 flex min-h-11 items-center justify-between px-1 text-sm font-semibold text-fd-foreground underline-offset-4 hover:underline"
+        className="mt-4 flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
       >
-        <span>Reference</span>
-        <span className="text-fd-muted-foreground">→</span>
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-zinc-400" />
+          <div>
+            <div className="text-sm font-semibold text-fd-foreground">Reference</div>
+            <div className="text-xs text-fd-muted-foreground">Glossary · Books · Campaigns · Artists</div>
+          </div>
+        </div>
+        <span className="text-xs font-medium text-fd-muted-foreground">→</span>
       </Link>
 
       {/* Quick Links */}
-      <nav aria-label="Quick Links" className="mt-4">
+      <nav aria-label="Sections" className="mt-4">
         <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-fd-muted-foreground">
-          Quick Links
+          Sections
         </div>
 
         {/* Three equal disciplines */}
@@ -242,7 +238,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky-400" />
               <div>
                 <div className="text-sm font-semibold text-fd-foreground">Visual Direction</div>
-                <div className="text-[11px] text-fd-muted-foreground">
+                <div className="text-xs text-fd-muted-foreground">
                   Notan · Optics · ACES · Motion
                 </div>
               </div>
@@ -258,7 +254,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
               <div>
                 <div className="text-sm font-semibold text-fd-foreground">Product Photography</div>
-                <div className="text-[11px] text-fd-muted-foreground">Light · Materials · Texture</div>
+                <div className="text-xs text-fd-muted-foreground">Light · Materials · Texture</div>
               </div>
             </div>
             <span className="text-xs font-medium text-fd-muted-foreground">→</span>
@@ -272,7 +268,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500" />
               <div>
                 <div className="text-sm font-semibold text-fd-foreground">Print &amp; Prepress</div>
-                <div className="text-[11px] text-fd-muted-foreground">
+                <div className="text-xs text-fd-muted-foreground">
                   CMYK · Packaging · InDesign · AI
                 </div>
               </div>
