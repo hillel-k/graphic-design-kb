@@ -535,8 +535,8 @@ type WorkSpot = { n: string; x: number; y: number; rgb: [number, number, number]
 const WORKS: Record<string, { src: string; w: number; h: number; alt: string; credit: string; probes: WorkSpot[] }> = {
   heda: {
     src: '/images/visual/refs/heda-still-life.jpg', w: 1280, h: 1002,
-    alt: 'Willem Claesz. Heda, Banquet Piece with Mince Pie, 1635',
-    credit: 'Willem Claesz. Heda, Banquet Piece with Mince Pie (1635) · National Gallery of Art / Wikimedia Commons',
+    alt: 'Willem Claesz. Heda, Still Life with a Gilt Cup, 1635',
+    credit: 'Willem Claesz. Heda, Still Life with a Gilt Cup (1635) · Rijksmuseum, SK-A-4830 / Wikimedia Commons',
     probes: [{"n": "White satin, lit", "x": 894, "y": 780, "rgb": [231, 233, 231], "Y": 0.8104, "note": "Satin reflects most of the light it gets."}, {"n": "Silver tazza", "x": 908, "y": 465, "rgb": [215, 208, 190], "Y": 0.6328, "note": "Polished silver: a mirror, it returns the bright window."}, {"n": "Lemon peel", "x": 1114, "y": 635, "rgb": [239, 200, 96], "Y": 0.605, "note": "Bright, and saturated: colour is not darkness."}, {"n": "Pewter jug, lit edge", "x": 1044, "y": 369, "rgb": [162, 164, 158], "Y": 0.367, "note": "Pewter is mid-grey metal."}, {"n": "Grey-brown wall", "x": 489, "y": 244, "rgb": [158, 139, 123], "Y": 0.2716, "note": "The plain wall: a mid value."}, {"n": "Gilt cup", "x": 883, "y": 190, "rgb": [160, 111, 47], "Y": 0.1905, "note": "Gold looks rich but is darker than the wall."}, {"n": "White wine in the glass", "x": 777, "y": 393, "rgb": [128, 116, 61], "Y": 0.1742, "note": "Glass and liquid transmit the light and show the dark behind."}, {"n": "Pewter jug, shadow side", "x": 954, "y": 475, "rgb": [16, 17, 16], "Y": 0.0055, "note": "Same jug, turned away from the window."}, {"n": "Dark table cloth", "x": 1071, "y": 976, "rgb": [7, 8, 8], "Y": 0.0024, "note": "Black cloth absorbs almost everything."}],
   },
   adams: {

@@ -1,13 +1,10 @@
 {
   "title": "03 · 2D Image Construction",
   "pages": [
-    "flat-plane-and-notan",
-    "silhouette-tangents-and-depth",
-    "gaze-choreography-and-saccades",
     "camera-optics-and-aspect-framing",
-    "gestalt-closure-and-grouping",
-    "layout-coupled-art-direction",
-    "visual-forces-arnheim-dondis",
-    "type-and-image"
+    "placement-and-balance",
+    "flat-plane-and-notan",
+    "gaze-choreography-and-saccades",
+    "check-the-frame"
   ]
 }
