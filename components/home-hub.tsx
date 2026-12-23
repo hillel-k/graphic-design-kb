@@ -276,31 +276,31 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
         {/* Compact Utility Links */}
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Link
-            href="/visual/checklists/pre-render-visual-audit"
+            href="/reference/checklists/pre-render-visual-audit"
             className="flex min-h-11 items-center justify-between rounded-xl border border-fd-border bg-fd-background px-3.5 py-2 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
           >
             <span>Visual Audit</span>
             <span className="text-fd-muted-foreground">→</span>
           </Link>
           <Link
-            href="/docs/checklists/pre-export-packaging"
+            href="/reference/checklists/pre-export-packaging"
             className="flex min-h-11 items-center justify-between rounded-xl border border-fd-border bg-fd-background px-3.5 py-2 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
           >
             <span>Packaging Checklist</span>
             <span className="text-fd-muted-foreground">→</span>
           </Link>
           <Link
-            href="/visual/resources/visual-direction-glossary"
+            href="/reference/glossary"
             className="flex min-h-11 items-center justify-between rounded-xl border border-fd-border bg-fd-background px-3.5 py-2 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
           >
-            <span>Visual Glossary</span>
+            <span>Glossary</span>
             <span className="text-fd-muted-foreground">→</span>
           </Link>
           <Link
-            href="/docs/resources/glossary-en-fr"
+            href="/reference/books"
             className="flex min-h-11 items-center justify-between rounded-xl border border-fd-border bg-fd-background px-3.5 py-2 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent"
           >
-            <span>Print Glossary</span>
+            <span>Books</span>
             <span className="text-fd-muted-foreground">→</span>
           </Link>
         </div>

@@ -23,6 +23,17 @@ export const PROGRESS_EVENT = 'gd-kb-progress';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
+// Pages that moved: old address -> new, so read ticks survive.
+const MOVED: Record<string, string> = {
+  '/visual/09-shoot-and-image-direction/casting-and-directing-subjects': '/visual/direction/casting-and-directing-subjects',
+  '/visual/09-shoot-and-image-direction/directing-generative-imagery': '/visual/direction/directing-generative-imagery',
+  '/visual/09-shoot-and-image-direction/writing-a-retouch-brief': '/visual/direction/writing-a-retouch-brief',
+  '/visual/10-critique-and-judgement/inclusive-image-direction': '/visual/direction/inclusive-image-direction',
+  '/visual/10-critique-and-judgement/running-and-surviving-a-crit': '/visual/direction/running-and-surviving-a-crit',
+  '/visual/11-presenting-and-leading/directing-creatives': '/visual/direction/directing-creatives',
+  '/visual/11-presenting-and-leading/selling-the-idea': '/visual/direction/selling-the-idea',
+};
+
 export function normalizeKbUrl(rawUrl: string): string {
   let clean = rawUrl.trim();
   if (basePath && clean.startsWith(basePath)) {
@@ -31,7 +42,7 @@ export function normalizeKbUrl(rawUrl: string): string {
   if (clean.length > 1 && clean.endsWith('/')) {
     clean = clean.slice(0, -1);
   }
-  return clean || '/';
+  return MOVED[clean] ?? (clean || '/');
 }
 
 function writeCookie(entry?: ReadingEntry) {

@@ -79,7 +79,7 @@ export function GlossaryTerm({ id, children }: { id: string; children?: React.Re
                 Search Google ↗
               </a>
               <Link
-                href="/visual/resources/visual-direction-glossary"
+                href="/reference/glossary"
                 className="rounded-md border border-fd-border bg-fd-background px-2.5 py-1.5 font-medium hover:bg-fd-accent"
               >
                 Full glossary

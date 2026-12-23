@@ -1,0 +1,34 @@
+---
+title: "Pre-Render Visual Audit Checklist"
+description: "Six core checks before sign-off: greyscale, squint, clipping, lookdev exposure, detail placement and type legibility, plus an optional list of deeper checks. No numeric gates."
+---
+
+Tick each check during lookdev and final review. Progress saves in your browser. These six checks are the **core process**; each has real backing in photography, retouching, grading or lookdev practice (see [Optional Measurement Aids](/reference/checklists/measurement-aids) for the sources). The numbers in earlier versions were this KB's own heuristics, so they were removed.
+
+<InteractiveChecklist
+  storageKey="pre-render-visual-audit-v2"
+  groups={[
+    {
+      heading: "Core checks (do these every time)",
+      items: [
+        "1. Greyscale: viewed in Rec. 709 luma (or Lab L*), the hero still separates from its surround without relying on hue.",
+        "2. Squint / thumbnail: blurred or shrunk to a small size, one mass clearly dominates and the hero reads as a single shape. No tangents with the frame edge or between planes.",
+        "3. Clipping and crush: on a histogram, waveform or false-colour view, there are no flat blown areas on the label, glass face or backdrop, and no blocked shadows that lose form. Small glints are fine.",
+        "4. Lookdev exposure: a grey card or ball sits near 0.18 in scene-linear, the brightest highlight is checked, and the image is viewed through the agreed transform (for example ACES 2.0 SDR).",
+        "5. Detail placement (by eye): the busiest, sharpest detail is on the product, not on the backdrop or props, and nothing bright or busy sits at the frame edge.",
+        "6. Type legibility (only where real copy sits on the image): measure the contrast. About 4.5:1 for body copy and 3:1 for large type is a good yardstick. This is a yardstick for overlay copy, not a legal rule for type printed on a bottle."
+      ]
+    },
+    {
+      heading: "Optional deeper checks (as the job needs)",
+      items: [
+        "Depth: foreground, hero, midground and backdrop are separated by tone or detail; contact shadows anchor the product.",
+        "Glass and metal: edges are crisp; reflections are motivated; a polariser or flags are used where plastic glare would otherwise show.",
+        "Materials: machined surfaces read as precise; natural textures do not dirty the wordmark.",
+        "Series: for a campaign, camera height, horizon and key-light direction match across SKUs.",
+        "Cross-media: soft-proof for the target (phone at low and high brightness, print profile) before delivery.",
+        "Motion (video only): shutter, textile moiré and compression artefacts are checked."
+      ]
+    }
+  ]}
+/>

@@ -47,7 +47,7 @@ export function CampaignNote({ page, full }: { page: string; full?: boolean }) {
   if (!c) return null;
   return (
     <span className="block">
-      <Link href={`/visual/campaigns/${c.slug}#${c.id}`} className="font-medium text-fd-foreground underline">
+      <Link href={`/reference/campaigns/${c.slug}#${c.id}`} className="font-medium text-fd-foreground underline">
         {c.name}
       </Link>
       {full && <span className="block">{c.idea}</span>}

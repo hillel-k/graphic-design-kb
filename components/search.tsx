@@ -25,6 +25,7 @@ function resolveTrackTag(pathname: string | null): string | undefined {
   if (pathname.startsWith('/visual')) return 'visual';
   if (pathname.startsWith('/photography')) return 'photo';
   if (pathname.startsWith('/docs')) return 'print';
+  if (pathname.startsWith('/reference')) return 'ref';
   return undefined;
 }
 
@@ -58,6 +59,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
             <TagsListItem value="print">Print &amp; Prepress</TagsListItem>
             <TagsListItem value="visual">Visual Direction</TagsListItem>
             <TagsListItem value="photo">Photography</TagsListItem>
+            <TagsListItem value="ref">Reference</TagsListItem>
           </TagsList>
           <span className="text-[11px] text-fd-muted-foreground">
             {tag ? 'Click active tag to search all' : 'Searching all tracks'}

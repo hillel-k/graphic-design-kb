@@ -23,6 +23,11 @@ export function baseOptions(): BaseLayoutProps {
         url: '/photography',
         active: 'nested-url',
       },
+      {
+        text: 'Reference',
+        url: '/reference',
+        active: 'nested-url',
+      },
     ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
