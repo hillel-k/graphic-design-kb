@@ -235,7 +235,6 @@ export function LightboxModal({
           </button>
         </div>
         <div className="w-full bg-zinc-950/80 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[12px] leading-snug text-zinc-300">
-          {overlay.id === 'attention' && <p className="mb-1 text-zinc-100">Rough estimate from contrast only, not eye tracking. It does not know words or faces.</p>}
           {footer || title}
         </div>
       </div>

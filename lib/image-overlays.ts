@@ -5,7 +5,6 @@ export const OVERLAYS = [
   { id: 'values', label: 'Values' },
   { id: 'squint', label: 'Squint' },
   { id: 'notan', label: 'Notan' },
-  { id: 'attention', label: 'Attention' },
 ] as const;
 
 export type OverlayId = (typeof OVERLAYS)[number]['id'];
@@ -46,14 +45,8 @@ export function renderOverlay(img: HTMLImageElement, id: Exclude<OverlayId, 'non
   const data = ctx.getImageData(0, 0, w, h);
   const px = data.data;
   const n = w * h;
-  const channel = (c: number) => {
-    const out = new Float32Array(n);
-    for (let i = 0; i < n; i++) out[i] = px[i * 4 + c];
-    return out;
-  };
-  const [R, G, B] = [channel(0), channel(1), channel(2)];
   const luma = new Float32Array(n);
-  for (let i = 0; i < n; i++) luma[i] = 0.2126 * R[i] + 0.7152 * G[i] + 0.0722 * B[i];
+  for (let i = 0; i < n; i++) luma[i] = 0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2];
   const short = Math.min(w, h);
   const put = (i: number, r: number, g: number, b: number) => {
     px[i * 4] = r;
@@ -67,41 +60,12 @@ export function renderOverlay(img: HTMLImageElement, id: Exclude<OverlayId, 'non
   } else if (id === 'squint') {
     const soft = blur(luma, w, h, Math.max(1, Math.round(short * 0.015)));
     for (let i = 0; i < n; i++) put(i, soft[i], soft[i], soft[i]);
-  } else if (id === 'notan') {
+  } else {
     // Three flat tones, the same cuts as the site's squint maps (0.25 and 0.65 of luma).
     const soft = blur(luma, w, h, Math.max(1, Math.round(short * 0.01)));
     for (let i = 0; i < n; i++) {
       const t = soft[i] < 64 ? 26 : soft[i] < 166 ? 118 : 232;
       put(i, t, t, t);
-    }
-  } else {
-    // Rough saliency in the manner of Itti, Koch and Niebur (1998): how much each spot differs from its
-    // surroundings in brightness and colour, at two sizes, with a mild pull towards the centre.
-    // Contrast only: it knows nothing about faces, words or what the viewer is looking for.
-    const rg = R.map((v, i) => v - G[i]);
-    const by = B.map((v, i) => v - (R[i] + G[i]) / 2);
-    const raw = new Float32Array(n);
-    const size = (f: number) => Math.max(1, Math.round(short * f));
-    for (const c of [luma, rg, by]) {
-      const centre = blur(c, w, h, size(0.006));
-      for (const around of [size(0.04), size(0.12)]) {
-        const wide = blur(c, w, h, around);
-        for (let i = 0; i < n; i++) raw[i] += Math.abs(centre[i] - wide[i]);
-      }
-    }
-    const s = blur(raw, w, h, size(0.035));
-    for (let i = 0; i < n; i++) {
-      const dx = (i % w) / w - 0.5;
-      const dy = Math.floor(i / w) / h - 0.5;
-      s[i] *= Math.exp(-(dx * dx + dy * dy) * 1.5);
-    }
-    let max = 1;
-    for (let i = 0; i < n; i++) if (s[i] > max) max = s[i];
-    for (let i = 0; i < n; i++) {
-      const t = Math.min(1, Math.max(0, (s[i] / max - 0.3) / 0.6));
-      const base = luma[i] * 0.4;
-      // cool parts stay dim grey; the strongest go orange, then yellow
-      put(i, base + (255 - base) * t, base + (230 * t - base) * t, base * (1 - t));
     }
   }
   ctx.putImageData(data, 0, 0);
