@@ -624,9 +624,10 @@ export function GuessReveal({ question, children, label = 'Reveal', show }: { qu
     <div className="not-prose my-4 rounded-xl border border-fd-border bg-fd-card p-3">
       <div className="text-[11px] font-bold uppercase tracking-wide text-fd-muted-foreground">Guess first</div>
       <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
+      {/* The picture is there to guess from; the marks arrive with the answer. */}
+      {show && <div className="mt-3"><MarkedImage {...show} marks={open ? show.marks : []} /></div>}
       {open ? (
         <div className="mt-3 border-t border-fd-border pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
-          {show && <div className="mb-3"><MarkedImage {...show} /></div>}
           {children}
           <button type="button" onClick={() => setOpen(false)} className="mt-3 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Hide the answer and try again</button>
         </div>

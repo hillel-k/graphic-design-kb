@@ -7,7 +7,6 @@ description: "Five checks before the final render, on your own scene and on a re
 
 A **tangent** is where two edges touch, or nearly touch, although the objects are far apart. They read as one shape. **Overlap clearly or separate clearly.**
 
-<DocFigure src="/images/visual/ch03/check.jpg" alt="A failing scene with the cap against the top edge, the box touching the bottle and the box the same grey as the wall; then the fixed scene" caption="Three faults and their fix." credit="Our diagram · a stand-in scene, not a render" aspect="natural" />
 
 Now find them in a real picture: Willem Claesz. Heda, [*Still Life with a Gilt Cup*](https://www.rijksmuseum.nl/en/collection/SK-A-4830) (1635, Rijksmuseum).
 
@@ -97,14 +96,26 @@ Shrink to a thumbnail: can you still say the product and the brand? Then show it
 
 For the full list before rendering: [Pre-render checklist](/visual/checklists/pre-render-visual-audit).
 
+<BeforeAfter
+  title="AMBER HOUR on the rock"
+  subtitle="Where the headline has no sky behind it, it loses contrast."
+  a={{ src: "/images/library/burberry-beauty/2026-08-04-goddess-amber-vanilla-intense/3872bef5d5.jxl", label: "Original", alt: "Burberry Goddess Amber Vanilla bottle on rock against a sunset sky" }}
+  b={{ src: "/images/quiz-fix/goddess-amber-rock.jpg", label: "Our edit", alt: "Burberry Goddess Amber Vanilla bottle with AMBER HOUR on the rock, edited by us" }}
+  w={800}
+  h={800}
+/>
+
+*© Burberry Beauty. Notice the headline sinks into the rock (our reading). The second version is our teaching edit.*
+
+
 ---
 
 ## Test yourself
 
 <PageQuiz id="check-quiz" title="Find the fault, pick the fix" intro="Three pictures that have to work in layout." questions={[
-  { stage: "Tangent", q: "Three spots in this line-up. Which one needs moving?", image: { src: "/images/library/sabrina-carpenter/2026-11-17-sabrina-carpenter-mini-chocolate-bar-perfumes/9f6533a8bc.jxl", alt: "Sabrina Carpenter mini perfume boxes stacked on pink (c) Sabrina Carpenter, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.349, y: 0.429, w: 0.06, h: 0.07, label: "A" }, { x: 0.73, y: 0.565, w: 0.2, h: 0.08, label: "B" }, { x: 0.57, y: 0.52, w: 0.1, h: 0.22, label: "C" }], marks: [{ x: 0.349, y: 0.429, w: 0.06, h: 0.07, label: "A: corner touching edge" }, { x: 0.73, y: 0.565, w: 0.2, h: 0.08, label: "B: clear overlap" }, { x: 0.57, y: 0.52, w: 0.1, h: 0.22, label: "C: clear gap" }] }, options: ["A", "B", "C"], answer: 0, why: "Box 1 (spot A): the tan corner just meets the edge of the pink box. Box 2 (B) is a clear overlap, red behind blue. Box 3 (C) is a clear gap. Move one piece so they overlap or separate." },
-  { stage: "Words", q: "You need a dark headline with no box behind it. Which area of this picture is ready for it?", image: { src: "/images/library/burberry-beauty/2026-08-04-goddess-amber-vanilla-intense/3872bef5d5.jxl", alt: "Burberry Goddess bottle on rock against a sunset sky (c) Burberry Beauty, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.5, y: 0.085, w: 0.92, h: 0.14, label: "A" }, { x: 0.5, y: 0.92, w: 0.92, h: 0.13, label: "B" }, { x: 0.5, y: 0.55, w: 0.34, h: 0.2, label: "C" }], marks: [{ x: 0.5, y: 0.085, w: 0.92, h: 0.14, label: "Quiet, light sky" }] }, options: ["A: the upper sky.", "B: the rock in the foreground.", "C: across the middle of the bottle."], answer: 0, why: "Box 1 is smooth and light: relative luminance about 0.57, which gives black type roughly 12 : 1. The rock (about 0.04) and the glass (about 0.08) are dark and busy, only about 2 to 3 : 1 for black type." },
-  { stage: "Fold", q: "This has to run as a double page, fold on the dashed line. What do you change?", image: { src: "/images/library/helena-rubinstein/2026-01-20-re-plasty-body-cream-feb-2026/e2998693a9.jxl", alt: "Helena Rubinstein cream jar centred in a wide frame (c) Helena Rubinstein, shown for private study", w: 800, h: 450, maxWidth: 340, boxes: [{ x: 0.5, y: 0.5, w: 0.004, h: 1, dashed: true }], marks: [{ x: 0.49, y: 0.66, w: 0.27, h: 0.37, label: "The jar, on the fold" }] }, options: ["Move the camera or the set so the jar sits on one page.", "Nothing: the centre is the safest place.", "Make the jar sharper.", "Darken the outer edges."], answer: 0, why: "Box 1: the jar sits where the pages bend into the binding. Move it off the fold." }
+  { stage: "Tangent", q: "Three spots in this line-up. Which one needs moving?", image: { src: "/images/library/sabrina-carpenter/2026-11-17-sabrina-carpenter-mini-chocolate-bar-perfumes/9f6533a8bc.jxl", after: "/images/quiz-fix/lineup-air.jpg", alt: "Sabrina Carpenter mini perfume boxes stacked on pink (c) Sabrina Carpenter, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.349, y: 0.429, w: 0.06, h: 0.07, label: "A" }, { x: 0.73, y: 0.565, w: 0.2, h: 0.08, label: "B" }, { x: 0.57, y: 0.52, w: 0.1, h: 0.22, label: "C" }], marks: [{ x: 0.349, y: 0.429, w: 0.06, h: 0.07, label: "A: corner touching edge" }, { x: 0.73, y: 0.565, w: 0.2, h: 0.08, label: "B: clear overlap" }, { x: 0.57, y: 0.52, w: 0.1, h: 0.22, label: "C: clear gap" }] }, options: ["A", "B", "C"], answer: 0, why: "Box 1 (spot A): the tan corner just meets the edge of the pink box. Box 2 (B) is a clear overlap, red behind blue. Box 3 (C) is a clear gap. Move one piece so they overlap or separate." },
+  { stage: "Words", q: "You need a dark headline with no box behind it. Which area of this picture is ready for it?", image: { src: "/images/library/burberry-beauty/2026-08-04-goddess-amber-vanilla-intense/3872bef5d5.jxl", after: "/images/quiz-fix/headline-sky.jpg", alt: "Burberry Goddess bottle on rock against a sunset sky (c) Burberry Beauty, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.5, y: 0.085, w: 0.92, h: 0.14, label: "A" }, { x: 0.5, y: 0.92, w: 0.92, h: 0.13, label: "B" }, { x: 0.5, y: 0.55, w: 0.34, h: 0.2, label: "C" }], marks: [{ x: 0.5, y: 0.085, w: 0.92, h: 0.14, label: "Quiet, light sky" }] }, options: ["A: the upper sky.", "B: the rock in the foreground.", "C: across the middle of the bottle."], answer: 0, why: "Box 1 is smooth and light: relative luminance about 0.57, which gives black type roughly 12 : 1. The rock (about 0.04) and the glass (about 0.08) are dark and busy, only about 2 to 3 : 1 for black type." },
+  { stage: "Fold", q: "This has to run as a double page, fold on the dashed line. What do you change?", image: { src: "/images/library/helena-rubinstein/2026-01-20-re-plasty-body-cream-feb-2026/e2998693a9.jxl", after: "/images/quiz-fix/jar-off-fold.jpg", alt: "Helena Rubinstein cream jar centred in a wide frame (c) Helena Rubinstein, shown for private study", w: 800, h: 450, maxWidth: 340, boxes: [{ x: 0.5, y: 0.5, w: 0.004, h: 1, dashed: true }], marks: [{ x: 0.49, y: 0.66, w: 0.27, h: 0.37, label: "The jar, on the fold" }] }, options: ["Move the camera or the set so the jar sits on one page.", "Nothing: the centre is the safest place.", "Make the jar sharper.", "Darken the outer edges."], answer: 0, why: "Box 1: the jar sits where the pages bend into the binding. Move it off the fold." }
 ]} />
 
 *Quiz pictures: © Sabrina Carpenter ([source](https://prtimes.com/main/html/rd/p/000000213.000015815.html)); © Burberry Beauty ([source](https://prtimes.com/main/html/rd/p/000000043.000156470.html)); © Helena Rubinstein ([source](https://prtimes.com/main/html/rd/p/000000050.000043300.html)). Shown for private study.*
