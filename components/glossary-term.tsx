@@ -4,12 +4,15 @@ import Link from 'next/link';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GLOSSARY } from '../lib/glossary-data';
+import { useBackToClose } from '../lib/use-back-to-close';
 
 export function GlossaryTerm({ id, children }: { id: string; children?: React.ReactNode }) {
   const entry = GLOSSARY[id];
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
+
+  useBackToClose(open, () => setOpen(false));
 
   useEffect(() => {
     if (!open) return;

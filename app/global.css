@@ -10,3 +10,18 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+
+/* Phone reading: bigger tap targets and captions inside pictures, quizzes and the viewer. */
+@media (pointer: coarse) {
+  #nd-page .not-prose button:not(.absolute),
+  #nd-page figure button:not(.absolute),
+  .kb-viewer button:not(.absolute) {
+    min-height: 44px;
+  }
+
+  #nd-page figcaption,
+  #nd-page [class*='text-[10']:not(.absolute),
+  #nd-page [class*='text-[11']:not(.absolute) {
+    font-size: 12.5px;
+  }
+}

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { useBackToClose } from '@/lib/use-back-to-close';
 
 type ZoomLevel = 'fit' | '1.6' | '2.4';
 
@@ -29,6 +30,8 @@ export function LightboxModal({
 }) {
   const [mounted, setMounted] = useState(false);
   const [zoom, setZoom] = useState<ZoomLevel>('fit');
+
+  useBackToClose(open, onClose);
 
   useEffect(() => {
     setMounted(true);
@@ -67,7 +70,7 @@ export function LightboxModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-zinc-950/95 text-zinc-100 backdrop-blur-sm"
+      className="kb-viewer fixed inset-0 z-50 flex flex-col bg-zinc-950/95 text-zinc-100 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title || 'Expanded visual viewer'}
