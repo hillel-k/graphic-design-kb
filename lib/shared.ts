@@ -1,6 +1,6 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Graphic Design KB';
+export const appName = 'Design KB';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const visualRoute = '/visual';

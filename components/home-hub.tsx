@@ -116,7 +116,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
           Knowledge Wheel · EN / FR · Offline
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-fd-foreground sm:text-3xl">
-          Graphic Design KB
+          Design KB
         </h1>
       </header>
 
@@ -267,6 +267,19 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
                 <div className="text-[11px] text-fd-muted-foreground">
                   CMYK · Packaging · InDesign · AI
                 </div>
+              </div>
+            </div>
+            <span className="text-xs font-medium text-fd-muted-foreground">→</span>
+          </Link>
+          <Link
+            href="/reference"
+            className="flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-zinc-400" />
+              <div>
+                <div className="text-sm font-semibold text-fd-foreground">Reference</div>
+                <div className="text-[11px] text-fd-muted-foreground">Glossary · Books · Campaigns · Artists</div>
               </div>
             </div>
             <span className="text-xs font-medium text-fd-muted-foreground">→</span>

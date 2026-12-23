@@ -18,8 +18,8 @@ const siteOrigin =
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: 'Graphic Design KB',
-    template: '%s · Graphic Design KB',
+    default: 'Design KB',
+    template: '%s · Design KB',
   },
   description:
     'Modular Graphic Design Knowledge Base — Print, Packaging, InDesign & Multi-Channel Workflows',
