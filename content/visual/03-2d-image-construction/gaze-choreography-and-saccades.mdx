@@ -1,131 +1,74 @@
 ---
-title: "Gaze Choreography: Where the Eye Lands First"
-description: "Tap where you think the eye goes first on campaign pictures, then compare with the historical Itti-Koch-Niebur model (1998) and two trained neural saliency models (MSI-Net, UNISAL)."
+title: "4 · Eye path: first look, second look, name, exit"
+description: "Plan four stops, then use contrast, sharpness, lines and faces to make them happen."
 ---
 
-The eye does not sweep an image like a scanner. It **jumps** (a *saccade*) from one place to the next and **pauses** (a *fixation*) to read detail. **Gaze choreography** is designing where those jumps land.
+Freeman's recipe: balance the picture so the eye is **first taken by one predictable point**, then give it **a line that moves in one direction**. That is a route (p. 90).
 
-You cannot design that by instinct alone. So this page lets you **guess**, then compares your guess with **computer models** of what pulls attention, and is honest about what they can and cannot tell you. It uses two generations of model:
+## Write the four stops
 
-- **The historical model** (Itti, Koch and Niebur, 1998): hand-built from rules about brightness, colour and edges. Nothing is learned. It is easy to understand, which is why it is the first one you meet here.
-- **Trained models** (MSI-Net, UNISAL): neural networks that learned from recorded human eye movements. They are the current approach, and section 2 compares them.
+1. **First look:** what catches.
+2. **Second look:** the product itself.
+3. **Name:** the words.
+4. **Exit or return:** back into the frame, never out of the edge.
 
----
+<DocFigure src="/images/visual/ch03/eye-path.jpg" alt="Before: a bright spot in the corner takes the first look. After: a light stem leads to the label, then the cap and the box" caption="The numbers are the planned order, not a measurement." credit="Our diagram · a stand-in scene, not a render" aspect="natural" />
 
-## 1. Guess first: a packshot
+## The tools that move the eye
 
-The overlay you will see after revealing comes from the **historical model**, my simplified version of the 1998 paper.
+| Tool | How to use it |
+| :--- | :--- |
+| **Contrast** | The strongest light-dark step goes on stop 1 or 2. Lower it everywhere else. |
+| **Sharpness** | Sharp on the stops, softer around. |
+| **Content** | Faces (eyes, mouth), hands and writing pull hardest (Freeman, p. 58). |
+| **Line** | Stems, edges, shadows, pours. Diagonals pull most, especially two that meet (p. 90). |
+| **Eye-line** | We look where a face looks (p. 82). |
+| **Colour** | One accent, on the stop that matters. |
+
+<DocFigure src="/images/visual/ch03/freeman-monks.jpg" alt="Novice monks in a temple with a diagram of three eye-lines meeting" caption="Three eye-lines organise one reading order (p. 83)." credit="Michael Freeman, The Photographer’s Eye (Focal Press, 2007) · © The Ilex Press · private study" aspect="natural" />
+
+## Guess first, then compare with models
+
+Computer **saliency models** predict where people look first. Use them as a second opinion, not as proof.
 
 <GazeGuess title="Cartier, hand at an aircraft window" src="/images/visual/ex/cartier-porthole.jpg" alt="A hand wearing a Cartier watch, raised to an aircraft window at sunset" w={800} h={1000} saliency="/images/visual/saliency/porthole-saliency.png" model={[{ x: 0.84, y: 0.81, note: 'a screw and the lower right corner of the window frame.' }, { x: 0.1, y: 0.89, note: 'the dark sleeve corner at lower left.' }, { x: 0.25, y: 0.89, note: 'just below the watch, where the sleeve meets the pale window.' }]} />
 
 *© Cartier.*
 
-<GuessReveal question="On the Cartier picture, do you expect the historical model to choose the watch first?" label="Reveal what drove the historical model" show={{ src: "/images/visual/ex/cartier-porthole.jpg", alt: "Cartier porthole picture with the watch and the window corner marked", w: 800, h: 1000, maxWidth: 340, marks: [{ x: 0.22, y: 0.735, w: 0.24, h: 0.15, label: "The watch you would expect" }, { x: 0.83, y: 0.81, w: 0.14, h: 0.14, label: "Where the model went first: the window corner" }] }}>
-
-**It misses the watch.** Its first pick is the lower right corner of the window frame (box 2), then the dark corner of the sleeve. The whole picture is warm, so the gold watch (box 1) is no colour surprise, and the hard metal edges score higher.
-
-**What this teaches:** a hand-built model has no idea what a watch or a hand is. When your hero shares its colour with everything around it, only **shape, light and meaning** can bring the eye to it. Section 2 shows what trained models do with the same picture.
-
-**What it does not teach:** the historical model's picks have scores close to each other, and they depend on the details of my implementation. Do not read their order as a ranking of what people see.
-
-</GuessReveal>
-
-## 2. Do the trained, current models agree?
-
-The model above is the **historical** one: simple and hand-built. Since then, researchers have trained neural networks directly on **recorded human eye movements**. Here are two published ones, run on the same pictures: **MSI-Net** (Kroner and colleagues) and **UNISAL** (a smaller model for images and video). Both are free to use. Switch between them and the original.
+The overlay above is the **historical** model (Itti, Koch and Niebur, 1998): hand-made rules about brightness, colour and edges, in my simplified version. It has no idea what a watch is. **Trained** models learned from recorded eye movements:
 
 <SaliencyCompare />
 
-<GuessReveal question="Look at all the overlays on the Cartier picture, then on the YSL one. Do the trained models find the watch? Do they find the YSL logo?" label="Reveal what the comparison shows" show={{ src: "/images/visual/ex/ysl-black-opium.jpg", alt: "YSL Black Opium picture with the strawberry and the logo marked", w: 800, h: 450, maxWidth: 520, marks: [{ x: 0.69, y: 0.27, w: 0.2, h: 0.54, label: "The strawberry: where the trained models go" }, { x: 0.53, y: 0.52, w: 0.19, h: 0.62, label: "The YSL logo" }] }}>
+<GuessReveal question="On the YSL picture, do the trained models look at the logo first?" label="Reveal" show={{ src: "/images/visual/ex/ysl-black-opium.jpg", alt: "YSL Black Opium picture with the strawberry and the logo marked", w: 800, h: 450, maxWidth: 520, marks: [{ x: 0.65, y: 0.29, w: 0.27, h: 0.56, label: "The strawberry: where the models go" }, { x: 0.53, y: 0.52, w: 0.19, h: 0.62, label: "The YSL logo" }] }}>
 
-**What I see:**
+**No. Both pick the strawberry** (box 1), not the logo (box 2). A big, red, glossy prop can take the first look from the brand. If the logo must win, make the fruit smaller, darker or softer, and test again.
 
-- **Cartier: both trained models find the watch.** Their strongest spot is on the dial, the watch outlined as box 1 in the answer above (about 21% across, 73 to 74% down), exactly where the historical model failed. MSI-Net is tight on the dial; UNISAL glows over the whole hand.
-- **YSL Black Opium: both trained models pick the strawberry, not the logo.** The peak sits on the fruit (MSI-Net at about 62% across and 25% down, UNISAL 64% and 18%). The historical model's first pick is near the top of the logo, beside the fruit.
-- **How much they agree, measured:** pixel-by-pixel correlation between the two trained maps (each normalised 0 to 1 at 720 px on the long side) is **0.61** on Cartier, **0.83** on YSL.
-- **Both lean to the middle.** The share of each model's top 10% of pixels in the central half of the frame is **71% and 86%** (Cartier), **79% and 69%** (YSL). Yet on Cartier the peak is near the lower left edge: the watch beats the centre.
+On the Cartier picture both trained models do find the watch, where the historical one went to the window frame.
 
-**What this teaches:** a prop that is big, red and glossy can take the first look from your brand mark. If the logo must win, make the strawberry smaller, darker or softer, and test again.
-
-**Method:** MSI-Net is the author's published model. UNISAL is a community fp16 conversion of the author's model, run on a 256 by 256 squashed copy of the picture. MSI-Net keeps the aspect ratio with padding. I did not compare either model against real eye-tracking on these pictures.
+*Method: MSI-Net is the author's published model; UNISAL a community conversion. Neither was compared with real eye-tracking on these pictures.*
 
 </GuessReveal>
 
 *YSL Black Opium, © YSL Beauté. Cartier, © Cartier.*
 
----
-
-## 3. The historical model: what it is (and is not)
-
-This is a simplified version of the model published by **Laurent Itti, Christof Koch and Ernst Niebur** (*IEEE PAMI*, 1998). What the paper says it does:
-
-- Breaks the image into **intensity** (brightness), **colour** (red/green and blue/yellow opponents) and **orientation** (edge direction) features, at several scales.
-- Keeps, for each feature, only **where a spot differs from its surroundings** (a "centre-surround" difference). It reports 42 such feature maps in total: six for intensity, twelve for colour, twenty-four for orientation.
-- Combines them into one **saliency map** and picks the most active spot, then **suppresses it** ("inhibition of return") so the next pick goes elsewhere.
-- Is **purely bottom-up**: it has no goals, no faces, no text, no meaning. The paper says it has no top-down component.
-
-What the paper tested: it reproduces classic "pop-out" results (a single odd item is found first; a conjunction of features takes longer as distractors increase) and compares with how much detail a region contains. The paper itself says its results "do not necessarily indicate similarity between human eye fixations and the model's attentional trajectories". **It is not a recording of people, and my simplified version is not the published one.**
-
-My implementation: Gaussian pyramids, centre-surround differences on intensity and colour, Gabor filters at four orientations, the paper's normalisation, summed into one map; the picture's outer 4% margin is trimmed and the first three picks come from a simple pick-and-suppress loop with a suppression disc of one sixth of the shorter side, as in the paper. It does not reproduce the paper's neuron timings, which are simulated model values, not human data.
-
----
-
-## 4. Use it as a checklist, not a verdict
-
-When you review a layout, ask the models' shared question of your own picture:
-
-1. **Where is the first pull?** Is it the hero or an accident?
-2. **Does a bright or high-contrast spot sit at the frame edge?** Those are edge exit traps: the eye is drawn toward the border and out of the picture.
-3. **Does a prop's colour compete with the hero's colour?** The model rewards a *small, unusual colour*, so a stray accent can outrank your hero.
-
-Then check with **people**: a trained model like the two above is a reasonable first check, but it is still a prediction for an average free-viewing person, not a result for your audience. The classic reminder is that **what you are trying to do shapes where you look** (Alfred Yarbus, 1967, famously showed this on one painting with different questions). I have not reverified how reliably tasks can be read back from eye movements, so treat that as a reminder to test with real viewers, not as a result to quote.
-
----
-
-## Guess first on new pictures
-
-<Shots n={[1554, 1424, 1830]} />
-
-<GuessReveal question="Look away, then look at the first portrait. What did you see first? Write it down, then open." show={{ src: "/images/library/bobbi-brown/2026-06-01-vitamin-enriched-face-base-july-2026/5d3b34a00a.jxl", alt: "Bobbi Brown portrait with the eyes and the cream marked", w: 750, h: 1000, maxWidth: 300, marks: [{ x: 0.7, y: 0.31, w: 0.52, h: 0.11, label: "The eyes" }, { x: 0.39, y: 0.415, w: 0.14, h: 0.1, label: "Then the fingertip and cream" }] }}>
-
-**Our guess, not a measurement.** Eyes first, then the hand and cream. If your eye did something else, trust what you noticed and ask why.
-
-</GuessReveal>
-
-<GuessReveal question="The second portrait: where first?" show={{ src: "/images/library/shu-uemura/2026-04-01-kinu-care-cc-lip-oil-april-2026/2433cd66a1.jxl", alt: "Shu Uemura portrait with the eyes marked", w: 769, h: 1000, maxWidth: 300, marks: [{ x: 0.505, y: 0.3, w: 0.14, h: 0.08, label: "First eye" }, { x: 0.69, y: 0.445, w: 0.14, h: 0.08, label: "Second eye" }] }}>
-
-**Our guess, not a measurement.** The eyes.
-
-</GuessReveal>
-
-<GuessReveal question="The Maison Margiela picture: where first?" show={{ src: "/images/library/maison-margiela/2026-08-06-replica-eau-de-parfum-lost-eden/22baa96c81.jxl", alt: "Maison Margiela bottle with its label and a glint marked", w: 800, h: 800, marks: [{ x: 0.5, y: 0.555, w: 0.3, h: 0.44, label: "The pale label, the one large light rectangle" }, { x: 0.7, y: 0.09, w: 0.17, h: 0.11, label: "A second bright spot that may compete" }] }}>
-
-**Our guess, not a measurement.** The label.
-
-</GuessReveal>
-
----
+A model predicts a viewer with no task. **What people are looking for changes where they look** (Alfred Yarbus, 1967, cited by Freeman, p. 60). So also show the picture to one person and ask what they saw first.
 
 ## In motion: the first shot
 
-Pause at the first shot. Where did your eye go? Then note the second when the **product** first appears, and what leads you to it.
+Pause at the first shot. Where did your eye go? Note when the **product** first appears, and what leads you to it.
 
 <VideoShots ids={["zTJ5C6PULIU", "AVCGJn3oGZU"]} link={false} />
 
-What the brands say the films were for:
+*[Libre Berry Crush with Sho Hirano](/visual/campaigns/ysl-beaute#2026-02-27-libre-berry-crush-with-sho-hirano) (YSL Beauté) and [Génifique Ultimate with Akari Takaishi](/visual/campaigns/lancome#2026-07-10-genifique-ultimate-campaign-with-akari-takaishi) (Lancôme). Chosen from the release titles; I have not watched them.*
 
-- **[Libre Berry Crush with Sho Hirano](/visual/campaigns/ysl-beaute#2026-02-27-libre-berry-crush-with-sho-hirano)** (YSL Beauté): "Yummy luxury": freedom in a raspberry-red world.
-- **[Génifique Ultimate campaign with Akari Takaishi](/visual/campaigns/lancome#2026-07-10-genifique-ultimate-campaign-with-akari-takaishi)** (Lancôme): "Don't carry it into tomorrow": skin that resets itself.
-
-*Chosen from the release titles; we have not watched them.*
+**Do it:** number the four stops on your grey render, then change **one tool per stop** until the order holds.
 
 ---
 
-## 5. Test yourself
+## Test yourself
 
-<PageQuiz id="gaze-choreography-images" title="Read the famous images" intro="Two packshots: where do the trained models put the pull?" questions={[
-  { q: "Dior Sauvage packshot: a dark bottle against a brighter sky. Where do both trained models (MSI-Net and UNISAL) put the pull?", image: { src: "/images/visual/refs/dior_sauvage-edp_2026.jpg", alt: "Dior Sauvage Eau de Parfum packshot (c) Parfums Christian Dior, shown for private study", w: 1295, h: 1400, maxWidth: 340, boxes: [{ x: 0.5, y: 0.2, w: 0.3, h: 0.07, label: "A" }, { x: 0.5, y: 0.49, w: 0.3, h: 0.06, label: "B" }, { x: 0.5, y: 0.74, w: 0.24, h: 0.06, label: "C" }], overlayAfter: "/images/visual/saliency/sauvage-msinet.png", marks: [{ x: 0.5, y: 0.49, w: 0.3, h: 0.09, label: "SAUVAGE lettering" }] }, options: ["B: the SAUVAGE lettering at the middle of the bottle.", "A: the black cap at the top.", "C: the Dior logo near the base.", "The horizon, where the sky is brightest."], answer: 0, why: "Both models peak on the lettering (box 1), near the middle of the frame: MSI-Net at about 51% across and 51% down, UNISAL at 48% and 50%. A centred object makes it hard to separate \"it is salient\" from \"it is in the middle\"." },
-  { q: "Chanel N°5 holiday close-up. A big fluffy ribbon wraps the bottle and carries the CHANEL name. Where do both models put the pull?", image: { src: "/images/visual/refs/chanel_no5-edp_2026.jpg", alt: "Chanel N°5 Eau de Parfum holiday packshot (c) Chanel, shown for private study", w: 1312, h: 1400, maxWidth: 320, boxes: [{ x: 0.48, y: 0.46, w: 0.36, h: 0.2, label: "A" }, { x: 0.48, y: 0.77, w: 0.35, h: 0.3, label: "B" }, { x: 0.45, y: 0.12, w: 0.5, h: 0.18, label: "C" }], overlayAfter: "/images/visual/saliency/no5-msinet.png", marks: [{ x: 0.48, y: 0.77, w: 0.36, h: 0.29, label: "The label" }] }, options: ["B: the N°5 CHANEL PARIS label on the bottle.", "A: the CHANEL lettering on the ribbon.", "C: the glass stopper at the top.", "The sky at the right."], answer: 0, why: "Both peak on the label (box 1), about 45% across and 75% down. The ribbon is about as bright as the label, so brightness alone does not explain it. Our reading: the label wins because it is dark text on a flat pale panel." }
+<PageQuiz id="eye-path-quiz" title="Fix the path" intro="Your logo loses to a prop." questions={[
+{ stage: "Path", q: "The logo must be the first look. Which single change helps most?", image: { src: "/images/visual/ex/ysl-black-opium.jpg", alt: "YSL Black Opium picture with logo and strawberry (c) YSL Beauté, shown for private study", w: 800, h: 450, maxWidth: 520, marks: [{ x: 0.65, y: 0.29, w: 0.27, h: 0.56, label: "The competitor" }, { x: 0.53, y: 0.52, w: 0.19, h: 0.62, label: "The logo" }] }, options: ["Make the strawberry darker or softer.", "Add a second strawberry on the other side.", "Make the background redder.", "Sharpen the coffee beans."], answer: 0, why: "Box 1 is large, saturated and glossy. Lowering its contrast takes pull away from it, so box 2 has less to compete with. The other changes add more things that pull. This is our reading; test the new version." }
 ]} />
 
-*Quiz pictures: © Parfums Christian Dior; © Chanel. Shown for private study.*
+*Quiz picture: © YSL Beauté. Shown for private study.*

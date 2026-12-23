@@ -1,11 +1,27 @@
 ---
-title: "The Flat Plane & Notan"
-description: "Judge a photograph or a 3D render as a flat pattern of dark and light first, in two tones, at small sizes, before materials and colour."
+title: "3 · Values: dark, mid and light before lighting"
+description: "Give the hero, the props and the ground each a value, test it small, and only then light to match."
 ---
 
-Whether you build a scene in a photo studio or a path-tracer, the viewer never sees a 3D world. They see a **flat rectangle of light values**. Treating your frame as a **flat pattern first** is one of the cheapest habits in visual direction.
+The viewer sees a flat pattern of light and dark. **Decide that pattern first**, then make the lights produce it.
 
-Start with a test. Here are two real campaign pictures, a bottle and a necklace. First in colour:
+## Assign three values
+
+| Part | Ask | Then |
+| :--- | :--- | :--- |
+| **Hero** | Is it the light mass or the dark mass? | Give the ground the opposite. |
+| **Props** | Do they support, or compete? | Keep them between hero and ground, nearer the ground. |
+| **Accent** | What is the one brightest or darkest spot? | Put it where the eye should go (label, cap, edge). |
+
+<DocFigure src="/images/visual/ch03/values.jpg" alt="Three value plans of the same scene: all mid grey, light bottle on dark, dark bottle on light, each with a thumbnail" caption="Look at the small versions underneath: only the first one falls apart." credit="Our diagram · a stand-in scene, not a render" aspect="natural" />
+
+**In Houdini (Karma), my addition, check in your version:** give every object a **flat, unlit grey** (an emissive or constant material) and render. That picture is your value plan. Then swap in real materials and move lights until the render's greys match the plan. Negative fill and black cards pull a surface down; a light card pushes it up. How light and materials do that: [Product Photography](/photography).
+
+Arthur Wesley Dow called this dark-and-light design **Notan**, and put it before colour: *“Good color is dependent upon good notan”* (*Composition*, 1899).
+
+## Test it small
+
+Here are two real campaign pictures, a bottle and a necklace. First in colour:
 
 <PlateRow title="Before the test" cols={2} items={[
   { src: '/images/visual/ex/givenchy-tokyo-mystery.jpg', label: 'Givenchy, Tokyo Mystery', sub: '© Givenchy' },
@@ -39,74 +55,19 @@ Two lessons. A few **big flat darks** (a cap, a label) survive any size. A **lig
 
 *How it was made:* luma (Rec. 709 weights on encoded values), the picture is resized first (so detail disappears naturally), then split at one threshold found automatically for each picture (Otsu's method: luma 142 to 143 for Givenchy, 153 for Cartier, on the full-size image). Light pixels stay at about 94% (Givenchy) and 56 to 58% (Cartier) across the three sizes.
 
----
+## When the hero is half light, half dark
 
-## 1. What Dow actually said
+A picture can trade the two (**counterchange**): dark on light in one place, light on dark in another. Keep at least one side of the bottle soft or lost; an even bright rim all round looks like a sticker (our view).
 
-The American painter and teacher **Arthur Wesley Dow** adopted the Japanese word **Notan** for English-language art teaching in his book *Composition* (first edition 1899). From his text:
-
-- **Line, Notan, Color** are three structural elements. Notan is *"the massing of tones of different values"*, and Notan-beauty is *"the harmony resulting from the combination of dark and light spaces—whether colored or not"*.
-- **Notan comes before colour:** *"Good color is dependent upon good notan, and that in turn is dependent upon good spacing."*
-- **Two values are the simplest Notan:** *"It is apparent that we cannot reduce Dark-and-Light to simpler terms than these two values."*
-- **Three values soften it:** *"Clear black against clear white is a strong contrast; even the best of such work has some harshness… A tone of gray, midway between these two extremes, changes their relations and opens up a whole new field."*
-- **"Value" is relative:** *"the value of a mass is its degree of light or dark in relation to its neighbors."*
-
-In the text of *Composition* I find **no percentages** for how much dark, mid or light a design should hold. Keep that in mind when you read a rule that does.
-
----
-
-## 2. Order of work for a 3D scene: clay, then Notan, then material
-
-Build in this order, so the pattern is decided before the shaders:
-
-1. **Geometry and camera**: a neutral grey, matte "clay" version of the scene.
-2. **Light and Notan**: key light, negative fill (black flags) and no micro-textures. Squint and run the two-tone test.
-3. **Materials and micro-light**: glass, metal, plinth texture, rim cards. Check that each one **supports** the pattern rather than breaking it.
-
-For the check at each stage, the question is the same: *does the hero still read as a clear shape at the smallest size it will be seen?*
-
----
-
-## 3. Positive and negative shapes
-
-The **negative space** (the shapes of the background trapped between the object, its shadow and the frame edges) is part of the design. Look at the shapes **between** things, not only at the things:
-
-- Avoid cramped wedges and identical twin rectangles on the left and right of the hero.
-- Let the **cast shadow** or the plinth edge connect the hero to the frame so it does not float.
-- Echo the hero's main geometry quietly in the background (a vertical light beam behind a tall flacon, a curve in the shadow answering a rounded shoulder).
-
-*(For squint and edge checks on real packshots, see [Reading a Reference](/visual/01-visual-research/reading-a-reference).)*
-
----
-
-## Try it on new pictures
-
-<Shots n={[1382, 221, 362]} />
-
-<GuessReveal question="Squint at the first picture (the face). Name the big light shape and the big dark shape." show={{ src: "/images/library/helena-rubinstein/2025-08-19-new-60-minute-facial/4693a9f1eb.jxl", alt: "Helena Rubinstein face and hand lit against black", w: 750, h: 1000, maxWidth: 300, marks: [{ x: 0.43, y: 0.5, w: 0.54, h: 0.82, label: "One light mass: face, hand and neck. Everything around it is the dark mass" }] }}>
-
-**Our reading.** Two clear masses, so it still reads tiny.
-
-</GuessReveal>
-
-<GuessReveal question="The second picture (gold serum on white): does it survive as a thumbnail?" show={{ src: "/images/library/clarins/2026-06-18-double-serum-eye-aug-2026/2aa4d55ba0.jxl", alt: "Clarins serum bottle on white", w: 800, h: 533, marks: [{ x: 0.5, y: 0.5, w: 0.31, h: 0.93, label: "One dark capsule on a white ground" }] }}>
-
-**Our reading.** Yes. One closed shape (box 1).
-
-</GuessReveal>
-
-<GuessReveal question="The third picture (black tubes on black): what would survive as a thumbnail?" show={{ src: "/images/library/pola/2026-12-01-b-a-lip-contour-essence-2027/a1e29a2550.jxl", alt: "Pola tubes on black with the red bases marked", w: 707, h: 1000, maxWidth: 300, marks: [{ x: 0.51, y: 0.84, w: 0.74, h: 0.16, label: "The red bases" }] }}>
-
-**Our reading.** The tubes almost vanish. Mainly the thin rim lines and the red bases (box 1) would survive.
-
-</GuessReveal>
+**Do it:** save your flat-grey render and its 48 px thumbnail side by side.
 
 ---
 
 ## Test yourself
 
-<PageQuiz id="flat-plane-and-notan-quiz" title="Read it flat, in two tones" intro="One check on the flat pattern of a picture. Guess first, then see where to look." questions={[
+<PageQuiz id="values-quiz" title="Fix the values" intro="Two pictures with an edge to judge." questions={[
+  { stage: "Values", q: "Which of these three areas is closest to a value merger?", image: { src: "/images/library/calvin-klein/2026-06-10-ck-one-night-essence-july-2026/1edd4f0a03.jxl", alt: "CK One Night Essence dark blue bottle on a dark blue ground with a stone and iris (c) Calvin Klein, shown for private study", w: 800, h: 800, maxWidth: 340, boxes: [{ x: 0.325, y: 0.47, w: 0.07, h: 0.36, label: "A" }, { x: 0.8, y: 0.74, w: 0.32, h: 0.26, label: "B" }, { x: 0.49, y: 0.53, w: 0.22, h: 0.3, label: "C" }], marks: [{ x: 0.325, y: 0.47, w: 0.07, h: 0.36, label: "Glass and ground almost the same value" }] }, options: ["A: the left side of the bottle against the blue ground.", "B: the edge of the white stone.", "C: the lettering on the bottle."], answer: 0, why: "Box 1: at mid-height the glass and the ground beside it are almost the same value (about 0.011 and 0.014 relative luminance), so only a thin highlight keeps the outline. Stone and lettering stand out clearly. A rim, or a lighter ground on that side, would fix it." },
   { stage: "Framing", q: "A soft glow sits behind this black tube. Where does its outline hold, and where does it nearly vanish?", image: { src: "/images/library/pola/2026-11-20-b-a-eye-cream-awards/a26eb30bf3.jxl", alt: "Pola black eye-cream tube in front of a soft radial glow (c) Pola, shown for private study", w: 707, h: 1000, maxWidth: 280, boxes: [{ x: 0.5, y: 0.52, w: 0.17, h: 0.2, label: "A" }, { x: 0.5, y: 0.205, w: 0.2, h: 0.07, label: "B" }], marks: [{ x: 0.5, y: 0.52, w: 0.17, h: 0.2, label: "Holds: black on the glow" }, { x: 0.5, y: 0.205, w: 0.2, h: 0.07, label: "Nearly lost: black on black" }] }, options: ["It holds at A and nearly vanishes at B.", "It holds at B and vanishes at A.", "It holds equally at A and B."], answer: 0, why: "Box 1: the black tube against the lit part of the gradient (about 3.7 : 1 in our measurement). Box 2: the cap against near-black (about 1.3 : 1). A gradient decides which part of the silhouette you keep, so check where it falls to the value of the product." }
 ]} />
 
-*Quiz pictures: © Pola ([source](https://prtimes.com/main/html/rd/p/000000763.000036737.html)). Shown for private study.*
+*Quiz pictures: © Calvin Klein ([source](https://prtimes.com/main/html/rd/p/000000092.000070412.html)); © Pola ([source](https://prtimes.com/main/html/rd/p/000000763.000036737.html)). Shown for private study.*
