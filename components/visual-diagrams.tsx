@@ -71,10 +71,7 @@ export function VisualDiagramFrame({
         open={expanded}
         onClose={() => setExpanded(false)}
         title={title}
-        subtitle={subtitle}
         controls={controls}
-        defaultMobileZoom={defaultMobileZoom}
-        wideSvgMode={wideSvgMode}
       >
         <DiagramLightboxContext.Provider value={true}>
           <div className="rounded-xl border border-fd-border bg-fd-card p-3 text-fd-foreground sm:p-5">

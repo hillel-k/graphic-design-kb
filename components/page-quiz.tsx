@@ -1,8 +1,9 @@
 'use client';
 
-import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Maximize2, RotateCcw, X } from 'lucide-react';
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { LightboxModal } from './lightbox';
 import { MarkLegend, Marks, type Mark } from './marked-image';
 
 type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
@@ -29,11 +30,13 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
   // Once answered, a question with an edited version opens on it, so the fix is seen and can be flipped back.
   const [before, setBefore] = React.useState(false);
   const edited = answered && !!im.after && !before;
+  const [zoomed, setZoomed] = React.useState(false);
+  const src = `${BASE}${edited ? im.after : im.src}`;
   return (
-    <div className="flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
+    <div className="relative flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
       <div className="relative overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${im.w} / ${im.h}`, width: `min(100cqw, calc(100cqh * ${im.w / im.h}))` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${BASE}${edited ? im.after : im.src}`} alt={edited ? `${im.alt}, edited by us to show the fix` : im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
+        <img src={src} alt={edited ? `${im.alt}, edited by us to show the fix` : im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
         {(im.overlay || (answered && im.overlayAfter)) && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${im.overlay ?? im.overlayAfter}`} alt="" className="pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: 0.85 }} draggable={false} />}
         {answered && !edited && im.marks && <Marks marks={im.marks} />}
         {answered && im.after && (
@@ -56,6 +59,13 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
           );
         })}
       </div>
+      <button type="button" onClick={() => setZoomed(true)} aria-label="Look closer at the picture" className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-md border border-fd-border bg-fd-background/90 text-fd-foreground shadow">
+        <Maximize2 className="size-4" aria-hidden />
+      </button>
+      <LightboxModal open={zoomed} onClose={() => setZoomed(false)} title={im.alt}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={im.alt} className="mx-auto block max-h-[100dvh] w-full object-contain" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} />
+      </LightboxModal>
     </div>
   );
 }
@@ -96,8 +106,9 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
     if (!open) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onPop = () => setOpen(false);
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') window.history.back(); };
+    // Going back from the picture viewer lands on the quiz's own entry: stay open then.
+    const onPop = () => { if (window.history.state?.quiz !== id) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('.kb-viewer')) window.history.back(); };
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
     panel.current?.focus();
@@ -106,7 +117,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [open, id]);
 
   const show = () => { window.history.pushState({ ...window.history.state, quiz: id }, ''); setOpen(true); };
   const close = () => window.history.back();
@@ -136,7 +147,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 
-  const primary = 'inline-flex items-center justify-center gap-2 rounded-md bg-fd-foreground px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90';
+  const primary = 'inline-flex items-center justify-center gap-2 rounded-md bg-fd-foreground min-h-11 px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90';
   const ghost = 'inline-flex items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-4 py-2.5 text-[13px] font-medium text-fd-foreground hover:bg-fd-muted';
 
   const cur = run && !done ? run[i] : null;
@@ -177,7 +188,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       {createPortal(
         <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="fixed inset-x-0 top-0 flex h-dvh flex-col bg-fd-background text-fd-foreground outline-none" style={{ zIndex: 1000 }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
-            <button type="button" onClick={close} aria-label="Close the quiz" className="flex size-9 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
+            <button type="button" onClick={close} aria-label="Close the quiz" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
             <div className="flex flex-1 gap-1" aria-hidden>
               {run.map((_, k) => <span key={k} className={`h-1 flex-1 rounded-full ${k < i ? 'bg-fd-foreground' : k === i ? 'bg-fd-foreground/40' : 'bg-fd-muted'}`} />)}
             </div>

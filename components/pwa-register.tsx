@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -10,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export function PwaRegister() {
+  const pathname = usePathname();
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [swReady, setSwReady] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
@@ -88,7 +90,8 @@ export function PwaRegister() {
     }
   }
 
-  if (dismissed || (!installEvent && !swReady && !isOffline)) {
+  // Keep the pill off reading pages, where it covers text; offline is still shown.
+  if (dismissed || (!installEvent && !swReady && !isOffline) || (pathname !== '/' && !isOffline)) {
     return null;
   }
 

@@ -20,7 +20,7 @@ function page(message, status) {
 form{display:grid;gap:12px;width:min(320px,calc(100vw - 48px))}h1{font-size:20px;margin:0}p{margin:0;font-size:14px}
 input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #8886}
 button{background:CanvasText;color:Canvas;cursor:pointer}
-</style></head><body><form method="post" action="/__login"><h1>Graphic Design KB</h1>
+</style></head><body><form method="post" action="/__login"><h1>Design KB</h1>
 ${message ? `<p role="alert">${message}</p>` : ''}
 <input type="password" name="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required autofocus>
 <button type="submit">Log in</button></form></body></html>`;
