@@ -64,7 +64,7 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
       </button>
       <LightboxModal open={zoomed} onClose={() => setZoomed(false)} title={im.alt}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={im.alt} className="mx-auto block max-h-[70dvh] w-full object-contain" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} />
+        <img src={src} alt={im.alt} className="mx-auto block max-h-[100dvh] w-full object-contain" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} />
       </LightboxModal>
     </div>
   );

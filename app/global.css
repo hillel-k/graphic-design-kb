@@ -11,9 +11,8 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* Zoomed pictures may grow past the screen height; without this a tall one barely enlarges. */
-.kb-viewer[data-zoomed] img {
-  max-height: none;
+.kb-viewer img {
+  -webkit-user-drag: none;
 }
 
 /* Phone reading: bigger tap targets and captions inside pictures, quizzes and the viewer. */
