@@ -1,5 +1,6 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
 import { MarkedImage } from './marked-image';
@@ -577,19 +578,19 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
         <img src={`${BASE_P}${W.src}`} alt={W.alt} className="absolute inset-0 h-full w-full" style={{ filter: grey ? 'grayscale(1)' : 'none' }} />
         {W.probes.map((p, i) => (
           <button key={p.n} type="button" onClick={() => setSel(i)} aria-label={`Spot ${num(i)}: ${p.n}`}
-            className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[10px] font-bold shadow ${sel === i ? 'border-amber-400 bg-amber-400 text-black' : 'border-white bg-black/70 text-white'}`}
+            className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[10px] font-bold shadow ${sel === i ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-white bg-black/70 text-white'}`}
             style={{ left: `${(p.x / W.w) * 100}%`, top: `${(p.y / W.h) * 100}%` }}>{num(i)}</button>
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
         <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</button>
-        <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-2 py-0.5 font-medium ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-amber-400 bg-amber-400 text-black'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
+        <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-2 py-0.5 font-medium ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-fd-foreground bg-fd-foreground text-fd-background'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
         <span>Tap a numbered spot or a row. Bars: longer = brighter. Each stop (st) = half the light, so "−2 st" is a quarter of the brightest. Tags: matte = scatters the light, shiny = mirrors the light source, see-through = passes light.</span>
       </div>
       <div className="mt-3 space-y-1">
         {sorted.map((p) => (
-          <button key={p.n} type="button" onClick={() => setSel(p.i)} className={`flex w-full items-center gap-2 rounded-md border px-1.5 py-1 text-left ${sel === p.i ? 'border-amber-400 bg-amber-400/10' : 'border-transparent hover:bg-fd-muted/40'}`}>
-            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${sel === p.i ? 'bg-amber-400 text-black' : 'bg-fd-foreground text-fd-background'}`}>{num(p.i)}</span>
+          <button key={p.n} type="button" onClick={() => setSel(p.i)} className={`flex w-full items-center gap-2 rounded-md border px-1.5 py-1 text-left ${sel === p.i ? 'border-fd-border bg-fd-muted' : 'border-transparent hover:bg-fd-muted/40'}`}>
+            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${sel === p.i ? 'bg-fd-foreground text-fd-background' : 'bg-fd-foreground text-fd-background'}`}>{num(p.i)}</span>
             <span className="h-4 w-4 shrink-0 rounded-sm border border-fd-border" style={{ background: `rgb(${p.rgb.join(',')})` }} />
             <span className="w-[38%] shrink-0 text-[11.5px] font-medium leading-tight text-fd-foreground">{p.n}<span className={`ml-1 rounded px-1 text-[9px] font-semibold uppercase ${kindOf(p.n) === 'shiny' ? 'bg-sky-500/20 text-sky-700 dark:text-sky-300' : kindOf(p.n) === 'see-through' ? 'bg-violet-500/20 text-violet-700 dark:text-violet-300' : 'bg-fd-muted text-fd-muted-foreground'}`}>{kindOf(p.n)}</span></span>
             <span className="relative h-3 flex-1 rounded-sm bg-fd-muted/50">
@@ -620,17 +621,17 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
 export function GuessReveal({ question, children, label = 'Reveal', show }: { question: React.ReactNode; children: React.ReactNode; label?: string; show?: React.ComponentProps<typeof MarkedImage> }) {
   const [open, setOpen] = React.useState(false);
   return (
-    <div className="not-prose my-4 rounded-xl border border-amber-400/60 bg-amber-400/5 p-3">
-      <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Guess first</div>
+    <div className="not-prose my-4 rounded-xl border border-fd-border bg-fd-card p-3">
+      <div className="text-[11px] font-bold uppercase tracking-wide text-fd-muted-foreground">Guess first</div>
       <div className="mt-1 text-[13.5px] leading-snug text-fd-foreground">{question}</div>
       {open ? (
-        <div className="mt-3 border-t border-amber-400/40 pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
+        <div className="mt-3 border-t border-fd-border pt-3 text-[13px] leading-snug text-fd-foreground [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1">
           {show && <div className="mb-3"><MarkedImage {...show} /></div>}
           {children}
-          <button type="button" onClick={() => setOpen(false)} className="mt-3 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Hide the answer and try again</button>
+          <button type="button" onClick={() => setOpen(false)} className="mt-3 rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Hide the answer and try again</button>
         </div>
       ) : (
-        <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-md border border-amber-400 bg-amber-400 px-3 py-1 text-[12px] font-semibold text-black">{label}</button>
+        <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-md border border-fd-foreground bg-fd-foreground px-3 py-1 text-[12px] font-semibold text-fd-background">{label}</button>
       )}
     </div>
   );

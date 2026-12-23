@@ -74,7 +74,7 @@ export function ColorSwatchPalette() {
       bg: '#000000',
       text: '#fca5a5',
       cmyk: 'C100 M100 Y100 K100',
-      tac: 'TAC 400% ⚠',
+      tac: 'TAC 400%',
       use: 'Crop marks only — smudges on press!',
     },
   ];
@@ -131,7 +131,7 @@ export function OverprintDiagram() {
           <text x="48" y="106" fontSize="38" fontWeight="800" fill="#ffffff">Aa</text>
           {/* Slightly shifted black ink */}
           <text x="51" y="104" fontSize="38" fontWeight="800" fill="#18181b">Aa</text>
-          <text x="14" y="152" fontSize="9.5" fill="#b91c1c" fontWeight="600">⚠ White registration halo</text>
+          <text x="14" y="152" fontSize="9.5" fill="#b91c1c" fontWeight="600">White registration halo</text>
         </g>
 
         {/* Panel 2: Overprint 100% K / Foil */}
@@ -141,7 +141,7 @@ export function OverprintDiagram() {
           <text x="14" y="39" fontSize="9.5" fill="#71717a">Ink prints directly over background</text>
           <rect x="20" y="54" width="175" height="76" rx="4" fill="#d6c3b3" />
           <text x="50" y="105" fontSize="38" fontWeight="800" fill="#18181b">Aa</text>
-          <text x="14" y="152" fontSize="9.5" fill="#15803d" fontWeight="600">✓ Razor-sharp, zero white gap</text>
+          <text x="14" y="152" fontSize="9.5" fill="#15803d" fontWeight="600">Razor-sharp, zero white gap</text>
         </g>
 
         {/* Panel 3: White Overprint Trap */}
@@ -151,7 +151,7 @@ export function OverprintDiagram() {
           <text x="14" y="39" fontSize="9.5" fill="#71717a">No white ink in CMYK = invisible!</text>
           <rect x="20" y="54" width="175" height="76" rx="4" fill="#27272a" />
           <text x="50" y="105" fontSize="38" fontWeight="800" fill="none" stroke="#71717a" strokeDasharray="3 3">Aa</text>
-          <text x="14" y="152" fontSize="9.5" fill="#b91c1c" fontWeight="600">✗ White logo vanishes on press</text>
+          <text x="14" y="152" fontSize="9.5" fill="#b91c1c" fontWeight="600">White logo vanishes on press</text>
         </g>
       </svg>
     </DiagramFrame>

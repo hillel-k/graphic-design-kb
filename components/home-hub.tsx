@@ -153,7 +153,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
               </span>
               <span className="text-[11px] text-fd-muted-foreground">
                 {isLastDone
-                  ? 'Completed ✓'
+                  ? 'Completed'
                   : last.scrollPct > 0
                     ? `${last.scrollPct}% scrolled`
                     : 'Last opened'}

@@ -1,5 +1,6 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
 
@@ -12,7 +13,7 @@ const Btn = ({ on, onClick, children, disabled }: { on?: boolean; onClick: () =>
 );
 
 const RevealBtn = ({ done, onClick, label = 'Reveal' }: { done: boolean; onClick: () => void; label?: string }) => (
-  <button type="button" onClick={onClick} disabled={done} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${done ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-amber-400 bg-amber-400 text-black'}`}>{done ? 'Answers shown' : label}</button>
+  <button type="button" onClick={onClick} disabled={done} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${done ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-fd-foreground bg-fd-foreground text-fd-background'}`}>{done ? 'Answers shown' : label}</button>
 );
 
 /** A real image, a few multiple-choice questions, then the reading with its evidence. */
@@ -62,7 +63,7 @@ export function ChoiceQuiz({ title, subtitle, src, alt, w, h, questions, note, m
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <RevealBtn done={reveal} onClick={() => setReveal(true)} label="Reveal the reading" />
         {!reveal && <span className="text-[11px] text-fd-muted-foreground">{answered} of {questions.length} answered.</span>}
-        {reveal && <button type="button" onClick={() => { setPick(questions.map(() => undefined)); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
+        {reveal && <button type="button" onClick={() => { setPick(questions.map(() => undefined)); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>}
       </div>
       {reveal && note && <p className="mt-2 text-[10.5px] leading-snug text-fd-muted-foreground">{note}</p>}
     </VisualDiagramFrame>
@@ -126,7 +127,7 @@ export function WeightGuess() {
       <div className="relative mx-auto cursor-crosshair overflow-hidden rounded-lg border border-fd-border" style={{ maxWidth: 360, aspectRatio: `${it.w} / ${it.h}` }} onClick={onTap} role="img" aria-label={`${it.alt}. Tap to place your guess.`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${BASE}${it.src}`} alt="" className="h-full w-full object-cover" draggable={false} />
-        {g && dot(g, 'border-amber-400 bg-amber-400 text-black', 'you')}
+        {g && dot(g, 'border-fd-foreground bg-fd-foreground text-fd-background', 'you')}
         {open && (
           <>
             <div className="pointer-events-none absolute left-1/2 top-0 h-full w-px bg-white/60" />

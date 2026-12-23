@@ -18,8 +18,8 @@ export function Marks({ marks }: { marks: Mark[] }) {
         />
       </svg>
       {marks.map((m, k) => (
-        <span key={k} className="pointer-events-none absolute border-2 border-amber-300" style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
-          <span className="absolute left-0 top-0 flex size-5 items-center justify-center bg-amber-300 text-[11px] font-bold text-black">{k + 1}</span>
+        <span key={k} className="pointer-events-none absolute border-2 border-white ring-1 ring-black" style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
+          <span className="absolute left-0 top-0 flex size-5 items-center justify-center bg-black text-[11px] font-semibold text-white ring-1 ring-white">{k + 1}</span>
         </span>
       ))}
     </>
@@ -31,7 +31,7 @@ export function MarkLegend({ marks }: { marks: Mark[] }) {
     <ol className="mt-2 space-y-1">
       {marks.map((m, k) => (
         <li key={k} className="flex gap-2">
-          <span className="flex size-5 shrink-0 items-center justify-center rounded-sm bg-amber-300 text-[11px] font-bold text-black">{k + 1}</span>
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-sm bg-black text-[11px] font-semibold text-white ring-1 ring-white">{k + 1}</span>
           <span>{m.label}</span>
         </li>
       ))}

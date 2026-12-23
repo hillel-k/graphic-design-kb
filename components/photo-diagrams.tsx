@@ -48,7 +48,7 @@ function Slider({ label, value, min, max, onChange }: { label: string; value: nu
   return (
     <label className="mt-2 flex items-center gap-2 text-[12px]">
       <span className="w-28 shrink-0 font-semibold">{label}</span>
-      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="min-w-0 flex-1 accent-amber-500" />
+      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="min-w-0 flex-1 accent-fd-foreground" />
     </label>
   );
 }
@@ -58,7 +58,7 @@ function Toggle<V extends string>({ options, value, onChange }: { options: [V, s
     <div className="mb-2 flex flex-wrap gap-1.5">
       {options.map(([v, l]) => (
         <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={v === value}
-          className={`rounded-md border px-2.5 py-1 text-[12px] font-semibold ${v === value ? 'border-amber-400 bg-amber-400 text-black' : 'border-fd-border bg-fd-background'}`}>
+          className={`rounded-md border px-2.5 py-1 text-[12px] font-semibold ${v === value ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
           {l}
         </button>
       ))}
@@ -80,7 +80,7 @@ export function DecisionPath() {
       <ol className="m-0 list-none space-y-1.5 p-0">
         {steps.map(([n, q, a]) => (
           <li key={n} className="flex gap-2.5 rounded-lg border border-fd-border p-2">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-amber-400 text-[12px] font-bold text-black">{n}</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-fd-foreground text-[12px] font-bold text-fd-background">{n}</span>
             <span className="min-w-0">
               <span className="block text-[13px] font-semibold">{q}</span>
               <span className="block text-[11.5px] text-fd-muted-foreground">{a}</span>

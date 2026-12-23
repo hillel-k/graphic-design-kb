@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -118,7 +119,7 @@ export function ReadingTracker({
               : 'border-fd-border bg-fd-background text-fd-foreground hover:bg-fd-accent'
           }`}
         >
-          {completed ? 'Read ✓' : 'Mark as read'}
+          {completed ? <><Check className="mr-1 inline size-3.5 align-[-2px]" aria-hidden />Read</> : 'Mark as read'}
         </button>
         <Link
           href="/"

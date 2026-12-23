@@ -1,5 +1,6 @@
 'use client';
 
+import { RotateCcw } from 'lucide-react';
 import React from 'react';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -159,8 +160,8 @@ export function ClassifyKey() {
         })}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-amber-400 bg-amber-400 text-black'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
-        {reveal && <button type="button" onClick={() => { setGuess({}); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
+        <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-fd-foreground bg-fd-foreground text-fd-background'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
+        {reveal && <button type="button" onClick={() => { setGuess({}); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>}
         {!reveal && <span className="text-[11px] text-fd-muted-foreground">{done ? 'All four guessed.' : 'Tap low, mid or high under each image first.'}</span>}
       </div>
       {reveal && <p className="mt-2 text-[10.5px] leading-snug text-fd-muted-foreground">Method: image shrunk to 500×500, Rec. 709 luma on encoded values. The thirds (0 to 84, 85 to 169, 170 to 255) are this page's working convention for naming the key by the median. Range = log2(95th / 5th percentile of linear luminance).</p>}
@@ -190,7 +191,7 @@ export function GazeGuess({ src, alt, w, h, saliency, model, title }: { src: str
           <span key={i} className="pointer-events-none absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-sky-600 text-[11px] font-bold text-white shadow" style={{ left: `${t.x * 100}%`, top: `${t.y * 100}%` }}>{i + 1}</span>
         ))}
         {reveal && model.map((m, i) => (
-          <span key={i} className="pointer-events-none absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border-2 border-white bg-black text-[11px] font-bold text-amber-300 shadow" style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%` }}>M{i + 1}</span>
+          <span key={i} className="pointer-events-none absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border-2 border-white bg-black text-[11px] font-bold text-white shadow" style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%` }}>M{i + 1}</span>
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
@@ -198,10 +199,10 @@ export function GazeGuess({ src, alt, w, h, saliency, model, title }: { src: str
           <>
             <span>{taps.length === 0 ? 'Tap the picture where your eye goes first (up to 3 taps, in order).' : `${taps.length} of 3 placed.`}</span>
             {taps.length > 0 && <Btn onClick={() => setTaps([])}>Clear</Btn>}
-            <button type="button" onClick={() => setReveal(true)} disabled={taps.length === 0} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${taps.length ? 'border-amber-400 bg-amber-400 text-black' : 'border-fd-border bg-fd-muted/40 opacity-60'}`}>Reveal the model</button>
+            <button type="button" onClick={() => setReveal(true)} disabled={taps.length === 0} className={`rounded-md border px-3 py-1 text-[12px] font-semibold ${taps.length ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-muted/40 opacity-60'}`}>Reveal the model</button>
           </>
         )}
-        {reveal && <button type="button" onClick={() => { setTaps([]); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-amber-400">↺ Try again</button>}
+        {reveal && <button type="button" onClick={() => { setTaps([]); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>}
         {reveal && (
           <label className="flex items-center gap-2">Saliency overlay
             <input type="range" min={0} max={1} step={0.05} value={op} onChange={(e) => setOp(parseFloat(e.target.value))} aria-label="Overlay strength" />
