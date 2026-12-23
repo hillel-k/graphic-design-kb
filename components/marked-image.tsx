@@ -5,21 +5,13 @@ export type Mark = { x: number; y: number; w: number; h: number; label: string }
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
-/** Outlines numbered areas on top of a picture and dims everything else. Place inside a relative box. */
+/** Outlines numbered areas without covering the picture: the number sits just outside its box. Place inside a relative box. */
 export function Marks({ marks }: { marks: Mark[] }) {
   return (
     <>
-      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-        <path
-          fill="black"
-          fillOpacity="0.55"
-          fillRule="evenodd"
-          d={`M0 0H100V100H0Z ${marks.map((m) => `M${(m.x - m.w / 2) * 100} ${(m.y - m.h / 2) * 100}h${m.w * 100}v${m.h * 100}h${-m.w * 100}Z`).join(' ')}`}
-        />
-      </svg>
       {marks.map((m, k) => (
-        <span key={k} className="pointer-events-none absolute border-2 border-white ring-1 ring-black" style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
-          <span className="absolute left-0 top-0 flex size-5 items-center justify-center bg-black text-[11px] font-semibold text-white ring-1 ring-white">{k + 1}</span>
+        <span key={k} className="pointer-events-none absolute rounded-sm border border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6)]" style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
+          <span className={`absolute -left-px flex size-[18px] items-center justify-center rounded-sm bg-black text-[11px] font-semibold text-white ring-1 ring-white ${m.y - m.h / 2 > 0.08 ? 'bottom-full mb-0.5' : 'top-full mt-0.5'}`}>{k + 1}</span>
         </span>
       ))}
     </>

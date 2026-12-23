@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { MarkLegend, Marks, type Mark } from './marked-image';
 
 type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
-type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; marks?: Mark[]; grey?: boolean; maxWidth?: number };
+type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; marks?: Mark[]; grey?: boolean; maxWidth?: number; after?: string };
 type Q = { stage?: string; q: string; options: string[]; answer: number; why: React.ReactNode; image?: Img };
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -26,14 +26,26 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
   const im = Q.image!;
   const answered = picked !== null;
   const spots = hotspots(Q);
+  // Once answered, a question with an edited version opens on it, so the fix is seen and can be flipped back.
+  const [before, setBefore] = React.useState(false);
+  const edited = answered && !!im.after && !before;
   return (
     <div className="flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
       <div className="relative overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${im.w} / ${im.h}`, width: `min(100cqw, calc(100cqh * ${im.w / im.h}))` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${BASE}${im.src}`} alt={im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
+        <img src={`${BASE}${edited ? im.after : im.src}`} alt={edited ? `${im.alt}, edited by us to show the fix` : im.alt} className="absolute inset-0 h-full w-full" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} draggable={false} />
         {(im.overlay || (answered && im.overlayAfter)) && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${im.overlay ?? im.overlayAfter}`} alt="" className="pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: 0.85 }} draggable={false} />}
-        {answered && im.marks && <Marks marks={im.marks} />}
-        {!(answered && im.marks) && im.boxes?.map((b, k) => {
+        {answered && !edited && im.marks && <Marks marks={im.marks} />}
+        {answered && im.after && (
+          <div className="absolute inset-x-0 bottom-2 flex justify-center">
+            <div className="flex gap-1 rounded-md border border-fd-border bg-fd-background p-1 text-[13px] font-medium shadow">
+              {[['Before', true], ['After (our edit)', false]].map(([label, v]) => (
+                <button key={String(label)} type="button" aria-pressed={before === v} onClick={() => setBefore(v as boolean)} className={`rounded-sm px-3 py-1.5 ${before === v ? 'bg-fd-foreground text-fd-background' : 'text-fd-foreground'}`}>{label}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {!edited && !(answered && im.marks) && im.boxes?.map((b, k) => {
           const pos = { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` };
           const look = `absolute -translate-x-1/2 -translate-y-1/2 border-2 shadow ${b.dashed ? 'border-dashed border-white' : 'border-white ring-1 ring-black'}`;
           const tag = b.label && <span className="absolute -top-0.5 left-0 -translate-y-full rounded-sm bg-black px-1.5 text-[13px] font-semibold leading-tight text-white ring-1 ring-white">{b.label}</span>;
@@ -174,7 +186,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
 
           {Q && cur ? (
             <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-              {Q.image && <Stage Q={Q} picked={picked} onPick={choose} />}
+              {Q.image && <Stage key={i} Q={Q} picked={picked} onPick={choose} />}
               <div className={`flex min-h-0 flex-col border-t border-fd-border md:w-[420px] md:max-h-none md:border-l md:border-t-0 ${Q.image ? 'max-h-[58%]' : 'flex-1'}`}>
                 <div key={`${i}-${answered}`} className="min-h-0 overflow-y-auto px-3 pt-3" aria-live="polite">
                   {!answered ? (
