@@ -37,3 +37,13 @@ export function getPhotoPageImageUrl(page: { slugs: string[]; locale?: string })
 
   return { segments, url: getPhotoImageUrl(segments, page.locale) };
 }
+
+export const referenceRoute = '/reference';
+export const referenceImageRoute = '/og/reference';
+const getReferenceImageUrl = createGetUrl(referenceImageRoute);
+
+export function getReferencePageImageUrl(page: { slugs: string[]; locale?: string }) {
+  const segments = [...page.slugs, 'image.png'];
+
+  return { segments, url: getReferenceImageUrl(segments, page.locale) };
+}

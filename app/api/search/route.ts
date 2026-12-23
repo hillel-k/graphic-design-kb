@@ -1,4 +1,4 @@
-import { photoSource, source, visualSource } from '@/lib/source';
+import { photoSource, referenceSource, source, visualSource } from '@/lib/source';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { createSearchAPI, type AdvancedIndex } from 'fumadocs-core/search/server';
 
@@ -32,7 +32,7 @@ function collectBreadcrumbs(
 
 async function buildTrackIndexes(
   loaderSource: typeof source | typeof visualSource,
-  tag: 'print' | 'visual' | 'photo',
+  tag: 'print' | 'visual' | 'photo' | 'ref',
   trackLabel: string,
 ): Promise<AdvancedIndex[]> {
   const tree = loaderSource.getPageTree();
@@ -57,11 +57,12 @@ async function buildTrackIndexes(
 export const { staticGET: GET } = createSearchAPI('advanced', {
   language: 'english',
   indexes: async () => {
-    const [printIndexes, visualIndexes, photoIndexes] = await Promise.all([
+    const [printIndexes, visualIndexes, photoIndexes, refIndexes] = await Promise.all([
       buildTrackIndexes(source, 'print', 'Print & Prepress'),
       buildTrackIndexes(visualSource, 'visual', 'Visual Direction'),
       buildTrackIndexes(photoSource, 'photo', 'Product Photography'),
+      buildTrackIndexes(referenceSource, 'ref', 'Reference'),
     ]);
-    return [...printIndexes, ...visualIndexes, ...photoIndexes];
+    return [...printIndexes, ...visualIndexes, ...photoIndexes, ...refIndexes];
   },
 });

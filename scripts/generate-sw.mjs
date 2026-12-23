@@ -163,6 +163,12 @@ self.addEventListener('fetch', (event) => {
               (await caches.match('${BASE_PATH}/'))
             );
           }
+          if (url.pathname.includes('/reference')) {
+            return (
+              (await caches.match('${BASE_PATH}/reference/')) ||
+              (await caches.match('${BASE_PATH}/'))
+            );
+          }
           if (url.pathname.includes('/photography')) {
             return (
               (await caches.match('${BASE_PATH}/photography/')) ||

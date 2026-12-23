@@ -10,3 +10,490 @@
   for = "/images/library/*"
   [headers.values]
     Content-Type = "image/jxl"
+
+# Pages that moved into Reference and Direction
+
+[[redirects]]
+  from = "/docs/checklists/pre-export-brochure"
+  to = "/reference/checklists/pre-export-brochure"
+  status = 301
+
+[[redirects]]
+  from = "/docs/checklists/pre-export-packaging"
+  to = "/reference/checklists/pre-export-packaging"
+  status = 301
+
+[[redirects]]
+  from = "/docs/resources/curated-references"
+  to = "/reference/curated-references"
+  status = 301
+
+[[redirects]]
+  from = "/docs/resources/glossary-en-fr"
+  to = "/reference/glossary#print-and-packaging"
+  status = 301
+
+[[redirects]]
+  from = "/visual/09-shoot-and-image-direction/casting-and-directing-subjects"
+  to = "/visual/direction/casting-and-directing-subjects"
+  status = 301
+
+[[redirects]]
+  from = "/visual/09-shoot-and-image-direction/directing-generative-imagery"
+  to = "/visual/direction/directing-generative-imagery"
+  status = 301
+
+[[redirects]]
+  from = "/visual/09-shoot-and-image-direction/writing-a-retouch-brief"
+  to = "/visual/direction/writing-a-retouch-brief"
+  status = 301
+
+[[redirects]]
+  from = "/visual/10-critique-and-judgement/inclusive-image-direction"
+  to = "/visual/direction/inclusive-image-direction"
+  status = 301
+
+[[redirects]]
+  from = "/visual/10-critique-and-judgement/running-and-surviving-a-crit"
+  to = "/visual/direction/running-and-surviving-a-crit"
+  status = 301
+
+[[redirects]]
+  from = "/visual/11-presenting-and-leading/directing-creatives"
+  to = "/visual/direction/directing-creatives"
+  status = 301
+
+[[redirects]]
+  from = "/visual/11-presenting-and-leading/selling-the-idea"
+  to = "/visual/direction/selling-the-idea"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns"
+  to = "/reference/campaigns"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/addiction"
+  to = "/reference/campaigns/addiction"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/adidas"
+  to = "/reference/campaigns/adidas"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/armani-beauty"
+  to = "/reference/campaigns/armani-beauty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/bobbi-brown"
+  to = "/reference/campaigns/bobbi-brown"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/bridgerton"
+  to = "/reference/campaigns/bridgerton"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/bulgari"
+  to = "/reference/campaigns/bulgari"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/burberry-beauty"
+  to = "/reference/campaigns/burberry-beauty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/calvin-klein"
+  to = "/reference/campaigns/calvin-klein"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/cartier"
+  to = "/reference/campaigns/cartier"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/chloe"
+  to = "/reference/campaigns/chloe"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/clarins"
+  to = "/reference/campaigns/clarins"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/cle-de-peau-beaute"
+  to = "/reference/campaigns/cle-de-peau-beaute"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/clinique"
+  to = "/reference/campaigns/clinique"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/coty"
+  to = "/reference/campaigns/coty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/coty-survey"
+  to = "/reference/campaigns/coty-survey"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/dior"
+  to = "/reference/campaigns/dior"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/equipe-group"
+  to = "/reference/campaigns/equipe-group"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/givenchy"
+  to = "/reference/campaigns/givenchy"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/gucci"
+  to = "/reference/campaigns/gucci"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/guerlain"
+  to = "/reference/campaigns/guerlain"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/helena-rubinstein"
+  to = "/reference/campaigns/helena-rubinstein"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/hugo-boss"
+  to = "/reference/campaigns/hugo-boss"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/ipsa"
+  to = "/reference/campaigns/ipsa"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/issey-miyake"
+  to = "/reference/campaigns/issey-miyake"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/jil-sander"
+  to = "/reference/campaigns/jil-sander"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/jo-malone-london"
+  to = "/reference/campaigns/jo-malone-london"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/jovan"
+  to = "/reference/campaigns/jovan"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/kanebo"
+  to = "/reference/campaigns/kanebo"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/kiehls"
+  to = "/reference/campaigns/kiehls"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/kose"
+  to = "/reference/campaigns/kose"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/lacoste"
+  to = "/reference/campaigns/lacoste"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/lancome"
+  to = "/reference/campaigns/lancome"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/loccitane"
+  to = "/reference/campaigns/loccitane"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/louboutin"
+  to = "/reference/campaigns/louboutin"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/maison-crivelli"
+  to = "/reference/campaigns/maison-crivelli"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/maison-margiela"
+  to = "/reference/campaigns/maison-margiela"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/marc-jacobs"
+  to = "/reference/campaigns/marc-jacobs"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/narciso-rodriguez"
+  to = "/reference/campaigns/narciso-rodriguez"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/nars"
+  to = "/reference/campaigns/nars"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/nuxe"
+  to = "/reference/campaigns/nuxe"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/officine-universelle-buly"
+  to = "/reference/campaigns/officine-universelle-buly"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/origen"
+  to = "/reference/campaigns/origen"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/paul-joe"
+  to = "/reference/campaigns/paul-joe"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/penhaligons"
+  to = "/reference/campaigns/penhaligons"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/pola"
+  to = "/reference/campaigns/pola"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/prada-beauty"
+  to = "/reference/campaigns/prada-beauty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/rimmel"
+  to = "/reference/campaigns/rimmel"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/rmk"
+  to = "/reference/campaigns/rmk"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/roger-gallet"
+  to = "/reference/campaigns/roger-gallet"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/sabrina-carpenter"
+  to = "/reference/campaigns/sabrina-carpenter"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/serge-lutens"
+  to = "/reference/campaigns/serge-lutens"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/shiseido"
+  to = "/reference/campaigns/shiseido"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/shu-uemura"
+  to = "/reference/campaigns/shu-uemura"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/sisley"
+  to = "/reference/campaigns/sisley"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/solferino"
+  to = "/reference/campaigns/solferino"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/tiffany-co"
+  to = "/reference/campaigns/tiffany-co"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/tom-ford-beauty"
+  to = "/reference/campaigns/tom-ford-beauty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/tommy-hilfiger"
+  to = "/reference/campaigns/tommy-hilfiger"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/valentino-beauty"
+  to = "/reference/campaigns/valentino-beauty"
+  status = 301
+
+[[redirects]]
+  from = "/visual/campaigns/ysl-beaute"
+  to = "/reference/campaigns/ysl-beaute"
+  status = 301
+
+[[redirects]]
+  from = "/visual/checklists/measurement-aids"
+  to = "/reference/checklists/measurement-aids"
+  status = 301
+
+[[redirects]]
+  from = "/visual/checklists/pre-render-visual-audit"
+  to = "/reference/checklists/pre-render-visual-audit"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/campaign-lexicon"
+  to = "/reference/campaign-lexicon"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/cgi-beauty-artists"
+  to = "/reference/cgi-beauty-artists"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/domain-map"
+  to = "/reference/domain-map"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/master-references"
+  to = "/reference/books#master-references-and-canon"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list"
+  to = "/reference/books"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/a-strategy-concept-brief"
+  to = "/reference/books#a-strategy-concept-and-brief"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/b-visual-research-and-history"
+  to = "/reference/books#b-visual-research-and-history"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/c-meaning-culture-ethics"
+  to = "/reference/books#c-meaning-culture-and-ethics"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/d-composition-and-design"
+  to = "/reference/books#d-composition-and-design-principles"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/e-light-tone-exposure"
+  to = "/reference/books#e-light-tone-and-exposure"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/f-colour"
+  to = "/reference/books#f-colour"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/g-perception-and-cognition"
+  to = "/reference/books#g-perception-and-cognition"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/h-materials-and-form"
+  to = "/reference/books#h-materials-surfaces-and-product-form"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/i-photography-and-set-craft"
+  to = "/reference/books#i-photography-and-set-craft"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/j-3d-and-cgi-production"
+  to = "/reference/books#j-3d-and-cgi-production"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/k-motion-and-film"
+  to = "/reference/books#k-motion-and-film"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/l-campaign-and-channels"
+  to = "/reference/books#l-campaign-systems-and-channels"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/m-packaging-and-print"
+  to = "/reference/books#m-packaging-and-print"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/n-direction-and-business"
+  to = "/reference/books#n-direction-leadership-and-business"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/reading-list/o-drawing-and-making"
+  to = "/reference/books#o-drawing-and-making"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/video-library"
+  to = "/reference/visual-library#videos"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/visual-direction-glossary"
+  to = "/reference/glossary"
+  status = 301
+
+[[redirects]]
+  from = "/visual/resources/visual-library"
+  to = "/reference/visual-library"
+  status = 301
