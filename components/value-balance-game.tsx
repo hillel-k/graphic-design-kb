@@ -10,72 +10,113 @@ const ROUNDS = 8;
 const STORE = 'game-balance-v1';
 const MAX = 2.5; // slider range, in stops either way
 
-/** size: mask radius as a share of the short side. core: share of that radius at full strength (the rest fades out). */
+/** size: how much of the picture the selected object should cover. feather: edge softness as a share of the width. */
 const LEVELS = [
-  { n: 1, name: 'Loud and large', stops: 1.8, size: 0.34, core: 0.5 },
-  { n: 2, name: 'Clear patch', stops: 1.4, size: 0.3, core: 0.4 },
-  { n: 3, name: 'Softer edge', stops: 1.1, size: 0.26, core: 0.3 },
-  { n: 4, name: 'Quiet shift', stops: 0.8, size: 0.22, core: 0.15 },
-  { n: 5, name: 'Whisper', stops: 0.55, size: 0.18, core: 0 },
+  { n: 1, name: 'Loud and large', stops: 1.8, size: [0.1, 0.35], feather: 0.004 },
+  { n: 2, name: 'Clear object', stops: 1.4, size: [0.08, 0.28], feather: 0.006 },
+  { n: 3, name: 'Softer edge', stops: 1.1, size: [0.05, 0.2], feather: 0.012 },
+  { n: 4, name: 'Quiet shift', stops: 0.8, size: [0.03, 0.14], feather: 0.012 },
+  { n: 5, name: 'Whisper', stops: 0.55, size: [0.015, 0.1], feather: 0.016 },
 ];
 type Level = (typeof LEVELS)[number];
 type Run = { level: number; score: number; at: number };
-type Mask = { cx: number; cy: number; rx: number; ry: number; x: number; y: number; w: number; h: number; m: Uint8Array };
+type Mask = { x: number; y: number; w: number; h: number; m: Uint8Array };
+/** Object selections made beforehand with Meta's Segment Anything model: run lengths, starting outside. */
+type Selections = { w: number; h: number; masks: { a: number; r: number[] }[] };
 type Q = { i: number; w: number; h: number; src: ImageData; mask: Mask; err: number };
 
 // ---------- the mask: this and the stop value are the ground truth ----------
 
-const smooth = (t: number) => t * t * (3 - 2 * t);
-/** Strength 0 to 1 at normalised elliptical distance d. */
-const fall = (d: number, core: number) => (d >= 1 ? 0 : d <= core ? 1 : smooth((1 - d) / (1 - core)));
-
-/** Try places on the picture and keep one where the error can be seen: detail, and little near-white or near-black. */
-function place(src: ImageData, level: Level, err: number): Mask | null {
-  const { width: W, height: H, data } = src;
-  const found: { score: number; cx: number; cy: number; rx: number; ry: number }[] = [];
-  for (let t = 0; t < 70; t++) {
-    const k = 0.8 + Math.random() * 0.45;
-    const r = Math.min(W, H) * level.size;
-    const rx = r * k, ry = r / k;
-    const cx = rx * 0.75 + Math.random() * (W - rx * 1.5);
-    const cy = ry * 0.75 + Math.random() * (H - ry * 1.5);
-    let all = 0, ok = 0, sum = 0, sq = 0;
-    for (let y = Math.max(0, Math.round(cy - ry)); y < Math.min(H, cy + ry); y += 4) {
-      for (let x = Math.max(0, Math.round(cx - rx)); x < Math.min(W, cx + rx); x += 4) {
-        const m = fall(Math.hypot((x - cx) / rx, (y - cy) / ry), level.core);
-        if (!m) continue;
-        const p = (y * W + x) * 4;
-        const R = LIN[data[p]], G = LIN[data[p + 1]], B = LIN[data[p + 2]];
-        const Y = 0.2126 * R + 0.7152 * G + 0.0722 * B;
-        const top = Math.max(R, G, B);
-        const L = lstar(Y);
-        all += m; sum += m * L; sq += m * L * L;
-        // Brightening needs headroom; darkening needs something above black.
-        if (err > 0 ? Y > 0.02 && top * 2 ** err < 1.15 : Y > 0.05 && top < 0.95) ok += m;
-      }
-    }
-    if (!all) continue;
-    const share = ok / all;
-    const detail = Math.sqrt(Math.max(0, sq / all - (sum / all) ** 2));
-    if (share >= 0.65 && detail >= 5) found.push({ score: share * share * Math.min(detail, 22), cx, cy, rx, ry });
+/** One stored selection, drawn at the picture's size with a soft edge. */
+function draw(sel: Selections, runs: number[], W: number, H: number, feather: number): Mask | null {
+  const small = document.createElement('canvas');
+  small.width = sel.w;
+  small.height = sel.h;
+  const sctx = small.getContext('2d')!;
+  const img = sctx.createImageData(sel.w, sel.h);
+  let at = 0;
+  runs.forEach((n, k) => {
+    if (k % 2) for (let p = at; p < at + n; p++) img.data[p * 4 + 3] = 255;
+    at += n;
+  });
+  sctx.putImageData(img, 0, 0);
+  const big = document.createElement('canvas');
+  big.width = W;
+  big.height = H;
+  const bctx = big.getContext('2d', { willReadFrequently: true })!;
+  bctx.drawImage(small, 0, 0, W, H);
+  const a = bctx.getImageData(0, 0, W, H).data;
+  // Soften the edge with two passes of a box blur (canvas filters are missing on some phones).
+  let m: Uint8Array = new Uint8Array(W * H);
+  for (let p = 0; p < W * H; p++) m[p] = a[p * 4 + 3];
+  const r = Math.max(1, Math.round(W * feather));
+  for (let pass = 0; pass < 2; pass++) m = blur(blur(m, W, H, r, 1, W), H, W, r, W, 1);
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x]) {
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
   }
-  if (!found.length) return null;
-  found.sort((a, b) => b.score - a.score);
-  const { cx, cy, rx, ry } = found[Math.floor(Math.random() * Math.min(6, found.length))];
-  const x = Math.max(0, Math.floor(cx - rx)), y = Math.max(0, Math.floor(cy - ry));
-  const w = Math.min(W, Math.ceil(cx + rx)) - x, h = Math.min(H, Math.ceil(cy + ry)) - y;
-  const m = new Uint8Array(w * h);
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m[j * w + i] = Math.round(255 * fall(Math.hypot((x + i - cx) / rx, (y + j - cy) / ry), level.core));
-  return { cx, cy, rx, ry, x, y, w, h, m };
+  if (x1 < 0) return null;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const crop = new Uint8Array(w * h);
+  for (let j = 0; j < h; j++) crop.set(m.subarray((y0 + j) * W + x0, (y0 + j) * W + x0 + w), j * w);
+  return { x: x0, y: y0, w, h, m: crop };
+}
+
+/** Running-mean blur along one axis: n cells per line, step between cells, stride between lines. */
+function blur(src: Uint8Array, n: number, lines: number, r: number, step: number, stride: number) {
+  const out = new Uint8Array(src.length);
+  for (let l = 0; l < lines; l++) {
+    const o = l * stride;
+    const at = (k: number) => src[o + Math.min(n - 1, Math.max(0, k)) * step];
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += at(k);
+    for (let k = 0; k < n; k++) {
+      out[o + k * step] = Math.round(sum / (2 * r + 1));
+      sum += at(k + r + 1) - at(k - r);
+    }
+  }
+  return out;
+}
+
+/** Can the error be seen and undone on this selection? Share of it that is not near white or near black. */
+function headroom(src: ImageData, mask: Mask, err: number) {
+  let all = 0, ok = 0;
+  for (let j = 0; j < mask.h; j += 3) {
+    for (let i = 0; i < mask.w; i += 3) {
+      const a = mask.m[j * mask.w + i];
+      if (a < 128) continue;
+      const p = ((mask.y + j) * src.width + mask.x + i) * 4;
+      const R = LIN[src.data[p]], G = LIN[src.data[p + 1]], B = LIN[src.data[p + 2]];
+      const Y = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+      const top = Math.max(R, G, B);
+      all++;
+      // Brightening needs headroom; darkening needs something above black.
+      if (err > 0 ? Y > 0.02 && top * 2 ** err < 1.15 : Y > 0.05 && top < 0.95) ok++;
+    }
+  }
+  return all ? ok / all : 0;
 }
 
 async function makeQ(i: number, level: Level, sign: number): Promise<Q | null> {
   try {
+    const name = PICTURES[i].src.split('/').pop()!.replace(/\.\w+$/, '');
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/game/masks/${name}.json`);
+    if (!res.ok) return null;
+    const sel: Selections = await res.json();
+    const [lo, hi] = level.size;
+    const fit = sel.masks.filter((s) => s.a >= lo && s.a <= hi).sort(() => Math.random() - 0.5);
+    if (!fit.length) return null;
     const { w, h, data } = await loadPixels(PICTURES[i].src, 700);
     const size = Math.round((level.stops + (Math.random() - 0.5) * 0.2) * 10) / 10;
-    for (const s of [sign, -sign]) {
-      const mask = place(data, level, s * size);
-      if (mask) return { i, w, h, src: data, mask, err: s * size };
+    for (const s of fit) {
+      const mask = draw(sel, s.r, w, h, level.feather);
+      if (!mask) continue;
+      for (const dir of [sign, -sign]) {
+        if (headroom(data, mask, dir * size) >= 0.65) return { i, w, h, src: data, mask, err: dir * size };
+      }
     }
   } catch {}
   return null;
@@ -99,6 +140,18 @@ function paint(ctx: CanvasRenderingContext2D, q: Q, out: ImageData, net: number,
     }
   }
   ctx.putImageData(out, 0, 0, x, y, w, h);
+}
+
+/** A black-and-white line round the selection, so it is clear what to balance. */
+function trace(ctx: CanvasRenderingContext2D, { x, y, w, h, m }: Mask) {
+  const inside = (i: number, j: number) => i >= 0 && j >= 0 && i < w && j < h && m[j * w + i] >= 128;
+  for (let j = 0; j < h; j += 2) {
+    for (let i = 0; i < w; i += 2) {
+      if (!inside(i, j) || (inside(i - 2, j) && inside(i + 2, j) && inside(i, j - 2) && inside(i, j + 2))) continue;
+      ctx.fillStyle = (i + j) % 12 < 6 ? '#fff' : '#000';
+      ctx.fillRect(x + i - 1, y + j - 1, 3, 3);
+    }
+  }
 }
 
 // ---------- scores ----------
@@ -126,8 +179,8 @@ function suggest(runs: Run[]): { level: number; why: string } {
   return { level: n, why: `You are getting there. 70 points earns two stars on level ${n}.` };
 }
 
-const FIND_TIPS = ['Squint until details blur. Look for a soft cloud that does not fit the lighting.', 'Compare both sides of the same object. One side may be lit in a way no lamp explains.'];
-const FIX_TIPS = ['Move until the patch edge disappears. Go a little too far, then come back.', 'Look just outside the patch, then inside. Match the two, not the whole picture.'];
+const FIND_TIPS = ['Squint until details blur. Look for one object that does not fit the lighting.', 'Compare each object with its neighbours and its shadow. One is lit in a way no lamp explains.'];
+const FIX_TIPS = ['Move until the object sits in the same light as its neighbours. Go a little too far, then come back.', 'Look at what touches the object, then at the object. Match the two.'];
 
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-fd-foreground px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90 disabled:opacity-40';
 const ghost = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-4 py-2.5 text-[13px] font-medium text-fd-foreground hover:bg-fd-muted';
@@ -198,6 +251,7 @@ export function ValueBalanceGame() {
 
   const net = !q ? 0 : !result ? q.err + fix : view === 'yours' ? result.net : view === 'start' ? q.err : 0;
   const showMask = !!result && view === 'mask';
+  const outline = found && !result && !moved;
   React.useEffect(() => {
     const el = canvas.current;
     if (!open || !q || !el) return;
@@ -208,7 +262,8 @@ export function ValueBalanceGame() {
       ctx.putImageData(img, 0, 0);
     }
     paint(ctx, q, out.current.img, net, showMask);
-  }, [open, q, net, showMask]);
+    if (outline) trace(ctx, q.mask);
+  }, [open, q, net, showMask, outline]);
 
   const fresh = () => { setTaps([]); setFound(false); setFix(0); setMoved(false); setView('original'); };
 
@@ -219,7 +274,7 @@ export function ValueBalanceGame() {
     const signs = Array.from({ length: ROUNDS }, (_, k) => (k % 2 ? 1 : -1)).sort(() => Math.random() - 0.5);
     const qs: Q[] = [];
     // Load only what the round needs; a picture with no fair place for the mask is swapped for the next.
-    for (let at = 0; qs.length < ROUNDS && at < Math.min(order.length, 40); ) {
+    for (let at = 0; qs.length < ROUNDS && at < Math.min(order.length, 60); ) {
       const batch = order.slice(at, at + ROUNDS - qs.length);
       const made = await Promise.all(batch.map((p, k) => makeQ(p, lv, signs[qs.length + k])));
       at += batch.length;
@@ -235,7 +290,12 @@ export function ValueBalanceGame() {
     if (!q || found || result) return;
     const box = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
-    const hit = Math.hypot((x * q.w - q.mask.cx) / q.mask.rx, (y * q.h - q.mask.cy) / q.mask.ry) <= 1;
+    // A finger is wide: anything within about 14 screen pixels of the object counts.
+    const slack = (14 * q.w) / box.width;
+    const hit = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].some(([dx, dy]) => {
+      const mx = Math.round(x * q.w + dx * slack) - q.mask.x, my = Math.round(y * q.h + dy * slack) - q.mask.y;
+      return mx >= 0 && my >= 0 && mx < q.mask.w && my < q.mask.h && q.mask.m[my * q.mask.w + mx] > 64;
+    });
     navigator.vibrate?.(hit ? 15 : 35);
     if (hit) setFound(true);
     else {
@@ -279,7 +339,7 @@ export function ValueBalanceGame() {
         <div className="text-[12px] font-semibold uppercase tracking-widest text-fd-muted-foreground">Suggested</div>
         <div className="mt-1 text-[17px] font-semibold text-fd-foreground">Level {tip.level}: {LEVELS[tip.level - 1].name}</div>
         <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{tip.why}</p>
-        <p className="mt-1 text-[13px] leading-snug text-fd-muted-foreground">One patch in each picture is too light or too dark. Find it, then balance it.</p>
+        <p className="mt-1 text-[13px] leading-snug text-fd-muted-foreground">One thing in each picture is too light or too dark. Find it, then balance it.</p>
         {queue && !done ? (
           <>
             <button type="button" className={`mt-3 w-full ${primary}`} onClick={() => setOpen(true)}>Resume level {level}, picture {i + 1}</button>
@@ -330,17 +390,13 @@ export function ValueBalanceGame() {
                   {!result && taps.map((t, k) => (
                     <X key={k} aria-hidden className="pointer-events-none absolute size-6 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-[0_0_2px_#000]" style={{ left: `${t.x * 100}%`, top: `${t.y * 100}%` }} />
                   ))}
-                  {/* The ring only shows until the slider moves, so it does not get in the way of judging the edge. */}
-                  {found && !result && !moved && (
-                    <span aria-hidden className="kb-pop pointer-events-none absolute rounded-[50%] border-2 border-dashed border-white shadow-[0_0_0_1px_#000]" style={{ left: `${((q.mask.cx - q.mask.rx) / q.w) * 100}%`, top: `${((q.mask.cy - q.mask.ry) / q.h) * 100}%`, width: `${(q.mask.rx / q.w) * 200}%`, height: `${(q.mask.ry / q.h) * 200}%` }} />
-                  )}
                 </div>
               </div>
               <div className="flex max-h-[55%] min-h-0 flex-col border-t border-fd-border md:max-h-none md:w-[380px] md:border-l md:border-t-0">
                 <div key={`${i}-${found}-${!!result}`} className="min-h-0 overflow-y-auto overscroll-contain px-3 py-2" aria-live="polite">
                   {!found ? (
                     <>
-                      <div className="text-[15px] font-semibold">{taps.length ? 'Not there yet. Look again and tap.' : 'Tap the patch that is too light or too dark.'}</div>
+                      <div className="text-[15px] font-semibold">{taps.length ? 'Not there yet. Look again and tap.' : 'Tap the thing that is too light or too dark.'}</div>
                       {taps.length >= 2 && <Tip>{FIND_TIPS[i % FIND_TIPS.length]}</Tip>}
                     </>
                   ) : !result ? (
@@ -351,7 +407,7 @@ export function ValueBalanceGame() {
                       </div>
                       <div className="mt-1 flex items-center gap-2">
                         <button type="button" aria-label="Darker" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => move(fix - 0.1)}><Minus className="size-4" aria-hidden /></button>
-                        <input type="range" aria-label="Exposure of the patch, in stops" min={-MAX} max={MAX} step={0.1} value={fix} onChange={(e) => move(Number(e.target.value))} className="h-11 min-w-0 flex-1" />
+                        <input type="range" aria-label="Exposure of the selection, in stops" min={-MAX} max={MAX} step={0.1} value={fix} onChange={(e) => move(Number(e.target.value))} className="h-11 min-w-0 flex-1" />
                         <button type="button" aria-label="Lighter" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => move(fix + 0.1)}><Plus className="size-4" aria-hidden /></button>
                       </div>
                       <button type="button" className={`mt-1 w-full ${primary}`} disabled={!moved} onClick={check}>{moved ? 'Check' : 'Move the slider'}</button>
@@ -365,7 +421,7 @@ export function ValueBalanceGame() {
                         </span>
                         <span className="kb-pop shrink-0 font-semibold tabular-nums">+{result.score}</span>
                       </div>
-                      <p className="mt-0.5 text-[12.5px] text-fd-muted-foreground">The patch was {Math.abs(q.err).toFixed(1)} stops too {q.err > 0 ? 'light' : 'dark'}.</p>
+                      <p className="mt-0.5 text-[12.5px] text-fd-muted-foreground">It was {Math.abs(q.err).toFixed(1)} stops too {q.err > 0 ? 'light' : 'dark'}.</p>
                       <div className="mt-1.5 flex gap-1" role="group" aria-label="Compare">
                         {([['original', 'Original'], ['yours', 'Yours'], ['start', 'Before'], ['mask', 'Mask']] as const).map(([v, label]) => (
                           <button key={v} type="button" aria-pressed={view === v} className={`flex-1 !px-1 ${ghost} ${view === v ? '!border-fd-foreground' : ''}`} onClick={() => setView(v)}>{label}</button>

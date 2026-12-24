@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Games', description: 'Short games to
 
 const GAMES = [
   { href: '/games/read-the-light', name: 'Read the Light', line: 'How light is that spot? 6 levels.' },
-  { href: '/games/balance', name: 'Balance It', line: 'Find the exposure error and fix it.' },
+  { href: '/games/balance', name: 'Balance It', line: 'Find the wrongly exposed object and fix it.' },
 ];
 
 export default function Page() {
