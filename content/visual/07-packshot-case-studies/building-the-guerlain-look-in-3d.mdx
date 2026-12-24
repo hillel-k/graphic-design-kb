@@ -3,11 +3,13 @@ title: "Building the Guerlain Look in 3D"
 description: "A pro-level build plan for a dense, glass-led luxury fragrance key visual in Houdini with Karma: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, QA gates and failure modes."
 ---
 
-This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Written for Houdini with Karma; node and setting names are for you to check in your version.
+This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Written for Houdini with Karma, and not run by us in Houdini. Readings of the picture are our own; names marked **SideFX docs** were checked against the Houdini 22.0 documentation.
 
 ---
 
 ## 1. Strategy: Hybrid, CG-Led
+
+<DocFigure src="/images/visual/cases/guerlain-build/layers.jpg" alt="The key visual split into sky, ribbon, orchids, flacon and snow, next to the finished image" caption="Build it as five parts, then put them back together" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
 
 Evidence in the image (see the case study's lookdev notes, all [inference]): a second bright contour inside the thick wall near the foot suggests **an inner cavity, so more than one glass surface**; the 4-point glints on the orchid sequins look like **comp**; stars are **soft painted discs**; crystal rims are chunky and sugar-like; snow is fine and granular.
 
@@ -22,6 +24,10 @@ Evidence in the image (see the case study's lookdev notes, all [inference]): a s
 
 ## 2. The Flacon (Nested Glass)
 
+<DocFigure src="/images/visual/cases/guerlain-build/flacon.jpg" alt="The flacon alone, the rest of the image darkened" caption="The hero: clear shoulders, blue gradient down to a dark foot, a thick inner contour" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+**Glass against liquid in Karma (SideFX docs):** set **Dielectric Priority** on the Render Geometry Settings LOP. A **lower number wins** and 0 is the highest, so give the glass `1` and the liquid `2`. This is the reverse of some other renderers. See [Render Geometry Settings](https://www.sidefx.com/docs/houdini/nodes/lop/rendergeometrysettings.html).
+
 - **Four meshes** with dielectric priorities: outer shell, inner cavity wall, liquid (overlap with the cavity by about 0.01–0.05 mm), optional meniscus.
 - The gradient reads as a **sprayed inner coating** plus slight absorption, not a liquid. Model it as a graded shell tint.
 - Real wall thickness: about **2–4 mm sides, 8–15 mm base**. Edge radii **0.3–1 mm**, with holding loops. Volutes at **G2 continuity**.
@@ -33,6 +39,8 @@ Evidence in the image (see the case study's lookdev notes, all [inference]): a s
 
 ## 3. Gold: Lettering and Collar
 
+<DocFigure src="/images/visual/cases/guerlain-build/gold.jpg" alt="Only the gold collar and gold lettering lit, the rest darkened" caption="All the gold in the frame: each stroke runs from dark brown to near white" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
 - Chamfer **0.15–0.25 mm**, relief **0.3–0.5 mm**, applied with a small **air gap** from the glass.
 - Roughness **0.12–0.2** on the face, **0.08** on the chamfer. Collar anisotropy about **0.3**.
 - Put **black flags** in the chamfer's reflection vector so the gold has contrast.
@@ -43,6 +51,8 @@ Evidence in the image (see the case study's lookdev notes, all [inference]): a s
 
 ## 4. Petals, Frost and Crystals
 
+<DocFigure src="/images/visual/cases/guerlain-build/orchid.jpg" alt="The orchids alone" caption="Frost sits thickest on the petal edges; sequins cluster along the centre of the right flower" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
 - Petals sculpted in ZBrush or Houdini, with **thin translucency**.
 - **Crystal library of 25–40 variants**, scattered with edge-distance weighting; per-instance scale, roughness and tint.
 - **Geometry above about 3 px, flake shader below.**
@@ -51,9 +61,15 @@ Evidence in the image (see the case study's lookdev notes, all [inference]): a s
 
 ## 5. Ribbon
 
+<DocFigure src="/images/visual/cases/guerlain-build/ribbon.jpg" alt="The two ribbon pieces alone" caption="Dark body, lighter piped edge, coloured flakes, gold wordmark" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
 Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet sheen at roughness **0.30–0.45** with nap variation. Glitter as **per-cell flakes** (not a texture), flakes **≥ 1.5 px**. Gold wordmark as a print layer.
 
 ## 6. Snow and Sky
+
+<DocFigure src="/images/visual/cases/guerlain-build/snow.jpg" alt="The snow floor alone" caption="Fine grain, piled against the props and the foot" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+<DocFigure src="/images/visual/cases/guerlain-build/sky.jpg" alt="The sky alone" caption="Navy to teal to a small peach horizon, small soft stars" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
 
 - Snow: grain scatter plus displacement, cyan-tinted subsurface. **Sink the flacon 2–4 mm** for contact. Peak around **Zone VII–VIII**.
 - Sky: a 2D plate with navy → teal → peach, used **also as the dome** so reflections match. **40–80 soft stars.**
@@ -61,6 +77,8 @@ Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet s
 ---
 
 ## 7. Light Plot (11 Sources)
+
+<DocFigure src="/images/visual/cases/guerlain-build/stopper.jpg" alt="The crystal stopper alone" caption="Check L1 and L5 here: dark edge lines, white cuts and a few warm patches" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
 
 | # | Source | Job |
 | :--- | :--- | :--- |
@@ -76,7 +94,9 @@ Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet s
 | L10 | Base bounce | Foot readability |
 | L11 | Low peach horizon rim | The dusk edge (keep it small) |
 
-Use **light groups** so you can rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals.
+**Light groups in Karma (SideFX docs):** give each light an **LPE Tag** (Light LOP, Karma tab), then turn on **Split Per LPE Tag** next to the beauty AOV on the Karma Render Settings LOP. Tags `Key`, `Rim` give `C_Key`, `C_Rim`. See [LPE](https://www.sidefx.com/docs/houdini/solaris/support/lpe.html).
+
+Use those groups to rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals.
 
 ---
 
@@ -84,9 +104,9 @@ Use **light groups** so you can rebalance in comp. Emulate polarisation by lower
 
 **Camera:** 85–120 mm equivalent, shoulder height, tilted down 3–6°, **near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
 
-**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and Cryptomatte. **Denoise glass only, never the sparkle layer.** Set Karma samples by test renders on the glass, which is the slowest part.
+**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and [Cryptomatte](https://www.sidefx.com/docs/houdini/solaris/cryptomatte.html). **Denoise glass only, never the sparkle layer.** Set Karma samples by test renders on the glass, which is the slowest part.
 
-**Comp stack, back to front:** sky and stars → ribbon back → orchids and petals → flacon → ribbon front → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**.
+**Comp stack, back to front:** sky and stars → ribbon back → orchids and petals → flacon → ribbon front → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**. That view greys pure white, so check the snow and fix it in comp: see [ACES in Plain Words](/visual/04-tonal-physics-and-color/aces-in-plain-words).
 
 ---
 
