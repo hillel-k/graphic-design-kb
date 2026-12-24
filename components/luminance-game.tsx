@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Lightbulb, Minus, MoveRight, Plus, RotateCcw, X } from 'lucide-react';
 import React from 'react';
 import { createPortal } from 'react-dom';
 
@@ -140,24 +140,24 @@ function loadRuns(): Run[] {
 
 const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 const missText = (kind: Kind, miss: number) =>
-  kind === 'compare' ? `${Math.round(miss * 10)} of 10 wrong` : kind === 'guess' ? `average miss ${miss.toFixed(1)} on the 0–100 scale` : `average miss ${miss.toFixed(1)} stops`;
+  kind === 'compare' ? `${10 - Math.round(miss * 10)} of 10 right` : kind === 'guess' ? `average miss ${miss.toFixed(1)} on the 0–100 scale` : `average miss ${miss.toFixed(1)} stops`;
 
 /** Which level to play next, from the last three runs of the level just played (or the last one played). */
 function suggest(runs: Run[]): { level: number; why: string } {
   const last = runs[runs.length - 1];
-  if (!last) return { level: 1, why: 'No score yet. Start at the bottom.' };
+  if (!last) return { level: 1, why: 'A gentle place to begin. Ten quick questions.' };
   const L = LEVELS[last.level - 1];
   const recent = runs.filter((r) => r.level === last.level).slice(-3);
   const passed = recent.filter((r) => r.score >= L.pass).length;
   if (passed >= 2) {
     return L.n < LEVELS.length
-      ? { level: L.n + 1, why: `You passed level ${L.n} twice in your last ${recent.length} rounds. Move up.` }
-      : { level: L.n, why: 'You are passing the last level. Replay it to keep it sharp.' };
+      ? { level: L.n + 1, why: `Two passes on level ${L.n}. You are ready for the next one.` }
+      : { level: L.n, why: 'You are passing the last level. Lovely. Replay it to stay sharp.' };
   }
   if (recent.length >= 2 && mean(recent.map((r) => r.score)) < L.pass - 30 && L.n > 1) {
-    return { level: L.n - 1, why: `Level ${L.n} is well below its pass mark (${L.goal}). Build up on level ${L.n - 1} first.` };
+    return { level: L.n - 1, why: `Level ${L.n} is a big step. A round or two on level ${L.n - 1} will make it easier.` };
   }
-  return { level: L.n, why: passed === 1 ? `One pass on level ${L.n}. Pass it once more to move up.` : `Stay on level ${L.n} until you get ${L.goal}.` };
+  return { level: L.n, why: passed === 1 ? `One pass on level ${L.n} already. One more and you move up.` : `Keep going on level ${L.n}. The mark to reach: ${L.goal}.` };
 }
 
 /** Patterns in the last 50 estimates or comparisons. Silent until there is enough to say something. */
@@ -169,18 +169,56 @@ function habits(runs: Run[]): string[] {
     ['dark spots (under 35)', 'middle spots (35 to 65)', 'light spots (over 65)'].forEach((name, b) => {
       const s = g.filter((a) => a.band === b).map((a) => a.signed!);
       const m = mean(s);
-      if (s.length >= 5 && Math.abs(m) >= 5) out.push(`On ${name} you guess too ${m > 0 ? 'light' : 'dark'}, by about ${Math.round(Math.abs(m))}.`);
+      if (s.length >= 5 && Math.abs(m) >= 5) out.push(`On ${name} you tend to guess a little ${m > 0 ? 'light' : 'dark'} (about ${Math.round(Math.abs(m))}). Nudge ${m > 0 ? 'down' : 'up'} next time.`);
     });
     const vivid = g.filter((a) => a.vivid).map((a) => a.miss);
     const dull = g.filter((a) => !a.vivid).map((a) => a.miss);
-    if (vivid.length >= 6 && dull.length >= 6 && mean(vivid) - mean(dull) >= 4) out.push('Strong colours throw you off more than muted ones. Play level 5 and check the grey after each answer.');
+    if (vivid.length >= 6 && dull.length >= 6 && mean(vivid) - mean(dull) >= 4) out.push('Strong colours are still trickier for you than muted ones. After each answer, tap “Show in grey”.');
   }
   const s = all('stops');
   if (s.length >= 10) {
     const m = mean(s.map((a) => a.signed!));
-    if (Math.abs(m) >= 0.4) out.push(`You ${m > 0 ? 'over' : 'under'}-estimate stops, by about ${Math.abs(m).toFixed(1)}.`);
+    if (Math.abs(m) >= 0.4) out.push(`Your stops run a little ${m > 0 ? 'high' : 'low'} (about ${Math.abs(m).toFixed(1)}).`);
   }
   return out;
+}
+
+// ---------- tips ----------
+
+const TIPS: Record<Kind, string[]> = {
+  compare: [
+    'Look from one spot to the other a few times, without staring at either.',
+    'Squint until the details blur. The lighter area tends to stand out.',
+    'Ignore the surroundings: a grey looks lighter on a dark ground than on a light one.',
+    'In colour, ask “how much light?”, not “how bright is the colour?”. A vivid blue is darker than it feels.',
+  ],
+  guess: [
+    'Find the darkest and the lightest area of the picture first, then place the spot between them.',
+    'Start with three choices: dark (about 20), middle (about 50) or light (about 80). Then adjust.',
+    'Half of white’s light still looks quite light: about 76, not 50.',
+    'A spot on a black ground looks lighter than it is. On a white ground, darker.',
+  ],
+  stops: [
+    'One stop is half the light, and it looks like a small step: 100 to 76, then 57, 42, 30.',
+    'Count down from the lighter spot: half, quarter, eighth. Each halving is one stop.',
+    'Dark spots hide big ratios. Two near-blacks can be a stop or more apart.',
+    'If two spots look only slightly different, start at half a stop.',
+  ],
+};
+
+/** The tip that fits this level, rotating so the same one is not repeated straight away. */
+const tipFor = (L: Level, n: number) => {
+  const list = L.grey ? TIPS[L.kind].filter((t) => !t.startsWith('In colour')) : TIPS[L.kind];
+  return list[n % list.length];
+};
+
+function Tip({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mt-2 flex gap-2 rounded-md border border-fd-border bg-fd-muted/50 px-3 py-2 text-left text-[13px] leading-snug">
+      <Lightbulb className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />
+      <span>{children}</span>
+    </div>
+  );
 }
 
 // ---------- the game ----------
@@ -234,6 +272,7 @@ export function LuminanceGame() {
   const [runs, setRuns] = React.useState<Run[]>([]);
   const [level, setLevel] = React.useState(1);
   const [queue, setQueue] = React.useState<Q[] | null>(null);
+  const [open, setOpen] = React.useState(false);
   const [i, setI] = React.useState(0);
   const [answers, setAnswers] = React.useState<Answer[]>([]);
   const [result, setResult] = React.useState<{ answer: Answer; text: string; right: boolean } | null>(null);
@@ -250,17 +289,28 @@ export function LuminanceGame() {
     setLevel(suggest(r).level);
   }, []);
 
+  // Full screen while open: the page behind does not scroll, and the phone's Back button closes the game.
   React.useEffect(() => {
-    if (!queue) return;
+    if (!open) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setQueue(null);
+    const onPop = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && window.history.back();
+    window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = before;
+      window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey);
     };
-  }, [queue]);
+  }, [open]);
+
+  const show = () => {
+    if (open) return;
+    window.history.pushState({ ...window.history.state, game: true }, '');
+    setOpen(true);
+  };
+  const close = () => window.history.back();
 
   const start = async (n: number) => {
     const lv = LEVELS[n - 1];
@@ -287,6 +337,7 @@ export function LuminanceGame() {
       }
       if (qs.length < ROUNDS) throw new Error('not enough spots');
       setQueue(qs); setI(0); setAnswers([]); setResult(null); setShowGrey(false); setValue(lv.kind === 'stops' ? 1 : 50);
+      show();
     } catch {
       setError(true);
     }
@@ -303,22 +354,25 @@ export function LuminanceGame() {
       const truth = a.L > b.L ? 0 : 1;
       right = choice === truth;
       answer = { score: right ? 100 : 0, miss: right ? 0 : 1 };
-      text = `${right ? 'Right' : 'Wrong'}: ${'AB'[truth]} is lighter, by ${Math.round(Math.abs(a.L - b.L))} points.`;
+      const gap = Math.round(Math.abs(a.L - b.L));
+      text = right ? `Yes, ${'AB'[truth]} is lighter, by ${gap} points.` : `This time it is ${'AB'[truth]}, lighter by ${gap} points.`;
     } else if (L.kind === 'guess') {
       const signed = choice - a.L;
       const miss = Math.abs(signed);
       right = miss <= 8;
       answer = { score: Math.max(0, Math.round(100 - 4 * miss)), miss, signed, band: a.L < 35 ? 0 : a.L > 65 ? 2 : 1, vivid: a.chroma > 50 };
-      text = `It is ${Math.round(a.L)}. You said ${choice}: ${miss < 1.5 ? 'spot on' : `${Math.round(miss)} too ${signed > 0 ? 'light' : 'dark'}`}.`;
+      const lead = miss < 1.5 ? 'Spot on' : right ? 'Nice read' : miss <= 15 ? 'Close' : 'Good try';
+      text = `${lead}. It is ${Math.round(a.L)}, you said ${choice}${miss < 1.5 ? '' : ` (${Math.round(miss)} too ${signed > 0 ? 'light' : 'dark'})`}.`;
     } else {
       const truth = stopsBetween(a.Y, b.Y);
       const signed = choice - truth;
       const miss = Math.abs(signed);
       right = miss <= 0.5;
       answer = { score: Math.max(0, Math.round(100 - 50 * miss)), miss, signed };
-      text = `${truth.toFixed(1)} stops: A sends ${(a.Y / b.Y).toFixed(1)}× the light of B. You said ${choice}.`;
+      const lead = miss <= 0.2 ? 'Spot on' : right ? 'Nice read' : miss <= 1 ? 'Close' : 'Good try';
+      text = `${lead}. It is ${truth.toFixed(1)} stops (A sends ${(a.Y / b.Y).toFixed(1)}× the light). You said ${choice}.`;
     }
-    navigator.vibrate?.(right ? 15 : [40, 60, 40]);
+    navigator.vibrate?.(right ? 15 : 35);
     setResult({ answer, text, right });
     setAnswers((x) => [...x, answer]);
   };
@@ -340,6 +394,27 @@ export function LuminanceGame() {
   const done = queue !== null && i >= ROUNDS;
   const lastRun = runs[runs.length - 1];
 
+  // Misses in a row inside this round: from the second one, offer a tip.
+  let streak = 0;
+  for (let k = answers.length - 1; k >= 0 && (L.kind === 'compare' ? answers[k].miss > 0 : answers[k].miss > (L.kind === 'guess' ? 8 : 0.5)); k--) streak++;
+
+  // Rounds below the pass mark in a row on a level.
+  const misses = (n: number) => {
+    const mine = runs.filter((r) => r.level === n);
+    let c = 0;
+    while (c < mine.length && mine[mine.length - 1 - c].score < LEVELS[n - 1].pass) c++;
+    return c;
+  };
+  const stuck = misses(tip.level);
+  const previous = lastRun && runs.filter((r) => r.level === lastRun.level).at(-2);
+  const rise = previous ? lastRun.score - previous.score : 0;
+  const passedRun = !!lastRun && lastRun.score >= L.pass;
+  const headline = passedRun ? 'Nicely done' : lastRun && lastRun.score >= L.pass - 15 ? 'Nearly there' : 'Good practice';
+  const nudge = (d: number) => {
+    const max = L.kind === 'guess' ? 100 : 6;
+    setValue((v) => Math.min(max, Math.max(0, v + d * (L.kind === 'guess' ? 1 : 0.5))));
+  };
+
   return (
     <div className="not-prose my-6">
       <div className="rounded-xl border border-fd-border bg-fd-card p-4">
@@ -347,7 +422,15 @@ export function LuminanceGame() {
         <div className="mt-1 text-[17px] font-semibold text-fd-foreground">Level {tip.level}: {LEVELS[tip.level - 1].name}</div>
         <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{tip.why}</p>
         {notes.map((n) => <p key={n} className="mt-1 text-[13px] leading-snug text-fd-foreground">• {n}</p>)}
-        <button type="button" className={`mt-3 w-full ${primary}`} disabled={loading} onClick={() => start(tip.level)}>{loading ? 'Reading the pictures…' : `Play level ${tip.level}`}</button>
+        {stuck >= 2 && <Tip>{tipFor(LEVELS[tip.level - 1], stuck)}</Tip>}
+        {queue && !done ? (
+          <>
+            <button type="button" className={`mt-3 w-full ${primary}`} onClick={show}>Resume level {level}, question {i + 1}</button>
+            <button type="button" className={`mt-2 w-full ${ghost}`} disabled={loading} onClick={() => start(tip.level)}>Start a new round</button>
+          </>
+        ) : (
+          <button type="button" className={`mt-3 w-full ${primary}`} disabled={loading} onClick={() => start(tip.level)}>{loading ? 'Reading the pictures…' : `Play level ${tip.level}`}</button>
+        )}
         {error && <p className="mt-2 text-[13px] text-rose-600">A picture did not load. Check your connection and try again.</p>}
       </div>
 
@@ -368,13 +451,13 @@ export function LuminanceGame() {
         })}
       </div>
       {runs.length > 0 && (
-        <button type="button" className="mt-3 text-[12px] text-fd-muted-foreground underline" onClick={() => { if (window.confirm('Erase all your scores on this device?')) { try { localStorage.removeItem(STORE); } catch {} setRuns([]); setLevel(1); } }}>Erase my scores</button>
+        <button type="button" className="mt-3 text-[12px] text-fd-muted-foreground underline" onClick={() => { if (window.confirm('Erase all your scores on this device?')) { try { localStorage.removeItem(STORE); } catch {} setRuns([]); setLevel(1); setQueue(null); } }}>Erase my scores</button>
       )}
 
-      {queue && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Luminance game" className="fixed inset-x-0 top-0 flex h-dvh flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000 }}>
+      {open && queue && createPortal(
+        <div role="dialog" aria-modal="true" aria-label="Luminance game" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
-            <button type="button" onClick={() => setQueue(null)} aria-label="Close the game" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
+            <button type="button" onClick={close} aria-label="Close the game" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
             <div className="flex-1 text-[13px] font-medium">Level {level}{!done && ` · ${i + 1} of ${ROUNDS}`}</div>
             <span className="text-[13px] tabular-nums text-fd-muted-foreground">{answers.length ? `score ${Math.round(mean(answers.map((a) => a.score)))}` : ''}</span>
           </div>
@@ -383,7 +466,7 @@ export function LuminanceGame() {
             <div className="flex min-h-0 flex-1 flex-col md:flex-row">
               <Picture pic={q.pic} spots={q.spots} grey={result ? showGrey : L.grey} />
               <div className="flex max-h-[55%] min-h-0 flex-col border-t border-fd-border md:max-h-none md:w-[380px] md:border-l md:border-t-0">
-                <div className="min-h-0 overflow-y-auto p-3" aria-live="polite">
+                <div key={`${i}-${!!result}`} className="min-h-0 overflow-y-auto overscroll-contain p-3" aria-live="polite">
                   {!result ? (
                     L.kind === 'compare' ? (
                       <>
@@ -396,16 +479,21 @@ export function LuminanceGame() {
                       <>
                         <div className="text-[15px] font-semibold">{L.kind === 'guess' ? 'How light is the circled spot? 0 is black, 100 is screen white.' : 'A is the lighter spot. How many stops above B? 1 stop = twice the light.'}</div>
                         <div className="mt-2 text-center text-[28px] font-semibold tabular-nums">{value}</div>
-                        <input type="range" aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(e) => setValue(Number(e.target.value))} className="h-11 w-full" />
+                        <div className="flex items-center gap-2">
+                          <button type="button" aria-label="Lower" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(-1)}><Minus className="size-4" aria-hidden /></button>
+                          <input type="range" aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(e) => setValue(Number(e.target.value))} className="h-11 min-w-0 flex-1" />
+                          <button type="button" aria-label="Higher" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(1)}><Plus className="size-4" aria-hidden /></button>
+                        </div>
                         <button type="button" className={`mt-2 w-full ${primary}`} onClick={() => submit(value)}>Check</button>
                       </>
                     )
                   ) : (
                     <>
                       <div className="flex gap-2.5 rounded-md border border-fd-border bg-fd-card px-3 py-2.5 text-[14px] font-medium">
-                        {result.right ? <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> : <X className="mt-0.5 size-4 shrink-0 text-rose-600" aria-hidden />}
+                        {result.right ? <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> : <MoveRight className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />}
                         <span>{result.text}</span>
                       </div>
+                      {!result.right && streak >= 2 && <Tip>{tipFor(L, streak - 2)}</Tip>}
                       <Swatches spots={q.spots} greys={showGrey} />
                       <button type="button" className={`mt-2 w-full ${ghost}`} aria-pressed={showGrey} onClick={() => setShowGrey((v) => !v)}>{showGrey ? 'Show colour' : 'Show in grey'}</button>
                     </>
@@ -421,14 +509,23 @@ export function LuminanceGame() {
             </div>
           ) : lastRun && (
             <div className="min-h-0 flex-1 overflow-y-auto p-5 text-center" aria-live="polite">
-              <div className="mt-8 text-[44px] font-semibold tabular-nums">{lastRun.score}</div>
-              <div className="text-[14px]">{lastRun.score >= L.pass ? 'Passed' : 'Not passed yet'} · {missText(L.kind, lastRun.miss)}</div>
+              <div className="mt-4 text-[17px] font-semibold">{headline}</div>
+              <div className="mt-1 text-[44px] font-semibold tabular-nums">{lastRun.score}</div>
+              <div className="text-[14px]">{passedRun ? 'Passed' : 'You had'} · {missText(L.kind, lastRun.miss)}</div>
+              {rise > 0 && <div className="mt-1 text-[13px] text-emerald-600">Up {rise} from your last round here.</div>}
               <p className="mx-auto mt-4 max-w-sm text-[13.5px]">{tip.why}</p>
+              {!passedRun && (
+                <div className="mx-auto max-w-sm">
+                  <Tip>{tipFor(L, misses(level))}</Tip>
+                  {misses(level) >= 2 && <Tip>{tipFor(L, misses(level) + 1)}</Tip>}
+                </div>
+              )}
               {notes.map((n) => <p key={n} className="mx-auto mt-2 max-w-sm text-[13px] text-fd-muted-foreground">{n}</p>)}
               <div className="mx-auto mt-5 flex max-w-sm flex-col gap-2">
-                <button type="button" className={primary} onClick={() => start(tip.level)}>{tip.level === level ? <><RotateCcw className="size-4" aria-hidden />Play level {level} again</> : <>Play level {tip.level}<ArrowRight className="size-4" aria-hidden /></>}</button>
-                {tip.level !== level && <button type="button" className={ghost} onClick={() => start(level)}>Replay level {level}</button>}
-                <button type="button" className={ghost} onClick={() => setQueue(null)}>Choose a level</button>
+                <button type="button" className={primary} disabled={loading} onClick={() => start(tip.level)}>{tip.level === level ? <><RotateCcw className="size-4" aria-hidden />Play level {level} again</> : <>Play level {tip.level}<ArrowRight className="size-4" aria-hidden /></>}</button>
+                {tip.level !== level && <button type="button" className={ghost} disabled={loading} onClick={() => start(level)}>Replay level {level}</button>}
+                {!passedRun && level > 1 && tip.level === level && misses(level) >= 3 && <button type="button" className={ghost} disabled={loading} onClick={() => start(level - 1)}>Warm up on level {level - 1}</button>}
+                <button type="button" className={ghost} onClick={close}>Choose a level</button>
               </div>
             </div>
           )}
