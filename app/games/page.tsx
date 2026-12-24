@@ -6,6 +6,9 @@ export const metadata: Metadata = { title: 'Games', description: 'Short games to
 const GAMES = [
   { href: '/games/read-the-light', name: 'Read the Light', line: 'How light is that spot? 6 levels.' },
   { href: '/games/balance', name: 'Balance It', line: 'Find the wrongly exposed object and fix it.' },
+  { href: '/games/find-the-light', name: 'Find the Light', line: 'Where does the light come from, and how strong is its fall-off?' },
+  { href: '/games/three-values', name: 'Three Values', line: 'Is it dark, mid or light? Sort the objects.' },
+  { href: '/games/checkpoint', name: 'Checkpoint', line: 'The same 10 questions, no answers. Are you improving?' },
 ];
 
 export default function Page() {

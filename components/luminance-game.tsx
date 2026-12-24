@@ -12,13 +12,13 @@ type Kind = 'compare' | 'guess' | 'stops';
 type Level = { great: number; n: number; name: string; kind: Kind; grey: boolean; gap?: [number, number]; pass: number; goal: string };
 
 /** Pass marks are our own choice, not a published standard. */
-const LEVELS: Level[] = [
+export const LEVELS: Level[] = [
   { great: 100, n: 1, name: 'Big gaps', kind: 'compare', grey: true, gap: [15, 40], pass: 90, goal: '9 of 10 right' },
   { great: 100, n: 2, name: 'Small gaps', kind: 'compare', grey: true, gap: [4, 12], pass: 80, goal: '8 of 10 right' },
   { great: 100, n: 3, name: 'Colour gaps', kind: 'compare', grey: false, gap: [4, 15], pass: 80, goal: '8 of 10 right' },
   { great: 80, n: 4, name: 'Name the grey', kind: 'guess', grey: true, pass: 68, goal: 'average miss of 8 or less' },
   { great: 80, n: 5, name: 'Name the colour', kind: 'guess', grey: false, pass: 68, goal: 'average miss of 8 or less' },
-  { great: 85, n: 6, name: 'Count the stops', kind: 'stops', grey: false, pass: 75, goal: 'average miss of half a stop or less' },
+  { great: 85, n: 6, name: 'Ratios on screen', kind: 'stops', grey: false, pass: 75, goal: 'average miss of half a stop or less' },
 ];
 
 // ---------- ground truth ----------
@@ -27,7 +27,7 @@ type Spot = { x: number; y: number; r: number; Y: number; L: number; rgb: [numbe
 type Pic = { i: number; w: number; h: number; colour: string; grey: string; spots: Spot[] };
 
 /** Read the pixels of one picture and keep only circles that are one tone from edge to edge. */
-async function loadPic(i: number): Promise<Pic> {
+export async function loadPic(i: number): Promise<Pic> {
   const { w, h, canvas, ctx, data } = await loadPixels(PICTURES[i].src);
   const colour = canvas.toDataURL('image/jpeg', 0.95);
   const px = data.data;
@@ -88,28 +88,28 @@ async function loadPic(i: number): Promise<Pic> {
 
 // ---------- questions ----------
 
-const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+const pick = <T,>(a: T[], rng: () => number) => a[Math.floor(rng() * a.length)];
 const stopsBetween = (a: number, b: number) => Math.abs(Math.log2(a / b));
 
 /** Choose a spot from a random lightness band first, so large flat backgrounds do not fill every round. */
-function sample(spots: Spot[], colourful: boolean): Spot {
+function sample(spots: Spot[], colourful: boolean, rng: () => number): Spot {
   const vivid = spots.filter((s) => s.chroma > 50);
-  const pool = colourful && vivid.length > 8 && Math.random() < 0.6 ? vivid : spots;
+  const pool = colourful && vivid.length > 8 && rng() < 0.6 ? vivid : spots;
   const bands = [0, 1, 2, 3, 4].map((b) => pool.filter((s) => Math.min(4, Math.floor(s.L / 20)) === b)).filter((b) => b.length);
-  return pick(pick(bands));
+  return pick(pick(bands, rng), rng);
 }
 
-function makeSpots(pic: Pic, level: Level, weak: number | null): Spot[] | null {
+export function makeSpots(pic: Pic, level: Level, weak: number | null, rng: () => number = Math.random): Spot[] | null {
   // A picture with too few even areas has no fair question in it.
   if (pic.spots.length < 3) return null;
   if (level.kind === 'guess') {
     // Half the time, practise the lightness band you miss most.
     const hard = weak === null ? [] : pic.spots.filter((s) => bandOf(s.L) === weak);
-    return [sample(hard.length && Math.random() < 0.5 ? hard : pic.spots, !level.grey)];
+    return [sample(hard.length && rng() < 0.5 ? hard : pic.spots, !level.grey, rng)];
   }
   for (let t = 0; t < 300; t++) {
-    const a = sample(pic.spots, !level.grey);
-    const b = sample(pic.spots, !level.grey);
+    const a = sample(pic.spots, !level.grey, rng);
+    const b = sample(pic.spots, !level.grey, rng);
     if (Math.hypot(a.x - b.x, a.y - b.y) < a.r * 3) continue;
     const gap = Math.abs(a.L - b.L);
     if (level.gap && gap >= level.gap[0] && gap <= level.gap[1]) return [a, b];
@@ -313,7 +313,7 @@ function Tip({ children }: { children: React.ReactNode }) {
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-fd-foreground px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90 disabled:opacity-40';
 const ghost = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-4 py-2.5 text-[13px] font-medium text-fd-foreground hover:bg-fd-muted';
 
-function Picture({ pic, spots, grey, alone, onPick }: { pic: Pic; spots: Spot[]; grey: boolean; alone?: boolean; onPick?: (k: number) => void }) {
+export function Picture({ pic, spots, grey, alone, onPick }: { pic: Pic; spots: Spot[]; grey: boolean; alone?: boolean; onPick?: (k: number) => void }) {
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
       <div className="relative" style={{ aspectRatio: `${pic.w} / ${pic.h}`, width: `min(100cqw, calc(100cqh * ${pic.w / pic.h}))` }}>
@@ -592,7 +592,7 @@ export function LuminanceGame() {
                       </>
                     ) : (
                       <>
-                        <div className="text-[15px] font-semibold">{L.kind === 'guess' ? 'How light is the circled spot? 0 is black, 100 is screen white.' : 'A is the lighter spot. How many stops above B? 1 stop = twice the light.'}</div>
+                        <div className="text-[15px] font-semibold">{L.kind === 'guess' ? 'How light is the circled spot? 0 is black, 100 is screen white.' : 'A is the lighter spot. In this picture file, how many stops above B? 1 stop = twice the light.'}</div>
                         <div className="mt-2 text-center text-[28px] font-semibold tabular-nums">{value}</div>
                         <div className="flex items-center gap-2">
                           <button type="button" aria-label="Lower" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(-1)}><Minus className="size-4" aria-hidden /></button>

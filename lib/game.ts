@@ -31,6 +31,9 @@ export async function loadPixels(src: string, maxWidth = 900) {
   return { w, h, canvas, ctx, data: ctx.getImageData(0, 0, w, h) };
 }
 
+/** Set aside for the checkpoint and never used in training, so it stays a fair test. */
+export const CHECKPOINT = PICTURES.flatMap((p, i) => (p.page ? [i] : [])).filter((_, k) => k % 8 === 3).slice(0, 14);
+
 const SEEN = 'game-seen-pictures-v1';
 
 /** Every picture in random order, the ones not shown lately first. Call markSeen with those you use. */
@@ -41,6 +44,7 @@ export function freshOrder(): number[] {
   } catch {}
   const at = new Map(seen.map((s, k) => [s, k]));
   return PICTURES.map((p, i) => ({ i, age: at.get(p.src) ?? -1, r: Math.random() }))
+    .filter((x) => !CHECKPOINT.includes(x.i))
     .sort((a, b) => a.age - b.age || a.r - b.r)
     .map((x) => x.i);
 }

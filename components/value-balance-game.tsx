@@ -249,9 +249,11 @@ export function ValueBalanceGame() {
     };
   }, [open]);
 
-  const net = !q ? 0 : !result ? q.err + fix : view === 'yours' ? result.net : view === 'start' ? q.err : 0;
+  // From level 4 you commit to a number first: the picture does not move with the slider.
+  const blind = level >= 4;
+  const net = !q ? 0 : !result ? q.err + (blind ? 0 : fix) : view === 'yours' ? result.net : view === 'start' ? q.err : 0;
   const showMask = !!result && view === 'mask';
-  const outline = found && !result && !moved;
+  const outline = found && !result && (blind || !moved);
   React.useEffect(() => {
     const el = canvas.current;
     if (!open || !q || !el) return;
@@ -357,7 +359,7 @@ export function ValueBalanceGame() {
             <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold ${best(lv.n) >= 2 ? 'bg-fd-foreground text-fd-background' : 'bg-fd-muted text-fd-foreground'}`}>{lv.n}</span>
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-semibold text-fd-foreground">{lv.name}</span>
-              <span className="block text-[12px] text-fd-muted-foreground">About {lv.stops} stops</span>
+              <span className="block text-[12px] text-fd-muted-foreground">About {lv.stops} stops{lv.n >= 4 ? ' · no preview' : ''}</span>
             </span>
             <Stars n={best(lv.n)} />
           </button>
@@ -402,7 +404,7 @@ export function ValueBalanceGame() {
                   ) : !result ? (
                     <>
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[15px] font-semibold">{shown ? 'It was here. Now balance it.' : 'Found it. Now balance it.'}</span>
+                        <span className="text-[15px] font-semibold">{blind ? 'Judge it: how many stops to fix it?' : shown ? 'It was here. Now balance it.' : 'Found it. Now balance it.'}</span>
                         <span className="shrink-0 text-[18px] font-semibold tabular-nums">{fix > 0 ? '+' : ''}{fix.toFixed(1)}<span className="text-[12px] text-fd-muted-foreground"> stops</span></span>
                       </div>
                       <div className="mt-1 flex items-center gap-2">
@@ -411,6 +413,7 @@ export function ValueBalanceGame() {
                         <button type="button" aria-label="Lighter" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => move(fix + 0.1)}><Plus className="size-4" aria-hidden /></button>
                       </div>
                       <button type="button" className={`mt-1 w-full ${primary}`} disabled={!moved} onClick={check}>{moved ? 'Check' : 'Move the slider'}</button>
+                      {blind && <p className="mt-1 text-[12px] text-fd-muted-foreground">No preview here: minus darkens, plus lightens. The picture changes after Check.</p>}
                     </>
                   ) : (
                     <>

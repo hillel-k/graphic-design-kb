@@ -225,7 +225,7 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
       {/* Games stand apart from reading: nothing here counts as a page read. */}
       <Link
         href="/games"
-        className="mt-4 flex min-h-12 items-center justify-between rounded-xl border border-amber-400 bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
+        className="mt-4 flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
       >
         <div>
           <div className="text-sm font-semibold text-fd-foreground">Games</div>
