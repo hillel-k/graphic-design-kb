@@ -1,15 +1,32 @@
 ---
 title: "Building the Guerlain Look in 3D"
-description: "A pro-level build plan for a dense, glass-led luxury fragrance key visual in Houdini with Karma: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, QA gates and failure modes."
+description: "A build plan for a dense, glass-led luxury fragrance key visual in Houdini with Karma: strategy, nested glass, gold, frost, ribbon, snow, light plot, camera, render layers, comp stack, review checks and failure modes."
 ---
 
-This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Written for Houdini with Karma; node and setting names are for you to check in your version.
+This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case-studies/guerlain-lheure-bleue-with-love) into a build plan. It does **not** claim to know how the brand made the image. Every value below is a **starting point: verify it in your build**. Written for Houdini with Karma, and not run by us in Houdini. Readings of the picture are our own; names marked **SideFX docs** were checked against the Houdini 22.0 documentation.
+
+---
+
+## How far to trust this page
+
+| Kind of claim | Examples | Proof |
+| :--- | :--- | :--- |
+| **Measured** on the image | Gold hue, snow brightness, collar curve | Read from the web JPEG, so approximate |
+| **SideFX docs** | Parameter names in Karma | Checked in the Houdini 22.0 documentation |
+| **Our reading** | Glass build, light plot, camera height | A judgement from one flat picture |
+| **Starting values** | Millimetres, roughness, IOR, ray limits | Not proven. Test each one |
+
+**Nothing here has been rendered in Houdini.**
 
 ---
 
 ## 1. Strategy: Hybrid, CG-Led
 
-Evidence in the image (see the case study's lookdev notes, all [inference]): a second bright contour inside the thick wall near the foot suggests **an inner cavity, so more than one glass surface**; the 4-point glints on the orchid sequins look like **comp**; stars are **soft painted discs**; crystal rims are chunky and sugar-like; snow is fine and granular.
+<DocFigure src="/images/visual/cases/guerlain-build/layers.jpg" alt="The key visual split into sky, ribbon, orchids, flacon and snow, next to the finished image" caption="Build it as five parts, then put them back together" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+**Start by matching the camera** (section 8) with the reference behind your viewport. Every reflection depends on it.
+
+What we read in the image: a second bright contour inside the thick wall near the foot suggests **an inner cavity, so more than one glass surface**; the 4-point glints on the orchid sequins look like **comp**; stars are **soft painted discs**; crystal rims are chunky and sugar-like; snow is fine and granular.
 
 | Team | Approach |
 | :--- | :--- |
@@ -22,77 +39,101 @@ Evidence in the image (see the case study's lookdev notes, all [inference]): a s
 
 ## 2. The Flacon (Nested Glass)
 
-- **Four meshes** with dielectric priorities: outer shell, inner cavity wall, liquid (overlap with the cavity by about 0.01–0.05 mm), optional meniscus.
-- The gradient reads as a **sprayed inner coating** plus slight absorption, not a liquid. Model it as a graded shell tint.
+<DocFigure src="/images/visual/cases/guerlain-build/flacon.jpg" alt="The flacon alone, the rest of the image darkened" caption="The hero: clear shoulders, blue gradient down to a dark foot, a thick inner contour" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+**Glass against liquid in Karma (SideFX docs):** set **Dielectric Priority** on the Render Geometry Settings LOP. A **lower number wins** and 0 is the highest, so give the glass `1` and the liquid `2`. This is the reverse of some other renderers. See [Render Geometry Settings](https://www.sidefx.com/docs/houdini/nodes/lop/rendergeometrysettings.html).
+
+- **Glass:** one closed solid with an outer and an inner surface (priority `1`).
+- **Liquid:** a second mesh, pushed about 0.01–0.05 mm into the glass wall (priority `2`). Add a dip tube, then turn it away from the lettering.
+- Put the blue gradient on the **glass**, like a sprayed coating, and keep the liquid close to clear. That is our reading; we cannot see which carries the colour.
 - Real wall thickness: about **2–4 mm sides, 8–15 mm base**. Edge radii **0.3–1 mm**, with holding loops. Volutes at **G2 continuity**.
 - **Frosted "WITH LOVE":** thin frosted sheet plus a mask, with a comp pass for the cloud.
-- **Stopper:** hollow crystal, IOR about **1.54–1.56**, optional slight dispersion. Its "warm glow" is mostly the **collar gold refracted**.
-- **Caustics:** leave off on the snow. Ray depth **10–16**, stopper **12–20**. Clamp fireflies. Use card and strip reflections as a photographer would; a fake caustic decal is acceptable.
+- **Stopper:** thick cut crystal (we cannot tell if it is hollow), IOR about **1.54–1.56**, optional slight dispersion. Its "warm glow" is mostly the **collar gold refracted**.
+- **Ray limits (SideFX docs):** raise **Refraction Limit** and **Reflection Limit** (Karma Render Settings, or per object on Render Geometry Settings). Try **10–16**, stopper **12–20**, and stop when the glass no longer changes. The docs pages we read give no default.
+- **Caustics (SideFX docs):** fake caustics are on by default; **Enable Caustics** on Render Geometry Settings turns on the real ones per object. Start without, and clamp fireflies. Use card and strip reflections as a photographer would; a fake caustic decal is acceptable.
 
 ---
 
 ## 3. Gold: Lettering and Collar
 
-- Chamfer **0.15–0.25 mm**, relief **0.3–0.5 mm**, applied with a small **air gap** from the glass.
+<DocFigure src="/images/visual/cases/guerlain-build/gold.jpg" alt="Only the gold collar and gold lettering lit, the rest darkened" caption="The gold on the bottle: each stroke runs from dark brown to near white" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+- Chamfer **0.15–0.25 mm**, relief **0.3–0.5 mm**, sat just above the glass (about 0.01 mm) so the two surfaces never coincide.
 - Roughness **0.12–0.2** on the face, **0.08** on the chamfer. Collar anisotropy about **0.3**.
 - Put **black flags** in the chamfer's reflection vector so the gold has contrast.
-- Check hue at about **40–50°** on a vectorscope: rich, not yellow.
+- Aim for a hue of about **28–39°** (HSV, median 34°): that is what we measured on the gold in the reference JPEG. Higher reads yellow.
 - Knurl: normal map plus small displacement. **Render at 2× or more** to avoid moiré.
 
 ---
 
 ## 4. Petals, Frost and Crystals
 
-- Petals sculpted in ZBrush or Houdini, with **thin translucency**.
+<DocFigure src="/images/visual/cases/guerlain-build/orchid.jpg" alt="The orchids alone" caption="Frost sits thickest on the petal edges; sequins cluster along the centre of the right flower" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+- Petals sculpted in ZBrush or Houdini: thick, ruffled edges, a fine **pearl shimmer** on the surface, only a little translucency.
+- Two kinds of jewels besides frost: **small faceted stones** and **clear round beads** like droplets.
 - **Crystal library of 25–40 variants**, scattered with edge-distance weighting; per-instance scale, roughness and tint.
 - **Geometry above about 3 px, flake shader below.**
-- Glitter centre: about **300–600 sequins/rhinestones**, orientation within **±35°**.
+- Glitter centre: a couple of hundred **sequins and stones** on the right flower (counted by eye), orientation within **±35°**.
 - Stars and 4-point glints are **added in comp**, not rendered.
 
 ## 5. Ribbon
+
+<DocFigure src="/images/visual/cases/guerlain-build/ribbon.jpg" alt="The two ribbon pieces alone" caption="Dark body, lighter piped edge, coloured flakes, gold wordmark" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
 
 Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet sheen at roughness **0.30–0.45** with nap variation. Glitter as **per-cell flakes** (not a texture), flakes **≥ 1.5 px**. Gold wordmark as a print layer.
 
 ## 6. Snow and Sky
 
-- Snow: grain scatter plus displacement, cyan-tinted subsurface. **Sink the flacon 2–4 mm** for contact. Peak around **Zone VII–VIII**.
-- Sky: a 2D plate with navy → teal → peach, used **also as the dome** so reflections match. **40–80 soft stars.**
+<DocFigure src="/images/visual/cases/guerlain-build/snow.jpg" alt="The snow floor alone" caption="Fine grain, piled against the props and the foot" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+<DocFigure src="/images/visual/cases/guerlain-build/sky.jpg" alt="The sky alone" caption="Navy to teal to a small peach horizon, small soft stars" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
+
+- Snow: grain scatter plus displacement, a slight blue tint. **Sink the flacon 2–4 mm** for contact. In the reference the snow sits around **217** out of 255 and its brightest 1% above **242** (measured).
+- Sky: a 2D plate with navy → teal → peach, also wrapped on the **dome light** so reflections match. **40–80 soft stars.**
 
 ---
 
-## 7. Light Plot (11 Sources)
+## 7. Light Plot (12 Sources)
+
+<DocFigure src="/images/visual/cases/guerlain-build/stopper.jpg" alt="The crystal stopper alone" caption="Check L1 and L5 here: dark edge lines, white cuts and a few warm patches" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
 
 | # | Source | Job |
 | :--- | :--- | :--- |
+| L0 | Soft main key, front and above (find the side by testing) | Shapes the petals and the snow |
 | L1 | Strip pair at ±120–150° | Edge definition on glass |
 | L2 | Gradient backing card behind the flacon | The gradient look |
 | L3 | Gold key card on the reflection vector | Gold richness |
 | L4 | Collar strips | Crown detail |
 | L5 | Warm stopper accent (light-linked) | Stopper glow |
-| L6 | Sparkle key, 1–3° angular size, excluded from glass | Glitter |
+| L6 | Sparkle key, 1–3° angular size, glass excluded with a **Light Linker** LOP | Glitter |
 | L7 | Cyan petal backlight | Translucency |
 | L8 | Sky dome | Ambient and reflections |
 | L9 | Negative-fill flags | Contrast, quiet panel |
 | L10 | Base bounce | Foot readability |
 | L11 | Low peach horizon rim | The dusk edge (keep it small) |
 
-Use **light groups** so you can rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals.
+**Light groups in Karma (SideFX docs):** give each light an **LPE Tag** (Light LOP, Karma tab), then turn on **Split Per LPE Tag** next to the beauty AOV on the Karma Render Settings LOP. Tags `Key`, `Rim` give `C_Key`, `C_Rim`. See [LPE](https://www.sidefx.com/docs/houdini/solaris/support/lpe.html).
+
+Use those groups to rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals (**Transmission Dispersion** on MaterialX Standard Surface, SideFX docs).
 
 ---
 
 ## 8. Camera, Render Layers, Comp
 
-**Camera:** 85–120 mm equivalent, shoulder height, tilted down 3–6°, **near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
+**Camera: low, seen from below the collar.** This part we can show:
 
-**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and Cryptomatte. **Denoise glass only, never the sparkle layer.** Set Karma samples by test renders on the glass, which is the slowest part.
+<DocFigure src="/images/visual/cases/guerlain-build/collar-angle.jpg" alt="The collar enlarged, with a curve along the top of the blue band arching above a straight line" caption="A round band arches upward only when you look at it from below" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Lines added by us." aspect="natural" />
 
-**Comp stack, back to front:** sky and stars → ribbon back → orchids and petals → flacon → ribbon front → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**.
+What it does **not** give is the lens. The curve suggests roughly 15–25° from below (assuming a round collar), more than a long lens level with the horizon would give. The background may be a separate plate. So match by test: put a ring where the collar is, then change **focal length** and height until it lies on the curve. Keep the bottle's sides vertical (they are within about 1° in the image) and frame with **Horizontal / Vertical Aperture Offset** on the Camera LOP, not by tilting. Use near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
+
+**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and [Cryptomatte](https://www.sidefx.com/docs/houdini/solaris/cryptomatte.html). **Render the sparkle layer with no denoiser.** Karma's denoiser is chosen per AOV (the **AOVs** list), not per object, so sparkle needs its own render. To split layers, use **Holdout Mode: Matte**, or set **Render Visibility** to `-primary` to hide an object from camera but keep its light and reflections (Render Geometry Settings). Set Karma samples by test renders on the glass, which is the slowest part.
+
+**Comp stack, back to front:** sky and stars → ribbon → back petals → flacon → front petals → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**. That view greys white (a value of 4.0 shows as 229 in our test), so lift the snow to the measured 242 in comp: see [ACES in Plain Words](/visual/04-tonal-physics-and-color/aces-in-plain-words).
 
 ---
 
-## 9. Production Plan and Review Checks
-
-Rough effort: **solo ≈ 15–20 days; three people ≈ 8–12 days.**
+## 9. Review Checks
 
 | Check | What to look for |
 | :--- | :--- |
@@ -115,7 +156,7 @@ Rough effort: **solo ≈ 15–20 days; three people ≈ 8–12 days.**
 ## 11. Practice Exercises
 
 1. Build only the nested glass flacon on grey; pass the liquid-off test.
-2. Gold lettering on glass: reach hue 40–50° with a visible chamfer.
+2. Gold lettering on glass: reach a hue near 34° with a visible chamfer.
 3. One orchid with frost: translucency plus crystal rims at two distances.
 4. Sparkle layer with two seeds; difference must be small.
 5. Assemble the full comp; pass every check in section 9.
@@ -126,7 +167,7 @@ Rough effort: **solo ≈ 15–20 days; three people ≈ 8–12 days.**
 
 <PageQuiz id="building-the-guerlain-look-in-3d-quiz" title="Plan the build, diagnose the render" intro="You are the lookdev lead on a dense glass-led key visual. Read the image, pick the fix, protect the layers. Every value on the page is a starting point to verify in your own build. Questions and answers reshuffle every time." questions={[
   {"stage": "Strategy", "q": "Which marked detail suggests an inner wall inside the outer glass, so one shell is not enough?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "boxes": [{"x": 0.676, "y": 0.859, "w": 0.033, "h": 0.118, "label": "A"}, {"x": 0.17, "y": 0.2, "w": 0.2, "h": 0.25, "label": "B"}, {"x": 0.62, "y": 0.05, "w": 0.3, "h": 0.07, "label": "C"}, {"x": 0.86, "y": 0.2, "w": 0.22, "h": 0.18, "label": "D"}], "marks": [{"x": 0.676, "y": 0.859, "w": 0.033, "h": 0.118, "label": "Inner contour inside the wall"}]}, "options": ["A: the second bright contour inside the wall near the foot.", "B: the printed ribbon.", "C: the small stars in the sky.", "D: the frost on the petals."], "answer": 0, "why": "Box 1 is a bright line inside the outline of the bottle, which is how an inner cavity surface can show through a thick wall. This is our reading of the picture, not proof of how the brand made it. Image: Guerlain campaign visual, private study."},
-  {"stage": "Look", "q": "Your gold lettering reads dull, then a little yellow. The reference letters have light and dark within each stroke. Where does the plan send you first?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.448, "y": 0.794, "w": 0.296, "h": 0.139, "label": "Gold strokes: dark to pale within each letter"}]}, "options": ["Give the metal something to reflect: black flags and a gold key card, then check the hue on a vectorscope.", "Push the gold's saturation until it glows.", "Remove the gold and paint it in comp.", "Add a fill light straight from the camera."], "answer": 0, "why": "Look inside box 1: the strokes swing from dark to pale, which is what a metal reflecting different things looks like. The plan uses black flags in the chamfer's reflection for that contrast (the hue of about 40 to 50 degrees is a starting value to verify). Image: Guerlain campaign visual, private study."},
+  {"stage": "Look", "q": "Your gold lettering reads dull, then a little yellow. The reference letters have light and dark within each stroke. Where does the plan send you first?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.448, "y": 0.794, "w": 0.296, "h": 0.139, "label": "Gold strokes: dark to pale within each letter"}]}, "options": ["Give the metal something to reflect: black flags and a gold key card, then check the hue on a vectorscope.", "Push the gold's saturation until it glows.", "Remove the gold and paint it in comp.", "Add a fill light straight from the camera."], "answer": 0, "why": "Look inside box 1: the strokes swing from dark to pale, which is what a metal reflecting different things looks like. The plan uses black flags in the chamfer's reflection for that contrast (the hue of about 28 to 39 degrees was measured on this JPEG). Image: Guerlain campaign visual, private study."},
   {"stage": "Camera", "q": "The client asks for background blur so the render feels photographic. The reference is sharp from the ribbon at the back to the petals in front. What does the build plan do?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.215, "y": 0.195, "w": 0.178, "h": 0.195, "label": "Back: ribbon, sharp"}, {"x": 0.148, "y": 0.889, "w": 0.222, "h": 0.118, "label": "Front: petal, sharp"}]}, "options": ["Render near-pinhole deep focus, add any depth of field in comp, and never defocus the glass from Z.", "Open the aperture in the render so everything softens naturally.", "Blur the glass from the Z pass and keep the rest sharp.", "Render the flacon out of focus and sharpen it afterwards."], "answer": 0, "why": "Boxes 1 and 2, far and near, are both crisp. The plan matches that with deep focus and leaves any blur to comp; defocusing glass from a Z pass breaks what is seen through it. Image: Guerlain campaign visual, private study."},
   {"stage": "Render layers", "q": "After the denoise pass, tiny glints like these turn to mush. Which rule from the plan was broken?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.807, "y": 0.675, "w": 0.126, "h": 0.136, "label": "Sequin glints on the orchid"}]}, "options": ["Denoise the glass only, never the sparkle layer.", "Denoise every layer with the same strength.", "Render the sparkle at a lower sample count.", "Add the grain after the bloom."], "answer": 0, "why": "Glints like those in box 1 are tiny, high-contrast details that a denoiser can read as noise. The plan keeps sparkle on its own layer and checks it with a two-seed difference. Image: Guerlain campaign visual, private study."},
   {"stage": "Light", "q": "A reviewer says the stopper's warm glow is too weak and asks for a new light. What does the plan say that glow mostly is?", "image": {"src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg", "alt": "Guerlain L Heure Bleue With Love campaign visual (c) Guerlain, shown for private study", "w": 1350, "h": 1688, "maxWidth": 340, "marks": [{"x": 0.495, "y": 0.29, "w": 0.333, "h": 0.16, "label": "Stopper with warm patches"}, {"x": 0.495, "y": 0.396, "w": 0.222, "h": 0.036, "label": "Gold collar below"}]}, "options": ["The collar gold seen refracted through the crystal, so get the collar right first.", "A lamp hidden inside the stopper.", "Warm frost on the stopper surface.", "Bounce from the snow."], "answer": 0, "why": "The warm patches in the stopper (box 1) sit right above the gold collar (box 2). The page reads them as mostly refracted collar gold, with a small light-linked accent (L5) on top; that is an inference from the image. Image: Guerlain campaign visual, private study."}
