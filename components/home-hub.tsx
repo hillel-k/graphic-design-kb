@@ -222,6 +222,17 @@ export function HomeHub({ printUrls, visualUrls, photoUrls }: WheelCounts) {
         <span className="text-xs font-medium text-fd-muted-foreground">→</span>
       </Link>
 
+      <Link
+        href="/visual/12-drills/luminance-game"
+        className="mt-4 flex min-h-12 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:bg-fd-accent/50"
+      >
+        <div>
+          <div className="text-sm font-semibold text-fd-foreground">Training game</div>
+          <div className="text-xs text-fd-muted-foreground">Read the light · 6 levels</div>
+        </div>
+        <span className="text-xs font-medium text-fd-muted-foreground">→</span>
+      </Link>
+
       {/* Quick Links */}
       <nav aria-label="Sections" className="mt-4">
         <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-fd-muted-foreground">
