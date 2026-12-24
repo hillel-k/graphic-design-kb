@@ -1,0 +1,614 @@
+[
+ {
+  "src": "/images/visual/refs/heda-still-life.jpg",
+  "credit": "Willem Claesz. Heda, Still Life with a Gilt Cup (1635) · Rijksmuseum, SK-A-4830 / Wikimedia Commons"
+ },
+ {
+  "src": "/images/visual/refs/adams-tetons-1942.jpg",
+  "credit": "Ansel Adams, The Tetons and the Snake River (1942) · U.S. National Archives / Wikimedia Commons"
+ },
+ {
+  "src": "/images/visual/refs/chanel_no5-edp_2026.jpg",
+  "credit": "Chanel N°5 Eau de Parfum, holiday 2026 packshot · © Chanel, brand product imagery, private study"
+ },
+ {
+  "src": "/images/visual/refs/dior_sauvage-edp_2026.jpg",
+  "credit": "Dior Sauvage Eau de Parfum packshot · © Parfums Christian Dior, brand product imagery, private study"
+ },
+ {
+  "src": "/images/visual/refs/dior_miss-dior-edp_2026.jpg",
+  "credit": "Miss Dior packshot · © Parfums Christian Dior, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/refs/guerlain_mon-guerlain_2017.jpg",
+  "credit": "Mon Guerlain Eau de Parfum packshot (2017) · © Guerlain, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/refs/guerlain_orchidee-imperiale-the-longevity-cream_2025.jpg",
+  "credit": "Guerlain Orchidée Impériale cream (2025) · © Guerlain, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/cases/guerlain-lheure-bleue-with-love.jpg",
+  "credit": "Guerlain L'Heure Bleue With Love key visual · © Guerlain, from the KB case studies, private study"
+ },
+ {
+  "src": "/images/visual/refs/guerlain_lheure-bleue-edp_2026.jpg",
+  "credit": "Guerlain L'Heure Bleue Eau de Parfum packshot · © Guerlain, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/refs/guerlain_abeille-royale-double-r-serum_2022.jpg",
+  "credit": "Guerlain Abeille Royale Double R serum · © Guerlain, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/refs/dior_jadore-edp_2026.jpg",
+  "credit": "Dior J'adore Eau de Parfum packshot · © Parfums Christian Dior, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/refs/ysl_libre-edp_2019.jpg",
+  "credit": "Libre Eau de Parfum packshot · © Yves Saint Laurent Beauté, from the KB reference set, private study"
+ },
+ {
+  "src": "/images/visual/cases/dior-addict-hero.jpg",
+  "credit": "Dior Addict Rosy Glow · © Parfums Christian Dior, from the KB case studies, private study"
+ },
+ {
+  "src": "/images/game/burberry-beauty_2026-08-04-goddess-amber-vanilla-intense_50bf95386b.jpg",
+  "credit": "© Burberry Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000043.000156470.html"
+ },
+ {
+  "src": "/images/game/guerlain_2026-12-18-l-heure-bleue-hair-mist-and-body-lotion_8d9542c716.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000350.000018096.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2024-09-04-tubereuse-astrale_cb5e19bd47.jpg",
+  "credit": "© Maison Crivelli · 2024 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000671.000003907.html"
+ },
+ {
+  "src": "/images/game/guerlain_2026-12-18-orchidee-imperiale-gold-nobile-cream-2027_f0b3888adc.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000351.000018096.html"
+ },
+ {
+  "src": "/images/game/serge-lutens_2022-03-18-feminite-du-bois-at-30_2de7fec683.jpg",
+  "credit": "© Serge Lutens · 2022 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2023-08-30-neroli-nasimba_6c45621505.jpg",
+  "credit": "© Maison Crivelli · 2023 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000549.000003907.html"
+ },
+ {
+  "src": "/images/game/tom-ford-beauty_2026-07-29-ombre-leather-reserve-autumn-2026_a9ec938831.jpg",
+  "credit": "© Tom Ford Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000081.000081674.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2025-12-01-holiday-build-your-own-kits_d7c0ffdbf6.jpg",
+  "credit": "© Shu Uemura · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000168.000032312.html"
+ },
+ {
+  "src": "/images/game/dior_2026-08-18-rouge-dior-on-stage-ink-sept-2026_a4b7d0e9af.jpg",
+  "credit": "© Dior · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000643.000014810.html"
+ },
+ {
+  "src": "/images/game/lancome_2026-08-31-la-vie-est-belle-l-extrait-cherry_222d9e6de4.jpg",
+  "credit": "© Lancôme · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000328.000012459.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-09-29-the-roadster-watch-returns_c12f52f95f.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000318.000016275.html"
+ },
+ {
+  "src": "/images/game/dior_2026-10-15-la-collection-privee-holiday-editions_2d855a8412.jpg",
+  "credit": "© Dior · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000668.000014810.html"
+ },
+ {
+  "src": "/images/game/cartier_2024-03-12-tank-francaise-for-japan_d248d8bf1b.jpg",
+  "credit": "© Cartier · 2024 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000000201.000016275.html"
+ },
+ {
+  "src": "/images/game/armani-beauty_2025-09-25-crema-nera-cream-renewed-sept-2025_116d363075.jpg",
+  "credit": "© Armani Beauty · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000166.000031444.html"
+ },
+ {
+  "src": "/images/game/dior_2026-09-25-holiday-2026-sweet-atelier-of-dreams_a39bb1a0b4.jpg",
+  "credit": "© Dior · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000657.000014810.html"
+ },
+ {
+  "src": "/images/game/nuxe_2026-11-02-nuxe-prodigieux-christmas-set_8b3083b20c.jpg",
+  "credit": "© Nuxe · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000864.000003907.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2025-12-01-holiday-build-your-own-kits_2c9f903403.jpg",
+  "credit": "© Shu Uemura · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000168.000032312.html"
+ },
+ {
+  "src": "/images/game/kanebo_2026-10-22-kate-jellyfish-cushion-foundation_0301c89ffc.jpg",
+  "credit": "© Kanebo · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000941.000016220.html"
+ },
+ {
+  "src": "/images/game/sisley_2026-02-17-black-rose-radiance-serum_0bfaab1b4a.jpg",
+  "credit": "© Sisley · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000102.000032296.html"
+ },
+ {
+  "src": "/images/game/guerlain_2026-03-18-l-art-la-matiere-textile-collection_58187bdb7e.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000331.000018096.html"
+ },
+ {
+  "src": "/images/game/serge-lutens_2026-02-24-a-new-chapter-in-brand-communication_f3a19172f7.jpg",
+  "credit": "© Serge Lutens · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003058.000005794.html"
+ },
+ {
+  "src": "/images/game/cle-de-peau-beaute_2026-12-09-supreme-line-lotion-and-day-cream_75d6b60338.jpg",
+  "credit": "© Clé de Peau Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000003254.000005794.html"
+ },
+ {
+  "src": "/images/game/bobbi-brown_2026-10-19-holiday-2026-with-the-met_f7ac66fa41.jpg",
+  "credit": "© Bobbi Brown · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000031.000013399.html"
+ },
+ {
+  "src": "/images/game/cle-de-peau-beaute_2026-05-20-synactif-body-cream_9873010562.jpg",
+  "credit": "© Clé de Peau Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000003113.000005794.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-08-28-myst-de-cartier_b762fe53eb.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000000312.000016275.html"
+ },
+ {
+  "src": "/images/game/adidas_2025-08-27-adidas-vibes-mists_aaf20b5a7c.jpg",
+  "credit": "© adidas · 2025 · press release picture, private study",
+  "page": "https://www.coty.com/news/coty-pushes-fragrance-boundaries-with-daring-new-adidas-vibes-scents"
+ },
+ {
+  "src": "/images/game/guerlain_2026-03-18-l-art-la-matiere-textile-collection_7ebe19ce23.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000331.000018096.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2024-03-06-lys-slaberg_fb50b982ff.jpg",
+  "credit": "© Maison Crivelli · 2024 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000611.000003907.html"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-11-04-holiday-blush-and-face-palette_d784a643c2.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000464.000032072.html"
+ },
+ {
+  "src": "/images/game/shiseido_2025-11-26-skincare-face-colour_1e08acbce1.jpg",
+  "credit": "© Shiseido · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003000.000005794.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2025-12-01-holiday-build-your-own-kits_ec7b6a09f4.jpg",
+  "credit": "© Shu Uemura · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000168.000032312.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-11-20-shiseido-men-black-gel-cleanser_3503a302f9.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003237.000005794.html"
+ },
+ {
+  "src": "/images/game/armani-beauty_2026-01-06-lip-maestro-magnet-jan-2026_81622e885d.jpg",
+  "credit": "© Armani Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000169.000031444.html"
+ },
+ {
+  "src": "/images/game/givenchy_2026-09-10-yunah-and-iroha-illit-lip-campaign_dbca6d82aa.jpg",
+  "credit": "© Givenchy · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000429.000002434.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2026-10-22-holiday-2026-advent-calendar-and-sets_7c7bf207ee.jpg",
+  "credit": "© Helena Rubinstein · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000058.000043300.html"
+ },
+ {
+  "src": "/images/game/tommy-hilfiger_2026-11-10-tommy-hilfiger-christmas-sets_abcd9a0e3b.jpg",
+  "credit": "© Tommy Hilfiger · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000865.000003907.html"
+ },
+ {
+  "src": "/images/game/givenchy_2026-12-16-spring-2027-le-nu-rose_0e4e4bdbf1.jpg",
+  "credit": "© Givenchy · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000438.000002434.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2025-10-31-holiday-2025-a-never-ending-journey_583e312c78.jpg",
+  "credit": "© Helena Rubinstein · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000049.000043300.html"
+ },
+ {
+  "src": "/images/game/clarins_2026-12-01-year-of-the-sheep-double-serum-bottles-2027_1059a3769d.jpg",
+  "credit": "© Clarins · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000186.000025416.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2026-03-16-re-plasty-gr-day-cream-april-2026_1bef79391e.jpg",
+  "credit": "© Helena Rubinstein · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000051.000043300.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2023-08-30-neroli-nasimba_f98ba601a4.jpg",
+  "credit": "© Maison Crivelli · 2023 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000549.000003907.html"
+ },
+ {
+  "src": "/images/game/guerlain_2026-12-18-orchidee-imperiale-gold-nobile-cream-2027_6d64263602.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000351.000018096.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2026-11-20-holiday-silver-celebration-kits_aa029d9983.jpg",
+  "credit": "© Shu Uemura · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000194.000032312.html"
+ },
+ {
+  "src": "/images/game/clarins_2026-10-22-clarins-hair-and-scalp-spa-line_13673d9a71.jpg",
+  "credit": "© Clarins · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000183.000025416.html"
+ },
+ {
+  "src": "/images/game/burberry-beauty_2026-03-04-beyond-wear-loose-powder_ae39988e82.jpg",
+  "credit": "© Burberry Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000036.000156470.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2026-05-12-musc-nuraasana_ad366dc211.jpg",
+  "credit": "© Maison Crivelli · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000823.000003907.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-08-27-tank-americaine-two-new-pieces_cedbfdfcf2.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000000311.000016275.html"
+ },
+ {
+  "src": "/images/game/ipsa_2026-09-17-eye-cream-ultimate_a390550dbe.jpg",
+  "credit": "© IPSA · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000085.000100029.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2026-03-03-unlimited-block-booster-primer_41739c2515.jpg",
+  "credit": "© Shu Uemura · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000172.000032312.html"
+ },
+ {
+  "src": "/images/game/pola_2026-11-20-b-a-eye-cream-awards_a26eb30bf3.jpg",
+  "credit": "© Pola · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000763.000036737.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-05-13-high-jewellery-le-chur-des-pierres_2b43038a4b.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000298.000016275.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-06-03-santos-de-cartier-chronograph_fb9d77f06a.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000304.000016275.html"
+ },
+ {
+  "src": "/images/game/guerlain_2026-12-18-l-heure-bleue-hair-mist-and-body-lotion_891578ddf2.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000350.000018096.html"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-11-04-holiday-blush-and-face-palette_24cc60fec9.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000464.000032072.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2025-04-02-safran-secret_7aaf720d03.jpg",
+  "credit": "© Maison Crivelli · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000724.000003907.html"
+ },
+ {
+  "src": "/images/game/valentino-beauty_2026-01-07-amour-sans-detour-parfum_7b0273bfec.jpg",
+  "credit": "© Valentino Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000071.000087989.html"
+ },
+ {
+  "src": "/images/game/maison-crivelli_2026-10-26-maison-crivelli-tobacco-carnaval_4d7c1ab621.jpg",
+  "credit": "© Maison Crivelli · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000856.000003907.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-11-25-shiseido-zen-essence-2027_dd0b066bcf.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003240.000005794.html"
+ },
+ {
+  "src": "/images/game/officine-universelle-buly_2021-05-17-cosmetics-in-agatha-christie-novels_a48f1fad35.jpg",
+  "credit": "© Officine Universelle Buly · 2021 · press release picture, private study",
+  "page": "https://buly1803.com/blogs/bulytheque/petit-voyage-cosmetique-dans-les-romans-dagatha-christie"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-09-30-libre-vanille-couture-returns_aaf35eada2.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000455.000032072.html"
+ },
+ {
+  "src": "/images/game/prada-beauty_2026-08-19-wisteria-collection_9c4da6a695.jpg",
+  "credit": "© Prada Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000079.000090819.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2026-04-01-kinu-care-cc-lip-oil-april-2026_2433cd66a1.jpg",
+  "credit": "© Shu Uemura · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000178.000032312.html"
+ },
+ {
+  "src": "/images/game/armani-beauty_2026-07-31-armani-dolci-blush-aug-2026_0d3257f0b0.jpg",
+  "credit": "© Armani Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000176.000031444.html"
+ },
+ {
+  "src": "/images/game/addiction_2022-10-28-story-of-life-with-photographer-mario-sorrenti-o_304ce2a427.jpg",
+  "credit": "© ADDICTION · 2022 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000044.000046376.html"
+ },
+ {
+  "src": "/images/game/chloe_2026-12-02-chloe-le-nectar-parfum-intense_d674c3f338.jpg",
+  "credit": "© Chloé · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000098.000070412.html"
+ },
+ {
+  "src": "/images/game/givenchy_2026-09-24-de-givenchy-tokyo-mystery-fragrance_bb01f3b816.jpg",
+  "credit": "© Givenchy · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000430.000002434.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2026-10-22-holiday-2026-advent-calendar-and-sets_35b192b5fd.jpg",
+  "credit": "© Helena Rubinstein · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000058.000043300.html"
+ },
+ {
+  "src": "/images/game/officine-universelle-buly_2024-05-15-spring-table-elegance_972c519689.jpg",
+  "credit": "© Officine Universelle Buly · 2024 · press release picture, private study",
+  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire"
+ },
+ {
+  "src": "/images/game/guerlain_2026-03-18-l-art-la-matiere-textile-collection_d946544f6a.jpg",
+  "credit": "© Guerlain · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000331.000018096.html"
+ },
+ {
+  "src": "/images/game/cartier_2026-09-29-the-roadster-watch-returns_24fe4385cc.jpg",
+  "credit": "© Cartier · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000318.000016275.html"
+ },
+ {
+  "src": "/images/game/valentino-beauty_2026-02-04-valentino-les-cires-candles_8f6d43bf41.jpg",
+  "credit": "© Valentino Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000072.000087989.html"
+ },
+ {
+  "src": "/images/game/lancome_2026-08-31-la-vie-est-belle-l-extrait-cherry_e30701497b.jpg",
+  "credit": "© Lancôme · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000328.000012459.html"
+ },
+ {
+  "src": "/images/game/valentino-beauty_2026-02-04-valentino-les-cires-candles_631bae1f5f.jpg",
+  "credit": "© Valentino Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000072.000087989.html"
+ },
+ {
+  "src": "/images/game/ipsa_2025-11-18-ipsa-with-maison-special-part-2_32bbeebafd.jpg",
+  "credit": "© IPSA · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000069.000100029.html"
+ },
+ {
+  "src": "/images/game/penhaligons_2026-10-30-penhaligon-s-holiday-2026_4e489d6b09.jpg",
+  "credit": "© Penhaligon’s · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000859.000003907.html"
+ },
+ {
+  "src": "/images/game/bulgari_2026-12-01-a-new-high-jewellery-workshop-in-rome_d55c671196.jpg",
+  "credit": "© Bulgari · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000001924.000005631.html"
+ },
+ {
+  "src": "/images/game/maison-margiela_2026-10-15-margiela-holiday-2026-october_40335ae084.jpg",
+  "credit": "© Maison Margiela · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000102.000076967.html"
+ },
+ {
+  "src": "/images/game/givenchy_2026-08-20-rouge-givenchy-satin-silk-and-hydra-balm_c81af87f16.jpg",
+  "credit": "© Givenchy · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000425.000002434.html"
+ },
+ {
+  "src": "/images/game/loccitane_2026-09-30-l-occitane-2026-advent-calendars_7a2e5a87d7.jpg",
+  "credit": "© L’Occitane · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000684.000011965.html"
+ },
+ {
+  "src": "/images/game/serge-lutens_2023-09-21-matin-lutens-body-lotion_35bdee648f.jpg",
+  "credit": "© Serge Lutens · 2023 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000002481.000005794.html"
+ },
+ {
+  "src": "/images/game/clinique_2025-09-24-moisture-surge-pop-up-tokyo-2025_16a270bc35.jpg",
+  "credit": "© Clinique · 2025 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000103.000004359.html"
+ },
+ {
+  "src": "/images/game/sisley_2026-05-26-maison-sisley-first-home-collection_66ca003dfc.jpg",
+  "credit": "© Sisley · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000106.000032296.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2026-10-22-holiday-2026-advent-calendar-and-sets_c1a8fb1ffd.jpg",
+  "credit": "© Helena Rubinstein · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000058.000043300.html"
+ },
+ {
+  "src": "/images/game/officine-universelle-buly_2024-03-25-the-officine-does-spring_13387a3e7a.jpg",
+  "credit": "© Officine Universelle Buly · 2024 · press release picture, private study",
+  "page": "https://buly1803.com/blogs/bulytheque/lofficine-fait-le-printemps"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2024-09-20-prodigy-cellglow-oil_93763920fe.jpg",
+  "credit": "© Helena Rubinstein · 2024 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000041.000043300.html"
+ },
+ {
+  "src": "/images/game/officine-universelle-buly_2024-03-25-the-officine-does-spring_e191758e50.jpg",
+  "credit": "© Officine Universelle Buly · 2024 · press release picture, private study",
+  "page": "https://buly1803.com/blogs/bulytheque/lofficine-fait-le-printemps"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-09-29-black-opium-pink-glaze_0e981717bc.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000453.000032072.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-11-26-ultimune-microtension-cream-march-2027_07063c46df.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003244.000005794.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-08-06-future-solution-lx-fukagawa-eiko_d413634390.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003172.000005794.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-09-18-a-fleeting-mysterious-fragrance_491eb77b1c.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003204.000005794.html"
+ },
+ {
+  "src": "/images/game/origen_2025-07-17-origen_a4ef939338.jpg",
+  "credit": "© Origen · 2025 · press release picture, private study",
+  "page": "https://www.coty.com/news/introducing-origen-a-fragrance-collection-where-scent-meets-adventure"
+ },
+ {
+  "src": "/images/game/lancome_2026-08-31-la-vie-est-belle-l-extrait-cherry_8193f4b9fd.jpg",
+  "credit": "© Lancôme · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000328.000012459.html"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-11-04-le-vestiaire-candle-and-35-ml-sizes_cba8bdd125.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000465.000032072.html"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-09-29-black-opium-pink-glaze_6e309f39ff.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000453.000032072.html"
+ },
+ {
+  "src": "/images/game/helena-rubinstein_2026-05-21-re-plasty-eye-and-face-serum-with-tool-june-2026_b055d83649.jpg",
+  "credit": "© Helena Rubinstein · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000052.000043300.html"
+ },
+ {
+  "src": "/images/game/lancome_2026-08-31-la-vie-est-belle-l-extrait-cherry_76ae1ae369.jpg",
+  "credit": "© Lancôme · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000328.000012459.html"
+ },
+ {
+  "src": "/images/game/bobbi-brown_2024-08-01-kim-you-jung-asia-pacific-ambassador_81ccf193ce.jpg",
+  "credit": "© Bobbi Brown · 2024 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000016.000013399.html"
+ },
+ {
+  "src": "/images/game/shu-uemura_2026-11-20-holiday-silver-celebration-kits_35c05561dd.jpg",
+  "credit": "© Shu Uemura · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000194.000032312.html"
+ },
+ {
+  "src": "/images/game/ysl-beaute_2026-09-29-black-opium-pink-glaze_bd99055079.jpg",
+  "credit": "© YSL Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000453.000032072.html"
+ },
+ {
+  "src": "/images/game/clarins_2026-12-01-year-of-the-sheep-double-serum-bottles-2027_6d51ffbcc9.jpg",
+  "credit": "© Clarins · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000186.000025416.html"
+ },
+ {
+  "src": "/images/game/clarins_2026-10-22-clarins-hair-and-scalp-spa-line_f8c220bf1e.jpg",
+  "credit": "© Clarins · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000183.000025416.html"
+ },
+ {
+  "src": "/images/game/adidas_2025-08-27-adidas-vibes-mists_1df40b0650.jpg",
+  "credit": "© adidas · 2025 · press release picture, private study",
+  "page": "https://www.coty.com/news/coty-pushes-fragrance-boundaries-with-daring-new-adidas-vibes-scents"
+ },
+ {
+  "src": "/images/game/equipe-group_2026-11-30-suqqu-holiday-2026-kits_14c9a4b48e.jpg",
+  "credit": "© Equipe group · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000538.000014787.html"
+ },
+ {
+  "src": "/images/game/cle-de-peau-beaute_2026-07-21-supreme-cream_b6c418cf8b.jpg",
+  "credit": "© Clé de Peau Beauté · 2026 · press release picture, private study",
+  "page": "https://prtimes.jp/main/html/rd/p/000003155.000005794.html"
+ },
+ {
+  "src": "/images/game/prada-beauty_2026-08-19-wisteria-collection_fe1f40dd64.jpg",
+  "credit": "© Prada Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000079.000090819.html"
+ },
+ {
+  "src": "/images/game/adidas_2024-09-02-adidas-vibes_7c77f65138.jpg",
+  "credit": "© adidas · 2024 · press release picture, private study",
+  "page": "https://www.coty.com/news/coty-unveils-six-new-mood-fragrances"
+ },
+ {
+  "src": "/images/game/serge-lutens_2024-08-01-point-du-jour_ec0836622d.jpg",
+  "credit": "© Serge Lutens · 2024 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000002691.000005794.html"
+ },
+ {
+  "src": "/images/game/prada-beauty_2026-04-03-prada-touch-launch-event_6d16166832.jpg",
+  "credit": "© Prada Beauty · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000072.000090819.html"
+ },
+ {
+  "src": "/images/game/shiseido_2026-11-26-ultimune-microtension-cream-march-2027_079805d51a.jpg",
+  "credit": "© Shiseido · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000003244.000005794.html"
+ },
+ {
+  "src": "/images/game/penhaligons_2026-10-30-penhaligon-s-holiday-2026_7123dda347.jpg",
+  "credit": "© Penhaligon’s · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000859.000003907.html"
+ },
+ {
+  "src": "/images/game/chloe_2026-10-05-chloe-holiday-sets_4e956e17f5.jpg",
+  "credit": "© Chloé · 2026 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000000094.000070412.html"
+ },
+ {
+  "src": "/images/game/serge-lutens_2022-03-18-feminite-du-bois-at-30_c17380cc0a.jpg",
+  "credit": "© Serge Lutens · 2022 · press release picture, private study",
+  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html"
+ }
+]

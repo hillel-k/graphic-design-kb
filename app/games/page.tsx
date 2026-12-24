@@ -1,0 +1,29 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+export const metadata: Metadata = { title: 'Games', description: 'Short games to train your eye.' };
+
+const GAMES = [
+  { href: '/games/read-the-light', name: 'Read the Light', line: 'How light is that spot? 6 levels.' },
+  { href: '/games/balance', name: 'Balance It', line: 'Find the exposure error and fix it.' },
+];
+
+export default function Page() {
+  return (
+    <main className="mx-auto w-full max-w-xl px-4 py-8">
+      <h1 className="text-2xl font-bold tracking-tight">Games</h1>
+      <p className="mt-1 text-sm text-fd-muted-foreground">Train your eye. Scores stay on this device.</p>
+      <div className="mt-5 grid gap-3">
+        {GAMES.map((g) => (
+          <Link key={g.href} href={g.href} className="flex min-h-16 items-center justify-between rounded-xl border border-fd-border bg-fd-card px-4 py-3 hover:bg-fd-accent/50">
+            <span>
+              <span className="block text-[16px] font-semibold">{g.name}</span>
+              <span className="block text-[13px] text-fd-muted-foreground">{g.line}</span>
+            </span>
+            <span aria-hidden>→</span>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
+}

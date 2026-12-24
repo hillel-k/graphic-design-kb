@@ -44,7 +44,8 @@ for (const file of files) {
     rel === '.nojekyll' ||
     rel.endsWith('.map') ||
     // Large picture library: cached when viewed, not up front
-    rel.startsWith('images/library/')
+    rel.startsWith('images/library/') ||
+    rel.startsWith('images/game/')
   ) {
     continue;
   }

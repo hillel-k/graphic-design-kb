@@ -45,6 +45,9 @@ export function normalizeKbUrl(rawUrl: string): string {
   return MOVED[clean] ?? (clean || '/');
 }
 
+/** The training game moved out of the pages, so it is no longer something to "continue reading". */
+const isGame = (url: string) => url.includes('/luminance-game');
+
 function writeCookie(entry?: ReadingEntry) {
   if (typeof document === 'undefined' || !entry) return;
   try {
@@ -91,13 +94,17 @@ export function loadReadingProgress(): ReadingProgressState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as ReadingProgressState;
+      const lastByPillar = Object.fromEntries(
+        Object.entries(parsed.lastByPillar || {}).filter(([, e]) => e && !isGame(e.url)),
+      ) as ReadingProgressState['lastByPillar'];
+      const last = parsed.lastVisited && !isGame(parsed.lastVisited.url)
+        ? parsed.lastVisited
+        : Object.values(lastByPillar).sort((a, b) => b!.updatedAt - a!.updatedAt)[0];
       return {
-        lastVisited: parsed.lastVisited
-          ? { ...parsed.lastVisited, url: normalizeKbUrl(parsed.lastVisited.url) }
-          : undefined,
-        lastByPillar: parsed.lastByPillar || {},
+        lastVisited: last ? { ...last, url: normalizeKbUrl(last.url) } : undefined,
+        lastByPillar,
         completed: Array.isArray(parsed.completed)
-          ? Array.from(new Set(parsed.completed.map(normalizeKbUrl)))
+          ? Array.from(new Set(parsed.completed.map(normalizeKbUrl))).filter((u) => !isGame(u))
           : [],
       };
     }
@@ -106,7 +113,7 @@ export function loadReadingProgress(): ReadingProgressState {
   }
 
   const cookieEntry = readCookieFallback();
-  if (cookieEntry) {
+  if (cookieEntry && !isGame(cookieEntry.url)) {
     return {
       lastVisited: cookieEntry,
       lastByPillar: { [cookieEntry.pillar]: cookieEntry },

@@ -3,26 +3,10 @@
 import { ArrowRight, Check, Lightbulb, Minus, MoveRight, Plus, RotateCcw, Star, X } from 'lucide-react';
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { encode, freshOrder, LIN, loadPixels, lstar, markSeen, PICTURES } from '@/lib/game';
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const ROUNDS = 10;
 const STORE = 'game-luminance-v1';
-
-const IMAGES = [
-  { src: '/images/visual/refs/heda-still-life.jpg', credit: 'Willem Claesz. Heda, Still Life with a Gilt Cup (1635) · Rijksmuseum, SK-A-4830 / Wikimedia Commons' },
-  { src: '/images/visual/refs/adams-tetons-1942.jpg', credit: 'Ansel Adams, The Tetons and the Snake River (1942) · U.S. National Archives / Wikimedia Commons' },
-  { src: '/images/visual/refs/chanel_no5-edp_2026.jpg', credit: 'Chanel N°5 Eau de Parfum, holiday 2026 packshot · © Chanel, brand product imagery, private study' },
-  { src: '/images/visual/refs/dior_sauvage-edp_2026.jpg', credit: 'Dior Sauvage Eau de Parfum packshot · © Parfums Christian Dior, brand product imagery, private study' },
-  { src: '/images/visual/refs/dior_miss-dior-edp_2026.jpg', credit: 'Miss Dior packshot · © Parfums Christian Dior, from the KB reference set, private study' },
-  { src: '/images/visual/refs/guerlain_mon-guerlain_2017.jpg', credit: 'Mon Guerlain Eau de Parfum packshot (2017) · © Guerlain, from the KB reference set, private study' },
-  { src: '/images/visual/refs/guerlain_orchidee-imperiale-the-longevity-cream_2025.jpg', credit: 'Guerlain Orchidée Impériale cream (2025) · © Guerlain, from the KB reference set, private study' },
-  { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', credit: "Guerlain L'Heure Bleue With Love key visual · © Guerlain, from the KB case studies, private study" },
-  { src: '/images/visual/refs/guerlain_lheure-bleue-edp_2026.jpg', credit: "Guerlain L'Heure Bleue Eau de Parfum packshot · © Guerlain, from the KB reference set, private study" },
-  { src: '/images/visual/refs/guerlain_abeille-royale-double-r-serum_2022.jpg', credit: 'Guerlain Abeille Royale Double R serum · © Guerlain, from the KB reference set, private study' },
-  { src: '/images/visual/refs/dior_jadore-edp_2026.jpg', credit: "Dior J'adore Eau de Parfum packshot · © Parfums Christian Dior, from the KB reference set, private study" },
-  { src: '/images/visual/refs/ysl_libre-edp_2019.jpg', credit: 'Libre Eau de Parfum packshot · © Yves Saint Laurent Beauté, from the KB reference set, private study' },
-  { src: '/images/visual/cases/dior-addict-hero.jpg', credit: 'Dior Addict Rosy Glow · © Parfums Christian Dior, from the KB case studies, private study' },
-];
 
 type Kind = 'compare' | 'guess' | 'stops';
 type Level = { great: number; n: number; name: string; kind: Kind; grey: boolean; gap?: [number, number]; pass: number; goal: string };
@@ -39,62 +23,53 @@ const LEVELS: Level[] = [
 
 // ---------- ground truth ----------
 
-const LIN = Array.from({ length: 256 }, (_, v) => {
-  const c = v / 255;
-  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-});
-const lstar = (Y: number) => (Y <= 216 / 24389 ? (Y * 24389) / 27 : 116 * Math.cbrt(Y) - 16);
-const encode = (Y: number) => Math.round(255 * (Y <= 0.0031308 ? Y * 12.92 : 1.055 * Y ** (1 / 2.4) - 0.055));
-
 type Spot = { x: number; y: number; r: number; Y: number; L: number; rgb: [number, number, number]; chroma: number; around: number };
 type Pic = { i: number; w: number; h: number; colour: string; grey: string; spots: Spot[] };
 
-/** Read the pixels of one image and keep every round patch that is even enough to have one fair answer. */
+/** Read the pixels of one picture and keep only circles that are one tone from edge to edge. */
 async function loadPic(i: number): Promise<Pic> {
-  const img = new Image();
-  img.src = `${BASE}${IMAGES[i].src}`;
-  await img.decode();
-  const w = Math.min(900, img.naturalWidth);
-  const h = Math.round((img.naturalHeight * w) / img.naturalWidth);
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  ctx.drawImage(img, 0, 0, w, h);
+  const { w, h, canvas, ctx, data } = await loadPixels(PICTURES[i].src);
   const colour = canvas.toDataURL('image/jpeg', 0.95);
-  const data = ctx.getImageData(0, 0, w, h);
   const px = data.data;
   const lum = new Float32Array(w * h);
   for (let p = 0; p < w * h; p++) {
     lum[p] = 0.2126 * LIN[px[p * 4]] + 0.7152 * LIN[px[p * 4 + 1]] + 0.0722 * LIN[px[p * 4 + 2]];
   }
 
-  const r = Math.max(6, Math.round(w * 0.014));
+  // r is the circle that is drawn: everything inside it has to be one tone, or the question is not fair.
+  const L = Float32Array.from(lum, lstar);
+  const r = Math.max(10, Math.round(w * 0.032));
+  const inside: number[] = [];
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx * dx + dy * dy <= r * r) inside.push(dy * w + dx);
   const spots: Spot[] = [];
-  for (let y = r * 3; y < h - r * 3; y += r * 2) {
-    for (let x = r * 3; x < w - r * 3; x += r * 2) {
-      let n = 0, sY = 0, sL = 0, sL2 = 0, R = 0, G = 0, B = 0;
-      for (let dy = -r; dy <= r; dy++) {
-        for (let dx = -r; dx <= r; dx++) {
-          if (dx * dx + dy * dy > r * r) continue;
-          const p = (y + dy) * w + x + dx;
-          const L = lstar(lum[p]);
-          n++; sY += lum[p]; sL += L; sL2 += L * L;
-          R += px[p * 4]; G += px[p * 4 + 1]; B += px[p * 4 + 2];
-        }
-      }
-      const sd = Math.sqrt(Math.max(0, sL2 / n - (sL / n) ** 2));
-      if (sd > 3) continue;
+  const step = Math.round(r * 0.8);
+  for (let y = r + 4; y < h - r - 4; y += step) {
+    for (let x = r + 4; x < w - r - 4; x += step) {
+      const c = y * w + x;
+      let sL = 0;
+      for (const o of inside) sL += L[c + o];
+      const m = sL / inside.length;
       // Pure white and pure black backdrops are free points, so they are never asked about.
-      if (sL / n > 99 || sL / n < 1) continue;
+      if (m > 98 || m < 2) continue;
+      let off = 0;
+      const most = inside.length * 0.01;
+      for (const o of inside) if (Math.abs(L[c + o] - m) > 6 && ++off > most) break;
+      if (off > most) continue;
+      let sY = 0, R = 0, G = 0, B = 0;
+      for (const o of inside) {
+        const p = c + o;
+        sY += lum[p]; R += px[p * 4]; G += px[p * 4 + 1]; B += px[p * 4 + 2];
+      }
+      const n = inside.length;
       const rgb: [number, number, number] = [Math.round(R / n), Math.round(G / n), Math.round(B / n)];
-      // Average light in the ring around the patch: what can push its appearance up or down.
+
+      // Average light just outside the circle: what can push its appearance up or down.
       let aY = 0, an = 0;
-      const R2 = r * 5;
-      for (let dy = -R2; dy <= R2; dy += 2) {
-        for (let dx = -R2; dx <= R2; dx += 2) {
+      const R2 = r * 3;
+      for (let dy = -R2; dy <= R2; dy += 3) {
+        for (let dx = -R2; dx <= R2; dx += 3) {
           const d = Math.hypot(dx, dy);
-          if (d < r * 1.5 || d > R2 || x + dx < 0 || x + dx >= w || y + dy < 0 || y + dy >= h) continue;
+          if (d < r * 1.2 || d > R2 || x + dx < 0 || x + dx >= w || y + dy < 0 || y + dy >= h) continue;
           aY += lum[(y + dy) * w + x + dx]; an++;
         }
       }
@@ -125,6 +100,8 @@ function sample(spots: Spot[], colourful: boolean): Spot {
 }
 
 function makeSpots(pic: Pic, level: Level, weak: number | null): Spot[] | null {
+  // A picture with too few even areas has no fair question in it.
+  if (pic.spots.length < 3) return null;
   if (level.kind === 'guess') {
     // Half the time, practise the lightness band you miss most.
     const hard = weak === null ? [] : pic.spots.filter((s) => bandOf(s.L) === weak);
@@ -133,7 +110,7 @@ function makeSpots(pic: Pic, level: Level, weak: number | null): Spot[] | null {
   for (let t = 0; t < 300; t++) {
     const a = sample(pic.spots, !level.grey);
     const b = sample(pic.spots, !level.grey);
-    if (Math.hypot(a.x - b.x, a.y - b.y) < a.r * 6) continue;
+    if (Math.hypot(a.x - b.x, a.y - b.y) < a.r * 3) continue;
     const gap = Math.abs(a.L - b.L);
     if (level.gap && gap >= level.gap[0] && gap <= level.gap[1]) return [a, b];
     // Stops: leave out near-black, where JPEG noise makes a ratio unreliable.
@@ -341,19 +318,19 @@ function Picture({ pic, spots, grey, alone, onPick }: { pic: Pic; spots: Spot[];
     <div className="relative flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
       <div className="relative" style={{ aspectRatio: `${pic.w} / ${pic.h}`, width: `min(100cqw, calc(100cqh * ${pic.w / pic.h}))` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={grey ? pic.grey : pic.colour} alt={IMAGES[pic.i].credit} className="h-full w-full rounded-lg" draggable={false} />
+        <img src={grey ? pic.grey : pic.colour} alt={PICTURES[pic.i].credit} className="h-full w-full rounded-lg" draggable={false} />
         <svg viewBox={`0 0 ${pic.w} ${pic.h}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
           {alone && <rect x={-2} y={-2} width={pic.w + 4} height={pic.h + 4} fill="rgb(119,119,119)" />}
           {alone && spots.map((s, k) => {
             const g = encode(s.Y);
-            return <circle key={k} cx={s.x} cy={s.y} r={s.r * 2.2} fill={grey ? `rgb(${g},${g},${g})` : `rgb(${s.rgb.join(',')})`} />;
+            return <circle key={k} cx={s.x} cy={s.y} r={s.r} fill={grey ? `rgb(${g},${g},${g})` : `rgb(${s.rgb.join(',')})`} />;
           })}
           {spots.map((s, k) => {
-            // The ring sits well outside the patch so it does not change how the patch looks.
-            const R = s.r * 2.4;
+            // The ring is the edge of the measured circle: what you see inside is what is scored.
+            const R = s.r;
             return (
               <g key={k}>
-                {onPick && <circle cx={s.x} cy={s.y} r={Math.max(R, pic.w / 14)} fill="transparent" className="pointer-events-auto cursor-pointer" onClick={() => onPick(k)} />}
+                {onPick && <circle cx={s.x} cy={s.y} r={Math.max(R * 1.5, pic.w / 14)} fill="transparent" className="pointer-events-auto cursor-pointer" onClick={() => onPick(k)} />}
                 {!alone && <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#000" strokeWidth={pic.w / 150} />}
                 {!alone && <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#fff" strokeWidth={pic.w / 350} />}
                 {spots.length > 1 && (
@@ -433,27 +410,29 @@ export function LuminanceGame() {
     const lv = LEVELS[n - 1];
     setLevel(n); setLoading(true); setError(false);
     try {
-      const chosen = IMAGES.map((_, k) => k).sort(() => Math.random() - 0.5).slice(0, 6);
-      const pics = await Promise.all(
-        chosen.map((k) => {
-          let p = cache.current.get(k);
-          if (!p) {
-            p = loadPic(k);
-            p.catch(() => cache.current.delete(k));
-            cache.current.set(k, p);
-          }
-          return p;
-        }),
-      );
+      const order = freshOrder();
       const qs: Q[] = [];
-      let order: Pic[] = [];
-      for (let t = 0; qs.length < ROUNDS && t < 100; t++) {
-        if (!order.length) order = [...pics].sort(() => Math.random() - 0.5);
-        const pic = order.pop()!;
-        const spots = makeSpots(pic, lv, weakBand(loadRuns()));
-        if (spots) qs.push({ pic, spots });
+      const weak = weakBand(loadRuns());
+      for (let at = 0; qs.length < ROUNDS && at < order.length; at += 12) {
+        const pics = await Promise.all(
+          order.slice(at, at + 12).map((k) => {
+            let p = cache.current.get(k);
+            if (!p) {
+              p = loadPic(k);
+              p.catch(() => cache.current.delete(k));
+              cache.current.set(k, p);
+            }
+            return p;
+          }),
+        );
+        for (const pic of pics) {
+          const spots = qs.length < ROUNDS && makeSpots(pic, lv, weak);
+          if (spots) qs.push({ pic, spots });
+        }
       }
       if (qs.length < ROUNDS) throw new Error('not enough spots');
+      markSeen(qs.map((q) => q.pic.i));
+      cache.current.clear();
       setQueue(qs); setI(0); setAnswers([]); setResult(null); setView(lv.grey ? 'grey' : 'colour'); setMoved(false); setValue(lv.kind === 'stops' ? 1 : 50);
       show();
     } catch {
@@ -643,7 +622,10 @@ export function LuminanceGame() {
                       <Swatches spots={q.spots} greys={view === 'grey' || L.grey} />
                     </>
                   )}
-                  <p className="mt-2 text-[11px] text-fd-muted-foreground">{IMAGES[q.pic.i].credit}</p>
+                  <p className="mt-2 text-[11px] text-fd-muted-foreground">
+                    {PICTURES[q.pic.i].credit}
+                    {PICTURES[q.pic.i].page && <> · <a href={PICTURES[q.pic.i].page} target="_blank" rel="noreferrer" className="underline">source</a></>}
+                  </p>
                 </div>
                 {result && (
                   <div className="shrink-0 border-t border-fd-border p-3">

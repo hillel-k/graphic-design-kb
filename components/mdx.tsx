@@ -66,7 +66,6 @@ import { PickReveal, SortChips, RankGuess, HueBars } from './demos-c1';
 import { ChoiceQuiz, BeforeAfter, WeightGuess } from './demos-c2';
 import { SaliencyCompare } from './saliency-compare';
 import { PageQuiz } from './page-quiz';
-import { LuminanceGame } from './luminance-game';
 import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips, WorkProbe } from './luminance-diagrams';
 
 import { DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, GlassFields, LiquidCard, RoundMetal, BoxFamilies, TextureRake } from './photo-diagrams';
@@ -192,7 +191,6 @@ export function getMDXComponents(components?: MDXComponents) {
     WeightGuess,
     SaliencyCompare,
     PageQuiz,
-    LuminanceGame,
     DisplayPipelineDiagram,
     GamutDiagram,
     CodeToLightDiagram,

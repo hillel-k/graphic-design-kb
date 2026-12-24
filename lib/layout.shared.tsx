@@ -24,6 +24,11 @@ export function baseOptions(): BaseLayoutProps {
         active: 'nested-url',
       },
       {
+        text: 'Games',
+        url: '/games',
+        active: 'nested-url',
+      },
+      {
         text: 'Reference',
         url: '/reference',
         active: 'nested-url',
