@@ -23,11 +23,14 @@ The view transform changes how you **see** the render, not the light inside it. 
 - **Gold** loses brightness and warmth.
 - Strong **reds and blues** get darker, so a logo or pack colour can drift.
 
-## On a real picture
+## On a real photograph
 
-<DocFigure src="/images/visual/aces/serum.jpg" alt="An Orchidée Impériale key visual shown three ways: no ACES, ACES 1.0 and ACES 2.0; the white centre turns grey in the ACES versions" caption="Our simulation: the finished picture treated as a linear render. Not how Guerlain made it." credit="Orchidée Impériale key visual © Guerlain, from Koichiro Doi Studio (koichirodoistudio.com)" aspect="natural" />
+<DocFigure src="/images/visual/aces/studio.jpg" alt="The same photo studio shown with no ACES, ACES 1.0 and ACES 2.0: the softbox grid is blown out with no ACES and visible with ACES, while the white wall turns greyer" caption="One file of real light values, three views, same exposure" credit="“Studio Small 09” HDRI by Sergej Majboroda, Poly Haven (polyhaven.com/a/studio_small_09), CC0. Views applied by us with OpenColorIO." aspect="natural" />
 
-Look at the white behind the sphere. It is pure with no ACES, and grey under both ACES views.
+This is a high-dynamic-range photograph: its values are linear, like a render. Nothing was retouched between the three views.
+
+- **What ACES saves:** with no ACES, the big softbox is a flat white shape. With ACES you see its grid, and the lamp on the left gets an edge.
+- **What it costs:** the white wall and panel turn greyer, and the dark side of the room gets darker.
 
 ## What to do
 
