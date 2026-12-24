@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Check, Lightbulb, Minus, MoveRight, Plus, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Lightbulb, Minus, MoveRight, Plus, RotateCcw, Star, X } from 'lucide-react';
 import React from 'react';
 import { createPortal } from 'react-dom';
 
@@ -17,20 +17,24 @@ const IMAGES = [
   { src: '/images/visual/refs/guerlain_mon-guerlain_2017.jpg', credit: 'Mon Guerlain Eau de Parfum packshot (2017) · © Guerlain, from the KB reference set, private study' },
   { src: '/images/visual/refs/guerlain_orchidee-imperiale-the-longevity-cream_2025.jpg', credit: 'Guerlain Orchidée Impériale cream (2025) · © Guerlain, from the KB reference set, private study' },
   { src: '/images/visual/cases/guerlain-lheure-bleue-with-love.jpg', credit: "Guerlain L'Heure Bleue With Love key visual · © Guerlain, from the KB case studies, private study" },
+  { src: '/images/visual/refs/guerlain_lheure-bleue-edp_2026.jpg', credit: "Guerlain L'Heure Bleue Eau de Parfum packshot · © Guerlain, from the KB reference set, private study" },
+  { src: '/images/visual/refs/guerlain_abeille-royale-double-r-serum_2022.jpg', credit: 'Guerlain Abeille Royale Double R serum · © Guerlain, from the KB reference set, private study' },
+  { src: '/images/visual/refs/dior_jadore-edp_2026.jpg', credit: "Dior J'adore Eau de Parfum packshot · © Parfums Christian Dior, from the KB reference set, private study" },
+  { src: '/images/visual/refs/ysl_libre-edp_2019.jpg', credit: 'Libre Eau de Parfum packshot · © Yves Saint Laurent Beauté, from the KB reference set, private study' },
   { src: '/images/visual/cases/dior-addict-hero.jpg', credit: 'Dior Addict Rosy Glow · © Parfums Christian Dior, from the KB case studies, private study' },
 ];
 
 type Kind = 'compare' | 'guess' | 'stops';
-type Level = { n: number; name: string; kind: Kind; grey: boolean; gap?: [number, number]; pass: number; goal: string };
+type Level = { great: number; n: number; name: string; kind: Kind; grey: boolean; gap?: [number, number]; pass: number; goal: string };
 
 /** Pass marks are our own choice, not a published standard. */
 const LEVELS: Level[] = [
-  { n: 1, name: 'Which is lighter? Big gaps, grey', kind: 'compare', grey: true, gap: [15, 40], pass: 90, goal: '9 of 10 right' },
-  { n: 2, name: 'Which is lighter? Small gaps, grey', kind: 'compare', grey: true, gap: [4, 12], pass: 80, goal: '8 of 10 right' },
-  { n: 3, name: 'Which is lighter? In colour', kind: 'compare', grey: false, gap: [4, 15], pass: 80, goal: '8 of 10 right' },
-  { n: 4, name: 'How light is it? 0 to 100, grey', kind: 'guess', grey: true, pass: 68, goal: 'average miss of 8 or less' },
-  { n: 5, name: 'How light is it? 0 to 100, colour', kind: 'guess', grey: false, pass: 68, goal: 'average miss of 8 or less' },
-  { n: 6, name: 'How many stops apart? In colour', kind: 'stops', grey: false, pass: 75, goal: 'average miss of half a stop or less' },
+  { great: 100, n: 1, name: 'Big gaps', kind: 'compare', grey: true, gap: [15, 40], pass: 90, goal: '9 of 10 right' },
+  { great: 100, n: 2, name: 'Small gaps', kind: 'compare', grey: true, gap: [4, 12], pass: 80, goal: '8 of 10 right' },
+  { great: 100, n: 3, name: 'Colour gaps', kind: 'compare', grey: false, gap: [4, 15], pass: 80, goal: '8 of 10 right' },
+  { great: 80, n: 4, name: 'Name the grey', kind: 'guess', grey: true, pass: 68, goal: 'average miss of 8 or less' },
+  { great: 80, n: 5, name: 'Name the colour', kind: 'guess', grey: false, pass: 68, goal: 'average miss of 8 or less' },
+  { great: 85, n: 6, name: 'Count the stops', kind: 'stops', grey: false, pass: 75, goal: 'average miss of half a stop or less' },
 ];
 
 // ---------- ground truth ----------
@@ -42,7 +46,7 @@ const LIN = Array.from({ length: 256 }, (_, v) => {
 const lstar = (Y: number) => (Y <= 216 / 24389 ? (Y * 24389) / 27 : 116 * Math.cbrt(Y) - 16);
 const encode = (Y: number) => Math.round(255 * (Y <= 0.0031308 ? Y * 12.92 : 1.055 * Y ** (1 / 2.4) - 0.055));
 
-type Spot = { x: number; y: number; r: number; Y: number; L: number; rgb: [number, number, number]; chroma: number };
+type Spot = { x: number; y: number; r: number; Y: number; L: number; rgb: [number, number, number]; chroma: number; around: number };
 type Pic = { i: number; w: number; h: number; colour: string; grey: string; spots: Spot[] };
 
 /** Read the pixels of one image and keep every round patch that is even enough to have one fair answer. */
@@ -81,8 +85,20 @@ async function loadPic(i: number): Promise<Pic> {
       }
       const sd = Math.sqrt(Math.max(0, sL2 / n - (sL / n) ** 2));
       if (sd > 3) continue;
+      // Pure white and pure black backdrops are free points, so they are never asked about.
+      if (sL / n > 99 || sL / n < 1) continue;
       const rgb: [number, number, number] = [Math.round(R / n), Math.round(G / n), Math.round(B / n)];
-      spots.push({ x, y, r, Y: sY / n, L: lstar(sY / n), rgb, chroma: Math.max(...rgb) - Math.min(...rgb) });
+      // Average light in the ring around the patch: what can push its appearance up or down.
+      let aY = 0, an = 0;
+      const R2 = r * 5;
+      for (let dy = -R2; dy <= R2; dy += 2) {
+        for (let dx = -R2; dx <= R2; dx += 2) {
+          const d = Math.hypot(dx, dy);
+          if (d < r * 1.5 || d > R2 || x + dx < 0 || x + dx >= w || y + dy < 0 || y + dy >= h) continue;
+          aY += lum[(y + dy) * w + x + dx]; an++;
+        }
+      }
+      spots.push({ around: lstar(aY / an), x, y, r, Y: sY / n, L: lstar(sY / n), rgb, chroma: Math.max(...rgb) - Math.min(...rgb) });
     }
   }
 
@@ -108,8 +124,12 @@ function sample(spots: Spot[], colourful: boolean): Spot {
   return pick(pick(bands));
 }
 
-function makeSpots(pic: Pic, level: Level): Spot[] | null {
-  if (level.kind === 'guess') return [sample(pic.spots, !level.grey)];
+function makeSpots(pic: Pic, level: Level, weak: number | null): Spot[] | null {
+  if (level.kind === 'guess') {
+    // Half the time, practise the lightness band you miss most.
+    const hard = weak === null ? [] : pic.spots.filter((s) => bandOf(s.L) === weak);
+    return [sample(hard.length && Math.random() < 0.5 ? hard : pic.spots, !level.grey)];
+  }
   for (let t = 0; t < 300; t++) {
     const a = sample(pic.spots, !level.grey);
     const b = sample(pic.spots, !level.grey);
@@ -123,6 +143,45 @@ function makeSpots(pic: Pic, level: Level): Spot[] | null {
   }
   return null;
 }
+
+// ---------- why a miss happens ----------
+
+const COLOUR_REASON = 'strong colour tends to look lighter than it measures (the Helmholtz–Kohlrausch effect).';
+
+/** A likely cause, read from the picture. It is a hint, not a diagnosis of your eye. */
+function reason(kind: Kind, grey: boolean, spots: Spot[], choice: number): string | null {
+  const [a, b] = spots;
+  if (kind === 'compare') {
+    const picked = spots[choice], other = spots[1 - choice];
+    if (other.around - picked.around > 12) return `${'AB'[choice]} sits on darker surroundings, which can make it look lighter.`;
+    if (!grey && picked.chroma - other.chroma > 40) return `${'AB'[choice]} is more colourful, and ${COLOUR_REASON}`;
+    return null;
+  }
+  if (kind === 'guess') {
+    const tooLight = choice > a.L;
+    if (tooLight && a.L - a.around > 15) return 'the darker area around it can make it look lighter.';
+    if (!tooLight && a.around - a.L > 15) return 'the lighter area around it can make it look darker.';
+    if (!grey && tooLight && a.chroma > 60) return COLOUR_REASON;
+    return null;
+  }
+  const truth = stopsBetween(a.Y, b.Y);
+  if (choice < truth && b.L < 25) return 'B is very dark, where a small visible step is already a large ratio of light.';
+  if (choice > truth && a.L > 70) return 'both ends look far apart, but in light terms the ratio is smaller than it looks.';
+  return null;
+}
+
+/** The lightness band with the biggest average miss, once there is enough to tell. */
+function weakBand(runs: Run[]): number | null {
+  const g = runs.filter((r) => LEVELS[r.level - 1].kind === 'guess').flatMap((r) => r.answers).slice(-50);
+  const m = [0, 1, 2].map((b) => {
+    const x = g.filter((a) => a.band === b).map((a) => a.miss);
+    return x.length >= 5 ? mean(x) : 0;
+  });
+  const worst = Math.max(...m);
+  return worst > 8 ? m.indexOf(worst) : null;
+}
+
+const bandOf = (L: number) => (L < 35 ? 0 : L > 65 ? 2 : 1);
 
 // ---------- score history ----------
 
@@ -183,6 +242,50 @@ function habits(runs: Run[]): string[] {
   return out;
 }
 
+// ---------- stars ----------
+
+/** One star: close to the pass mark. Two: passed. Three: excellent. */
+const starsFor = (L: Level, score: number) => (score >= L.great ? 3 : score >= L.pass ? 2 : score >= L.pass - 20 ? 1 : 0);
+
+function Stars({ n, big }: { n: number; big?: boolean }) {
+  return (
+    <span role="img" aria-label={`${n} of 3 stars`} className="inline-flex gap-1">
+      {[0, 1, 2].map((k) => (
+        <Star key={k} aria-hidden className={`${big ? 'size-10' : 'size-4'} ${k < n ? 'fill-amber-400 text-amber-400' : 'text-fd-muted-foreground/40'} ${big && k < n ? 'kb-pop' : ''}`} style={big ? { animationDelay: `${k * 0.15}s` } : undefined} />
+      ))}
+    </span>
+  );
+}
+
+/** Where the answer was, and where you put it, on one line. */
+function Gauge({ guess, truth, max }: { guess: number; truth: number; max: number }) {
+  const at = (v: number) => `${(Math.min(max, Math.max(0, v)) / max) * 100}%`;
+  return (
+    <div className="mx-2 mt-3" aria-hidden>
+      <div className="relative h-2 rounded-full bg-fd-muted">
+        <div className="absolute h-2 bg-amber-400/60" style={{ left: at(Math.min(guess, truth)), width: at(Math.abs(guess - truth)) }} />
+        <span className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-fd-foreground bg-fd-background" style={{ left: at(guess) }} />
+        <span className="absolute top-1/2 h-5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500" style={{ left: at(truth) }} />
+      </div>
+      <div className="mt-2 flex justify-between text-[11px] text-fd-muted-foreground"><span>0</span><span>○ you · <span className="text-emerald-600">▌</span>answer</span><span>{max}</span></div>
+    </div>
+  );
+}
+
+/** Level 4 only: known greys to compare against, as training wheels before the colour level. */
+function Ladder() {
+  return (
+    <div className="mt-2">
+      <div className="flex overflow-hidden rounded-md border border-fd-border">
+        {[0, 25, 50, 75, 100].map((v) => {
+          const g = encode(v <= 8 ? (v * 27) / 24389 : ((v + 16) / 116) ** 3);
+          return <span key={v} className="flex h-7 flex-1 items-end justify-center text-[11px] font-semibold" style={{ background: `rgb(${g},${g},${g})`, color: v < 50 ? '#fff' : '#000' }}>{v}</span>;
+        })}
+      </div>
+    </div>
+  );
+}
+
 // ---------- tips ----------
 
 const TIPS: Record<Kind, string[]> = {
@@ -206,6 +309,13 @@ const TIPS: Record<Kind, string[]> = {
   ],
 };
 
+/** The method, shown once before the first question of a new level. */
+const METHOD: Record<Kind, string> = {
+  compare: 'Look at both spots, pick one, then check “Spot alone” to see them without surroundings.',
+  guess: 'Find the darkest and lightest parts of the picture first, then place the spot between them.',
+  stops: 'Halve the light step by step from A until you reach B. Each halving is one stop.',
+};
+
 /** The tip that fits this level, rotating so the same one is not repeated straight away. */
 const tipFor = (L: Level, n: number) => {
   const list = L.grey ? TIPS[L.kind].filter((t) => !t.startsWith('In colour')) : TIPS[L.kind];
@@ -226,20 +336,26 @@ function Tip({ children }: { children: React.ReactNode }) {
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-fd-foreground px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90 disabled:opacity-40';
 const ghost = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-4 py-2.5 text-[13px] font-medium text-fd-foreground hover:bg-fd-muted';
 
-function Picture({ pic, spots, grey }: { pic: Pic; spots: Spot[]; grey: boolean }) {
+function Picture({ pic, spots, grey, alone, onPick }: { pic: Pic; spots: Spot[]; grey: boolean; alone?: boolean; onPick?: (k: number) => void }) {
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
       <div className="relative" style={{ aspectRatio: `${pic.w} / ${pic.h}`, width: `min(100cqw, calc(100cqh * ${pic.w / pic.h}))` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={grey ? pic.grey : pic.colour} alt={IMAGES[pic.i].credit} className="h-full w-full rounded-lg" draggable={false} />
         <svg viewBox={`0 0 ${pic.w} ${pic.h}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+          {alone && <rect x={-2} y={-2} width={pic.w + 4} height={pic.h + 4} fill="rgb(119,119,119)" />}
+          {alone && spots.map((s, k) => {
+            const g = encode(s.Y);
+            return <circle key={k} cx={s.x} cy={s.y} r={s.r * 2.2} fill={grey ? `rgb(${g},${g},${g})` : `rgb(${s.rgb.join(',')})`} />;
+          })}
           {spots.map((s, k) => {
             // The ring sits well outside the patch so it does not change how the patch looks.
             const R = s.r * 2.4;
             return (
               <g key={k}>
-                <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#000" strokeWidth={pic.w / 150} />
-                <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#fff" strokeWidth={pic.w / 350} />
+                {onPick && <circle cx={s.x} cy={s.y} r={Math.max(R, pic.w / 14)} fill="transparent" className="pointer-events-auto cursor-pointer" onClick={() => onPick(k)} />}
+                {!alone && <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#000" strokeWidth={pic.w / 150} />}
+                {!alone && <circle cx={s.x} cy={s.y} r={R} fill="none" stroke="#fff" strokeWidth={pic.w / 350} />}
                 {spots.length > 1 && (
                   <text x={s.x} y={s.y - R - pic.w / 80} textAnchor="middle" fontSize={pic.w / 20} fontWeight="700" fill="#fff" stroke="#000" strokeWidth={pic.w / 200} paintOrder="stroke">{'AB'[k]}</text>
                 )}
@@ -255,10 +371,10 @@ function Picture({ pic, spots, grey }: { pic: Pic; spots: Spot[]; grey: boolean 
 /** The patches cut out and set side by side on mid grey: what is left when the surroundings are gone. */
 function Swatches({ spots, greys }: { spots: Spot[]; greys?: boolean }) {
   return (
-    <div className="mt-2 flex justify-center gap-2 rounded-md p-3" style={{ background: 'rgb(119,119,119)' }}>
+    <div className="mt-2 flex justify-center gap-2 rounded-md p-2" style={{ background: 'rgb(119,119,119)' }}>
       {spots.map((s, k) => (
         <div key={k} className="flex flex-col items-center gap-1">
-          <div className="size-16 rounded-sm" style={{ background: greys ? `rgb(${encode(s.Y)},${encode(s.Y)},${encode(s.Y)})` : `rgb(${s.rgb.join(',')})` }} />
+          <div className="size-11 rounded-sm" style={{ background: greys ? `rgb(${encode(s.Y)},${encode(s.Y)},${encode(s.Y)})` : `rgb(${s.rgb.join(',')})` }} />
           <span className="rounded-sm bg-black px-1.5 text-[12px] font-semibold text-white">{spots.length > 1 ? `${'AB'[k]}: ` : ''}{Math.round(s.L)}</span>
         </div>
       ))}
@@ -275,9 +391,10 @@ export function LuminanceGame() {
   const [open, setOpen] = React.useState(false);
   const [i, setI] = React.useState(0);
   const [answers, setAnswers] = React.useState<Answer[]>([]);
-  const [result, setResult] = React.useState<{ answer: Answer; text: string; right: boolean } | null>(null);
+  const [result, setResult] = React.useState<{ answer: Answer; text: string; right: boolean; guess: number; truth: number; why: string | null } | null>(null);
   const [value, setValue] = React.useState(50);
-  const [showGrey, setShowGrey] = React.useState(false);
+  const [moved, setMoved] = React.useState(false);
+  const [view, setView] = React.useState<'colour' | 'grey' | 'alone'>('colour');
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState(false);
   const cache = React.useRef(new Map<number, Promise<Pic>>());
@@ -316,8 +433,9 @@ export function LuminanceGame() {
     const lv = LEVELS[n - 1];
     setLevel(n); setLoading(true); setError(false);
     try {
+      const chosen = IMAGES.map((_, k) => k).sort(() => Math.random() - 0.5).slice(0, 6);
       const pics = await Promise.all(
-        IMAGES.map((_, k) => {
+        chosen.map((k) => {
           let p = cache.current.get(k);
           if (!p) {
             p = loadPic(k);
@@ -332,11 +450,11 @@ export function LuminanceGame() {
       for (let t = 0; qs.length < ROUNDS && t < 100; t++) {
         if (!order.length) order = [...pics].sort(() => Math.random() - 0.5);
         const pic = order.pop()!;
-        const spots = makeSpots(pic, lv);
+        const spots = makeSpots(pic, lv, weakBand(loadRuns()));
         if (spots) qs.push({ pic, spots });
       }
       if (qs.length < ROUNDS) throw new Error('not enough spots');
-      setQueue(qs); setI(0); setAnswers([]); setResult(null); setShowGrey(false); setValue(lv.kind === 'stops' ? 1 : 50);
+      setQueue(qs); setI(0); setAnswers([]); setResult(null); setView(lv.grey ? 'grey' : 'colour'); setMoved(false); setValue(lv.kind === 'stops' ? 1 : 50);
       show();
     } catch {
       setError(true);
@@ -349,7 +467,7 @@ export function LuminanceGame() {
   const submit = (choice: number) => {
     if (!q || result) return;
     const [a, b] = q.spots;
-    let answer: Answer, text: string, right: boolean;
+    let answer: Answer, text: string, right: boolean, actual = 0;
     if (L.kind === 'compare') {
       const truth = a.L > b.L ? 0 : 1;
       right = choice === truth;
@@ -357,14 +475,16 @@ export function LuminanceGame() {
       const gap = Math.round(Math.abs(a.L - b.L));
       text = right ? `Yes, ${'AB'[truth]} is lighter, by ${gap} points.` : `This time it is ${'AB'[truth]}, lighter by ${gap} points.`;
     } else if (L.kind === 'guess') {
+      actual = a.L;
       const signed = choice - a.L;
       const miss = Math.abs(signed);
       right = miss <= 8;
-      answer = { score: Math.max(0, Math.round(100 - 4 * miss)), miss, signed, band: a.L < 35 ? 0 : a.L > 65 ? 2 : 1, vivid: a.chroma > 50 };
+      answer = { score: Math.max(0, Math.round(100 - 4 * miss)), miss, signed, band: bandOf(a.L), vivid: a.chroma > 50 };
       const lead = miss < 1.5 ? 'Spot on' : right ? 'Nice read' : miss <= 15 ? 'Close' : 'Good try';
       text = `${lead}. It is ${Math.round(a.L)}, you said ${choice}${miss < 1.5 ? '' : ` (${Math.round(miss)} too ${signed > 0 ? 'light' : 'dark'})`}.`;
     } else {
       const truth = stopsBetween(a.Y, b.Y);
+      actual = truth;
       const signed = choice - truth;
       const miss = Math.abs(signed);
       right = miss <= 0.5;
@@ -373,7 +493,7 @@ export function LuminanceGame() {
       text = `${lead}. It is ${truth.toFixed(1)} stops (A sends ${(a.Y / b.Y).toFixed(1)}× the light). You said ${choice}.`;
     }
     navigator.vibrate?.(right ? 15 : 35);
-    setResult({ answer, text, right });
+    setResult({ answer, text, right, guess: choice, truth: actual, why: right ? null : reason(L.kind, L.grey, q.spots, choice) });
     setAnswers((x) => [...x, answer]);
   };
 
@@ -386,7 +506,7 @@ export function LuminanceGame() {
     } else {
       setValue(L.kind === 'stops' ? 1 : 50);
     }
-    setResult(null); setShowGrey(false); setI(i + 1);
+    setResult(null); setView(L.grey ? 'grey' : 'colour'); setMoved(false); setI(i + 1);
   };
 
   const tip = suggest(runs);
@@ -398,6 +518,10 @@ export function LuminanceGame() {
   let streak = 0;
   for (let k = answers.length - 1; k >= 0 && (L.kind === 'compare' ? answers[k].miss > 0 : answers[k].miss > (L.kind === 'guess' ? 8 : 0.5)); k--) streak++;
 
+  const good = (a: Answer) => (L.kind === 'compare' ? a.miss === 0 : a.miss <= (L.kind === 'guess' ? 8 : 0.5));
+  let combo = 0;
+  while (combo < answers.length && good(answers[answers.length - 1 - combo])) combo++;
+
   // Rounds below the pass mark in a row on a level.
   const misses = (n: number) => {
     const mine = runs.filter((r) => r.level === n);
@@ -408,10 +532,14 @@ export function LuminanceGame() {
   const stuck = misses(tip.level);
   const previous = lastRun && runs.filter((r) => r.level === lastRun.level).at(-2);
   const rise = previous ? lastRun.score - previous.score : 0;
+  const earlier = lastRun ? runs.filter((r) => r.level === lastRun.level).slice(0, -1) : [];
+  const newBest = earlier.length > 0 && lastRun.score > Math.max(...earlier.map((r) => r.score));
   const passedRun = !!lastRun && lastRun.score >= L.pass;
   const headline = passedRun ? 'Nicely done' : lastRun && lastRun.score >= L.pass - 15 ? 'Nearly there' : 'Good practice';
+  const bestStars = (lv: Level) => Math.max(0, ...runs.filter((r) => r.level === lv.n).map((r) => starsFor(lv, r.score)));
   const nudge = (d: number) => {
     const max = L.kind === 'guess' ? 100 : 6;
+    setMoved(true);
     setValue((v) => Math.min(max, Math.max(0, v + d * (L.kind === 'guess' ? 1 : 0.5))));
   };
 
@@ -421,7 +549,7 @@ export function LuminanceGame() {
         <div className="text-[12px] font-semibold uppercase tracking-widest text-fd-muted-foreground">Suggested</div>
         <div className="mt-1 text-[17px] font-semibold text-fd-foreground">Level {tip.level}: {LEVELS[tip.level - 1].name}</div>
         <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{tip.why}</p>
-        {notes.map((n) => <p key={n} className="mt-1 text-[13px] leading-snug text-fd-foreground">• {n}</p>)}
+        {notes[0] && <p className="mt-1 text-[13px] leading-snug text-fd-muted-foreground">{notes[0]}</p>}
         {stuck >= 2 && <Tip>{tipFor(LEVELS[tip.level - 1], stuck)}</Tip>}
         {queue && !done ? (
           <>
@@ -434,21 +562,21 @@ export function LuminanceGame() {
         {error && <p className="mt-2 text-[13px] text-rose-600">A picture did not load. Check your connection and try again.</p>}
       </div>
 
-      <div className="mt-4 text-[12px] font-semibold uppercase tracking-widest text-fd-muted-foreground">Or pick a level</div>
+      <div className="mt-4 flex items-center justify-between text-[12px] font-semibold uppercase tracking-widest text-fd-muted-foreground">
+        <span>Levels</span>
+        <span className="tabular-nums">{LEVELS.reduce((t, lv) => t + bestStars(lv), 0)} / {LEVELS.length * 3} stars</span>
+      </div>
       <div className="mt-2 grid gap-2">
-        {LEVELS.map((lv) => {
-          const mine = runs.filter((r) => r.level === lv.n);
-          const best = mine.length ? Math.max(...mine.map((r) => r.score)) : null;
-          return (
-            <button key={lv.n} type="button" disabled={loading} onClick={() => start(lv.n)} className="rounded-xl border border-fd-border bg-fd-card px-4 py-3 text-left hover:bg-fd-muted disabled:opacity-60">
-              <div className="text-[14px] font-semibold text-fd-foreground">{lv.n}. {lv.name}</div>
-              <div className="mt-0.5 text-[12px] text-fd-muted-foreground">
-                Pass: {lv.goal}
-                {best !== null && ` · best ${best} · last ${mine.slice(-5).map((r) => r.score).join(', ')}`}
-              </div>
-            </button>
-          );
-        })}
+        {LEVELS.map((lv) => (
+          <button key={lv.n} type="button" disabled={loading} onClick={() => start(lv.n)} className={`flex min-h-14 items-center gap-3 rounded-xl border bg-fd-card px-3 py-2 text-left hover:bg-fd-muted active:scale-[0.99] disabled:opacity-60 ${lv.n === tip.level ? 'border-amber-400' : 'border-fd-border'}`}>
+            <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold ${bestStars(lv) >= 2 ? 'bg-fd-foreground text-fd-background' : 'bg-fd-muted text-fd-foreground'}`}>{lv.n}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14px] font-semibold text-fd-foreground">{lv.name}</span>
+              <span className="block text-[12px] text-fd-muted-foreground">Two stars: {lv.goal}</span>
+            </span>
+            <Stars n={bestStars(lv)} />
+          </button>
+        ))}
       </div>
       {runs.length > 0 && (
         <button type="button" className="mt-3 text-[12px] text-fd-muted-foreground underline" onClick={() => { if (window.confirm('Erase all your scores on this device?')) { try { localStorage.removeItem(STORE); } catch {} setRuns([]); setLevel(1); setQueue(null); } }}>Erase my scores</button>
@@ -458,19 +586,27 @@ export function LuminanceGame() {
         <div role="dialog" aria-modal="true" aria-label="Luminance game" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
             <button type="button" onClick={close} aria-label="Close the game" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
-            <div className="flex-1 text-[13px] font-medium">Level {level}{!done && ` · ${i + 1} of ${ROUNDS}`}</div>
-            <span className="text-[13px] tabular-nums text-fd-muted-foreground">{answers.length ? `score ${Math.round(mean(answers.map((a) => a.score)))}` : ''}</span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[13px] font-medium">Level {level} · {L.name}</div>
+              <div className="mt-1.5 flex gap-1" role="img" aria-label={done ? 'Round finished' : `Question ${i + 1} of ${ROUNDS}`}>
+                {Array.from({ length: ROUNDS }, (_, k) => (
+                  <span key={k} className={`h-1.5 flex-1 rounded-full ${answers[k] ? (good(answers[k]) ? 'bg-emerald-500' : 'bg-amber-400') : k === i ? 'bg-fd-foreground/40' : 'bg-fd-muted'}`} />
+                ))}
+              </div>
+            </div>
+            <span className="min-w-12 text-right text-[15px] font-semibold tabular-nums">{answers.reduce((t, a) => t + a.score, 0)}</span>
           </div>
 
           {q && !done ? (
             <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-              <Picture pic={q.pic} spots={q.spots} grey={result ? showGrey : L.grey} />
+              <Picture pic={q.pic} spots={q.spots} grey={result ? view === 'grey' || (view === 'alone' && L.grey) : L.grey} alone={!!result && view === 'alone'} onPick={!result && L.kind === 'compare' ? submit : undefined} />
               <div className="flex max-h-[55%] min-h-0 flex-col border-t border-fd-border md:max-h-none md:w-[380px] md:border-l md:border-t-0">
                 <div key={`${i}-${!!result}`} className="min-h-0 overflow-y-auto overscroll-contain p-3" aria-live="polite">
+                  {!result && i === 0 && !runs.some((r) => r.level === level) && <div className="mb-2"><Tip>{METHOD[L.kind]}</Tip></div>}
                   {!result ? (
                     L.kind === 'compare' ? (
                       <>
-                        <div className="text-[15px] font-semibold">Which spot is lighter?</div>
+                        <div className="text-[15px] font-semibold">Which spot is lighter? Tap it.</div>
                         <div className="mt-2.5 flex gap-2">
                           {[0, 1].map((k) => <button key={k} type="button" className={`flex-1 ${ghost}`} onClick={() => submit(k)}>{'AB'[k]}</button>)}
                         </div>
@@ -481,21 +617,30 @@ export function LuminanceGame() {
                         <div className="mt-2 text-center text-[28px] font-semibold tabular-nums">{value}</div>
                         <div className="flex items-center gap-2">
                           <button type="button" aria-label="Lower" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(-1)}><Minus className="size-4" aria-hidden /></button>
-                          <input type="range" aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(e) => setValue(Number(e.target.value))} className="h-11 min-w-0 flex-1" />
+                          <input type="range" aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(e) => { setValue(Number(e.target.value)); setMoved(true); }} onPointerUp={() => setMoved(true)} className="h-11 min-w-0 flex-1" />
                           <button type="button" aria-label="Higher" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(1)}><Plus className="size-4" aria-hidden /></button>
                         </div>
-                        <button type="button" className={`mt-2 w-full ${primary}`} onClick={() => submit(value)}>Check</button>
+                        <button type="button" className={`mt-2 w-full ${primary}`} disabled={!moved} onClick={() => submit(value)}>{moved ? 'Check' : 'Set your guess'}</button>
+                        {level === 4 && i < ROUNDS / 2 && <Ladder />}
                       </>
                     )
                   ) : (
                     <>
                       <div className="flex gap-2.5 rounded-md border border-fd-border bg-fd-card px-3 py-2.5 text-[14px] font-medium">
                         {result.right ? <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden /> : <MoveRight className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden />}
-                        <span>{result.text}</span>
+                        <span className="flex-1">{result.text}</span>
+                        <span className="kb-pop shrink-0 font-semibold tabular-nums">+{result.answer.score}</span>
                       </div>
+                      {result.why && <p className="mt-1.5 text-[13px] leading-snug"><b>Likely why:</b> {result.why}</p>}
+                      {combo >= 3 && <div className="kb-pop mt-1.5 text-center text-[13px] font-semibold text-amber-500">{combo} in a row!</div>}
+                      {L.kind !== 'compare' && <Gauge guess={result.guess} truth={result.truth} max={L.kind === 'guess' ? 100 : 6} />}
                       {!result.right && streak >= 2 && <Tip>{tipFor(L, streak - 2)}</Tip>}
-                      <Swatches spots={q.spots} greys={showGrey} />
-                      <button type="button" className={`mt-2 w-full ${ghost}`} aria-pressed={showGrey} onClick={() => setShowGrey((v) => !v)}>{showGrey ? 'Show colour' : 'Show in grey'}</button>
+                      <div className="mt-2 flex gap-2" role="group" aria-label="Look again">
+                        {(L.grey ? ([['grey', 'Picture'], ['alone', 'Spot alone']] as const) : ([['colour', 'Colour'], ['grey', 'Grey'], ['alone', 'Spot alone']] as const)).map(([v, label]) => (
+                          <button key={v} type="button" aria-pressed={view === v} className={`flex-1 !px-2 ${ghost} ${view === v ? '!border-fd-foreground' : ''}`} onClick={() => setView(v)}>{label}</button>
+                        ))}
+                      </div>
+                      <Swatches spots={q.spots} greys={view === 'grey' || L.grey} />
                     </>
                   )}
                   <p className="mt-2 text-[11px] text-fd-muted-foreground">{IMAGES[q.pic.i].credit}</p>
@@ -510,7 +655,12 @@ export function LuminanceGame() {
           ) : lastRun && (
             <div className="min-h-0 flex-1 overflow-y-auto p-5 text-center" aria-live="polite">
               <div className="mt-4 text-[17px] font-semibold">{headline}</div>
-              <div className="mt-1 text-[44px] font-semibold tabular-nums">{lastRun.score}</div>
+              <div className="mt-3"><Stars big n={starsFor(L, lastRun.score)} /></div>
+              <div className="mt-2 text-[44px] font-semibold tabular-nums">{lastRun.score}<span className="text-[16px] text-fd-muted-foreground"> / 100</span></div>
+              {earlier.length > 0 && L.kind !== 'compare' && (
+                <div className="text-[13px] text-fd-muted-foreground">Average miss, recent rounds: <span className="tabular-nums">{[...earlier.slice(-3), lastRun].map((r) => r.miss.toFixed(1)).join(' → ')}</span></div>
+              )}
+              {newBest && <div className="kb-pop text-[13px] font-semibold text-amber-500">New personal best</div>}
               <div className="text-[14px]">{passedRun ? 'Passed' : 'You had'} · {missText(L.kind, lastRun.miss)}</div>
               {rise > 0 && <div className="mt-1 text-[13px] text-emerald-600">Up {rise} from your last round here.</div>}
               <p className="mx-auto mt-4 max-w-sm text-[13.5px]">{tip.why}</p>
