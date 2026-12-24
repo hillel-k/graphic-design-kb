@@ -17,9 +17,7 @@ The view transform changes how you **see** the render, not the light inside it. 
 
 **ACES shows white darker than you set it.** It keeps room at the top for very bright things, such as reflections and lamps, so they fade out softly instead of turning into flat white patches. To make that room, it pushes normal whites down.
 
-![The same values shown with no ACES, the ACES 1.0 view and the ACES 2.0 view: grey, white, very bright, gold, red and blue](/images/visual/aces/patches.png)
-
-*Our own measurement: the same linear values sent through OpenColorIO’s built-in configs to an sRGB screen. Numbers are 0 to 255. Chart made for this site.*
+<DocFigure src="/images/visual/aces/patches.png" alt="The same values shown with no ACES, the ACES 1.0 view and the ACES 2.0 view: grey, white, very bright, gold, red and blue" caption="The same values, three views" credit="Our own measurement with OpenColorIO. Chart made for this site. Numbers are 0 to 255." aspect="natural" />
 
 - A white at 1.0 shows as **207** in ACES 1.0 and **180** in ACES 2.0, not 255.
 - **Gold** loses brightness and warmth.
@@ -27,9 +25,7 @@ The view transform changes how you **see** the render, not the light inside it. 
 
 ## On a real picture
 
-![An Orchidée Impériale key visual shown three ways: no ACES, ACES 1.0 and ACES 2.0; the white centre turns grey in the ACES versions](/images/visual/aces/serum.jpg)
-
-*Orchidée Impériale key visual © Guerlain, from [Koichiro Doi Studio](https://www.koichirodoistudio.com/). This is our simulation: the finished picture is treated as if it were a linear render. It does not show how Guerlain made it.*
+<DocFigure src="/images/visual/aces/serum.jpg" alt="An Orchidée Impériale key visual shown three ways: no ACES, ACES 1.0 and ACES 2.0; the white centre turns grey in the ACES versions" caption="Our simulation: the finished picture treated as a linear render. Not how Guerlain made it." credit="Orchidée Impériale key visual © Guerlain, from Koichiro Doi Studio (koichirodoistudio.com)" aspect="natural" />
 
 Look at the white behind the sphere. It is pure with no ACES, and grey under both ACES views.
 
