@@ -1,0 +1,190 @@
+[
+ {
+  "key": "face",
+  "pic": 45,
+  "lesson": "Nose and chin shadows",
+  "cues": {
+   "right": "The half of the face on the left falls into shadow, and so does that side of the nose. The lit side faces the light.",
+   "top": "Shadows gather under the nose, the lips and the chin. Those are surfaces that face down."
+  },
+  "variants": [
+   {
+    "side": "right",
+    "a": [
+     0.75,
+     0.55
+    ],
+    "b": [
+     0.25,
+     0.55
+    ],
+    "stops": 2.5
+   },
+   {
+    "side": "top",
+    "a": [
+     0.5,
+     0.2
+    ],
+    "b": [
+     0.5,
+     0.92
+    ],
+    "stops": 2.25
+   }
+  ]
+ },
+ {
+  "key": "relief",
+  "pic": 41,
+  "lesson": "Ridges show the side",
+  "cues": {
+   "right": "The leaf gets darker from right to left. Follow the large surface, not the small glints: those come from the original photo.",
+   "top": "The top of the leaf is bright and the bottom sinks into shadow."
+  },
+  "variants": [
+   {
+    "side": "right",
+    "a": [
+     0.85,
+     0.3
+    ],
+    "b": [
+     0.12,
+     0.3
+    ],
+    "stops": 3.0
+   },
+   {
+    "side": "top",
+    "a": [
+     0.5,
+     0.1
+    ],
+    "b": [
+     0.5,
+     0.92
+    ],
+    "stops": 3.5
+   }
+  ]
+ },
+ {
+  "key": "backdrop",
+  "pic": 44,
+  "lesson": "Fall-off on a backdrop",
+  "cues": {
+   "left": "The backdrop is brightest on the left and fades away to the right. A plain surface shows fall-off best.",
+   "right": "The backdrop is brightest on the right and fades away to the left."
+  },
+  "variants": [
+   {
+    "side": "left",
+    "a": [
+     0.1,
+     0.5
+    ],
+    "b": [
+     0.9,
+     0.5
+    ],
+    "stops": 4.5
+   },
+   {
+    "side": "right",
+    "a": [
+     0.9,
+     0.5
+    ],
+    "b": [
+     0.1,
+     0.5
+    ],
+    "stops": 2.0
+   }
+  ]
+ },
+ {
+  "key": "round",
+  "pic": 75,
+  "lesson": "Cast shadows on white",
+  "cues": {
+   "right": "The white ground turns grey on the left, furthest from the light. The old shadows under the compacts are from the original photo.",
+   "top": "The white ground and the compacts get darker towards the bottom."
+  },
+  "variants": [
+   {
+    "side": "right",
+    "a": [
+     0.92,
+     0.55
+    ],
+    "b": [
+     0.06,
+     0.3
+    ],
+    "stops": 2.0
+   },
+   {
+    "side": "top",
+    "a": [
+     0.55,
+     0.07
+    ],
+    "b": [
+     0.3,
+     0.92
+    ],
+    "stops": 1.25
+   }
+  ]
+ },
+ {
+  "key": "planes",
+  "pic": 89,
+  "lesson": "Flat faces",
+  "cues": {
+   "left": "The wall and box faces on the left brighten, and the stairs on the right sink into shadow.",
+   "right": "The wall on the left goes dark and the right side of the stack brightens.",
+   "top": "The faces looking up and the top of the wall are brighter than the floor."
+  },
+  "variants": [
+   {
+    "side": "left",
+    "a": [
+     0.08,
+     0.3
+    ],
+    "b": [
+     0.92,
+     0.6
+    ],
+    "stops": 2.25
+   },
+   {
+    "side": "right",
+    "a": [
+     0.92,
+     0.6
+    ],
+    "b": [
+     0.08,
+     0.3
+    ],
+    "stops": 3.25
+   },
+   {
+    "side": "top",
+    "a": [
+     0.3,
+     0.15
+    ],
+    "b": [
+     0.55,
+     0.93
+    ],
+    "stops": 3.5
+   }
+  ]
+ }
+]
