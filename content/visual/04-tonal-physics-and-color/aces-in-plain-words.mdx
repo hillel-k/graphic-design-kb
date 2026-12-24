@@ -1,0 +1,48 @@
+---
+title: "ACES in Plain Words"
+description: "Input, render space, view transform, and the trap: the ACES view shows your whites darker than you set them."
+---
+
+## Three steps
+
+| Step | What it does | Usual setting |
+|---|---|---|
+| **Input** | Tells the renderer what each texture means | Colour maps: sRGB. Roughness and normal maps: Raw |
+| **Render space** | Where light is calculated, in linear values | ACEScg |
+| **View transform** | Turns that light into something a screen can show | An ACES SDR view for sRGB screens |
+
+The view transform changes how you **see** the render, not the light inside it. A saved EXR stays linear. A PNG or JPEG normally has the view baked in.
+
+## The warning
+
+**ACES shows white darker than you set it.** It keeps room at the top for very bright things, such as reflections and lamps, so they fade out softly instead of turning into flat white patches. To make that room, it pushes normal whites down.
+
+<DocFigure src="/images/visual/aces/patches.png" alt="The same values shown with no ACES, the ACES 1.0 view and the ACES 2.0 view: grey, white, very bright, gold, red and blue" caption="The same values, three views" credit="Our own measurement with OpenColorIO. Chart made for this site. Numbers are 0 to 255." aspect="natural" />
+
+- A white at 1.0 shows as **207** in ACES 1.0 and **180** in ACES 2.0, not 255.
+- **Gold** loses brightness and warmth.
+- Strong **reds and blues** get darker, so a logo or pack colour can drift.
+
+## On a real photograph
+
+<DocFigure src="/images/visual/aces/studio.jpg" alt="The same photo studio shown with no ACES, ACES 1.0 and ACES 2.0: the softbox grid is blown out with no ACES and visible with ACES, while the white wall turns greyer" caption="One file of real light values, three views, same exposure" credit="“Studio Small 09” HDRI by Sergej Majboroda, Poly Haven (polyhaven.com/a/studio_small_09), CC0. Views applied by us with OpenColorIO." aspect="natural" />
+
+This is a high-dynamic-range photograph: its values are linear, like a render. Nothing was retouched between the three views.
+
+- **What ACES saves:** with no ACES, the big softbox is a flat white shape. With ACES you see its grid, and the lamp on the left gets an edge.
+- **What it costs:** the white wall and panel turn greyer, and the dark side of the room gets darker.
+
+## What to do
+
+1. **Choose the view before you light**, and check its name in your software. ACES 1.0 and 2.0 do not look the same.
+2. For a pure white background or an exact brand colour, fix it at the end in Photoshop, on its own layer with a mask.
+3. Do not raise the lights until white looks white. You will burn the highlights.
+
+## Test it in Cinema 4D
+
+Put a white plane, a 0.18 grey sphere and your gold in one scene. Switch only the view transform and compare. We have not run this test in Cinema 4D: the numbers above come from OpenColorIO.
+
+## Further reading
+
+- [Linear Radiance vs. ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr), the technical page on this site.
+- [Colour pipeline: ACES and OCIO](https://cglounge.studio/journal/color-pipeline-aces-ocio-for-vfx), Arvid Schneider at CG Lounge. A named practitioner’s view, from film VFX.
