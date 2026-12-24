@@ -7,6 +7,19 @@ This page turns the [Guerlain L'Heure Bleue case study](/visual/07-packshot-case
 
 ---
 
+## How far to trust this page
+
+| Kind of claim | Examples | Proof |
+| :--- | :--- | :--- |
+| **Measured** on the image | Gold hue, snow brightness, collar curve | Read from the web JPEG, so approximate |
+| **SideFX docs** | Parameter names in Karma | Checked in the Houdini 22.0 documentation |
+| **Our reading** | Glass build, light plot, camera height | A judgement from one flat picture |
+| **Starting values** | Millimetres, roughness, IOR, ray limits | Not proven. Test each one |
+
+**Nothing here has been rendered in Houdini.**
+
+---
+
 ## 1. Strategy: Hybrid, CG-Led
 
 <DocFigure src="/images/visual/cases/guerlain-build/layers.jpg" alt="The key visual split into sky, ribbon, orchids, flacon and snow, next to the finished image" caption="Build it as five parts, then put them back together" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Cut out by us with Meta’s Segment Anything." aspect="natural" />
@@ -36,7 +49,8 @@ What we read in the image: a second bright contour inside the thick wall near th
 - Real wall thickness: about **2–4 mm sides, 8–15 mm base**. Edge radii **0.3–1 mm**, with holding loops. Volutes at **G2 continuity**.
 - **Frosted "WITH LOVE":** thin frosted sheet plus a mask, with a comp pass for the cloud.
 - **Stopper:** thick cut crystal (we cannot tell if it is hollow), IOR about **1.54–1.56**, optional slight dispersion. Its "warm glow" is mostly the **collar gold refracted**.
-- **Caustics:** leave off on the snow. Ray depth **10–16**, stopper **12–20**. Clamp fireflies. Use card and strip reflections as a photographer would; a fake caustic decal is acceptable.
+- **Ray limits (SideFX docs):** raise **Refraction Limit** and **Reflection Limit** (Karma Render Settings, or per object on Render Geometry Settings). Try **10–16**, stopper **12–20**, and stop when the glass no longer changes. The docs pages we read give no default.
+- **Caustics (SideFX docs):** fake caustics are on by default; **Enable Caustics** on Render Geometry Settings turns on the real ones per object. Start without, and clamp fireflies. Use card and strip reflections as a photographer would; a fake caustic decal is acceptable.
 
 ---
 
@@ -92,7 +106,7 @@ Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet s
 | L3 | Gold key card on the reflection vector | Gold richness |
 | L4 | Collar strips | Crown detail |
 | L5 | Warm stopper accent (light-linked) | Stopper glow |
-| L6 | Sparkle key, 1–3° angular size, excluded from glass | Glitter |
+| L6 | Sparkle key, 1–3° angular size, glass excluded with a **Light Linker** LOP | Glitter |
 | L7 | Cyan petal backlight | Translucency |
 | L8 | Sky dome | Ambient and reflections |
 | L9 | Negative-fill flags | Contrast, quiet panel |
@@ -101,15 +115,19 @@ Spline sweep with banking, piped/corded selvedge, UVs along the length. Velvet s
 
 **Light groups in Karma (SideFX docs):** give each light an **LPE Tag** (Light LOP, Karma tab), then turn on **Split Per LPE Tag** next to the beauty AOV on the Karma Render Settings LOP. Tags `Key`, `Rim` give `C_Key`, `C_Rim`. See [LPE](https://www.sidefx.com/docs/houdini/solaris/support/lpe.html).
 
-Use those groups to rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals.
+Use those groups to rebalance in comp. Emulate polarisation by lowering dielectric specular in comp. Use dispersion **only** on the stopper and crystals (**Transmission Dispersion** on MaterialX Standard Surface, SideFX docs).
 
 ---
 
 ## 8. Camera, Render Layers, Comp
 
-**Camera:** a long lens (85–120 mm equivalent), **low and level**, about the height of the gold name. Two clues: the collar bands arch upward, so you look at them from below, and the horizon sits about two thirds down the frame. Keep the camera level and shift the film back (aperture offset) to frame, so the bottle's sides stay vertical. Use near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
+**Camera: low, seen from below the collar.** This part we can show:
 
-**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and [Cryptomatte](https://www.sidefx.com/docs/houdini/solaris/cryptomatte.html). **Denoise glass only, never the sparkle layer.** Set Karma samples by test renders on the glass, which is the slowest part.
+<DocFigure src="/images/visual/cases/guerlain-build/collar-angle.jpg" alt="The collar enlarged, with a curve along the top of the blue band arching above a straight line" caption="A round band arches upward only when you look at it from below" credit="Guerlain L’Heure Bleue “With Love” key visual © Guerlain, supplied for private study. Lines added by us." aspect="natural" />
+
+What it does **not** give is the lens. The curve suggests roughly 15–25° from below (assuming a round collar), more than a long lens level with the horizon would give. The background may be a separate plate. So match by test: put a ring where the collar is, then change **focal length** and height until it lies on the curve. Keep the bottle's sides vertical (they are within about 1° in the image) and frame with **Horizontal / Vertical Aperture Offset** on the Camera LOP, not by tilting. Use near-pinhole deep focus** (the reference has no depth of field). Add any DoF in comp; never defocus glass from Z. Lateral chromatic aberration **0.5–1 px at edges only**. Master **≥ 4000 × 5000**; render the hero crop at 2×.
+
+**Layers:** hero glass · orchids and crystals · ribbon · snow plus catcher · sparkle-only · holdouts. Output AOVs, light groups and [Cryptomatte](https://www.sidefx.com/docs/houdini/solaris/cryptomatte.html). **Render the sparkle layer with no denoiser.** Karma's denoiser is chosen per AOV (the **AOVs** list), not per object, so sparkle needs its own render. To split layers, use **Holdout Mode: Matte**, or set **Render Visibility** to `-primary` to hide an object from camera but keep its light and reflections (Render Geometry Settings). Set Karma samples by test renders on the glass, which is the slowest part.
 
 **Comp stack, back to front:** sky and stars → ribbon → back petals → flacon → front petals → snow and contact → sparkle → glints → bloom → grade → grain → sharpen (luma only, 0.3–0.6 px, masked). Work in **ACEScg**, view with **ACES 2.0 SDR**. That view greys white (a value of 4.0 shows as 229 in our test), so lift the snow to the measured 242 in comp: see [ACES in Plain Words](/visual/04-tonal-physics-and-color/aces-in-plain-words).
 
