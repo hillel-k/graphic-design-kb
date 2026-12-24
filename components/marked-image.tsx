@@ -1,16 +1,28 @@
 'use client';
 
+import outlines from '@/lib/outlines.json';
+
 /** Box in fractions of the picture: x,y = centre, w,h = size. */
 export type Mark = { x: number; y: number; w: number; h: number; label: string };
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
+/** Object shapes made beforehand with Meta's Segment Anything and checked by eye, keyed by mark. Coordinates are out of 1000. */
+const SHAPES = outlines as Record<string, string>;
+const shapeOf = (m: Mark) => SHAPES[`${m.label}|${m.x}|${m.y}|${m.w}|${m.h}`];
+
 /** Outlines numbered areas without covering the picture: the number sits just outside its box. Place inside a relative box. */
 export function Marks({ marks }: { marks: Mark[] }) {
   return (
     <>
+      {marks.map((m, k) => shapeOf(m) && (
+        <svg key={`s${k}`} viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
+          <path d={shapeOf(m)} fill="none" stroke="rgba(0,0,0,0.7)" strokeWidth={3} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path d={shapeOf(m)} fill="none" stroke="#fff" strokeWidth={1.25} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      ))}
       {marks.map((m, k) => (
-        <span key={k} className="pointer-events-none absolute rounded-sm border border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6)]" style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
+        <span key={k} className={`pointer-events-none absolute ${shapeOf(m) ? '' : 'rounded-sm border border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6)]'}`} style={{ left: `${(m.x - m.w / 2) * 100}%`, top: `${(m.y - m.h / 2) * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}>
           <span className={`absolute -left-px flex size-[18px] items-center justify-center rounded-sm bg-black text-[11px] font-semibold text-white ring-1 ring-white ${m.y - m.h / 2 > 0.08 ? 'bottom-full mb-0.5' : 'top-full mt-0.5'}`}>{k + 1}</span>
         </span>
       ))}
