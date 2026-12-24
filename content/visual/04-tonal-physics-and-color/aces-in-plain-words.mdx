@@ -1,0 +1,49 @@
+---
+title: "ACES in Plain Words"
+description: "Input, render space, view transform, and the trap: the ACES view shows your whites darker than you set them."
+---
+
+## Three steps
+
+| Step | What it does | Usual setting |
+|---|---|---|
+| **Input** | Tells the renderer what each texture means | Colour maps: sRGB. Roughness and normal maps: Raw |
+| **Render space** | Where light is calculated, in linear values | ACEScg |
+| **View transform** | Turns that light into something a screen can show | An ACES SDR view for sRGB screens |
+
+The view transform changes how you **see** the render, not the light inside it. A saved EXR stays linear. A PNG or JPEG normally has the view baked in.
+
+## The warning
+
+**ACES shows white darker than you set it.** It keeps room at the top for very bright things, such as reflections and lamps, so they fade out softly instead of turning into flat white patches. To make that room, it pushes normal whites down.
+
+![The same values shown with no ACES, the ACES 1.0 view and the ACES 2.0 view: grey, white, very bright, gold, red and blue](/images/visual/aces/patches.png)
+
+*Our own measurement: the same linear values sent through OpenColorIO’s built-in configs to an sRGB screen. Numbers are 0 to 255. Chart made for this site.*
+
+- A white at 1.0 shows as **207** in ACES 1.0 and **180** in ACES 2.0, not 255.
+- **Gold** loses brightness and warmth.
+- Strong **reds and blues** get darker, so a logo or pack colour can drift.
+
+## On a real picture
+
+![An Orchidée Impériale key visual shown three ways: no ACES, ACES 1.0 and ACES 2.0; the white centre turns grey in the ACES versions](/images/visual/aces/serum.jpg)
+
+*Orchidée Impériale key visual © Guerlain, from [Koichiro Doi Studio](https://www.koichirodoistudio.com/). This is our simulation: the finished picture is treated as if it were a linear render. It does not show how Guerlain made it.*
+
+Look at the white behind the sphere. It is pure with no ACES, and grey under both ACES views.
+
+## What to do
+
+1. **Choose the view before you light**, and check its name in your software. ACES 1.0 and 2.0 do not look the same.
+2. For a pure white background or an exact brand colour, fix it at the end in Photoshop, on its own layer with a mask.
+3. Do not raise the lights until white looks white. You will burn the highlights.
+
+## Test it in Cinema 4D
+
+Put a white plane, a 0.18 grey sphere and your gold in one scene. Switch only the view transform and compare. We have not run this test in Cinema 4D: the numbers above come from OpenColorIO.
+
+## Further reading
+
+- [Linear Radiance vs. ACES 2.0 SDR](/visual/04-tonal-physics-and-color/linear-radiance-vs-aces2-sdr), the technical page on this site.
+- [Colour pipeline: ACES and OCIO](https://cglounge.studio/journal/color-pipeline-aces-ocio-for-vfx), Arvid Schneider at CG Lounge. A named practitioner’s view, from film VFX.
