@@ -46,7 +46,8 @@ for (const file of files) {
     // Large picture library: cached when viewed, not up front
     rel.startsWith('images/library/') ||
     rel.startsWith('images/game/') ||
-    rel.startsWith('images/guerlain/')
+    rel.startsWith('images/guerlain/') ||
+    rel.startsWith('images/brief/')
   ) {
     continue;
   }

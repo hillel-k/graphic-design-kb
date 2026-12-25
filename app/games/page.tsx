@@ -8,6 +8,7 @@ const GAMES = [
   { href: '/games/balance', name: 'Balance It', line: 'Find the wrongly exposed object and fix it.' },
   { href: '/games/find-the-light', name: 'Find the Light', line: 'Where does the light come from, and how strong is its fall-off?' },
   { href: '/games/three-values', name: 'Three Values', line: 'Is it dark, mid or light? Sort the objects.' },
+  { href: '/games/reverse-brief', name: 'Reverse Brief', line: 'A real campaign brief. Your idea first, then theirs.' },
   { href: '/games/checkpoint', name: 'Checkpoint', line: 'The same 10 questions, no answers. Are you improving?' },
 ];
 
