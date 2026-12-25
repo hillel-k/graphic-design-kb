@@ -32,7 +32,7 @@ const START: Saved = { mode: 'think', at: 0, done: [], answers: {} };
 const btn = 'min-h-11 rounded-xl border border-fd-border px-4 py-2 text-sm font-semibold hover:bg-fd-accent/50 disabled:opacity-40';
 const main = 'min-h-11 rounded-xl bg-fd-primary px-4 py-2 text-sm font-semibold text-fd-primary-foreground disabled:opacity-40';
 
-function Pic({ p, alt, small }: { p: { n: number }; alt: string; small?: boolean }) {
+function Pic({ p, alt, small }: { p: { n: number | string }; alt: string; small?: boolean }) {
   return <ZoomableImage src={`${BASE}/images/brief/${p.n}.jpg`} alt={alt} className={`!my-0 h-auto w-full rounded-lg bg-white !object-contain ${small ? 'max-h-52' : 'max-h-[70vh]'}`} />;
 }
 

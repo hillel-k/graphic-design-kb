@@ -1,5 +1,38 @@
 [
  {
+  "key": "2024-03-06-lys-slaberg",
+  "brand": "Maison Crivelli",
+  "year": "2024",
+  "name": "Lys Sølaberg",
+  "page": "https://prtimes.com/main/html/rd/p/000000611.000003907.html",
+  "product": "Lys Sølaberg fragrance",
+  "say": "A lily met in a fjord under the midnight sun: iridescent, luminous",
+  "limit": "No mountains",
+  "hints": [
+   "Iridescent means colour that moves. What can move colour in a still image?",
+   "The story happens in a place with strange light. Keep the light, drop the place.",
+   "Put something delicate next to something that sparkles."
+  ],
+  "did": "White lilies over blue water full of glints, and a second shot of the bottle on black with a pink lily.",
+  "pack": {
+   "n": 2226,
+   "w": 746,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2224,
+    "w": 900,
+    "h": 469
+   },
+   {
+    "n": 2225,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
   "key": "2026-11-26-ultimune-microtension-cream-march-2027",
   "brand": "Shiseido",
   "year": "2026",
@@ -28,30 +61,30 @@
   ]
  },
  {
-  "key": "2024-05-24-aboard-the-buly-express",
-  "brand": "Officine Universelle Buly",
-  "year": "2024",
-  "name": "Aboard the Buly Express",
-  "page": "https://buly1803.com/blogs/bulytheque/a-bord-du-buly-express",
-  "product": "Travel kits, Le Nécessaire du voyageur",
-  "say": "Travel light",
-  "limit": "No map, plane or suitcase pile",
+  "key": "2026-10-26-maison-crivelli-tobacco-carnaval",
+  "brand": "Maison Crivelli",
+  "year": 2026,
+  "name": "Maison Crivelli \"Tobacco Carnaval\"",
+  "page": "https://prtimes.com/main/html/rd/p/000000856.000003907.html",
+  "product": "Tobacco Carnaval extrait de parfum",
+  "say": "A scent born from fragments of a vivid memory",
+  "limit": "No crowd and no costumes",
   "hints": [
-   "Light travel is a behaviour. What does that person not carry?",
-   "Choose an era. It decides light, colour and props for you.",
-   "Show what the kit lets someone do, not what is in it."
+   "A memory is partial. What would you only half show?",
+   "Look at the bottle from an angle no packshot uses.",
+   "Let one warm colour swallow the whole frame."
   ],
-  "did": "A traveller reads in a vintage blue train compartment, with the small case on the seat.",
+  "did": "The cap seen close among dark tobacco leaves, all in burning orange.",
   "pack": {
-   "n": 2326,
-   "w": 900,
+   "n": "pr-61_1",
+   "w": 615,
    "h": 900
   },
   "reveal": [
    {
-    "n": 2325,
-    "w": 900,
-    "h": 600
+    "n": 1885,
+    "w": 720,
+    "h": 900
    }
   ]
  },
@@ -84,35 +117,30 @@
   ]
  },
  {
-  "key": "2026-12-18-l-heure-bleue-hair-mist-and-body-lotion",
-  "brand": "Guerlain",
-  "year": "2026",
-  "name": "L'Heure Bleue hair mist and body lotion",
-  "page": "https://prtimes.com/main/html/rd/p/000000350.000018096.html",
-  "product": "Hair mist and body lotion for the L'Heure Bleue scent",
-  "say": "The blue hour, when day and night dissolve into each other",
-  "limit": "No clock and no moon",
+  "key": "2026-05-12-musc-nuraasana",
+  "brand": "Maison Crivelli",
+  "year": 2026,
+  "name": "Musc Nurâasana",
+  "page": "https://prtimes.com/main/html/rd/p/000000823.000003907.html",
+  "product": "Musc Nurâasana extrait de parfum",
+  "say": "Musk as the lead, from the founder's own experience",
+  "limit": "No animals and no fabric",
   "hints": [
-   "Say the message out loud. Which word in it is something you could photograph?",
-   "List five things that change at that hour: air, shadows, windows, skin, temperature.",
-   "Choose one of the five and make it so big that the bottle lives inside it."
+   "Musk is a skin smell. What shows skin without beauty retouching clichés?",
+   "The name suggests a posture. Which gesture?",
+   "Keep ground and subject in nearly the same colour."
   ],
-  "did": "Deep blue gradient sky, a field of irises, gold as the only warm note. A model turns her back among the same flowers.",
+  "did": "Two hands hold the bottle in a yoga-like gesture on a warm terracotta ground.",
   "pack": {
-   "n": 1963,
-   "w": 800,
-   "h": 800
+   "n": "pr-161_0",
+   "w": 900,
+   "h": 900
   },
   "reveal": [
    {
-    "n": 4,
-    "w": 690,
-    "h": 900
-   },
-   {
-    "n": 6,
-    "w": 800,
-    "h": 549
+    "n": 2210,
+    "w": 900,
+    "h": 506
    }
   ]
  },
@@ -145,180 +173,30 @@
   ]
  },
  {
-  "key": "2026-11-12-the-met-collaboration-part-2",
-  "brand": "Bobbi Brown",
-  "year": "2026",
-  "name": "The Met collaboration, part 2",
-  "page": "https://prtimes.com/main/html/rd/p/000000032.000013399.html",
-  "product": "Eyeshadow palette, part of a collaboration with The Met museum",
-  "say": "Bestsellers dressed in artworks, made to be displayed or given",
-  "limit": "No frame and no easel",
+  "key": "2025-09-30-cuir-infraouge",
+  "brand": "Maison Crivelli",
+  "year": 2025,
+  "name": "Cuir Infraouge",
+  "page": "https://prtimes.com/main/html/rd/p/000000759.000003907.html",
+  "product": "Cuir InfraRouge extrait de parfum",
+  "say": "An olfactory shock of leather",
+  "limit": "No leather",
   "hints": [
-   "What does a visitor do in a museum? Pick one verb.",
-   "The range is many objects. Do they form a line, a crowd or one shape?",
-   "Borrow the museum's way of showing things, not its artworks."
+   "A shock is fast. How do you draw speed with light?",
+   "The name has a colour you cannot see. Fake it.",
+   "Only red and black."
   ],
-  "did": "The museum's entrance is the set: blue carpeted stairs and columns, with the range placed like exhibits.",
+  "did": "The bottle floats on black, cut through by hard beams of red light.",
   "pack": {
-   "n": 1542,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1541,
-    "w": 650,
-    "h": 520
-   }
-  ]
- },
- {
-  "key": "2026-08-27-tobacco-chocolat",
-  "brand": "Tom Ford Beauty",
-  "year": "2026",
-  "name": "Tobacco Chocolat",
-  "page": "https://prtimes.com/main/html/rd/p/000000085.000081674.html",
-  "product": "Tobacco Chocolat eau de parfum",
-  "say": "The ritual of decadence: dark chocolate and warm tobacco",
-  "limit": "No chocolate and no tobacco leaf in the picture",
-  "hints": [
-   "Which senses does the message use that a camera cannot? Translate one of them.",
-   "What colours are those two ingredients at their darkest and at their lightest?",
-   "Remove everything except the bottle, then add back only one thing."
-  ],
-  "did": "Black to amber gradient and a glow from behind that lights the juice. No ingredient is shown.",
-  "pack": {
-   "n": 1054,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1053,
-    "w": 800,
-    "h": 450
-   }
-  ]
- },
- {
-  "key": "2024-05-15-spring-table-elegance",
-  "brand": "Officine Universelle Buly",
-  "year": "2024",
-  "name": "Spring table elegance",
-  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire",
-  "product": "Perfumed body oil scented with redcurrant and tomato",
-  "say": "Perfume tasted and taste perfumed",
-  "limit": "No basket and no garden",
-  "hints": [
-   "Perfume and taste share a moment: what are you doing when you meet both?",
-   "Borrow the rules of another kind of photography.",
-   "Remove the product and see whether the idea still reads."
-  ],
-  "did": "Tomatoes and redcurrants served on a white cake stand, and basil in a silver pot. No bottle.",
-  "pack": {
-   "n": 2323,
-   "w": 900,
+   "n": "pr-216_2",
+   "w": 665,
    "h": 900
   },
   "reveal": [
    {
-    "n": 2322,
+    "n": 2213,
     "w": 900,
     "h": 600
-   },
-   {
-    "n": 2324,
-    "w": 900,
-    "h": 600
-   }
-  ]
- },
- {
-  "key": "2022-05-18-matin-lutens",
-  "brand": "Serge Lutens",
-  "year": "2022",
-  "name": "Matin Lutens",
-  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
-  "product": "Matin Lutens, a morning body care line",
-  "say": "Built around time spent with water",
-  "limit": "No running water",
-  "hints": [
-   "Write down a morning in five sounds. Which one can you show?",
-   "Slow and quiet: which materials age well?",
-   "Show the moment after, not during."
-  ],
-  "did": "Still lifes of a wooden tub, towels and a loofah against old plaster and stone, all in beige.",
-  "pack": {
-   "n": 2253,
-   "w": 638,
-   "h": 850
-  },
-  "reveal": [
-   {
-    "n": 2252,
-    "w": 637,
-    "h": 850
-   },
-   {
-    "n": 2254,
-    "w": 675,
-    "h": 900
-   }
-  ]
- },
- {
-  "key": "2026-12-18-l-art-la-matiere-rose-yi",
-  "brand": "Guerlain",
-  "year": "2026",
-  "name": "L'Art & La Matière Rose Yi",
-  "page": "https://prtimes.com/main/html/rd/p/000000352.000018096.html",
-  "product": "Rose Yi, a fragrance in the L'Art & La Matière collection",
-  "say": "A collection inspired by art: a rose without outline, rising in a storm of incense",
-  "limit": "The rose may not look like a botanical photo",
-  "hints": [
-   "'Without outline' is a lighting and focus problem as much as a drawing one.",
-   "List three materials that can behave like a storm. Which one can you control in a studio?",
-   "Swap roles: let the background be the loud subject and the bottle the calm one."
-  ],
-  "did": "A painted canvas in teal and green behind the bottle, with an oversized rose that reads as paint.",
-  "pack": {
-   "n": 1967,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 8,
-    "w": 690,
-    "h": 900
-   }
-  ]
- },
- {
-  "key": "2026-11-27-milano-collection-2027-powder-90th-anniversary",
-  "brand": "Kanebo",
-  "year": "2026",
-  "name": "Milano Collection 2027 powder (90th anniversary)",
-  "page": "https://prtimes.com/main/html/rd/p/000000945.000016220.html",
-  "product": "Milano Collection 2027 face powder, a 90th anniversary edition",
-  "say": "Sparkle, and a powder that makes the heart flutter",
-  "limit": "A yearly collectible: it must feel like a treasure",
-  "hints": [
-   "Look at the case closely. Which detail could be enlarged into a whole world?",
-   "What would make someone keep it after the powder is finished?",
-   "Stage it as an object in a collection, not as makeup."
-  ],
-  "did": "A magazine-style layout in ice blue: a model, white lilies and the compact, with sales claims as type.",
-  "pack": {
-   "n": 1724,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1723,
-    "w": 636,
-    "h": 900
    }
   ]
  },
@@ -347,62 +225,6 @@
     "n": 2301,
     "w": 900,
     "h": 600
-   }
-  ]
- },
- {
-  "key": "2026-10-19-holiday-2026-with-the-met",
-  "brand": "Bobbi Brown",
-  "year": "2026",
-  "name": "Holiday 2026 with The Met",
-  "page": "https://prtimes.com/main/html/rd/p/000000031.000013399.html",
-  "product": "Eyeshadow palette from a holiday collection with The Met",
-  "say": "A holiday collection dressed in European paintings and prints from the museum",
-  "limit": "It must read as a gift before it reads as art",
-  "hints": [
-   "Name three things that only a museum has. None of them may be a painting.",
-   "The palette opens like something. What?",
-   "Limit yourself to one set element and one moving element."
-  ],
-  "did": "A stone column on warm beige, one red ribbon weaving between the palettes and lipsticks.",
-  "pack": {
-   "n": 1546,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1544,
-    "w": 800,
-    "h": 800
-   }
-  ]
- },
- {
-  "key": "2026-11-12-holiday-post-office-event-omotesando",
-  "brand": "Prada Beauty",
-  "year": "2026",
-  "name": "Holiday \"Post Office\" event, Omotesando",
-  "page": "https://prtimes.com/main/html/rd/p/000000085.000090819.html",
-  "product": "A holiday fragrance gift set",
-  "say": "The holidays are starting: draw people into the season",
-  "limit": "No tree, no snow, no baubles",
-  "hints": [
-   "What do people do in the days before a holiday? List actions, not decorations.",
-   "The packaging has a strong pattern. Where else could that pattern live?",
-   "Show the moment just before the gift is given."
-  ],
-  "did": "A desk from a post office: handwritten card, envelopes in the box's pattern, a telephone and small bears.",
-  "pack": {
-   "n": 1114,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1113,
-    "w": 800,
-    "h": 450
    }
   ]
  },
@@ -440,86 +262,180 @@
   ]
  },
  {
-  "key": "2026-03-23-taormina-orange-may-2026",
-  "brand": "Tom Ford Beauty",
-  "year": "2026",
-  "name": "Taormina Orange (May 2026)",
-  "page": "https://prtimes.com/main/html/rd/p/000000078.000081674.html",
-  "product": "Taormina Orange eau de parfum",
-  "say": "A Mediterranean resort: a citrus woody scent",
-  "limit": "No beach and no orange slices",
+  "key": "2025-04-02-safran-secret",
+  "brand": "Maison Crivelli",
+  "year": 2025,
+  "name": "Safran Secret",
+  "page": "https://prtimes.com/main/html/rd/p/000000724.000003907.html",
+  "product": "Safran Secret extrait de parfum",
+  "say": "A secret formula: a perfume is more beautiful with mystery",
+  "limit": "No lock, key or question mark",
   "hints": [
-   "Which colour is the bottle missing to feel warm?",
-   "List what a resort sounds and feels like. Which one has a texture?",
-   "Try movement behind a perfectly still bottle."
+   "What hides something without covering it?",
+   "Saffron has a colour and a thread. Use one.",
+   "Make the edges of the bottle half disappear."
   ],
-  "did": "Teal and burnt orange in blurred motion, with coral behind the bottle. The brand name is large.",
+  "did": "The bottle stands in thick coloured smoke that swallows the frame.",
   "pack": {
-   "n": 1063,
-   "w": 800,
-   "h": 890
+   "n": "pr-230_0",
+   "w": 669,
+   "h": 900
   },
   "reveal": [
    {
-    "n": 1062,
-    "w": 800,
+    "n": 2215,
+    "w": 900,
     "h": 600
    }
   ]
  },
  {
-  "key": "2026-08-26-le-soin-noir-autumn-set",
-  "brand": "Givenchy",
-  "year": "2026",
-  "name": "Le Soin Noir autumn set",
-  "page": "https://prtimes.com/main/html/rd/p/000000428.000002434.html",
-  "product": "Le Soin Noir skincare (autumn set)",
-  "say": "Algae from the deep, and the light of beautiful skin",
-  "limit": "No water and no sea",
+  "key": "2026-05-21-re-plasty-eye-and-face-serum-with-tool-june-2026",
+  "brand": "Helena Rubinstein",
+  "year": 2026,
+  "name": "Re-Plasty eye and face serum with tool (June 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000052.000043300.html",
+  "product": "Re-Plasty serum with a sculpting tool",
+  "say": "Three contour zones, inspired by aesthetic devices",
+  "limit": "No face and no clinic",
   "hints": [
-   "Draw the movement of algae as three lines. Forget the plant.",
-   "The product is very dark. Decide what will be behind it before anything else.",
-   "Make the light itself take the shape of the ingredient."
+   "Precision tools have a visual language. Which lines and materials?",
+   "Three zones: can the number appear without a numeral?",
+   "Black on black needs edges. Where do they come from?"
   ],
-  "did": "A gold, grainy ground with two golden fronds curving around the black bottle. The visual shows one serum, not the set.",
+  "did": "The black jar stands against white metal bands that curve past it, clinical and sharp.",
   "pack": {
-   "n": 1021,
-   "w": 800,
-   "h": 800
+   "n": "pr-157_0",
+   "w": 900,
+   "h": 900
   },
   "reveal": [
    {
-    "n": 1020,
+    "n": 1371,
     "w": 800,
-    "h": 800
+    "h": 450
    }
   ]
  },
  {
-  "key": "2026-08-21-prestige-la-creme-sept-2026",
-  "brand": "Dior",
-  "year": "2026",
-  "name": "Prestige La Crème (Sept 2026)",
-  "page": "https://prtimes.com/main/html/rd/p/000000645.000014810.html",
-  "product": "Prestige La Crème",
-  "say": "The Granville rose: make women more beautiful and happier",
-  "limit": "No real rose petals",
+  "key": "2026-11-26-vital-perfection-essence-lotion",
+  "brand": "Shiseido",
+  "year": 2026,
+  "name": "Vital Perfection essence lotion",
+  "page": "https://prtimes.com/main/html/rd/p/000003246.000005794.html",
+  "product": "Vital Perfection essence lotion",
+  "say": "Millions of retinol capsules in one bottle, to soften fine dry lines",
+  "limit": "No diagrams of skin",
   "hints": [
-   "'Happier' is a feeling. Which quality of light gives it?",
-   "An ingredient can be shown, implied or drawn. Try the third.",
-   "Ask what the rose would look like if only a scientist could see it."
+   "You cannot show millions. What stands for them?",
+   "Lines that disappear: which surface is the opposite of a wrinkle?",
+   "Lay the bottle and its content on the same flat plane."
   ],
-  "did": "A translucent, glowing rose drawn in fine light wraps the jar on black.",
+  "did": "The bottle lies on a pale cream ground beside a pool of liquid and a few round drops.",
   "pack": {
-   "n": 2027,
+   "n": "pr-28_2",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2257,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-12-18-l-heure-bleue-hair-mist-and-body-lotion",
+  "brand": "Guerlain",
+  "year": "2026",
+  "name": "L'Heure Bleue hair mist and body lotion",
+  "page": "https://prtimes.com/main/html/rd/p/000000350.000018096.html",
+  "product": "Hair mist and body lotion for the L'Heure Bleue scent",
+  "say": "The blue hour, when day and night dissolve into each other",
+  "limit": "No clock and no moon",
+  "hints": [
+   "Say the message out loud. Which word in it is something you could photograph?",
+   "List five things that change at that hour: air, shadows, windows, skin, temperature.",
+   "Choose one of the five and make it so big that the bottle lives inside it."
+  ],
+  "did": "Deep blue gradient sky, a field of irises, gold as the only warm note. A model turns her back among the same flowers.",
+  "pack": {
+   "n": 1963,
    "w": 800,
    "h": 800
   },
   "reveal": [
    {
-    "n": 2026,
+    "n": 4,
+    "w": 690,
+    "h": 900
+   },
+   {
+    "n": 6,
     "w": 800,
-    "h": 641
+    "h": 549
+   }
+  ]
+ },
+ {
+  "key": "2022-05-18-matin-lutens",
+  "brand": "Serge Lutens",
+  "year": "2022",
+  "name": "Matin Lutens",
+  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
+  "product": "Matin Lutens, a morning body care line",
+  "say": "Built around time spent with water",
+  "limit": "No running water",
+  "hints": [
+   "Write down a morning in five sounds. Which one can you show?",
+   "Slow and quiet: which materials age well?",
+   "Show the moment after, not during."
+  ],
+  "did": "Still lifes of a wooden tub, towels and a loofah against old plaster and stone, all in beige.",
+  "pack": {
+   "n": 2253,
+   "w": 638,
+   "h": 850
+  },
+  "reveal": [
+   {
+    "n": 2252,
+    "w": 637,
+    "h": 850
+   },
+   {
+    "n": 2254,
+    "w": 675,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-12-09-supreme-line-lotion-and-day-cream",
+  "brand": "Clé de Peau Beauté",
+  "year": 2026,
+  "name": "Supreme line lotion and day cream",
+  "page": "https://prtimes.jp/main/html/rd/p/000003254.000005794.html",
+  "product": "Supreme line lotion and day cream",
+  "say": "A high-performance ageing care line gains a basic lotion and cream",
+  "limit": "No face and no text effects",
+  "hints": [
+   "Three products need a ranking. Who is tallest, who is in front?",
+   "'Performance' can be built as architecture around the products.",
+   "Stay in one colour family and make depth with light only."
+  ],
+  "did": "The three stand on a gold ledge in front of a fine golden mesh ring, all in one warm metal tone.",
+  "pack": {
+   "n": "pr-12_0",
+   "w": 526,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2168,
+    "w": 900,
+    "h": 676
    }
   ]
  },
@@ -557,6 +473,851 @@
   ]
  },
  {
+  "key": "2024-11-06-two-candles",
+  "brand": "Maison Crivelli",
+  "year": 2024,
+  "name": "Two candles",
+  "page": "https://prtimes.com/main/html/rd/p/000000690.000003907.html",
+  "product": "Two limited candles",
+  "say": "For people who go looking for scents",
+  "limit": "No living room",
+  "hints": [
+   "A candle is fire. Would you dare more of it?",
+   "Two candles: stacked, facing or orbiting?",
+   "Let them leave the table."
+  ],
+  "did": "Both candles float tilted and wrapped in real flames on a deep red ground.",
+  "pack": {
+   "n": "pr-235_0",
+   "w": 630,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2218,
+    "w": 900,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2026-10-15-margiela-holiday-2026-october",
+  "brand": "Maison Margiela",
+  "year": 2026,
+  "name": "Margiela holiday 2026 (October)",
+  "page": "https://prtimes.com/main/html/rd/p/000000102.000076967.html",
+  "product": "Limited Replica bottles: Lazy Sunday Morning and Jazz Club",
+  "say": "Gift bottles that bring back scenes and moods",
+  "limit": "No bed and no instruments",
+  "hints": [
+   "The line is called Replica: copies of memories. What carries memory on paper?",
+   "The bottles look wrapped. What world is that wrapping from?",
+   "Build a flat collage and light it like a still life."
+  ],
+  "did": "The bottles lie on layers of printed newspaper in cream and gold.",
+  "pack": {
+   "n": "pr-75_1",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1818,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-09-14-go-cushion-cloud-matte-sept-2026",
+  "brand": "Valentino Beauty",
+  "year": 2026,
+  "name": "GO Cushion Cloud Matte (Sept 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000078.000087989.html",
+  "product": "GO Cushion Cloud Matte",
+  "say": "Couture codes on a studded case, with a matte finish as light as a cloud",
+  "limit": "No sky and no clouds",
+  "hints": [
+   "Matte has no shine. How do you make it rich without gloss?",
+   "The case texture is a signature. Where else can it be pressed?",
+   "Let the product's own material be the whole background."
+  ],
+  "did": "The compact lies on a bed of foundation with the logo pressed into it, all in skin tones.",
+  "pack": {
+   "n": "pr-106_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1152,
+    "w": 800,
+    "h": 446
+   }
+  ]
+ },
+ {
+  "key": "2026-03-16-re-plasty-gr-day-cream-april-2026",
+  "brand": "Helena Rubinstein",
+  "year": 2026,
+  "name": "Re-Plasty GR day cream (April 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000051.000043300.html",
+  "product": "Re-Plasty GR day cream",
+  "say": "A cream against glycation, which stiffens collagen",
+  "limit": "No molecules and no lab glassware",
+  "hints": [
+   "Stiff and supple: which everyday material moves between them?",
+   "White pack, scientific message. What keeps it from being empty?",
+   "Wrap or cross the jar with one continuous form."
+  ],
+  "did": "The white jar is circled by white bands and a fine grid, on a grey-to-white gradient.",
+  "pack": {
+   "n": "pr-180_0",
+   "w": 350,
+   "h": 350
+  },
+  "reveal": [
+   {
+    "n": 1374,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-11-25-tone-up-serum-primer",
+  "brand": "Shiseido",
+  "year": 2026,
+  "name": "Tone-up serum primer",
+  "page": "https://prtimes.com/main/html/rd/p/000003242.000005794.html",
+  "product": "Tone-up serum primer",
+  "say": "Serum-level care with a clear, even finish under make-up",
+  "limit": "No face and no hands",
+  "hints": [
+   "'Even' is a surface. How do you show a surface?",
+   "A base goes under something. Can your layout show a layer?",
+   "Almost white can still have shape. Where does the shadow come from?"
+  ],
+  "did": "The tube on white, over one broad stroke of its pale texture.",
+  "pack": {
+   "n": "pr-30_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2258,
+    "w": 900,
+    "h": 506
+   }
+  ]
+ },
+ {
+  "key": "2024-05-24-aboard-the-buly-express",
+  "brand": "Officine Universelle Buly",
+  "year": "2024",
+  "name": "Aboard the Buly Express",
+  "page": "https://buly1803.com/blogs/bulytheque/a-bord-du-buly-express",
+  "product": "Travel kits, Le Nécessaire du voyageur",
+  "say": "Travel light",
+  "limit": "No map, plane or suitcase pile",
+  "hints": [
+   "Light travel is a behaviour. What does that person not carry?",
+   "Choose an era. It decides light, colour and props for you.",
+   "Show what the kit lets someone do, not what is in it."
+  ],
+  "did": "A traveller reads in a vintage blue train compartment, with the small case on the seat.",
+  "pack": {
+   "n": 2326,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2325,
+    "w": 900,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2026-12-18-l-art-la-matiere-rose-yi",
+  "brand": "Guerlain",
+  "year": "2026",
+  "name": "L'Art & La Matière Rose Yi",
+  "page": "https://prtimes.com/main/html/rd/p/000000352.000018096.html",
+  "product": "Rose Yi, a fragrance in the L'Art & La Matière collection",
+  "say": "A collection inspired by art: a rose without outline, rising in a storm of incense",
+  "limit": "The rose may not look like a botanical photo",
+  "hints": [
+   "'Without outline' is a lighting and focus problem as much as a drawing one.",
+   "List three materials that can behave like a storm. Which one can you control in a studio?",
+   "Swap roles: let the background be the loud subject and the bottle the calm one."
+  ],
+  "did": "A painted canvas in teal and green behind the bottle, with an oversized rose that reads as paint.",
+  "pack": {
+   "n": 1967,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 8,
+    "w": 690,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-08-27-tobacco-chocolat",
+  "brand": "Tom Ford Beauty",
+  "year": "2026",
+  "name": "Tobacco Chocolat",
+  "page": "https://prtimes.com/main/html/rd/p/000000085.000081674.html",
+  "product": "Tobacco Chocolat eau de parfum",
+  "say": "The ritual of decadence: dark chocolate and warm tobacco",
+  "limit": "No chocolate and no tobacco leaf in the picture",
+  "hints": [
+   "Which senses does the message use that a camera cannot? Translate one of them.",
+   "What colours are those two ingredients at their darkest and at their lightest?",
+   "Remove everything except the bottle, then add back only one thing."
+  ],
+  "did": "Black to amber gradient and a glow from behind that lights the juice. No ingredient is shown.",
+  "pack": {
+   "n": 1054,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1053,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2022-03-18-feminite-du-bois-at-30",
+  "brand": "Serge Lutens",
+  "year": "2022",
+  "name": "Féminité du Bois at 30",
+  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html",
+  "product": "Féminité du Bois, a 30th anniversary edition",
+  "say": "Thirty years of a spicy wood scent that crossed rules of gender",
+  "limit": "No wood texture",
+  "hints": [
+   "Which of thirty, wood, spice or crossing rules will you show? Only one.",
+   "The pack already has a style. Extend it or contrast it, on purpose.",
+   "Test it at thumbnail size. What survives?"
+  ],
+  "did": "A flat poster: the drawn figure, a large circle and '30 years' in the middle.",
+  "pack": {
+   "n": 2256,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2255,
+    "w": 675,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-11-12-holiday-post-office-event-omotesando",
+  "brand": "Prada Beauty",
+  "year": "2026",
+  "name": "Holiday \"Post Office\" event, Omotesando",
+  "page": "https://prtimes.com/main/html/rd/p/000000085.000090819.html",
+  "product": "A holiday fragrance gift set",
+  "say": "The holidays are starting: draw people into the season",
+  "limit": "No tree, no snow, no baubles",
+  "hints": [
+   "What do people do in the days before a holiday? List actions, not decorations.",
+   "The packaging has a strong pattern. Where else could that pattern live?",
+   "Show the moment just before the gift is given."
+  ],
+  "did": "A desk from a post office: handwritten card, envelopes in the box's pattern, a telephone and small bears.",
+  "pack": {
+   "n": 1114,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1113,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-06-30-pre-makeup-that-plays-with-light",
+  "brand": "Clé de Peau Beauté",
+  "year": 2026,
+  "name": "Pre-makeup that plays with light",
+  "page": "https://prtimes.jp/main/html/rd/p/000003143.000005794.html",
+  "product": "Pre-makeup base that plays with light",
+  "say": "A base that uses light to make the complexion stand out",
+  "limit": "No face",
+  "hints": [
+   "Light on a pale pack: what can it split into?",
+   "The finish is soft. Which fabric or surface says that?",
+   "Keep everything pale and find contrast in colour temperature."
+  ],
+  "did": "The tube stands on a ribbon of pink silk inside a pearly, iridescent haze.",
+  "pack": {
+   "n": "pr-145_2",
+   "w": 525,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2173,
+    "w": 900,
+    "h": 563
+   }
+  ]
+ },
+ {
+  "key": "2026-12-01-year-of-the-sheep-double-serum-bottles-2027",
+  "brand": "Clarins",
+  "year": 2026,
+  "name": "Year of the Sheep Double Serum bottles (2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000000186.000025416.html",
+  "product": "Double Serum in a Year of the Sheep bottle",
+  "say": "Abundance and blessing for the new year",
+  "limit": "No animal in the picture",
+  "hints": [
+   "Abundance is quantity or size. Pick one.",
+   "The bottle has a drawn pattern. What could it grow into?",
+   "Keep to one colour and vary only its lightness."
+  ],
+  "did": "The bottle sits in a giant coral-red bloom with cream curls, red on red.",
+  "pack": {
+   "n": "pr-23_0",
+   "w": 900,
+   "h": 600
+  },
+  "reveal": [
+   {
+    "n": 198,
+    "w": 800,
+    "h": 533
+   }
+  ]
+ },
+ {
+  "key": "2026-05-27-daisy-wild-oh-so-extra-june-2026",
+  "brand": "Marc Jacobs",
+  "year": "2026",
+  "name": "Daisy Wild Oh So Extra (June 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000086.000070412.html",
+  "product": "Daisy Wild Oh So Extra",
+  "say": "Built on the real chocolate daisy flower",
+  "limit": "No studio backdrop",
+  "hints": [
+   "Which part of the bottle is already doing the storytelling?",
+   "Where would this flower grow, and how high is your camera there?",
+   "Change the size of one thing until it surprises you."
+  ],
+  "did": "Low viewpoint in real-looking grass and moss under a blue sky, with the three notes labelled.",
+  "pack": {
+   "n": 1904,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1903,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2024-09-04-tubereuse-astrale",
+  "brand": "Maison Crivelli",
+  "year": 2024,
+  "name": "Tubéreuse Astrale",
+  "page": "https://prtimes.com/main/html/rd/p/000000671.000003907.html",
+  "product": "Tubéreuse Astrale extrait de parfum",
+  "say": "A new contrast on tuberose, for longer nights",
+  "limit": "No flower",
+  "hints": [
+   "'Astral' is a scale. What happens to a bottle at that scale?",
+   "Contrast: one warm thing against what?",
+   "Tilt it, and take away the floor."
+  ],
+  "did": "The bottle floats tilted among stars, the orange liquid lit from inside.",
+  "pack": {
+   "n": "pr-239_0",
+   "w": 669,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2221,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-11-24-absolue-essence-in-lotion-new-size",
+  "brand": "Lancôme",
+  "year": 2026,
+  "name": "Absolue Essence-in-Lotion, new size",
+  "page": "https://prtimes.com/main/html/rd/p/000000344.000012459.html",
+  "product": "Absolue Essence-in-Lotion, three sizes",
+  "say": "About 80% rose ingredients, after 80 years of rose research",
+  "limit": "No rose and no petals",
+  "hints": [
+   "The news is a new size. What does a row of sizes say by itself?",
+   "Heritage can come from material and light instead of a symbol.",
+   "Make the liquid the brightest thing in the frame."
+  ],
+  "did": "The three gold bottles stand in a staggered row on white, lit so the liquid glows.",
+  "pack": {
+   "n": "pr-31_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 129,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-10-16-lip-maestro-n-oct-2026",
+  "brand": "Armani Beauty",
+  "year": 2026,
+  "name": "Lip Maestro N (Oct 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000178.000031444.html",
+  "product": "Lip Maestro N liquid lipstick",
+  "say": "A backstage icon from 2011, fully remade",
+  "limit": "No mouth",
+  "hints": [
+   "Remade but the same: what is new and visible?",
+   "A range of shades: line, fan or cluster?",
+   "Give the set one physical element that shows the texture."
+  ],
+  "did": "Five tubes lie side by side under a thin sheet of rippling water on a rose ground.",
+  "pack": {
+   "n": "pr-70_0",
+   "w": 437,
+   "h": 406
+  },
+  "reveal": [
+   {
+    "n": 1077,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-10-01-tokyo-memories-first-city-only-fragrance",
+  "brand": "Maison Margiela",
+  "year": 2026,
+  "name": "\"Tokyo Memories\", first city-only fragrance",
+  "page": "https://prtimes.com/main/html/rd/p/000000099.000076967.html",
+  "product": "Tokyo Memories, a city-only fragrance",
+  "say": "A time capsule of 1995 Tokyo",
+  "limit": "No bottle needed, and no landmarks",
+  "hints": [
+   "A year has a camera. What did pictures from then look like?",
+   "Memory blurs. Which part stays sharp?",
+   "Show two people, not a place."
+  ],
+  "did": "A grainy, motion-blurred black and white street photo of two people at night.",
+  "pack": {
+   "n": "pr-85_1",
+   "w": 900,
+   "h": 899
+  },
+  "reveal": [
+   {
+    "n": 1825,
+    "w": 720,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-02-04-valentino-les-cires-candles",
+  "brand": "Valentino Beauty",
+  "year": 2026,
+  "name": "Valentino Les Cires candles",
+  "page": "https://prtimes.com/main/html/rd/p/000000072.000087989.html",
+  "product": "Les Cires candles",
+  "say": "A couture collection, turned into candles",
+  "limit": "No flame close-up and no dress",
+  "hints": [
+   "Where would a couture house keep a candle?",
+   "Old against new: which should the set be?",
+   "Shoot it as if the room has been there for centuries."
+  ],
+  "did": "The candle and its crystal holder sit on a marble table in a dark, carved interior.",
+  "pack": {
+   "n": "pr-194_2",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1171,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-01-20-re-plasty-body-cream-feb-2026",
+  "brand": "Helena Rubinstein",
+  "year": 2026,
+  "name": "Re-Plasty body cream (Feb 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000050.000043300.html",
+  "product": "Re-Plasty body cream",
+  "say": "A bandage-like texture that firms",
+  "limit": "No bandage and no body",
+  "hints": [
+   "'Firms' is tension. What can pull?",
+   "The pack is black. What colour is the action?",
+   "Let the texture come out of the jar."
+  ],
+  "did": "Thin black rods pull the white cream up out of the jar, on black and white.",
+  "pack": {
+   "n": "pr-199_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1376,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-11-20-shiseido-men-black-gel-cleanser",
+  "brand": "Shiseido",
+  "year": 2026,
+  "name": "SHISEIDO MEN black gel cleanser",
+  "page": "https://prtimes.com/main/html/rd/p/000003237.000005794.html",
+  "product": "Men's black gel cleanser",
+  "say": "A black gel with no lather that breaks down clogged pores",
+  "limit": "No man and no water splash",
+  "hints": [
+   "The product is white, the gel is black. Who is the hero?",
+   "'Breaks down' is an action on a texture. Which one can you photograph?",
+   "Use grey as your studio, and let gloss do the drawing."
+  ],
+  "did": "The white tube lies on grey over thick glossy swirls of black gel.",
+  "pack": {
+   "n": "pr-35_1",
+   "w": 506,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2260,
+    "w": 900,
+    "h": 599
+   }
+  ]
+ },
+ {
+  "key": "2024-05-15-spring-table-elegance",
+  "brand": "Officine Universelle Buly",
+  "year": "2024",
+  "name": "Spring table elegance",
+  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire",
+  "product": "Perfumed body oil scented with redcurrant and tomato",
+  "say": "Perfume tasted and taste perfumed",
+  "limit": "No basket and no garden",
+  "hints": [
+   "Perfume and taste share a moment: what are you doing when you meet both?",
+   "Borrow the rules of another kind of photography.",
+   "Remove the product and see whether the idea still reads."
+  ],
+  "did": "Tomatoes and redcurrants served on a white cake stand, and basil in a silver pot. No bottle.",
+  "pack": {
+   "n": 2323,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2322,
+    "w": 900,
+    "h": 600
+   },
+   {
+    "n": 2324,
+    "w": 900,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2026-12-18-orchidee-imperiale-gold-nobile-cream-2027",
+  "brand": "Guerlain",
+  "year": 2026,
+  "name": "Orchidée Impériale Gold Nobile cream (2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000000351.000018096.html",
+  "product": "Orchidée Impériale Gold Nobile cream",
+  "say": "The age of light: skin that handles light well, fed by a golden Himalayan orchid",
+  "limit": "No mountains",
+  "hints": [
+   "Light can be a shape, not only a brightness. Which shape?",
+   "The jar is already gold. What can sit on gold and still separate?",
+   "Think of what surrounds the jar, then what sits between it and that."
+  ],
+  "did": "The jar rests on pale orchid petals inside a glowing golden disc, like the centre of a lens.",
+  "pack": {
+   "n": "pr-6_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 12,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-11-12-the-met-collaboration-part-2",
+  "brand": "Bobbi Brown",
+  "year": "2026",
+  "name": "The Met collaboration, part 2",
+  "page": "https://prtimes.com/main/html/rd/p/000000032.000013399.html",
+  "product": "Eyeshadow palette, part of a collaboration with The Met museum",
+  "say": "Bestsellers dressed in artworks, made to be displayed or given",
+  "limit": "No frame and no easel",
+  "hints": [
+   "What does a visitor do in a museum? Pick one verb.",
+   "The range is many objects. Do they form a line, a crowd or one shape?",
+   "Borrow the museum's way of showing things, not its artworks."
+  ],
+  "did": "The museum's entrance is the set: blue carpeted stairs and columns, with the range placed like exhibits.",
+  "pack": {
+   "n": 1542,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1541,
+    "w": 650,
+    "h": 520
+   }
+  ]
+ },
+ {
+  "key": "2026-03-23-taormina-orange-may-2026",
+  "brand": "Tom Ford Beauty",
+  "year": "2026",
+  "name": "Taormina Orange (May 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000078.000081674.html",
+  "product": "Taormina Orange eau de parfum",
+  "say": "A Mediterranean resort: a citrus woody scent",
+  "limit": "No beach and no orange slices",
+  "hints": [
+   "Which colour is the bottle missing to feel warm?",
+   "List what a resort sounds and feels like. Which one has a texture?",
+   "Try movement behind a perfectly still bottle."
+  ],
+  "did": "Teal and burnt orange in blurred motion, with coral behind the bottle. The brand name is large.",
+  "pack": {
+   "n": 1063,
+   "w": 800,
+   "h": 890
+  },
+  "reveal": [
+   {
+    "n": 1062,
+    "w": 800,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2024-02-21-l-orpheline-tenth-year",
+  "brand": "Serge Lutens",
+  "year": 2024,
+  "name": "L'Orpheline, tenth year",
+  "page": "https://prtimes.com/main/html/rd/p/000002573.000005794.html",
+  "product": "L'Orphéline, tenth-year edition",
+  "say": "A limited edition of an incense scent, ten years on",
+  "limit": "No smoke",
+  "hints": [
+   "The bottle already has a drawing. What if it stepped off the glass?",
+   "Two values only can be enough.",
+   "Design it as a poster, not a photograph."
+  ],
+  "did": "A flat black and white poster where the drawn figure from the label stands giant in a beam of light.",
+  "pack": {
+   "n": "pr-249_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2243,
+    "w": 629,
+    "h": 850
+   }
+  ]
+ },
+ {
+  "key": "2026-11-27-milano-collection-2027-powder-90th-anniversary",
+  "brand": "Kanebo",
+  "year": "2026",
+  "name": "Milano Collection 2027 powder (90th anniversary)",
+  "page": "https://prtimes.com/main/html/rd/p/000000945.000016220.html",
+  "product": "Milano Collection 2027 face powder, a 90th anniversary edition",
+  "say": "Sparkle, and a powder that makes the heart flutter",
+  "limit": "A yearly collectible: it must feel like a treasure",
+  "hints": [
+   "Look at the case closely. Which detail could be enlarged into a whole world?",
+   "What would make someone keep it after the powder is finished?",
+   "Stage it as an object in a collection, not as makeup."
+  ],
+  "did": "A magazine-style layout in ice blue: a model, white lilies and the compact, with sales claims as type.",
+  "pack": {
+   "n": 1724,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1723,
+    "w": 636,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-09-15-prada-lip-jelly",
+  "brand": "Prada Beauty",
+  "year": 2026,
+  "name": "Prada Lip Jelly",
+  "page": "https://prtimes.com/main/html/rd/p/000000081.000090819.html",
+  "product": "Prada Lip Jelly",
+  "say": "A balm that melts with body heat",
+  "limit": "No lips and no skin",
+  "hints": [
+   "The case is a strong shape. What do several of them make?",
+   "Melting is warm, the colour is cool. Do you use the contrast?",
+   "Stack it like architecture."
+  ],
+  "did": "The triangular cases are stacked and tilted on a glossy surface in one mint green.",
+  "pack": {
+   "n": "pr-103_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1124,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-05-20-synactif-body-cream",
+  "brand": "Clé de Peau Beauté",
+  "year": 2026,
+  "name": "Synactif body cream",
+  "page": "https://prtimes.jp/main/html/rd/p/000003113.000005794.html",
+  "product": "Synactif body cream",
+  "say": "A rich body cream for firm, hydrated skin",
+  "limit": "No body",
+  "hints": [
+   "Firm and hydrated: one surface can say both.",
+   "The pack is deep violet. What light makes violet expensive?",
+   "Let the ground react to the product."
+  ],
+  "did": "The jar sits on a violet liquid surface with rings spreading from it and a reflection below.",
+  "pack": {
+   "n": "pr-158_2",
+   "w": 900,
+   "h": 871
+  },
+  "reveal": [
+   {
+    "n": 2174,
+    "w": 900,
+    "h": 754
+   }
+  ]
+ },
+ {
+  "key": "2026-08-21-prestige-la-creme-sept-2026",
+  "brand": "Dior",
+  "year": "2026",
+  "name": "Prestige La Crème (Sept 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000645.000014810.html",
+  "product": "Prestige La Crème",
+  "say": "The Granville rose: make women more beautiful and happier",
+  "limit": "No real rose petals",
+  "hints": [
+   "'Happier' is a feeling. Which quality of light gives it?",
+   "An ingredient can be shown, implied or drawn. Try the third.",
+   "Ask what the rose would look like if only a scientist could see it."
+  ],
+  "did": "A translucent, glowing rose drawn in fine light wraps the jar on black.",
+  "pack": {
+   "n": 2027,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 2026,
+    "w": 800,
+    "h": 641
+   }
+  ]
+ },
+ {
+  "key": "2026-10-22-clarins-hair-and-scalp-spa-line",
+  "brand": "Clarins",
+  "year": 2026,
+  "name": "Clarins hair and scalp spa line",
+  "page": "https://prtimes.com/main/html/rd/p/000000183.000025416.html",
+  "product": "Hair and scalp spa line",
+  "say": "Skincare knowledge applied to the scalp, for hair that lasts",
+  "limit": "No hair and no head",
+  "hints": [
+   "Many products, one family. What links them?",
+   "Spa is weightless or heavy? Decide, then place objects accordingly.",
+   "Try removing gravity."
+  ],
+  "did": "The red and white products float at angles on white, like pieces thrown in the air.",
+  "pack": {
+   "n": "pr-62_0",
+   "w": 900,
+   "h": 600
+  },
+  "reveal": [
+   {
+    "n": 205,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
   "key": "2026-06-10-ck-one-night-essence-july-2026",
   "brand": "Calvin Klein",
   "year": "2026",
@@ -585,28 +1346,28 @@
   ]
  },
  {
-  "key": "2026-05-27-daisy-wild-oh-so-extra-june-2026",
+  "key": "2026-02-26-daisy-murakami-march-2026",
   "brand": "Marc Jacobs",
-  "year": "2026",
-  "name": "Daisy Wild Oh So Extra (June 2026)",
-  "page": "https://prtimes.com/main/html/rd/p/000000086.000070412.html",
-  "product": "Daisy Wild Oh So Extra",
-  "say": "Built on the real chocolate daisy flower",
-  "limit": "No studio backdrop",
+  "year": 2026,
+  "name": "Daisy Murakami (March 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000083.000070412.html",
+  "product": "Daisy, the Murakami edition",
+  "say": "An artist's flowers bloom on the bottle, in four bright colours",
+  "limit": "No white studio",
   "hints": [
-   "Which part of the bottle is already doing the storytelling?",
-   "Where would this flower grow, and how high is your camera there?",
-   "Change the size of one thing until it surprises you."
+   "The artist's flower is the brand asset. How many do you need?",
+   "Where do flowers this flat and bright live?",
+   "Mix a drawn element with a photographed one."
   ],
-  "did": "Low viewpoint in real-looking grass and moss under a blue sky, with the three notes labelled.",
+  "did": "The bottles stand in vivid grass under a blue sky while the artist's flat smiling flowers rise around them.",
   "pack": {
-   "n": 1904,
-   "w": 800,
-   "h": 800
+   "n": "pr-188_0",
+   "w": 900,
+   "h": 900
   },
   "reveal": [
    {
-    "n": 1903,
+    "n": 1914,
     "w": 800,
     "h": 800
    }
@@ -641,30 +1402,254 @@
   ]
  },
  {
-  "key": "2026-01-14-burberry-her-petals-jan-2026",
-  "brand": "Burberry Beauty",
-  "year": "2026",
-  "name": "Burberry Her Petals (Jan 2026)",
-  "page": "https://prtimes.com/main/html/rd/p/000000032.000156470.html",
-  "product": "Burberry Her Petals eau de parfum",
-  "say": "A scent you can see: petals float inside the bottle",
-  "limit": "Do not add loose falling petals",
+  "key": "2024-01-10-oud-maracuja",
+  "brand": "Maison Crivelli",
+  "year": 2024,
+  "name": "Oud Maracujá",
+  "page": "https://prtimes.com/main/html/rd/p/000000588.000003907.html",
+  "product": "Oud Maracujá extrait de parfum",
+  "say": "A first, striking encounter with oud, paired with passion fruit",
+  "limit": "No fruit and no wood",
   "hints": [
-   "Squint at the packshot. What is the single most ownable thing?",
-   "Inside and outside: how can the edge of the glass disappear?",
-   "Use repetition at three different sizes."
+   "Oud and passion fruit: which colour for each?",
+   "An encounter happens somewhere. Build the smallest possible place.",
+   "One wall, one floor, one shaft of light."
   ],
-  "did": "Big pale blooms and dark violets stack behind the clear bottle, on off-white.",
+  "did": "The bottle stands in a niche of rough orange plaster with a hard slice of light.",
   "pack": {
-   "n": 1213,
-   "w": 285,
-   "h": 285
+   "n": "pr-250_0",
+   "w": 615,
+   "h": 900
   },
   "reveal": [
    {
-    "n": 1212,
+    "n": 2227,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-12-02-chloe-le-nectar-parfum-intense",
+  "brand": "Chloé",
+  "year": 2026,
+  "name": "Chloé Le Nectar Parfum Intense",
+  "page": "https://prtimes.com/main/html/rd/p/000000098.000070412.html",
+  "product": "Chloé Le Nectar Parfum Intense",
+  "say": "A vintage-style gourmand scent for a free woman",
+  "limit": "No model",
+  "hints": [
+   "'Nectar' comes from somewhere. Show the source from an unusual side.",
+   "Old-fashioned and free: which era of photography gives you both?",
+   "Let one natural object be far bigger than the bottle."
+  ],
+  "did": "A huge amber flower seen from behind fills a warm cream frame, the bottle small and low beneath it.",
+  "pack": {
+   "n": "pr-21_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1887,
+    "w": 720,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-08-31-idole-lip-cuddle-blur-sept-2026",
+  "brand": "Lancôme",
+  "year": 2026,
+  "name": "Idôle Lip Cuddle Blur (Sept 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000327.000012459.html",
+  "product": "Idôle Lip Cuddle Blur",
+  "say": "A whipped blur that hugs the lips",
+  "limit": "No mouth and no arms",
+  "hints": [
+   "'Hug' is a shape two things make. Which two?",
+   "Blur and matte: which surfaces feel like that?",
+   "Go far closer than a packshot would."
+  ],
+  "did": "An extreme close-up of the plush applicator pressing into the rose texture.",
+  "pack": {
+   "n": "pr-117_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 154,
     "w": 800,
-    "h": 799
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-04-27-prisma-flash-lip-balm-may-2026",
+  "brand": "Armani Beauty",
+  "year": 2026,
+  "name": "Prisma Flash lip balm (May 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000174.000031444.html",
+  "product": "Prisma Flash lip balm",
+  "say": "Pearl light and clear colour with lip care",
+  "limit": "No lips",
+  "hints": [
+   "Forget the tube for a moment. What is the most beautiful part?",
+   "A colour that shifts needs a light that shifts.",
+   "Show one thing, enormous and centred."
+  ],
+  "did": "The balm bullet alone, huge and glossy, fading from mint to rose on a pale lilac ground.",
+  "pack": {
+   "n": "pr-163_1",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1088,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-08-06-replica-eau-de-parfum-lost-eden",
+  "brand": "Maison Margiela",
+  "year": 2026,
+  "name": "Replica eau de parfum \"Lost Eden\"",
+  "page": "https://prtimes.com/main/html/rd/p/000000097.000076967.html",
+  "product": "Replica Lost Eden eau de parfum",
+  "say": "The forbidden fruit: instinct against reason",
+  "limit": "No snake and no naked bodies",
+  "hints": [
+   "Which fruit, and how big?",
+   "Instinct and reason can be two materials. Which two?",
+   "Let something behind the bottle feel almost too ripe."
+  ],
+  "did": "A huge glossy red apple looms behind the bottle, with amber splashes and a blossom.",
+  "pack": {
+   "n": "pr-131_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1830,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-01-07-amour-sans-detour-parfum",
+  "brand": "Valentino Beauty",
+  "year": 2026,
+  "name": "Amour Sans Détour parfum",
+  "page": "https://prtimes.com/main/html/rd/p/000000071.000087989.html",
+  "product": "Amour Sans Détour parfum",
+  "say": "Dreams set inside a Roman palazzo",
+  "limit": "No statues and no columns",
+  "hints": [
+   "A palazzo can be one surface and one light.",
+   "The cap is cut like a jewel. How do you make it sparkle once?",
+   "Use two flat planes and a hard shadow."
+  ],
+  "did": "The bottle stands on magenta velvet against a taupe wall, with a sharp diagonal of light.",
+  "pack": {
+   "n": "pr-201_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1173,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2025-04-15-p-c-skinmunity-mask-april-2025",
+  "brand": "Helena Rubinstein",
+  "year": 2025,
+  "name": "P.C. Skinmunity mask (April 2025)",
+  "page": "https://prtimes.com/main/html/rd/p/000000045.000043300.html",
+  "product": "P.C. Skinmunity mask",
+  "say": "Protect skin from ozone pollution",
+  "limit": "No city and no smoke",
+  "hints": [
+   "Protection has a shape. Draw three.",
+   "The pack is deep green. What world is green?",
+   "Show the clean side only."
+  ],
+  "did": "The tube stands inside a circular swirl of leaves and water-like rings, all green.",
+  "pack": {
+   "n": "pr-229_1",
+   "w": 900,
+   "h": 741
+  },
+  "reveal": [
+   {
+    "n": 1387,
+    "w": 800,
+    "h": 548
+   }
+  ]
+ },
+ {
+  "key": "2026-04-01-kinu-care-cc-lip-oil-april-2026",
+  "brand": "Shu Uemura",
+  "year": 2026,
+  "name": "Kinu Care CC lip oil (April 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000178.000032312.html",
+  "product": "Kinu Care CC lip oil",
+  "say": "Colour-wheel correction, a backstage trick",
+  "limit": "No colour wheel and no brushes",
+  "hints": [
+   "Each shade corrects something. Can colours confront each other?",
+   "Oil is glassy. What else in the frame can be glassy?",
+   "Float things and let them touch."
+  ],
+  "did": "Glossy mint and pink balls crowd around the tubes on a grainy grey ground.",
+  "pack": {
+   "n": "pr-174_0",
+   "w": 731,
+   "h": 595
+  },
+  "reveal": [
+   {
+    "n": 1425,
+    "w": 675,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-05-26-serum-foundation",
+  "brand": "Shiseido",
+  "year": 2026,
+  "name": "Serum foundation",
+  "page": "https://prtimes.com/main/html/rd/p/000003118.000005794.html",
+  "product": "RevitalEssence serum foundation",
+  "say": "A serum foundation for a smooth finish with no visual noise",
+  "limit": "No face and no swatches on skin",
+  "hints": [
+   "'No noise' is also an art direction. What do you remove?",
+   "Two bottles: what does the second one add?",
+   "Work in the tones of the product only."
+  ],
+  "did": "Two bottles stand on a soft cream surface with a gentle wave behind, nothing else.",
+  "pack": {
+   "n": "pr-154_1",
+   "w": 656,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2273,
+    "w": 900,
+    "h": 506
    }
   ]
  },
@@ -697,33 +1682,420 @@
   ]
  },
  {
-  "key": "2024-03-06-lys-slaberg",
-  "brand": "Maison Crivelli",
-  "year": "2024",
-  "name": "Lys Sølaberg",
-  "page": "https://prtimes.com/main/html/rd/p/000000611.000003907.html",
-  "product": "Lys Sølaberg fragrance",
-  "say": "A lily met in a fjord under the midnight sun: iridescent, luminous",
-  "limit": "No mountains",
+  "key": "2025-08-18-aqua-allegoria-florabloom-additions",
+  "brand": "Guerlain",
+  "year": 2025,
+  "name": "Aqua Allegoria Florabloom additions",
+  "page": "https://prtimes.com/main/html/rd/p/000000301.000018096.html",
+  "product": "Aqua Allegoria Florabloom",
+  "say": "A desert that suddenly blooms, from noon to dusk",
+  "limit": "No sand",
   "hints": [
-   "Iridescent means colour that moves. What can move colour in a still image?",
-   "The story happens in a place with strange light. Keep the light, drop the place.",
-   "Put something delicate next to something that sparkles."
+   "'Superbloom' is excess. How much is too much?",
+   "Noon and dusk differ by colour. Which do you choose?",
+   "Bury the bottle in the story."
   ],
-  "did": "White lilies over blue water full of glints, and a second shot of the bottle on black with a pink lily.",
+  "did": "The bottle sits in a dense carpet of purple, pink and blue blooms.",
   "pack": {
-   "n": 2226,
-   "w": 746,
+   "n": "pr-223_1",
+   "w": 900,
    "h": 900
   },
   "reveal": [
    {
-    "n": 2224,
-    "w": 900,
-    "h": 469
-   },
+    "n": 18,
+    "w": 720,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-10-19-holiday-2026-with-the-met",
+  "brand": "Bobbi Brown",
+  "year": "2026",
+  "name": "Holiday 2026 with The Met",
+  "page": "https://prtimes.com/main/html/rd/p/000000031.000013399.html",
+  "product": "Eyeshadow palette from a holiday collection with The Met",
+  "say": "A holiday collection dressed in European paintings and prints from the museum",
+  "limit": "It must read as a gift before it reads as art",
+  "hints": [
+   "Name three things that only a museum has. None of them may be a painting.",
+   "The palette opens like something. What?",
+   "Limit yourself to one set element and one moving element."
+  ],
+  "did": "A stone column on warm beige, one red ribbon weaving between the palettes and lipsticks.",
+  "pack": {
+   "n": 1546,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
    {
-    "n": 2225,
+    "n": 1544,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-07-29-ombre-leather-reserve-autumn-2026",
+  "brand": "Tom Ford Beauty",
+  "year": 2026,
+  "name": "Ombré Leather Reserve (autumn 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000081.000081674.html",
+  "product": "Ombré Leather Reserve",
+  "say": "The American West: freedom, sand and morning light on rock",
+  "limit": "No cowboy and no horse",
+  "hints": [
+   "The bottle is black. What time of day lets black read?",
+   "Freedom is space. How little of the frame can the bottle take?",
+   "Put a horizon in the picture."
+  ],
+  "did": "The bottle fills the foreground against a dusk desert sky with a crescent moon and a low sun.",
+  "pack": {
+   "n": "pr-138_1",
+   "w": 900,
+   "h": 637
+  },
+  "reveal": [
+   {
+    "n": 1061,
+    "w": 800,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2023-02-21-la-fille-de-berlin-tenth-year",
+  "brand": "Serge Lutens",
+  "year": 2023,
+  "name": "La Fille de Berlin, tenth year",
+  "page": "https://prtimes.com/main/html/rd/p/000002354.000005794.html",
+  "product": "La Fille de Berlin, tenth-year edition",
+  "say": "A spicy rose with a red shock, ten years on",
+  "limit": "No rose",
+  "hints": [
+   "The label art has a character. What is it doing when you are not looking?",
+   "A city can be a graphic alphabet.",
+   "Dark ground, one accent colour, flat."
+  ],
+  "did": "A flat poster on black with hand-drawn blue marks and lettering around the bottle.",
+  "pack": {
+   "n": "pr-262_1",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2249,
+    "w": 374,
+    "h": 616
+   }
+  ]
+ },
+ {
+  "key": "2026-12-04-year-of-the-sheep-face-wash-2027",
+  "brand": "Kanebo",
+  "year": 2026,
+  "name": "Year of the Sheep face wash (2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000000947.000016220.html",
+  "product": "Year of the Sheep face wash",
+  "say": "A wish for a warm, peaceful year",
+  "limit": "No photo of a real sheep",
+  "hints": [
+   "The animal has one quality everyone knows. Which shape carries it?",
+   "The product is a face wash. What does it make that could tell the story?",
+   "Work with two or three flat colours, as on a greeting card."
+  ],
+  "did": "A red ground with flat white and gold curls that read as both foam and fleece around the tube.",
+  "pack": {
+   "n": "pr-16_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1720,
+    "w": 800,
+    "h": 565
+   }
+  ]
+ },
+ {
+  "key": "2026-08-19-wisteria-collection",
+  "brand": "Prada Beauty",
+  "year": 2026,
+  "name": "Wisteria Collection",
+  "page": "https://prtimes.com/main/html/rd/p/000000079.000090819.html",
+  "product": "Wisteria makeup collection",
+  "say": "A tribute to one of the house's iconic colours",
+  "limit": "No flowers",
+  "hints": [
+   "A colour is the subject. What shows its full range?",
+   "One hue can be matte, metal or glass. Use more than one.",
+   "Reflections can double your set at no cost."
+  ],
+  "did": "The products stand on a mirror against vertical violet panels, everything in one lilac.",
+  "pack": {
+   "n": "pr-129_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1127,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-03-17-fireworks-gift-collection",
+  "brand": "Clé de Peau Beauté",
+  "year": 2026,
+  "name": "Fireworks gift collection",
+  "page": "https://prtimes.jp/main/html/rd/p/000003071.000005794.html",
+  "product": "Fireworks gift collection",
+  "say": "Happiness that blooms like fireworks",
+  "limit": "No night sky",
+  "hints": [
+   "If not night, on what colour can fireworks live?",
+   "The pack already carries drawings. Let them leave the pack.",
+   "Keep one material family: metal, paper or light."
+  ],
+  "did": "Flat gold and white bursts spread across a cream ground behind the three products.",
+  "pack": {
+   "n": "pr-179_0",
+   "w": 611,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2175,
+    "w": 900,
+    "h": 802
+   }
+  ]
+ },
+ {
+  "key": "2026-08-26-le-soin-noir-autumn-set",
+  "brand": "Givenchy",
+  "year": "2026",
+  "name": "Le Soin Noir autumn set",
+  "page": "https://prtimes.com/main/html/rd/p/000000428.000002434.html",
+  "product": "Le Soin Noir skincare (autumn set)",
+  "say": "Algae from the deep, and the light of beautiful skin",
+  "limit": "No water and no sea",
+  "hints": [
+   "Draw the movement of algae as three lines. Forget the plant.",
+   "The product is very dark. Decide what will be behind it before anything else.",
+   "Make the light itself take the shape of the ingredient."
+  ],
+  "did": "A gold, grainy ground with two golden fronds curving around the black bottle. The visual shows one serum, not the set.",
+  "pack": {
+   "n": 1021,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1020,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-08-18-rouge-dior-on-stage-ink-sept-2026",
+  "brand": "Dior",
+  "year": 2026,
+  "name": "Rouge Dior On Stage Ink (Sept 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000643.000014810.html",
+  "product": "Rouge Dior On Stage Ink",
+  "say": "A soft-blur lip that holds for 24 hours",
+  "limit": "No clock and no numbers",
+  "hints": [
+   "'Holds' can be a gesture between two objects.",
+   "The pack is black, the colour is warm. Which gets the most area?",
+   "Show the object open."
+  ],
+  "did": "Two tubes cross diagonally on a brick-red ground, applicator drawn out.",
+  "pack": {
+   "n": "pr-130_0",
+   "w": 552,
+   "h": 864
+  },
+  "reveal": [
+   {
+    "n": 2029,
+    "w": 718,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-04-24-icy-summer-lip-collection-june-2026",
+  "brand": "Clarins",
+  "year": 2026,
+  "name": "\"Icy Summer\" lip collection (June 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000163.000025416.html",
+  "product": "Icy Summer lip collection",
+  "say": "A summer collection inspired by cold therapy",
+  "limit": "No beach and no sun",
+  "hints": [
+   "Cold is visible through what it does to a surface. Name three effects.",
+   "Is the product outside the cold or inside it?",
+   "Light it from behind so the cold glows."
+  ],
+  "did": "The lip oil is trapped inside a clear block of ice on white.",
+  "pack": {
+   "n": "pr-164_0",
+   "w": 900,
+   "h": 600
+  },
+  "reveal": [
+   {
+    "n": 226,
+    "w": 800,
+    "h": 533
+   }
+  ]
+ },
+ {
+  "key": "2026-02-25-ck-hair-and-body-perfume-mists",
+  "brand": "Calvin Klein",
+  "year": 2026,
+  "name": "CK hair and body perfume mists",
+  "page": "https://prtimes.jp/main/html/rd/p/000000084.000070412.html",
+  "product": "CK hair and body perfume mists",
+  "say": "Four light scents, each for a mood, for anyone",
+  "limit": "No people",
+  "hints": [
+   "'Anyone' and 'light': which layout has no hierarchy?",
+   "Mood by colour is expected. What else could carry it?",
+   "Look straight down and break the straight lines."
+  ],
+  "did": "The mists lie at crossing angles on white, seen from above, pastel on pastel.",
+  "pack": {
+   "n": "pr-189_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2160,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2025-07-30-daisy-wild-eau-so-intense",
+  "brand": "Marc Jacobs",
+  "year": 2025,
+  "name": "Daisy Wild Eau So Intense",
+  "page": "https://prtimes.jp/main/html/rd/p/000000076.000070412.html",
+  "product": "Daisy Wild Eau So Intense, two versions",
+  "say": "A more intense scent about travel, nature and a free spirit",
+  "limit": "No suitcase and no road",
+  "hints": [
+   "'Wild' is what a studio removes. Put it back.",
+   "Two bottles: how does the viewer compare them?",
+   "Get the camera down to the height of the bottle."
+  ],
+  "did": "The bottles stand on a weathered plank in a meadow, each labelled with its character.",
+  "pack": {
+   "n": "pr-225_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2164,
+    "w": 900,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2025-12-24-amber-labdanum-cologne-intense",
+  "brand": "Jo Malone London",
+  "year": 2025,
+  "name": "Amber Labdanum Cologne Intense",
+  "page": "https://prtimes.com/main/html/rd/p/000000089.000090124.html",
+  "product": "Amber Labdanum Cologne Intense",
+  "say": "Sunlit hills of cistus around Granada",
+  "limit": "No flowers in the foreground",
+  "hints": [
+   "The place is dry and hot. Which three colours?",
+   "People or landscape: what gives the scale?",
+   "Play with the size of the bottle against a human."
+  ],
+  "did": "Two people in a dune landscape handle a bottle as large as their torso, all in amber.",
+  "pack": {
+   "n": "pr-205_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 282,
+    "w": 800,
+    "h": 691
+   }
+  ]
+ },
+ {
+  "key": "2026-01-14-burberry-her-petals-jan-2026",
+  "brand": "Burberry Beauty",
+  "year": "2026",
+  "name": "Burberry Her Petals (Jan 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000032.000156470.html",
+  "product": "Burberry Her Petals eau de parfum",
+  "say": "A scent you can see: petals float inside the bottle",
+  "limit": "Do not add loose falling petals",
+  "hints": [
+   "Squint at the packshot. What is the single most ownable thing?",
+   "Inside and outside: how can the edge of the glass disappear?",
+   "Use repetition at three different sizes."
+  ],
+  "did": "Big pale blooms and dark violets stack behind the clear bottle, on off-white.",
+  "pack": {
+   "n": 1213,
+   "w": 285,
+   "h": 285
+  },
+  "reveal": [
+   {
+    "n": 1212,
+    "w": 800,
+    "h": 799
+   }
+  ]
+ },
+ {
+  "key": "2023-08-30-neroli-nasimba",
+  "brand": "Maison Crivelli",
+  "year": 2023,
+  "name": "Neroli Nasimba",
+  "page": "https://prtimes.com/main/html/rd/p/000000549.000003907.html",
+  "product": "Neroli Nasimba fragrance",
+  "say": "Meeting orange blossom by surprise on a safari",
+  "limit": "No animals and no orange blossom",
+  "hints": [
+   "A safari is a time of day more than a place.",
+   "The juice is pale. What goes behind it so it reads?",
+   "Put something dry and fragile in front of the lens."
+  ],
+  "did": "The bottle on a rock against a savanna sunset, seen through dry grasses.",
+  "pack": {
+   "n": "pr-254_0",
+   "w": 522,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2229,
     "w": 900,
     "h": 900
    }
@@ -758,30 +2130,562 @@
   ]
  },
  {
-  "key": "2022-03-18-feminite-du-bois-at-30",
-  "brand": "Serge Lutens",
-  "year": "2022",
-  "name": "Féminité du Bois at 30",
-  "page": "https://prtimes.com/main/html/rd/p/000002152.000005794.html",
-  "product": "Féminité du Bois, a 30th anniversary edition",
-  "say": "Thirty years of a spicy wood scent that crossed rules of gender",
-  "limit": "No wood texture",
+  "key": "2026-12-21-all-of-me-floral-jan-2027",
+  "brand": "Narciso Rodriguez",
+  "year": 2026,
+  "name": "All of Me Floral (Jan 2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000003271.000005794.html",
+  "product": "All of Me Floral eau de parfum",
+  "say": "Light through a prism: accepting yourself",
+  "limit": "No mirror and no face",
   "hints": [
-   "Which of thirty, wood, spice or crossing rules will you show? Only one.",
-   "The pack already has a style. Extend it or contrast it, on purpose.",
-   "Test it at thumbnail size. What survives?"
+   "'Accept yourself' is a feeling. Which arrangement feels unforced?",
+   "What are the notes made of? Choose by touch, not by smell.",
+   "Try giving every element the same soft importance."
   ],
-  "did": "A flat poster: the drawn figure, a large circle and '30 years' in the middle.",
+  "did": "Seen from above on off-white, the bottle lies among lychees, pink blooms and wooden sticks, with long soft shadows.",
   "pack": {
-   "n": 2256,
+   "n": "pr-4_0",
    "w": 900,
    "h": 900
   },
   "reveal": [
    {
-    "n": 2255,
-    "w": 675,
+    "n": 2106,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-10-05-chloe-holiday-sets",
+  "brand": "Chloé",
+  "year": 2026,
+  "name": "Chloé holiday sets",
+  "page": "https://prtimes.com/main/html/rd/p/000000094.000070412.html",
+  "product": "Chloé holiday gift sets",
+  "say": "Art Deco: feathers, gold and celebration as art",
+  "limit": "No tree and no baubles",
+  "hints": [
+   "The box pattern is your vocabulary. Repeat it or oppose it?",
+   "Celebration has height. How do you build upwards with sets?",
+   "Pick one metal and let reflections do the work."
+  ],
+  "did": "The gift boxes are stacked like a gold cake under warm light.",
+  "pack": {
+   "n": "pr-79_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1896,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-12-01-b-a-lip-contour-essence-2027",
+  "brand": "Pola",
+  "year": 2026,
+  "name": "B.A lip-contour essence (2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000000766.000036737.html",
+  "product": "B.A lip-contour essence",
+  "say": "Makeup researched like skincare, because eyes and mouth shape an impression",
+  "limit": "No lips and no face",
+  "hints": [
+   "The case is black and glossy. What can light do to it that pale packs cannot allow?",
+   "Research suggests precision. How does a precise picture stand?",
+   "Repeat the object and change only one thing between copies."
+  ],
+  "did": "Three tubes stand like towers on black, lit from the edges, with a red glow rising at the base.",
+  "pack": {
+   "n": "pr-24_1",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 362,
+    "w": 636,
     "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-11-26-afterglow-lip-gelee",
+  "brand": "NARS",
+  "year": 2026,
+  "name": "Afterglow Lip Gelée",
+  "page": "https://prtimes.com/main/html/rd/p/000000511.000022808.html",
+  "product": "Afterglow Lip Gelée",
+  "say": "A sweet, unapologetic gloss that also cares for lips",
+  "limit": "No mouth and no candy",
+  "hints": [
+   "What does the texture do when you press it?",
+   "The pack is the colour of the product. Lean on that or break it, on purpose.",
+   "Make the softness bigger than the product."
+  ],
+  "did": "Two large translucent pink spheres squeeze the tube and a lip pencil between them on pale pink.",
+  "pack": {
+   "n": "pr-26_2",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 343,
+    "w": 800,
+    "h": 878
+   }
+  ]
+ },
+ {
+  "key": "2026-08-31-la-vie-est-belle-l-extrait-cherry",
+  "brand": "Lancôme",
+  "year": 2026,
+  "name": "La Vie est Belle L'Extrait Cherry",
+  "page": "https://prtimes.com/main/html/rd/p/000000328.000012459.html",
+  "product": "La Vie est Belle L'Extrait Cherry",
+  "say": "A blissful cherry moment just for yourself",
+  "limit": "No person",
+  "hints": [
+   "'For yourself' is private. How does a private picture feel?",
+   "Cherry has a skin, a shine and a stem. Borrow one.",
+   "Let the bottle and the ingredient become one object."
+  ],
+  "did": "The bottle is staged as a cherry, deep red and glossy, with a stem curving over it.",
+  "pack": {
+   "n": "pr-118_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 156,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2026-11-18-decorte-wrinkle-serum-jan-2027",
+  "brand": "Kosé",
+  "year": 2026,
+  "name": "Decorté wrinkle serum (Jan 2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000000827.000041232.html",
+  "product": "Decorté wrinkle serum",
+  "say": "The first medicated wrinkle serum of a liposome line",
+  "limit": "No face and no before-and-after",
+  "hints": [
+   "'First' and 'medicated' call for a tone. Which one?",
+   "Liposomes are tiny spheres. At what scale will you work?",
+   "Show the exact moment the product reaches a surface."
+  ],
+  "did": "The applicator touches a giant sphere in violet light, with a diagram-like capsule bursting beside it.",
+  "pack": {
+   "n": "pr-37_0",
+   "w": 900,
+   "h": 506
+  },
+  "reveal": [
+   {
+    "n": 285,
+    "w": 800,
+    "h": 558
+   }
+  ]
+ },
+ {
+  "key": "2026-11-17-sabrina-carpenter-mini-chocolate-bar-perfumes",
+  "brand": "Sabrina Carpenter",
+  "year": 2026,
+  "name": "Sabrina Carpenter mini chocolate-bar perfumes",
+  "page": "https://prtimes.com/main/html/rd/p/000000213.000015815.html",
+  "product": "Mini chocolate-bar perfumes",
+  "say": "The full-size chocolate-bar bottle, now bite-size",
+  "limit": "No real chocolate",
+  "hints": [
+   "Small is only small next to something. Next to what?",
+   "The bottles are toys as much as perfume. How do people play with them?",
+   "Choose a ground that makes five pale colours sing."
+  ],
+  "did": "The little blocks are scattered and stacked like sweets on a flat rose-pink set.",
+  "pack": {
+   "n": "pr-38_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1936,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-11-10-tommy-hilfiger-christmas-sets",
+  "brand": "Tommy Hilfiger",
+  "year": 2026,
+  "name": "Tommy Hilfiger Christmas sets",
+  "page": "https://prtimes.com/main/html/rd/p/000000865.000003907.html",
+  "product": "Tommy Girl, sold in Christmas gift sets",
+  "say": "Classic American cool",
+  "limit": "No flag",
+  "hints": [
+   "'Cool' can be air, attitude or temperature. Pick one.",
+   "The scent has ingredients. Which give you line, shape and colour?",
+   "Balance one hard upright with one loose, organic form."
+  ],
+  "did": "The clear bottle stands on sand against a pale blue sky with driftwood, a white flower and a citrus wedge.",
+  "pack": {
+   "n": "pr-44_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1862,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-11-02-lacoste-l-12-12-blue",
+  "brand": "Lacoste",
+  "year": 2026,
+  "name": "Lacoste L.12.12 Blue",
+  "page": "https://prtimes.com/main/html/rd/p/000000862.000003907.html",
+  "product": "Lacoste L.12.12 Blue",
+  "say": "A scent wardrobe that grew out of the polo shirt",
+  "limit": "No polo shirt and no tennis",
+  "hints": [
+   "The bottle already quotes the shirt. Where?",
+   "Blue is the name. What can you add that is not blue, to prove it?",
+   "Build a still life seen from above."
+  ],
+  "did": "The bottle lies on deep blue cloth with a curve of wood, a lemon and a sprig of leaves.",
+  "pack": {
+   "n": "pr-52_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1874,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-11-02-nuxe-prodigieux-christmas-set",
+  "brand": "Nuxe",
+  "year": 2026,
+  "name": "Nuxe Prodigieux Christmas set",
+  "page": "https://prtimes.com/main/html/rd/p/000000864.000003907.html",
+  "product": "Prodigieuse dry oil, sold in Christmas sets",
+  "say": "The cult oil for hair, face and body, through winter",
+  "limit": "No tree and no snow",
+  "hints": [
+   "The oil is golden. Where else can that gold go?",
+   "'Cult' means people already know it. How large can you dare to show it?",
+   "One material behind, one object in front, nothing else."
+  ],
+  "did": "The bottle floats over loops of gold gift ribbon that fill the frame.",
+  "pack": {
+   "n": "pr-53_0",
+   "w": 900,
+   "h": 700
+  },
+  "reveal": [
+   {
+    "n": 1875,
+    "w": 628,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "key": "2026-04-22-armani-prive-pop-up-osaka-2026",
+  "brand": "Armani Beauty",
+  "year": 2026,
+  "name": "Armani Privé pop-up, Osaka (2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000173.000031444.html",
+  "product": "Armani Privé Orange Méditerranée",
+  "say": "A private couture fragrance with a Mediterranean orange",
+  "limit": "No sea and no blue",
+  "hints": [
+   "The cap is a black pebble. What can echo its shape?",
+   "Mediterranean can be a shadow. Whose?",
+   "Light it like late afternoon and keep two elements."
+  ],
+  "did": "The bottle stands before a large citrus with a leafy stem, warm peach light and leaf shadows on the wall.",
+  "pack": {
+   "n": "pr-168_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1090,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-04-30-replica-chasing-sunsets-may-2026",
+  "brand": "Maison Margiela",
+  "year": 2026,
+  "name": "Replica \"Chasing Sunsets\" (May 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000090.000076967.html",
+  "product": "Replica Chasing Sunsets",
+  "say": "Sunset on Ipanema beach, a sweet escape",
+  "limit": "No beach furniture and no cocktail",
+  "hints": [
+   "The sun can be the key light, the background or both.",
+   "Who is holding the bottle, and from where do you look?",
+   "Shoot against the light and let it flare."
+  ],
+  "did": "A hand holds the bottle up against a blazing golden sun.",
+  "pack": {
+   "n": "pr-162_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1842,
+    "w": 767,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2025-12-26-v-filter-setting-powder-jan-2026",
+  "brand": "Valentino Beauty",
+  "year": 2025,
+  "name": "V-Filter setting powder (Jan 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000070.000087989.html",
+  "product": "V-Filter setting powder",
+  "say": "Roman light through a veil like a cloud",
+  "limit": "No Rome and no sky",
+  "hints": [
+   "A veil can be made of the product itself.",
+   "The case has a studded pattern. Which light reveals it?",
+   "Stay almost entirely white."
+  ],
+  "did": "The white case lies from above in loose powder on off-white.",
+  "pack": {
+   "n": "pr-204_0",
+   "w": 900,
+   "h": 803
+  },
+  "reveal": [
+   {
+    "n": 1176,
+    "w": 800,
+    "h": 452
+   }
+  ]
+ },
+ {
+  "key": "2024-09-20-prodigy-cellglow-oil",
+  "brand": "Helena Rubinstein",
+  "year": 2024,
+  "name": "Prodigy Cellglow oil",
+  "page": "https://prtimes.com/main/html/rd/p/000000041.000043300.html",
+  "product": "Prodigy Cellglow face oil",
+  "say": "Edelweiss from the Swiss Alps and a petal-light glow",
+  "limit": "No mountains",
+  "hints": [
+   "Which part of the pack is the most graceful?",
+   "Petal-light is a weight. How do you photograph weight?",
+   "Work in white on white, with drops for sparkle."
+  ],
+  "did": "Only the dropper, upright over a giant white petal covered in dew.",
+  "pack": {
+   "n": "pr-237_0",
+   "w": 885,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1397,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-03-03-unlimited-block-booster-primer",
+  "brand": "Shu Uemura",
+  "year": 2026,
+  "name": "Unlimited Block Booster primer",
+  "page": "https://prtimes.com/main/html/rd/p/000000172.000032312.html",
+  "product": "Unlimited Block Booster primer",
+  "say": "Hold, moisture and tone in one primer",
+  "limit": "No face",
+  "hints": [
+   "Several tints: what object could stand for each?",
+   "Backstage can be a surface. Which one?",
+   "Arrange on a diagonal and light hard."
+  ],
+  "did": "The tubes hang in a diagonal on dark concrete, each with a pearly ball of its own tint above.",
+  "pack": {
+   "n": "pr-183_0",
+   "w": 423,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1427,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-02-17-black-rose-radiance-serum",
+  "brand": "Sisley",
+  "year": 2026,
+  "name": "Black Rose radiance serum",
+  "page": "https://prtimes.com/main/html/rd/p/000000102.000032296.html",
+  "product": "Black Rose radiance serum, with its line",
+  "say": "Act against silent ageing before it shows",
+  "limit": "No rose and no clock",
+  "hints": [
+   "'Silent' and 'before': what mood is prevention?",
+   "A whole line: how do you keep one product first?",
+   "Use points of light as the only decoration."
+  ],
+  "did": "The range stands on a glossy magenta stage with soft spots of light.",
+  "pack": {
+   "n": "pr-193_1",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1502,
+    "w": 800,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2025-11-26-boss-bottled-beyond",
+  "brand": "Hugo Boss",
+  "year": 2025,
+  "name": "BOSS Bottled Beyond",
+  "page": "https://prtimes.jp/main/html/rd/p/000000079.000070412.html",
+  "product": "BOSS Bottled Beyond",
+  "say": "A stronger ginger and leather version of a classic",
+  "limit": "No man and no suit",
+  "hints": [
+   "'Beyond' means past something. Past what?",
+   "Two ingredients, two textures. Which wraps which?",
+   "One hard rim light on black."
+  ],
+  "did": "The bottle on black with twisted leather and ginger forms rising behind it.",
+  "pack": {
+   "n": "pr-206_0",
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2161,
+    "w": 900,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2025-10-29-tiffany-rose-gold-holiday-set",
+  "brand": "Tiffany & Co.",
+  "year": 2025,
+  "name": "Tiffany Rose Gold holiday set",
+  "page": "https://prtimes.jp/main/html/rd/p/000000078.000070412.html",
+  "product": "Rose Gold holiday gift set",
+  "say": "A numbered holiday set in the house's famous blue box",
+  "limit": "No snow and no red",
+  "hints": [
+   "One colour is already owned by this brand. How much of the frame gets it?",
+   "The bottle is warm, the box is cool. Use that.",
+   "Borrow one element of gift wrapping only."
+  ],
+  "did": "The bottle stands on a turquoise ground with a loose ribbon and a ball, under a fine glitter.",
+  "pack": {
+   "n": "pr-212_0",
+   "w": 900,
+   "h": 631
+  },
+  "reveal": [
+   {
+    "n": 2163,
+    "w": 900,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2025-10-17-moisture-surge-medicated-serum-dec-2025",
+  "brand": "Clinique",
+  "year": 2025,
+  "name": "Moisture Surge medicated serum (Dec 2025)",
+  "page": "https://prtimes.com/main/html/rd/p/000000104.000004359.html",
+  "product": "Moisture Surge medicated serum",
+  "say": "Treat dryness and roughness together by repairing the skin barrier",
+  "limit": "No face and no water splash",
+  "hints": [
+   "Two problems, one answer: which symbol holds two halves?",
+   "Ingredients can live inside a shape.",
+   "Think microscope, but make it delicious."
+  ],
+  "did": "A glossy sphere split into two swirling halves, filled with bubbles and fruit, with a star of light.",
+  "pack": {
+   "n": "pr-213_0",
+   "w": 631,
+   "h": 628
+  },
+  "reveal": [
+   {
+    "n": 1519,
+    "w": 230,
+    "h": 230
+   }
+  ]
+ },
+ {
+  "key": "2025-10-02-the-time-r-aqua-larger-bottles",
+  "brand": "IPSA",
+  "year": 2025,
+  "name": "The Time R Aqua larger bottles",
+  "page": "https://prtimes.com/main/html/rd/p/000000064.000100029.html",
+  "product": "The Time R Aqua in a larger bottle",
+  "say": "A reward or a gift made of water",
+  "limit": "No glass of water and no splash",
+  "hints": [
+   "The bottle changes colour from top to bottom. What natural scene does that?",
+   "A gift of water: from whom, and where?",
+   "Put the horizon in the middle of the frame and break a rule."
+  ],
+  "did": "A hand reaches across a surreal line where the sea meets a sky of pink clouds.",
+  "pack": {
+   "n": "pr-214_1",
+   "w": 600,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 1664,
+    "w": 289,
+    "h": 349
    }
   ]
  }
