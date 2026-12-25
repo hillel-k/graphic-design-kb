@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import briefs from '@/lib/briefs.json';
 import { ZoomableImage } from './lightbox';
 
@@ -25,15 +25,15 @@ const TWISTS = [
 ];
 
 type Mode = 'think' | 'write';
-type Answer = Partial<Record<(typeof FIELDS)[number][0], string>>;
+type Answer = Partial<Record<(typeof FIELDS)[number][0] | 'twist', string>>;
 type Saved = { mode: Mode; at: number; done: string[]; answers: Record<string, Answer> };
 const START: Saved = { mode: 'think', at: 0, done: [], answers: {} };
 
 const btn = 'min-h-11 rounded-xl border border-fd-border px-4 py-2 text-sm font-semibold hover:bg-fd-accent/50 disabled:opacity-40';
 const main = 'min-h-11 rounded-xl bg-fd-primary px-4 py-2 text-sm font-semibold text-fd-primary-foreground disabled:opacity-40';
 
-function Pic({ p, alt }: { p: { n: number; w: number; h: number }; alt: string }) {
-  return <ZoomableImage src={`${BASE}/images/brief/${p.n}.jpg`} alt={alt} className="!my-0 h-auto max-h-96 w-full rounded-lg bg-white object-contain" />;
+function Pic({ p, alt, small }: { p: { n: number }; alt: string; small?: boolean }) {
+  return <ZoomableImage src={`${BASE}/images/brief/${p.n}.jpg`} alt={alt} className={`!my-0 h-auto w-full rounded-lg bg-white !object-contain ${small ? 'max-h-52' : 'max-h-[70vh]'}`} />;
 }
 
 export function BriefGame() {
@@ -43,6 +43,11 @@ export function BriefGame() {
   const [open, setOpen] = useState(false);
   const [twist, setTwist] = useState('');
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState('');
+  const result = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (open) result.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [open]);
 
   useEffect(() => {
     try {
@@ -52,7 +57,10 @@ export function BriefGame() {
     setReady(true);
   }, []);
   useEffect(() => {
-    if (ready) localStorage.setItem(KEY, JSON.stringify(s));
+    if (!ready) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch {}
   }, [s, ready]);
 
   if (!ready) return null;
@@ -67,11 +75,16 @@ export function BriefGame() {
     setOpen(false);
     setTwist('');
     setCopied(false);
+    setManual('');
     window.scrollTo({ top: 0 });
   };
   const reveal = () => {
     setOpen(true);
     setS((v) => ({ ...v, done: v.done.includes(b.key) ? v.done : [...v.done, b.key] }));
+  };
+  const write = (k: keyof Answer, value: string) => {
+    setCopied(false);
+    setS((v) => ({ ...v, answers: { ...v.answers, [b.key]: { ...v.answers[b.key], [k]: value } } }));
   };
   const copy = async () => {
     const text = [
@@ -80,8 +93,9 @@ export function BriefGame() {
       `Product: ${b.product}`,
       `Message: ${b.say}`,
       `Limit: ${b.limit}`,
-      twist && `Twist: ${twist}`,
       ...FIELDS.map(([k, label]) => answer[k] && `${label}: ${answer[k]}`),
+      twist && `Twist: ${twist}`,
+      answer.twist && `My idea with the twist: ${answer.twist}`,
       open && `What the brand did: ${b.did}`,
     ]
       .filter(Boolean)
@@ -89,7 +103,9 @@ export function BriefGame() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-    } catch {}
+    } catch {
+      setManual(text);
+    }
   };
 
   return (
@@ -108,23 +124,23 @@ export function BriefGame() {
       </div>
 
       <p className="text-xs text-fd-muted-foreground">
-        Brief {at + 1} of {briefs.length} · {s.done.length} revealed
+        Brief {at + 1} of {briefs.length} · {s.done.filter((k) => briefs.some((x) => x.key === k)).length} revealed{s.done.includes(b.key) ? ' · you have seen this one' : ''}
       </p>
 
       <section className="rounded-xl border border-fd-border bg-fd-card p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground">{b.brand}</p>
         <h2 className="mt-1 text-lg font-bold leading-snug">{b.product}</h2>
-        <div className="mt-3">
-          <Pic p={b.pack} alt={`${b.brand}: packshot`} />
-          <p className="mt-1 text-xs text-fd-muted-foreground">
-            {credit} · packshot from the brand’s release, linked after the reveal
-          </p>
-        </div>
         <dl className="mt-3 grid gap-2 text-sm">
           <div><dt className="font-semibold">Get this across</dt><dd>{b.say}</dd></div>
           <div><dt className="font-semibold">Make</dt><dd>One vertical key visual</dd></div>
           <div><dt className="font-semibold">Limit</dt><dd>{b.limit}</dd></div>
         </dl>
+        <div className="mt-3">
+          <Pic small p={b.pack} alt={`${b.brand}: packshot`} />
+          <p className="mt-1 text-xs text-fd-muted-foreground">
+            {credit} · packshot from the brand’s release, linked after the reveal
+          </p>
+        </div>
         <p className="mt-3 text-xs text-fd-muted-foreground">Rebuilt by us from what the brand published. The format and limit are ours. Not the real brief.</p>
       </section>
 
@@ -144,8 +160,9 @@ export function BriefGame() {
               <textarea
                 rows={k === 'idea' ? 2 : 1}
                 value={answer[k] ?? ''}
-                onChange={(e) => setS((v) => ({ ...v, answers: { ...v.answers, [b.key]: { ...v.answers[b.key], [k]: e.target.value } } }))}
-                className="rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-base font-normal"
+                readOnly={open}
+                onChange={(e) => write(k, e.target.value)}
+                className="rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-base font-normal read-only:text-fd-muted-foreground"
               />
             </label>
           ))}
@@ -163,7 +180,7 @@ export function BriefGame() {
       {s.mode === 'write' && !open && !answer.idea?.trim() && <p className="text-xs text-fd-muted-foreground">Write your idea sentence to unlock the reveal.</p>}
 
       {open && (
-        <section className="rounded-xl border border-fd-border bg-fd-card p-4" aria-live="polite">
+        <section ref={result} className="scroll-mt-20 rounded-xl border border-fd-border bg-fd-card p-4" aria-live="polite">
           <h3 className="font-bold">What they did</h3>
           <div className="mt-3 grid gap-3">
             {b.reveal.map((p) => (
@@ -183,7 +200,14 @@ export function BriefGame() {
         </section>
       )}
 
-      {twist && <p className="rounded-xl border-2 border-fd-primary px-4 py-3 text-sm"><span className="font-semibold">Twist.</span> {twist} Same brief: what is your idea now?</p>}
+      {twist && (
+        <label className="grid gap-2 rounded-xl border-2 border-fd-primary px-4 py-3 text-sm">
+          <span><span className="font-semibold">Twist.</span> {twist} Same brief: what is your idea now?</span>
+          {s.mode === 'write' && (
+            <textarea rows={2} value={answer.twist ?? ''} onChange={(e) => write('twist', e.target.value)} className="rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-base" />
+          )}
+        </label>
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className={btn} onClick={() => setTwist(TWISTS.filter((t) => t !== twist)[Math.floor(Math.random() * (TWISTS.length - 1))])}>
@@ -195,6 +219,12 @@ export function BriefGame() {
           </button>
         )}
       </div>
+      {manual && (
+        <label className="grid gap-1 text-xs">
+          Could not copy by itself. Select all of this and copy it.
+          <textarea readOnly rows={8} value={manual} onFocus={(e) => e.target.select()} className="rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-base" />
+        </label>
+      )}
       {s.mode === 'write' && <p className="text-xs text-fd-muted-foreground">Copy, then paste into a chat with Claude to get feedback. Your text stays on this device.</p>}
 
       <div className="grid grid-cols-2 gap-2">

@@ -1,5 +1,89 @@
 [
  {
+  "key": "2026-11-26-ultimune-microtension-cream-march-2027",
+  "brand": "Shiseido",
+  "year": "2026",
+  "name": "Ultimune Microtension cream (March 2027)",
+  "page": "https://prtimes.com/main/html/rd/p/000003244.000005794.html",
+  "product": "Ultimune Microtension cream, joining the Ultimune serum",
+  "say": "Firm skin and regained confidence",
+  "limit": "Show that two products are one routine, without an arrow or a plus sign",
+  "hints": [
+   "Two products: who leads, who supports? Decide before anything else.",
+   "'Firm' has opposites: slack, soft, falling. What shows the change between them?",
+   "Use only the space between the two objects to say it."
+  ],
+  "did": "Serum and cream stand on one white edge, red on grey, with a star of light where they almost touch.",
+  "pack": {
+   "n": 180,
+   "w": 800,
+   "h": 840
+  },
+  "reveal": [
+   {
+    "n": 181,
+    "w": 800,
+    "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2024-05-24-aboard-the-buly-express",
+  "brand": "Officine Universelle Buly",
+  "year": "2024",
+  "name": "Aboard the Buly Express",
+  "page": "https://buly1803.com/blogs/bulytheque/a-bord-du-buly-express",
+  "product": "Travel kits, Le Nécessaire du voyageur",
+  "say": "Travel light",
+  "limit": "No map, plane or suitcase pile",
+  "hints": [
+   "Light travel is a behaviour. What does that person not carry?",
+   "Choose an era. It decides light, colour and props for you.",
+   "Show what the kit lets someone do, not what is in it."
+  ],
+  "did": "A traveller reads in a vintage blue train compartment, with the small case on the seat.",
+  "pack": {
+   "n": 2326,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2325,
+    "w": 900,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2026-05-26-vital-perfection-lift",
+  "brand": "Shiseido",
+  "year": "2026",
+  "name": "Vital Perfection lift",
+  "page": "https://prtimes.com/main/html/rd/p/000003119.000005794.html",
+  "product": "Vital Perfection lifting serum",
+  "say": "A rich, clinging texture and a face-muscle method to lift",
+  "limit": "No face and no hands",
+  "hints": [
+   "A method is a movement. Draw it as an arrow, then lose the arrow.",
+   "What can carry the texture: a surface, a splash, a stroke, a fold?",
+   "Make the direction of the eye do the lifting."
+  ],
+  "did": "The bottle lies on a pale gold ground, with long curved strokes of cream sweeping beside it.",
+  "pack": {
+   "n": 2272,
+   "w": 314,
+   "h": 587
+  },
+  "reveal": [
+   {
+    "n": 2271,
+    "w": 900,
+    "h": 506
+   }
+  ]
+ },
+ {
   "key": "2026-12-18-l-heure-bleue-hair-mist-and-body-lotion",
   "brand": "Guerlain",
   "year": "2026",
@@ -29,6 +113,156 @@
     "n": 6,
     "w": 800,
     "h": 549
+   }
+  ]
+ },
+ {
+  "key": "2025-09-01-holiday-collection-ginza-wonder",
+  "brand": "Shiseido",
+  "year": "2025",
+  "name": "Holiday collection, Ginza Wonder",
+  "page": "https://prtimes.com/main/html/rd/p/000002936.000005794.html",
+  "product": "A holiday skincare discovery kit",
+  "say": "A reward for your skin after the year",
+  "limit": "No gift box in the picture",
+  "hints": [
+   "Name the reward without using the word gift.",
+   "A year ending has a shape: a line, a door, a countdown. Pick one.",
+   "Choose the single thing the eye gets first, and make the rest serve it."
+  ],
+  "did": "A woman in red against a golden wall of small lights, catching one in her hand, under the name Ginza Wonder. No product appears.",
+  "pack": {
+   "n": 2284,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2285,
+    "w": 900,
+    "h": 507
+   }
+  ]
+ },
+ {
+  "key": "2026-11-12-the-met-collaboration-part-2",
+  "brand": "Bobbi Brown",
+  "year": "2026",
+  "name": "The Met collaboration, part 2",
+  "page": "https://prtimes.com/main/html/rd/p/000000032.000013399.html",
+  "product": "Eyeshadow palette, part of a collaboration with The Met museum",
+  "say": "Bestsellers dressed in artworks, made to be displayed or given",
+  "limit": "No frame and no easel",
+  "hints": [
+   "What does a visitor do in a museum? Pick one verb.",
+   "The range is many objects. Do they form a line, a crowd or one shape?",
+   "Borrow the museum's way of showing things, not its artworks."
+  ],
+  "did": "The museum's entrance is the set: blue carpeted stairs and columns, with the range placed like exhibits.",
+  "pack": {
+   "n": 1542,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1541,
+    "w": 650,
+    "h": 520
+   }
+  ]
+ },
+ {
+  "key": "2026-08-27-tobacco-chocolat",
+  "brand": "Tom Ford Beauty",
+  "year": "2026",
+  "name": "Tobacco Chocolat",
+  "page": "https://prtimes.com/main/html/rd/p/000000085.000081674.html",
+  "product": "Tobacco Chocolat eau de parfum",
+  "say": "The ritual of decadence: dark chocolate and warm tobacco",
+  "limit": "No chocolate and no tobacco leaf in the picture",
+  "hints": [
+   "Which senses does the message use that a camera cannot? Translate one of them.",
+   "What colours are those two ingredients at their darkest and at their lightest?",
+   "Remove everything except the bottle, then add back only one thing."
+  ],
+  "did": "Black to amber gradient and a glow from behind that lights the juice. No ingredient is shown.",
+  "pack": {
+   "n": 1054,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1053,
+    "w": 800,
+    "h": 450
+   }
+  ]
+ },
+ {
+  "key": "2024-05-15-spring-table-elegance",
+  "brand": "Officine Universelle Buly",
+  "year": "2024",
+  "name": "Spring table elegance",
+  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire",
+  "product": "Perfumed body oil scented with redcurrant and tomato",
+  "say": "Perfume tasted and taste perfumed",
+  "limit": "No basket and no garden",
+  "hints": [
+   "Perfume and taste share a moment: what are you doing when you meet both?",
+   "Borrow the rules of another kind of photography.",
+   "Remove the product and see whether the idea still reads."
+  ],
+  "did": "Tomatoes and redcurrants served on a white cake stand, and basil in a silver pot. No bottle.",
+  "pack": {
+   "n": 2323,
+   "w": 900,
+   "h": 900
+  },
+  "reveal": [
+   {
+    "n": 2322,
+    "w": 900,
+    "h": 600
+   },
+   {
+    "n": 2324,
+    "w": 900,
+    "h": 600
+   }
+  ]
+ },
+ {
+  "key": "2022-05-18-matin-lutens",
+  "brand": "Serge Lutens",
+  "year": "2022",
+  "name": "Matin Lutens",
+  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
+  "product": "Matin Lutens, a morning body care line",
+  "say": "Built around time spent with water",
+  "limit": "No running water",
+  "hints": [
+   "Write down a morning in five sounds. Which one can you show?",
+   "Slow and quiet: which materials age well?",
+   "Show the moment after, not during."
+  ],
+  "did": "Still lifes of a wooden tub, towels and a loofah against old plaster and stone, all in beige.",
+  "pack": {
+   "n": 2253,
+   "w": 638,
+   "h": 850
+  },
+  "reveal": [
+   {
+    "n": 2252,
+    "w": 637,
+    "h": 850
+   },
+   {
+    "n": 2254,
+    "w": 675,
+    "h": 900
    }
   ]
  },
@@ -89,86 +323,30 @@
   ]
  },
  {
-  "key": "2026-11-26-ultimune-microtension-cream-march-2027",
+  "key": "2024-11-22-future-solution-lx-uv-cream",
   "brand": "Shiseido",
-  "year": "2026",
-  "name": "Ultimune Microtension cream (March 2027)",
-  "page": "https://prtimes.com/main/html/rd/p/000003244.000005794.html",
-  "product": "Ultimune Microtension cream, joining the Ultimune serum",
-  "say": "Firm skin and regained confidence",
-  "limit": "Show that two products are one routine, without an arrow or a plus sign",
+  "year": "2024",
+  "name": "Future Solution LX UV cream",
+  "page": "https://prtimes.com/main/html/rd/p/000002753.000005794.html",
+  "product": "Future Solution LX UV cream, SPF 50+",
+  "say": "A luxury texture that protects while adding skin care",
+  "limit": "No sun and no beach",
   "hints": [
-   "Two products: who leads, who supports? Decide before anything else.",
-   "'Firm' has opposites: slack, soft, falling. What shows the change between them?",
-   "Use only the space between the two objects to say it."
+   "SPF is a shield. Draw five shields that are not a shield.",
+   "'Adds care' means two layers. Can the picture have two layers?",
+   "Make the danger visible by showing only what it cannot reach."
   ],
-  "did": "Serum and cream stand on one white edge, red on grey, with a star of light where they almost touch.",
+  "did": "A luminous leaf on a dark blue ground, the tube in front, a lens flare striking from the side.",
   "pack": {
-   "n": 180,
-   "w": 800,
-   "h": 840
+   "n": 2302,
+   "w": 324,
+   "h": 677
   },
   "reveal": [
    {
-    "n": 181,
-    "w": 800,
-    "h": 800
-   }
-  ]
- },
- {
-  "key": "2026-11-12-the-met-collaboration-part-2",
-  "brand": "Bobbi Brown",
-  "year": "2026",
-  "name": "The Met collaboration, part 2",
-  "page": "https://prtimes.com/main/html/rd/p/000000032.000013399.html",
-  "product": "Eyeshadow palette, part of a collaboration with The Met museum",
-  "say": "Bestsellers dressed in artworks, made to be displayed or given",
-  "limit": "No frame and no easel",
-  "hints": [
-   "What does a visitor do in a museum? Pick one verb.",
-   "The range is many objects. Do they form a line, a crowd or one shape?",
-   "Borrow the museum's way of showing things, not its artworks."
-  ],
-  "did": "The museum's entrance is the set: blue carpeted stairs and columns, with the range placed like exhibits.",
-  "pack": {
-   "n": 1542,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1541,
-    "w": 650,
-    "h": 520
-   }
-  ]
- },
- {
-  "key": "2026-11-12-holiday-post-office-event-omotesando",
-  "brand": "Prada Beauty",
-  "year": "2026",
-  "name": "Holiday \"Post Office\" event, Omotesando",
-  "page": "https://prtimes.com/main/html/rd/p/000000085.000090819.html",
-  "product": "A holiday fragrance gift set",
-  "say": "An installation that leads people into the holidays",
-  "limit": "No tree, no snow, no baubles",
-  "hints": [
-   "What do people do in the days before a holiday? List actions, not decorations.",
-   "The packaging has a strong pattern. Where else could that pattern live?",
-   "Show the moment just before the gift is given."
-  ],
-  "did": "A desk from a post office: handwritten card, envelopes in the box's pattern, a telephone and small bears.",
-  "pack": {
-   "n": 1114,
-   "w": 800,
-   "h": 800
-  },
-  "reveal": [
-   {
-    "n": 1113,
-    "w": 800,
-    "h": 450
+    "n": 2301,
+    "w": 900,
+    "h": 600
    }
   ]
  },
@@ -179,7 +357,7 @@
   "name": "Holiday 2026 with The Met",
   "page": "https://prtimes.com/main/html/rd/p/000000031.000013399.html",
   "product": "Eyeshadow palette from a holiday collection with The Met",
-  "say": "Packaging carries European paintings and prints from the museum",
+  "say": "A holiday collection dressed in European paintings and prints from the museum",
   "limit": "It must read as a gift before it reads as art",
   "hints": [
    "Name three things that only a museum has. None of them may be a painting.",
@@ -197,6 +375,34 @@
     "n": 1544,
     "w": 800,
     "h": 800
+   }
+  ]
+ },
+ {
+  "key": "2026-11-12-holiday-post-office-event-omotesando",
+  "brand": "Prada Beauty",
+  "year": "2026",
+  "name": "Holiday \"Post Office\" event, Omotesando",
+  "page": "https://prtimes.com/main/html/rd/p/000000085.000090819.html",
+  "product": "A holiday fragrance gift set",
+  "say": "The holidays are starting: draw people into the season",
+  "limit": "No tree, no snow, no baubles",
+  "hints": [
+   "What do people do in the days before a holiday? List actions, not decorations.",
+   "The packaging has a strong pattern. Where else could that pattern live?",
+   "Show the moment just before the gift is given."
+  ],
+  "did": "A desk from a post office: handwritten card, envelopes in the box's pattern, a telephone and small bears.",
+  "pack": {
+   "n": 1114,
+   "w": 800,
+   "h": 800
+  },
+  "reveal": [
+   {
+    "n": 1113,
+    "w": 800,
+    "h": 450
    }
   ]
  },
@@ -234,30 +440,30 @@
   ]
  },
  {
-  "key": "2026-08-27-tobacco-chocolat",
+  "key": "2026-03-23-taormina-orange-may-2026",
   "brand": "Tom Ford Beauty",
   "year": "2026",
-  "name": "Tobacco Chocolat",
-  "page": "https://prtimes.com/main/html/rd/p/000000085.000081674.html",
-  "product": "Tobacco Chocolat eau de parfum",
-  "say": "The ritual of decadence: dark chocolate and warm tobacco",
-  "limit": "No chocolate and no tobacco leaf in the picture",
+  "name": "Taormina Orange (May 2026)",
+  "page": "https://prtimes.com/main/html/rd/p/000000078.000081674.html",
+  "product": "Taormina Orange eau de parfum",
+  "say": "A Mediterranean resort: a citrus woody scent",
+  "limit": "No beach and no orange slices",
   "hints": [
-   "Which senses does the message use that a camera cannot? Translate one of them.",
-   "What colours are those two ingredients at their darkest and at their lightest?",
-   "Remove everything except the bottle, then add back only one thing."
+   "Which colour is the bottle missing to feel warm?",
+   "List what a resort sounds and feels like. Which one has a texture?",
+   "Try movement behind a perfectly still bottle."
   ],
-  "did": "Black to amber gradient and a glow from behind that lights the juice. No ingredient is shown.",
+  "did": "Teal and burnt orange in blurred motion, with coral behind the bottle. The brand name is large.",
   "pack": {
-   "n": 1054,
+   "n": 1063,
    "w": 800,
-   "h": 800
+   "h": 890
   },
   "reveal": [
    {
-    "n": 1053,
+    "n": 1062,
     "w": 800,
-    "h": 450
+    "h": 600
    }
   ]
  },
@@ -267,7 +473,7 @@
   "year": "2026",
   "name": "Le Soin Noir autumn set",
   "page": "https://prtimes.com/main/html/rd/p/000000428.000002434.html",
-  "product": "Le Soin Noir skincare, autumn set",
+  "product": "Le Soin Noir skincare (autumn set)",
   "say": "Algae from the deep, and the light of beautiful skin",
   "limit": "No water and no sea",
   "hints": [
@@ -275,7 +481,7 @@
    "The product is very dark. Decide what will be behind it before anything else.",
    "Make the light itself take the shape of the ingredient."
   ],
-  "did": "A gold, grainy ground with two golden fronds curving around the black bottle.",
+  "did": "A gold, grainy ground with two golden fronds curving around the black bottle. The visual shows one serum, not the set.",
   "pack": {
    "n": 1021,
    "w": 800,
@@ -390,7 +596,7 @@
   "hints": [
    "Which part of the bottle is already doing the storytelling?",
    "Where would this flower grow, and how high is your camera there?",
-   "Change the scale: make the viewer the size of an insect."
+   "Change the size of one thing until it surprises you."
   ],
   "did": "Low viewpoint in real-looking grass and moss under a blue sky, with the three notes labelled.",
   "pack": {
@@ -403,62 +609,6 @@
     "n": 1903,
     "w": 800,
     "h": 800
-   }
-  ]
- },
- {
-  "key": "2026-05-26-vital-perfection-lift",
-  "brand": "Shiseido",
-  "year": "2026",
-  "name": "Vital Perfection lift",
-  "page": "https://prtimes.com/main/html/rd/p/000003119.000005794.html",
-  "product": "Vital Perfection lifting serum",
-  "say": "A rich, clinging texture and a face-muscle method to lift",
-  "limit": "No face and no hands",
-  "hints": [
-   "A method is a movement. Draw it as an arrow, then lose the arrow.",
-   "What can carry the texture: a surface, a splash, a stroke, a fold?",
-   "Let one material fill half the frame and point where the lift goes."
-  ],
-  "did": "The bottle lies on a pale gold ground, with long curved strokes of cream sweeping beside it.",
-  "pack": {
-   "n": 2272,
-   "w": 314,
-   "h": 587
-  },
-  "reveal": [
-   {
-    "n": 2271,
-    "w": 900,
-    "h": 506
-   }
-  ]
- },
- {
-  "key": "2026-03-23-taormina-orange-may-2026",
-  "brand": "Tom Ford Beauty",
-  "year": "2026",
-  "name": "Taormina Orange (May 2026)",
-  "page": "https://prtimes.com/main/html/rd/p/000000078.000081674.html",
-  "product": "Taormina Orange eau de parfum",
-  "say": "A Mediterranean resort: a citrus woody scent",
-  "limit": "No beach and no orange slices",
-  "hints": [
-   "Which colour is the bottle missing to feel warm?",
-   "List what a resort sounds and feels like. Which one has a texture?",
-   "Try movement behind a perfectly still bottle."
-  ],
-  "did": "Teal and burnt orange in blurred motion, with coral behind the bottle. The brand name is large.",
-  "pack": {
-   "n": 1063,
-   "w": 800,
-   "h": 890
-  },
-  "reveal": [
-   {
-    "n": 1062,
-    "w": 800,
-    "h": 600
    }
   ]
  },
@@ -497,7 +647,7 @@
   "name": "Burberry Her Petals (Jan 2026)",
   "page": "https://prtimes.com/main/html/rd/p/000000032.000156470.html",
   "product": "Burberry Her Petals eau de parfum",
-  "say": "Petals floating inside the bottle",
+  "say": "A scent you can see: petals float inside the bottle",
   "limit": "Do not add loose falling petals",
   "hints": [
    "Squint at the packshot. What is the single most ownable thing?",
@@ -519,152 +669,30 @@
   ]
  },
  {
-  "key": "2025-09-01-holiday-collection-ginza-wonder",
-  "brand": "Shiseido",
-  "year": "2025",
-  "name": "Holiday collection, Ginza Wonder",
-  "page": "https://prtimes.com/main/html/rd/p/000002936.000005794.html",
-  "product": "A holiday skincare discovery kit",
-  "say": "A reward for your skin after the year",
-  "limit": "No gift box in the picture",
-  "hints": [
-   "Name the reward without using the word gift.",
-   "A year ending has a shape: a line, a door, a countdown. Pick one.",
-   "Cast a person or cast a light. Not both equally."
-  ],
-  "did": "A woman in red against a golden wall of small lights, catching one in her hand, under the name Ginza Wonder.",
-  "pack": {
-   "n": 2284,
-   "w": 900,
-   "h": 900
-  },
-  "reveal": [
-   {
-    "n": 2285,
-    "w": 900,
-    "h": 507
-   }
-  ]
- },
- {
-  "key": "2024-11-22-future-solution-lx-uv-cream",
-  "brand": "Shiseido",
-  "year": "2024",
-  "name": "Future Solution LX UV cream",
-  "page": "https://prtimes.com/main/html/rd/p/000002753.000005794.html",
-  "product": "Future Solution LX UV cream, SPF 50+",
-  "say": "A luxury texture that protects while adding skin care",
-  "limit": "No sun and no beach",
-  "hints": [
-   "SPF is a shield. Draw five shields that are not a shield.",
-   "'Adds care' means two layers. Can the picture have two layers?",
-   "Make the danger visible by showing only what it cannot reach."
-  ],
-  "did": "A luminous leaf on a dark blue ground, the tube in front, a lens flare striking from the side.",
-  "pack": {
-   "n": 2302,
-   "w": 324,
-   "h": 677
-  },
-  "reveal": [
-   {
-    "n": 2301,
-    "w": 900,
-    "h": 600
-   }
-  ]
- },
- {
-  "key": "2024-07-22-shiseido-hunter-schafer",
-  "brand": "Shiseido",
-  "year": "2024",
-  "name": "SHISEIDO × Hunter Schafer",
-  "page": "https://prtimes.com/main/html/rd/p/000002681.000005794.html",
-  "product": "A limited collection made with Hunter Schafer",
-  "say": "A collaboration between the brand and an artist",
-  "limit": "The products may be secondary",
-  "hints": [
-   "When the person is the idea, what is left for the product to do?",
-   "Pick two colours that fight, then decide who wins.",
-   "Treat skin as the set."
-  ],
-  "did": "Saturated green and magenta light over skin and backdrop. The person is the picture.",
-  "pack": {
-   "n": 2294,
-   "w": 900,
-   "h": 900
-  },
-  "reveal": [
-   {
-    "n": 2292,
-    "w": 605,
-    "h": 398
-   },
-   {
-    "n": 2293,
-    "w": 900,
-    "h": 524
-   }
-  ]
- },
- {
-  "key": "2024-05-24-aboard-the-buly-express",
+  "key": "2023-06-30-from-kitchen-garden-to-orchard",
   "brand": "Officine Universelle Buly",
-  "year": "2024",
-  "name": "Aboard the Buly Express",
-  "page": "https://buly1803.com/blogs/bulytheque/a-bord-du-buly-express",
-  "product": "Travel kits, Le Nécessaire du voyageur",
-  "say": "Travel light",
-  "limit": "No map, plane or suitcase pile",
+  "year": "2023",
+  "name": "From kitchen garden to orchard",
+  "page": "https://buly1803.com/blogs/bulytheque/du-potager-au-verger-un-absolu-de-jardin",
+  "product": "A scented water from the kitchen-garden series",
+  "say": "A scent story from the garden, the smallest parcel of the world",
+  "limit": "No soil, no leaves",
   "hints": [
-   "Light travel is a behaviour. What does that person not carry?",
-   "Choose an era. It decides light, colour and props for you.",
-   "Show what the kit lets someone do, not what is in it."
+   "'Smallest parcel of the world': what is the smallest frame that can hold it?",
+   "One bottle or many? Decide what many would mean.",
+   "Use order itself as the storytelling."
   ],
-  "did": "A traveller reads in a vintage blue train compartment, with the small case on the seat.",
+  "did": "Many bottles laid in diagonal rows on a pale ground, like a planted bed seen from above.",
   "pack": {
-   "n": 2326,
+   "n": 2309,
    "w": 900,
-   "h": 900
+   "h": 890
   },
   "reveal": [
    {
-    "n": 2325,
+    "n": 2307,
     "w": 900,
-    "h": 600
-   }
-  ]
- },
- {
-  "key": "2024-05-15-spring-table-elegance",
-  "brand": "Officine Universelle Buly",
-  "year": "2024",
-  "name": "Spring table elegance",
-  "page": "https://buly1803.com/blogs/bulytheque/elegance-culinaire",
-  "product": "Perfumed body oil scented with redcurrant and tomato",
-  "say": "Perfume tasted and taste perfumed",
-  "limit": "The bottle may stay out of the picture",
-  "hints": [
-   "Perfume and taste share a moment: what are you doing when you meet both?",
-   "Borrow the rules of another kind of photography.",
-   "Remove the product and see whether the idea still reads."
-  ],
-  "did": "Tomatoes and redcurrants served on a white cake stand, and basil in a silver pot. No bottle.",
-  "pack": {
-   "n": 2323,
-   "w": 900,
-   "h": 900
-  },
-  "reveal": [
-   {
-    "n": 2322,
-    "w": 900,
-    "h": 600
-   },
-   {
-    "n": 2324,
-    "w": 900,
-    "h": 600
+    "h": 675
    }
   ]
  },
@@ -702,62 +730,6 @@
   ]
  },
  {
-  "key": "2023-06-30-from-kitchen-garden-to-orchard",
-  "brand": "Officine Universelle Buly",
-  "year": "2023",
-  "name": "From kitchen garden to orchard",
-  "page": "https://buly1803.com/blogs/bulytheque/du-potager-au-verger-un-absolu-de-jardin",
-  "product": "A scented water from the kitchen-garden series",
-  "say": "A scent story from the garden, the smallest parcel of the world",
-  "limit": "No soil, no leaves",
-  "hints": [
-   "'Smallest parcel of the world': what is the smallest frame that can hold it?",
-   "One bottle or many? Decide what many would mean.",
-   "Use order itself as the storytelling."
-  ],
-  "did": "Many bottles laid in diagonal rows on a pale ground, like a planted bed seen from above.",
-  "pack": {
-   "n": 2309,
-   "w": 900,
-   "h": 890
-  },
-  "reveal": [
-   {
-    "n": 2307,
-    "w": 900,
-    "h": 675
-   }
-  ]
- },
- {
-  "key": "2023-01-30-the-art-of-the-good-recommendation",
-  "brand": "Officine Universelle Buly",
-  "year": "2023",
-  "name": "The art of the good recommendation",
-  "page": "https://buly1803.com/blogs/bulytheque/lart-de-suivre-la-bonne-recommandation",
-  "product": "Personalised hair brushes",
-  "say": "The art of the good recommendation, with initials and calligraphy",
-  "limit": "Do not show the brush",
-  "hints": [
-   "What is left behind after someone gives good advice?",
-   "Initials make an object personal. Who is writing them?",
-   "Show the gesture at very close range."
-  ],
-  "did": "A hand writing in calligraphy on white paper. The brush is absent.",
-  "pack": {
-   "n": 2311,
-   "w": 658,
-   "h": 630
-  },
-  "reveal": [
-   {
-    "n": 2310,
-    "w": 900,
-    "h": 601
-   }
-  ]
- },
- {
   "key": "2022-10-28-story-of-life-with-photographer-mario-sorrenti-o",
   "brand": "ADDICTION",
   "year": "2022",
@@ -786,39 +758,6 @@
   ]
  },
  {
-  "key": "2022-05-18-matin-lutens",
-  "brand": "Serge Lutens",
-  "year": "2022",
-  "name": "Matin Lutens",
-  "page": "https://prtimes.com/main/html/rd/p/000002187.000005794.html",
-  "product": "Matin Lutens, a morning body care line",
-  "say": "Built around time spent with water",
-  "limit": "No running water",
-  "hints": [
-   "Write down a morning in five sounds. Which one can you show?",
-   "Slow and quiet: which materials age well?",
-   "Show the moment after, not during."
-  ],
-  "did": "Still lifes of a wooden tub, towels and a loofah against old plaster and stone, all in beige.",
-  "pack": {
-   "n": 2253,
-   "w": 638,
-   "h": 850
-  },
-  "reveal": [
-   {
-    "n": 2252,
-    "w": 637,
-    "h": 850
-   },
-   {
-    "n": 2254,
-    "w": 675,
-    "h": 900
-   }
-  ]
- },
- {
   "key": "2022-03-18-feminite-du-bois-at-30",
   "brand": "Serge Lutens",
   "year": "2022",
@@ -830,7 +769,7 @@
   "hints": [
    "Which of thirty, wood, spice or crossing rules will you show? Only one.",
    "The pack already has a style. Extend it or contrast it, on purpose.",
-   "Make it work as a flat poster at thumbnail size."
+   "Test it at thumbnail size. What survives?"
   ],
   "did": "A flat poster: the drawn figure, a large circle and '30 years' in the middle.",
   "pack": {
