@@ -34,38 +34,43 @@
   status = 301
 
 [[redirects]]
-  from = "/visual/09-shoot-and-image-direction/casting-and-directing-subjects"
-  to = "/visual/direction/casting-and-directing-subjects"
-  status = 301
-
-[[redirects]]
-  from = "/visual/09-shoot-and-image-direction/directing-generative-imagery"
-  to = "/visual/direction/directing-generative-imagery"
-  status = 301
-
-[[redirects]]
   from = "/visual/09-shoot-and-image-direction/writing-a-retouch-brief"
-  to = "/visual/direction/writing-a-retouch-brief"
-  status = 301
-
-[[redirects]]
-  from = "/visual/10-critique-and-judgement/inclusive-image-direction"
-  to = "/visual/direction/inclusive-image-direction"
+  to = "/reference/direction/writing-a-retouch-brief"
   status = 301
 
 [[redirects]]
   from = "/visual/10-critique-and-judgement/running-and-surviving-a-crit"
-  to = "/visual/direction/running-and-surviving-a-crit"
-  status = 301
-
-[[redirects]]
-  from = "/visual/11-presenting-and-leading/directing-creatives"
-  to = "/visual/direction/directing-creatives"
+  to = "/reference/direction/running-and-surviving-a-crit"
   status = 301
 
 [[redirects]]
   from = "/visual/11-presenting-and-leading/selling-the-idea"
-  to = "/visual/direction/selling-the-idea"
+  to = "/reference/direction/selling-the-idea"
+  status = 301
+
+[[redirects]]
+  from = "/visual/direction/writing-a-retouch-brief"
+  to = "/reference/direction/writing-a-retouch-brief"
+  status = 301
+
+[[redirects]]
+  from = "/visual/direction/running-and-surviving-a-crit"
+  to = "/reference/direction/running-and-surviving-a-crit"
+  status = 301
+
+[[redirects]]
+  from = "/visual/direction/selling-the-idea"
+  to = "/reference/direction/selling-the-idea"
+  status = 301
+
+[[redirects]]
+  from = "/visual/02-semiotics-and-luxury/visual-grammar-kress-van-leeuwen"
+  to = "/reference/theory/visual-grammar-kress-van-leeuwen"
+  status = 301
+
+[[redirects]]
+  from = "/visual/08-visual-culture-and-iconology/panofsky-reading-protocol"
+  to = "/reference/theory/panofsky-reading-protocol"
   status = 301
 
 [[redirects]]

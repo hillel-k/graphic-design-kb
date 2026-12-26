@@ -25,13 +25,14 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 // Pages that moved: old address -> new, so read ticks survive.
 const MOVED: Record<string, string> = {
-  '/visual/09-shoot-and-image-direction/casting-and-directing-subjects': '/visual/direction/casting-and-directing-subjects',
-  '/visual/09-shoot-and-image-direction/directing-generative-imagery': '/visual/direction/directing-generative-imagery',
-  '/visual/09-shoot-and-image-direction/writing-a-retouch-brief': '/visual/direction/writing-a-retouch-brief',
-  '/visual/10-critique-and-judgement/inclusive-image-direction': '/visual/direction/inclusive-image-direction',
-  '/visual/10-critique-and-judgement/running-and-surviving-a-crit': '/visual/direction/running-and-surviving-a-crit',
-  '/visual/11-presenting-and-leading/directing-creatives': '/visual/direction/directing-creatives',
-  '/visual/11-presenting-and-leading/selling-the-idea': '/visual/direction/selling-the-idea',
+  '/visual/09-shoot-and-image-direction/writing-a-retouch-brief': '/reference/direction/writing-a-retouch-brief',
+  '/visual/10-critique-and-judgement/running-and-surviving-a-crit': '/reference/direction/running-and-surviving-a-crit',
+  '/visual/11-presenting-and-leading/selling-the-idea': '/reference/direction/selling-the-idea',
+  '/visual/direction/writing-a-retouch-brief': '/reference/direction/writing-a-retouch-brief',
+  '/visual/direction/running-and-surviving-a-crit': '/reference/direction/running-and-surviving-a-crit',
+  '/visual/direction/selling-the-idea': '/reference/direction/selling-the-idea',
+  '/visual/02-semiotics-and-luxury/visual-grammar-kress-van-leeuwen': '/reference/theory/visual-grammar-kress-van-leeuwen',
+  '/visual/08-visual-culture-and-iconology/panofsky-reading-protocol': '/reference/theory/panofsky-reading-protocol',
 };
 
 export function normalizeKbUrl(rawUrl: string): string {
