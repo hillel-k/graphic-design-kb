@@ -28,7 +28,7 @@ export function SceneView({ set }: { set: Quad[] }) {
   };
 
   const ring = (r: number, y: number) => Array.from({ length: 37 }, (_, i) => pt([r * Math.cos((i / 36) * 2 * Math.PI), y, r * Math.sin((i / 36) * 2 * Math.PI)])).join(' ');
-  const rings: [number, number][] = [[2.6, 0], [3, 0.4], [3, 7], [1.2, 8.4], [0.9, 9.2], [1.25, 9.2], [1.25, 11]];
+  const rings: [number, number][] = [[1.95, 0], [2.17, 0.23], [2.17, 9.79], [1.08, 10.3], [1.08, 10.8], [1, 11.35], [1, 13]];
   const meridians = Array.from({ length: 8 }, (_, i) => (i / 8) * 2 * Math.PI + 0.2);
 
   const cards = set
@@ -39,7 +39,7 @@ export function SceneView({ set }: { set: Quad[] }) {
   const [cx, cy] = project([0, CAMERA.y, CAM_DRAWN]);
 
   // Fit the frame to what is drawn, so the diagram stays as large as its box allows.
-  const drawn = [...cards.flatMap((c) => c.pts), [0, CAMERA.y, CAM_DRAWN] as V3, [0, -1, 0] as V3, [0, 11, 0] as V3].map(project);
+  const drawn = [...cards.flatMap((c) => c.pts), [0, CAMERA.y, CAM_DRAWN] as V3, [0, -1, 0] as V3, [0, 13, 0] as V3].map(project);
   const xs = drawn.map((d) => d[0]), ys = drawn.map((d) => d[1]);
   const left = Math.min(Math.min(...xs) - 8, cx - 26), top = Math.min(...ys) - 8;
   const boxW = Math.max(...xs) + 8 - left, boxH = Math.max(...ys) + 18 - top;

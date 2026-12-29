@@ -9,8 +9,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp()
 W, H, SAMPLES, AROUND = 240, 300, 1024, 360
 CASES = {
-    'bright field': {},
-    'dark field': {'field': 'dark'},
+    # Every case states its bottle: absorption is not modelled here, so never amber.
+    'bright field': {'liquid': 'none', 'hidden': False},
+    'dark field': {'field': 'dark', 'liquid': 'none', 'hidden': False},
     'clear liquid': {'liquid': 'clear', 'hidden': True},
 }
 

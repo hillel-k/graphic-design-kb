@@ -15,14 +15,14 @@ export type V3 = [number, number, number];
 
 export const IOR = 1.5;
 export const LIQUID_IOR = 1.36; // perfume is mostly alcohol
-export const FILL = 7.7; // liquid level: up the shoulder, just under the neck
+export const FILL = 9.5; // liquid level: near the top of the body, just under the shoulder
 export const ROOM = 0.012; // radiance of everything that is not a card
 export const CAP = 0.02; // the opaque black cap
 
-export const CAMERA = { y: 5.5, z: 60 };
-export const FRAME = { halfH: 7, aspect: 4 / 5 }; // at the bottle's plane, z = 0
+export const CAMERA = { y: 6.5, z: 60 };
+export const FRAME = { halfH: 7.6, aspect: 4 / 5 }; // at the bottle's plane, z = 0
 export const BACK_Z = -20;
-const BOTTLE_HALF = { w: 3, h: 5.5 };
+const BOTTLE_HALF = { w: 2.17, h: 6.5 };
 
 /* ---------- the bottle: a profile revolved around the y axis ---------- */
 
@@ -57,23 +57,81 @@ function arc(type: number, cr: number, cy: number, a: number, b: number, from: n
   });
 }
 
-const SHELL: Seg[] = [
-  ...line(OUTER, 0, 0, 2.6, 0),
-  ...arc(OUTER, 2.6, 0.4, 0.4, 0.4, -90, 0, 10),
-  ...line(OUTER, 3, 0.4, 3, 7),
-  ...arc(OUTER, 1.2, 7, 1.8, 1.4, 0, 90, 24),
-  ...line(OUTER, 1.2, 8.4, 0.9, 8.4),
-  ...line(OUTER, 0.9, 8.4, 0.9, 9.6),
-  ...line(INNER, 0, 1.2, 2.25, 1.2),
-  ...arc(INNER, 2.25, 1.7, 0.5, 0.5, -90, 0, 10),
-  ...line(INNER, 2.75, 1.7, 2.75, 7),
-  ...arc(INNER, 1.2, 7, 1.55, 1.15, 0, 90, 24),
-  ...line(INNER, 1.2, 8.15, 0.65, 8.15),
-  ...line(INNER, 0.65, 8.15, 0.65, 9.6),
-  ...line(OPAQUE, 0, 9.2, 1.25, 9.2),
-  ...line(OPAQUE, 1.25, 9.2, 1.25, 11),
-  ...line(OPAQUE, 1.25, 11, 0, 11),
-];
+/*
+ * The bottle is Alglass's "Ronde Bouillotte", 100 ml: 123.9 mm high, 43.4 mm across, 104 g,
+ * Europa 5 neck. Sheet: https://www.alglass.com/wp-content/uploads/2024/02/Ronde-Bouillotte.pdf
+ * Outer profile, inner floor and the hollow under the base are the vector lines of its drawing,
+ * in the drawing's points (radius from the axis, height from the foot), scaled to those sizes.
+ * Not on the drawing, so ours: WALL (solved so the glass weighs 104 g at 2.5 g/cm3), the
+ * inside of the shoulder (follows the outside), the neck bore and the cap. The screw thread
+ * is left off.
+ */
+export const WALL = 0.247;
+export const BORE = 0.4;
+export const FLOOR = 0.532; // inner floor height, from the drawing
+const R = (pt: number) => pt * (2.17 / 49.27);
+const Y = (pt: number) => pt * (12.39 / 276.89);
+
+const flip = (segs: Seg[]) => segs.map((s) => ({ ...s, n0r: -s.n0r, n0y: -s.n0y, n1r: -s.n1r, n1y: -s.n1y }));
+/* A straight line, and a rounded corner of radius q around (r, y), both in drawing points. */
+const L = (r0: number, y0: number, r1: number, y1: number) => line(OUTER, R(r0), Y(y0), R(r1), Y(y1));
+const C = (r: number, y: number, q: number, from: number, to: number, steps: number) => arc(OUTER, R(r), Y(y), R(q), Y(q), from, to, steps);
+
+const INNER_R = R(49.27) - WALL;
+const CORNER = 0.15; // inner floor corner, from the drawing
+
+/* Makes each segment start exactly where the one before ends: a hairline gap lets rays leak. */
+function join(segs: Seg[]): Seg[] {
+  for (let i = 1; i < segs.length; i++) {
+    const a = segs[i - 1], b = segs[i];
+    if (Math.hypot(b.r0 - a.r1, b.y0 - a.y1) < 0.02) Object.assign(b, { r0: a.r1, y0: a.y1 });
+  }
+  return segs;
+}
+
+const SHELL: Seg[] = join([
+  ...L(0, 3.39, 21.25, 3.39), // the hollow under the base
+  ...L(21.25, 3.39, 40.75, 0),
+  ...L(40.75, 0, 44.17, 0),
+  ...C(44.17, 5.1, 5.1, -90, 0, 6),
+  ...L(49.27, 5.1, 49.27, 218.76),
+  ...C(44.16, 218.76, 5.11, 0, 80.1, 6),
+  ...L(45.04, 223.8, 28.14, 226.77), // flat shoulder
+  ...flip(C(28.88, 230.98, 4.25, 260, 180, 5)),
+  ...L(24.63, 230.98, 24.63, 237.84), // collar
+  ...C(21.23, 237.84, 3.4, 0, 80.1, 5),
+  ...L(21.82, 241.19, 16.62, 242.09),
+  ...flip(C(17.08, 244.62, 2.57, 260, 180, 4)),
+  ...L(14.51, 244.62, 14.51, 248.46), // neck, with its bead
+  ...L(14.51, 248.46, 16.13, 250.08),
+  ...L(16.13, 250.08, 16.13, 252.39),
+  ...L(16.13, 252.39, 14.53, 254),
+  ...L(14.53, 254, 14.53, 275.19),
+  ...C(12.8, 275.19, 1.73, 0, 90, 3),
+  ...line(OUTER, R(12.8), Y(276.89), BORE, Y(276.89)),
+  ...line(INNER, 0, FLOOR, INNER_R - CORNER, FLOOR),
+  ...arc(INNER, INNER_R - CORNER, FLOOR + CORNER, CORNER, CORNER, -90, 0, 5),
+  ...line(INNER, INNER_R, FLOOR + CORNER, INNER_R, Y(218.76)),
+  ...arc(INNER, INNER_R - 0.08, Y(218.76), 0.08, 0.08, 0, 80.1, 4),
+  ...line(INNER, INNER_R - 0.08 + 0.08 * 0.172, Y(218.76) + 0.08 * 0.985, R(24.63) - WALL, Y(226.77) - WALL),
+  ...line(INNER, R(24.63) - WALL, Y(226.77) - WALL, R(24.63) - WALL, Y(241.19) - WALL),
+  ...line(INNER, R(24.63) - WALL, Y(241.19) - WALL, BORE, Y(242.09) - WALL),
+  ...line(INNER, BORE, Y(242.09) - WALL, BORE, Y(276.89)),
+  ...line(OPAQUE, 0, 11.35, 1, 11.35),
+  ...line(OPAQUE, 1, 11.35, 1, 13),
+  ...line(OPAQUE, 1, 13, 0, 13),
+]);
+
+/* Glass volume in cm3: the outer and inner profiles turned about the axis. */
+export function glassVolume() {
+  let v = 0;
+  for (const s of SHELL) {
+    if (s.type === OPAQUE) continue;
+    const slice = (Math.PI / 3) * (s.r0 * s.r0 + s.r0 * s.r1 + s.r1 * s.r1) * (s.y1 - s.y0);
+    v += s.type === OUTER ? slice : -slice;
+  }
+  return v;
+}
 
 /*
  * The liquid's surface, with its meniscus: flat, then curving up to touch the inner wall
@@ -100,7 +158,7 @@ const CONTACT = contact();
 export const WET_TOP = CONTACT.y; // the highest point the liquid touches the glass
 const MENISCUS_CURVE = arc(SURFACE, CONTACT.centreR, FILL + MENISCUS, MENISCUS, MENISCUS, CONTACT.lift, -90, 10)
   .map((s) => ({ ...s, n0r: -s.n0r, n0y: -s.n0y, n1r: -s.n1r, n1y: -s.n1y }));
-export const BOTTLE: Seg[] = [...SHELL, ...MENISCUS_CURVE, ...line(SURFACE, CONTACT.centreR, FILL, 0, FILL)];
+export const BOTTLE: Seg[] = [...SHELL, ...join([...MENISCUS_CURVE, ...line(SURFACE, CONTACT.centreR, FILL, 0, FILL)])];
 
 /* Light lost per cm of liquid, in red, green and blue. */
 export const LIQUIDS = { none: null, clear: [0, 0, 0], amber: [0.012, 0.075, 0.24] } as const;
@@ -128,7 +186,7 @@ export interface Quad { name: string; c: V3; u: V3; v: V3; emit: number }
  * behind it, filling as much as it can without showing past the glass. It stops at the
  * liquid line, so it does not show through the empty shoulder.
  */
-export const HIDDEN = { halfW: 3, z: -3.1, y0: 0.15, shoulderY: 7.2, shoulderW: 2.4, y1: FILL };
+export const HIDDEN = { halfW: 2.17, z: -2.27, y0: 0.1, y1: FILL };
 
 export function quads(p: Params): Quad[] {
   const bright = p.field === 'bright';
@@ -156,9 +214,7 @@ export function quads(p: Params): Quad[] {
   }
   if (p.top) q.push({ name: 'top card', c: [0, 17, 2], u: [5, 0, 0], v: [0, 0, 4], emit: 1 });
   if (p.liquid !== 'none' && p.hidden) {
-    // Two rectangles stand in for the cut-out: the body, then the narrower shoulder.
-    const piece = (name: string, halfW: number, y0: number, y1: number): Quad => ({ name, c: [0, (y0 + y1) / 2, HIDDEN.z], u: [halfW, 0, 0], v: [0, (y1 - y0) / 2, 0], emit: 0.9 });
-    q.push(piece('hidden card', HIDDEN.halfW, HIDDEN.y0, HIDDEN.shoulderY), piece('hidden card, shoulder', HIDDEN.shoulderW, HIDDEN.shoulderY, HIDDEN.y1));
+    q.push({ name: 'hidden card', c: [0, (HIDDEN.y0 + HIDDEN.y1) / 2, HIDDEN.z], u: [HIDDEN.halfW, 0, 0], v: [0, (HIDDEN.y1 - HIDDEN.y0) / 2, 0], emit: 0.9 });
   }
   return q;
 }
@@ -258,6 +314,16 @@ export function indices(h: Hit, y: number, along: boolean, filled: boolean): [nu
   return fromGlass ? [IOR, other] : [other, IOR];
 }
 
+/*
+ * The normal to shade with, facing the ray. Smoothed normals hide the facets, but where one
+ * would mirror a grazing ray through the surface, the facet's own normal is used.
+ */
+export function shadingNormal(h: Hit, d: V3, along: boolean): V3 {
+  const face = (v: V3): V3 => (along ? [-v[0], -v[1], -v[2]] : v);
+  const n = face(h.n), g = face(h.g);
+  return dot(d, n) > 0 || dot(reflect(d, n), g) <= 0 ? g : n;
+}
+
 export interface Path { weight: number; end: string; points: V3[] }
 
 /* Radiance seen along one ray, as [red, green, blue]. */
@@ -286,8 +352,7 @@ export function trace(o: V3, d: V3, sc: Scene, opt: { cutoff?: number; maxBounce
     const along = dot(ray.d, h.g) > 0; // travelling along the profile normal
     const [n1, n2] = indices(h, p[1], along, sc.liquid != null);
     const wetFar = n2 === LIQUID_IOR;
-    let n: V3 = along ? [-h.n[0], -h.n[1], -h.n[2]] : h.n;
-    if (dot(ray.d, n) > 0) n = along ? [-h.g[0], -h.g[1], -h.g[2]] : h.g;
+    const n = shadingNormal(h, ray.d, along);
     const cosI = -dot(ray.d, n);
     const { F, cosT } = fresnel(cosI, n1, n2);
     const push = (dir: V3, share: number, wet: boolean) => {

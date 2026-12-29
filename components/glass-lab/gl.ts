@@ -147,7 +147,7 @@ vec3 trace(vec3 ro, vec3 rd) {
         wetFar = type > 0.5 && fromGlass && cavity > 1.0 ? 1.0 : 0.0;
       }
       vec3 m = along ? -n : n;
-      if (dot(d, m) > 0.0) m = along ? -g : g;
+      if (dot(d, m) > 0.0 || dot(reflect(d, m), along ? -g : g) <= 0.0) m = along ? -g : g;
       float eta = n1 / n2, ci = -dot(d, m), k = 1.0 - eta * eta * (1.0 - ci * ci);
       float F = 1.0;
       vec3 r1 = reflect(d, m), r2 = vec3(0.0);

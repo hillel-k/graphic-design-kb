@@ -82,7 +82,7 @@ export function GlassLab() {
         </label>
       </div>
       <figcaption className="border-t border-fd-border px-3 py-2 text-[12px] leading-snug text-fd-muted-foreground">
-        A simulation of a perfect bottle. The card behind a filled bottle follows Light: Science and Magic, ch. 7: the shape of the bottle, right behind it, not showing past the glass. Around the bottle the ground is left clean, as in a finished packshot, while the glass still reflects and bends the cards shown on the right. Drag the diagram sideways to turn your view.
+        A simulation of Alglass's Ronde Bouillotte 100 ml, its outline taken from the maker's drawing; wall thickness, bore and cap are our estimates, and the screw thread is left off. The card behind a filled bottle follows Light: Science and Magic, ch. 7: the shape of the bottle, right behind it, not showing past the glass. Around the bottle the ground is left clean, as in a finished packshot, while the glass still reflects and bends the cards shown on the right. Drag the diagram sideways to turn your view.
       </figcaption>
     </figure>
   );

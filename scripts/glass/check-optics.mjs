@@ -1,6 +1,6 @@
 // Known-answer tests for lib/glass/engine.ts.  Run: node scripts/glass/check-optics.mjs
 import assert from 'node:assert/strict';
-import { BOTTLE, DEFAULTS, OPAQUE, indices, norm, reflect, OUTER, INNER, SURFACE, WET_TOP, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
+import { BOTTLE, DEFAULTS, shadingNormal, WALL, glassVolume, OPAQUE, indices, norm, reflect, OUTER, INNER, SURFACE, WET_TOP, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} vs ${b}`);
 
@@ -13,8 +13,8 @@ assert.ok(fresnel(Math.cos(critical - 1e-3), IOR, 1).F < 1, 'some light leaves b
 let worst = 0;
 const EMPTY = { ...DEFAULTS, side: 'off', liquid: 'none', hidden: false };
 const sc = scene(EMPTY);
-for (let y = 0.05; y < 9; y += 0.05) {
-  for (let x = -3.05; x <= 3.05; x += 0.05) {
+for (let y = 0.05; y < 12.3; y += 0.05) {
+  for (let x = -2.2; x <= 2.2; x += 0.05) {
     const { o, d } = cameraRay(x, y);
     const r = trace(o, d, sc, { cutoff: 1e-6, maxBounce: 60 });
     const total = r.paths.reduce((s, p) => s + p.weight, 0) + r.dropped;
@@ -24,14 +24,15 @@ for (let y = 0.05; y < 9; y += 0.05) {
 near(worst, 0, 1e-9, 'energy conservation');
 
 // Wall thickness, measured by rays.
+near(glassVolume() * 2.5, 104, 0.5, 'glass weight against the maker\'s 104 g');
 const a = hitBottle([-10, 4, 0], [1, 0, 0]);
-const b = hitBottle([-3, 4, 0], [1, 0, 0]);
+const b = hitBottle([-2.17, 4, 0], [1, 0, 0]);
 assert.equal(a.type, OUTER); assert.equal(b.type, INNER);
-near(a.t, 7, 1e-9, 'outer radius'); near(b.t, 0.25, 1e-9, 'wall');
+near(a.t, 10 - 2.17, 1e-9, 'outer radius'); near(b.t, WALL, 1e-9, 'wall');
 
 // A straight cylinder wall seen side on must match an independent 2D trace.
 function flat(u, half) {
-  const R = 3, Ri = 2.75, CAM = 60, BG = 20;
+  const R = 2.17, Ri = 2.17 - WALL, CAM = 60, BG = 20;
   const go = (p, d, med, w, depth) => {
     if (w < 0.001 || depth > 24) return 0;
     let best = null;
@@ -60,21 +61,21 @@ function flat(u, half) {
   const ang = Math.atan2(u, CAM);
   return go([0, CAM], [Math.sin(ang), -Math.cos(ang)], 'air', 1, 0);
 }
-const set = scene(EMPTY), wall = BOTTLE.filter((s) => s.r0 === s.r1 && (s.r0 === 3 || s.r0 === 2.75));
-for (const x of [0, 1.5, 2.4, 2.7, 2.85, 2.94]) {
-  const { o, d } = cameraRay(x, 5.5); // camera height: the ray stays horizontal
-  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, EMPTY.card * 3 * (80 / 60)), 1e-6, `2D agreement at x=${x}`);
+const set = scene(EMPTY), wall = BOTTLE.filter((s) => Math.abs(s.r0 - s.r1) < 1e-9 && s.y1 - s.y0 > 7);
+for (const x of [0, 1, 1.7, 1.95, 2.05, 2.12]) {
+  const { o, d } = cameraRay(x, 6.5); // camera height: the ray stays horizontal
+  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, EMPTY.card * 2.17 * (80 / 60)), 1e-6, `2D agreement at x=${x}`);
 }
 
-// Liquid: straight through the middle, the colour must follow Beer-Lambert over the 5.5 cm of liquid.
+// Liquid: straight through the middle, the colour must follow Beer-Lambert over the liquid's width.
 const amber = scene({ ...DEFAULTS, liquid: 'amber' });
 const main = trace([0, 4, 60], [0, 0, -1], amber).radiance;
-near(main[2] / main[0], Math.exp(-(0.24 - 0.012) * 5.5), 0.02, 'absorption through the liquid');
+near(main[2] / main[0], Math.exp(-(0.24 - 0.012) * 2 * (2.17 - WALL)), 0.02, 'absorption through the liquid');
 
 // The liquid's surface faces up: a ray falling on it bends towards the vertical.
 const surface = BOTTLE.filter((s) => s.type === SURFACE);
-for (const r of [0, 1, 1.7]) {
-  const h = hitBottle([r, 9, 0], [0, -1, 0], surface, 1e-6, true);
+for (const r of [0, 1, 1.8]) {
+  const h = hitBottle([r, 12, 0], [0, -1, 0], surface, 1e-6, true);
   assert.ok(h && h.g[1] > 0 && h.n[1] > 0, `surface normal points up at r=${r}`);
 }
 // The meniscus climbs from the flat surface and ends on the glass.
@@ -91,7 +92,7 @@ const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 const refract = (d, n, eta, cosI, cosT) => norm([0, 1, 2].map((i) => eta * d[i] + (eta * cosI - cosT) * n[i]));
 let checked = 0, broken = 0;
 for (let ray = 0; ray < 40000; ray++) {
-  let { o, d } = cameraRay(random() * 6 - 3, ray % 2 ? random() * 9 : 7.4 + random() * 0.9); // half at the fill line
+  let { o, d } = cameraRay(random() * 4.4 - 2.2, ray % 2 ? random() * 12.4 : 9.2 + random() * 1.2); // half at the fill line
   let medium = 1;
   for (let bounce = 0; bounce < 30; bounce++) {
     const h = hitBottle(o, d, BOTTLE, 1e-6, true);
@@ -101,8 +102,7 @@ for (let ray = 0; ray < 40000; ray++) {
     const [n1, n2] = indices(h, p[1], along, true);
     checked++;
     if (n1 !== medium) { broken++; break; }
-    let n = along ? h.n.map((v) => -v) : h.n;
-    if (d[0] * n[0] + d[1] * n[1] + d[2] * n[2] > 0) n = along ? h.g.map((v) => -v) : h.g;
+    const n = shadingNormal(h, d, along);
     const cosI = -(d[0] * n[0] + d[1] * n[1] + d[2] * n[2]);
     const { F, cosT } = fresnel(cosI, n1, n2);
     if (random() < F) d = reflect(d, n);
