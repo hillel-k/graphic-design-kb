@@ -11,6 +11,7 @@ W, H, SAMPLES, AROUND = 240, 300, 1024, 360
 CASES = {
     'bright field': {},
     'dark field': {'field': 'dark'},
+    'clear liquid': {'liquid': 'clear', 'hidden': True},
 }
 
 NODE = """
@@ -25,7 +26,7 @@ for (const [name, change] of Object.entries(JSON.parse(process.argv[1]))) {
   }
   out[name] = { set, image };
 }
-console.log(JSON.stringify({ out, bottle: E.BOTTLE, ior: E.IOR, room: E.ROOM, cap: E.CAP, camera: E.CAMERA, halfH: E.FRAME.halfH }));
+console.log(JSON.stringify({ out, bottle: E.BOTTLE, ior: E.IOR, liquidIor: E.LIQUID_IOR, wetTop: E.WET_TOP, room: E.ROOM, cap: E.CAP, camera: E.CAMERA, halfH: E.FRAME.halfH }));
 """ % (H, W, H, W, H)
 
 data = json.loads(subprocess.run(['node', '--input-type=module', '-e', NODE, json.dumps(CASES)], cwd=ROOT,
@@ -39,7 +40,7 @@ def seen(tree, socket, emit, ground):
     tree.links.new(path.outputs['Is Camera Ray'], mix.inputs['Factor'])
     tree.links.new(mix.outputs['Result'], socket)
 
-def material(name, emit=None, ground=None):
+def material(name, emit=None, ground=None, ior=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nodes = m.node_tree.nodes
@@ -48,7 +49,7 @@ def material(name, emit=None, ground=None):
     if emit is None:
         s = nodes.new('ShaderNodeBsdfGlass')
         s.inputs['Roughness'].default_value = 0
-        s.inputs['IOR'].default_value = data['ior']
+        s.inputs['IOR'].default_value = ior or data['ior']
         s.inputs['Color'].default_value = (1, 1, 1, 1)
     else:
         s = nodes.new('ShaderNodeEmission')
@@ -67,11 +68,24 @@ def mesh(name, verts, faces, mat, normals=None):
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
 
-def bottle():
+def split(s, y):
+    """Cuts an inner segment at the liquid line, so each part gets its own index."""
+    if not (s['type'] == 1 and min(s['y0'], s['y1']) < y < max(s['y0'], s['y1'])):
+        return [s]
+    u = (y - s['y0']) / (s['y1'] - s['y0'])
+    r = s['r0'] + u * (s['r1'] - s['r0'])
+    nr, ny = (s['n0r'] + u * (s['n1r'] - s['n0r']), s['n0y'] + u * (s['n1y'] - s['n0y']))
+    return [dict(s, r1=r, y1=y, n1r=nr, n1y=ny), dict(s, r0=r, y0=y, n0r=nr, n0y=ny)]
+
+def bottle(wet):
     glass, cap = material('glass'), material('cap', data['cap'])
-    for n, s in enumerate(data['bottle']):
-        if s['type'] == 3:  # the liquid's surface: the check renders the empty bottle
+    wetted = material('glass to liquid', ior=data['ior'] / data['liquidIor'])
+    surface = material('liquid surface', ior=data['liquidIor'])
+    segs = [p for s in data['bottle'] for p in split(s, data['wetTop'])]
+    for n, s in enumerate(segs):
+        if s['type'] == 3 and not wet:
             continue
+        under = wet and s['type'] == 1 and max(s['y0'], s['y1']) <= data['wetTop'] + 1e-6
         flip = s['type'] == 1  # Cycles wants normals pointing out of the glass
         verts, faces, normals = [], [], []
         ends = [(s['r0'], s['y0'], s['n0r'], s['n0y']), (s['r1'], s['y1'], s['n1r'], s['n1y'])]
@@ -95,13 +109,13 @@ def bottle():
                 nr, ny = ends[e][2], ends[e][3]
                 v = (nr * math.cos(a), ny, nr * math.sin(a))
                 normals.append(tuple(-c for c in v) if flip else v)
-        mesh(f'seg{n}', verts, faces, cap if s['type'] == 2 else glass, normals)
+        mesh(f'seg{n}', verts, faces, cap if s['type'] == 2 else surface if s['type'] == 3 else wetted if under else glass, normals)
 
 def render(name, set_):
     quads, ground = set_['quads'], set_['ground']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    bottle()
+    bottle(set_['liquid'] is not None)
     for n, q in enumerate(quads):
         c, u, v = (np.array(q[k]) for k in ('c', 'u', 'v'))
         mesh(f'card{n}', [tuple(c + a * u + b * v) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))],

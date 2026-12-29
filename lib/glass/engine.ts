@@ -15,7 +15,7 @@ export type V3 = [number, number, number];
 
 export const IOR = 1.5;
 export const LIQUID_IOR = 1.36; // perfume is mostly alcohol
-export const FILL = 6.8; // liquid level, on the straight part of the wall
+export const FILL = 7.7; // liquid level: up the shoulder, just under the neck
 export const ROOM = 0.012; // radiance of everything that is not a card
 export const CAP = 0.02; // the opaque black cap
 
@@ -57,7 +57,7 @@ function arc(type: number, cr: number, cy: number, a: number, b: number, from: n
   });
 }
 
-export const BOTTLE: Seg[] = [
+const SHELL: Seg[] = [
   ...line(OUTER, 0, 0, 2.6, 0),
   ...arc(OUTER, 2.6, 0.4, 0.4, 0.4, -90, 0, 10),
   ...line(OUTER, 3, 0.4, 3, 7),
@@ -73,8 +73,34 @@ export const BOTTLE: Seg[] = [
   ...line(OPAQUE, 0, 9.2, 1.25, 9.2),
   ...line(OPAQUE, 1.25, 9.2, 1.25, 11),
   ...line(OPAQUE, 1.25, 11, 0, 11),
-  ...line(SURFACE, 0, FILL, 2.75, FILL),
 ];
+
+/*
+ * The liquid's surface, with its meniscus: flat, then curving up to touch the inner wall
+ * (a liquid that wets glass). The curve is a circle tangent to the flat surface and to the
+ * wall segment it touches. It must be the modelled segment, not the ideal ellipse: otherwise
+ * liquid and glass overlap by a few microns. Traced from the wall towards the axis, so the
+ * normals point up, out of the liquid.
+ */
+export const MENISCUS = 0.15; // radius of the curve
+
+function contact() {
+  for (const s of SHELL) {
+    if (s.type !== INNER || s.y1 <= s.y0) continue;
+    const l = Math.hypot(s.r1 - s.r0, s.y1 - s.y0), gr = (s.y1 - s.y0) / l, gy = -(s.r1 - s.r0) / l;
+    const y = FILL + MENISCUS * (1 + gy); // height of the touching point
+    if (y < s.y0 || y > s.y1) continue;
+    const centreR = (s.r0 * gr + (s.y0 - FILL - MENISCUS) * gy - MENISCUS) / gr;
+    return { y, centreR, lift: (Math.atan2(gy, gr) * 180) / Math.PI };
+  }
+  // The touching point fell on a joint between two segments.
+  throw new Error('move FILL: the meniscus must touch the inside of a wall segment');
+}
+const CONTACT = contact();
+export const WET_TOP = CONTACT.y; // the highest point the liquid touches the glass
+const MENISCUS_CURVE = arc(SURFACE, CONTACT.centreR, FILL + MENISCUS, MENISCUS, MENISCUS, CONTACT.lift, -90, 10)
+  .map((s) => ({ ...s, n0r: -s.n0r, n0y: -s.n0y, n1r: -s.n1r, n1y: -s.n1y }));
+export const BOTTLE: Seg[] = [...SHELL, ...MENISCUS_CURVE, ...line(SURFACE, CONTACT.centreR, FILL, 0, FILL)];
 
 /* Light lost per cm of liquid, in red, green and blue. */
 export const LIQUIDS = { none: null, clear: [0, 0, 0], amber: [0.012, 0.075, 0.24] } as const;
@@ -89,15 +115,20 @@ export interface Params {
   face: boolean;
   faceSize: number; // cm
   liquid: keyof typeof LIQUIDS;
-  hidden: boolean; // a card cut to sit behind the liquid only
+  hidden: boolean; // the card behind the liquid
+  top: boolean; // a lit card above the bottle, outside the frame
 }
 
-export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'off', sideAngle: 75, face: false, faceSize: 6, liquid: 'none', hidden: false };
+export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'white', sideAngle: 125, face: false, faceSize: 6, liquid: 'amber', hidden: true, top: false };
 
 export interface Quad { name: string; c: V3; u: V3; v: V3; emit: number }
 
-/* Half width of the hidden card: found by tracing, see scripts/glass/check-optics.mjs. */
-export const HIDDEN = { halfW: 1.2, z: -3.6, y0: 0.9, y1: FILL + 0.4 };
+/*
+ * The card for the liquid (Light: Science and Magic, ch. 7): the shape of the bottle, right
+ * behind it, filling as much as it can without showing past the glass. It stops at the
+ * liquid line, so it does not show through the empty shoulder.
+ */
+export const HIDDEN = { halfW: 3, z: -3.1, y0: 0.15, shoulderY: 7.2, shoulderW: 2.4, y1: FILL };
 
 export function quads(p: Params): Quad[] {
   const bright = p.field === 'bright';
@@ -123,8 +154,11 @@ export function quads(p: Params): Quad[] {
     const h = p.faceSize / 2, a = Math.SQRT1_2;
     q.push({ name: 'front softbox', c: [-11, 9, 11], u: [h * a, 0, h * a], v: [h * 0.12, h * 0.976, -h * 0.12], emit: 1 });
   }
+  if (p.top) q.push({ name: 'top card', c: [0, 17, 2], u: [5, 0, 0], v: [0, 0, 4], emit: 1 });
   if (p.liquid !== 'none' && p.hidden) {
-    q.push({ name: 'hidden card', c: [0, (HIDDEN.y0 + HIDDEN.y1) / 2, HIDDEN.z], u: [HIDDEN.halfW, 0, 0], v: [0, (HIDDEN.y1 - HIDDEN.y0) / 2, 0], emit: 0.9 });
+    // Two rectangles stand in for the cut-out: the body, then the narrower shoulder.
+    const piece = (name: string, halfW: number, y0: number, y1: number): Quad => ({ name, c: [0, (y0 + y1) / 2, HIDDEN.z], u: [halfW, 0, 0], v: [0, (y1 - y0) / 2, 0], emit: 0.9 });
+    q.push(piece('hidden card', HIDDEN.halfW, HIDDEN.y0, HIDDEN.shoulderY), piece('hidden card, shoulder', HIDDEN.shoulderW, HIDDEN.shoulderY, HIDDEN.y1));
   }
   return q;
 }
@@ -173,7 +207,7 @@ export function hitBottle(o: V3, d: V3, segs: Seg[] = BOTTLE, eps = 1e-6, filled
         const k = (s.r1 - s.r0) / (s.y1 - s.y0);
         if (s.r0 + k * (y - s.y0) < 0) continue;
       }
-      if (u < -1e-5 || u > 1 + 1e-5) continue;
+      if (u < -1e-9 || u > 1 + 1e-9) continue;
       const cx = r > 1e-9 ? x / r : 0, cz = r > 1e-9 ? z / r : 0;
       const nr = s.n0r + (s.n1r - s.n0r) * u, ny = s.n0y + (s.n1y - s.n0y) * u;
       const l = Math.hypot(s.r1 - s.r0, s.y1 - s.y0), gr = (s.y1 - s.y0) / l, gy = -(s.r1 - s.r0) / l;
@@ -211,6 +245,19 @@ export function fresnel(cosI: number, n1: number, n2: number) {
 
 export function reflect(d: V3, n: V3): V3 { return add(d, n, -2 * dot(d, n)); }
 
+/*
+ * The one place that decides what lies on each side of a surface. Glass, liquid and air never
+ * overlap and are never doubled up, so no priority number is needed: every surface is a single
+ * boundary between two media. Returns [index the ray comes from, index it is heading into].
+ */
+export function indices(h: Hit, y: number, along: boolean, filled: boolean): [number, number] {
+  if (h.type === SURFACE) return along ? [LIQUID_IOR, 1] : [1, LIQUID_IOR];
+  // OUTER normal points into air, INNER normal points into glass.
+  const fromGlass = h.type === OUTER ? along : !along;
+  const other = h.type === INNER && filled && y < WET_TOP ? LIQUID_IOR : 1;
+  return fromGlass ? [IOR, other] : [other, IOR];
+}
+
 export interface Path { weight: number; end: string; points: V3[] }
 
 /* Radiance seen along one ray, as [red, green, blue]. */
@@ -237,19 +284,8 @@ export function trace(o: V3, d: V3, sc: Scene, opt: { cutoff?: number; maxBounce
     }
     const p = add(ray.o, ray.d, h.t);
     const along = dot(ray.d, h.g) > 0; // travelling along the profile normal
-    // Indices on the side the ray comes from and on the side it is heading to.
-    const cavity = sc.liquid && p[1] < FILL ? LIQUID_IOR : 1;
-    let n1: number, n2: number, wetFar: boolean;
-    if (h.type === SURFACE) {
-      [n1, n2] = along ? [LIQUID_IOR, 1] : [1, LIQUID_IOR];
-      wetFar = !along;
-    } else {
-      // OUTER normal points into air, INNER normal points into glass.
-      const fromGlass = h.type === OUTER ? along : !along;
-      const other = h.type === OUTER ? 1 : cavity;
-      [n1, n2] = fromGlass ? [IOR, other] : [other, IOR];
-      wetFar = h.type === INNER && fromGlass && cavity > 1;
-    }
+    const [n1, n2] = indices(h, p[1], along, sc.liquid != null);
+    const wetFar = n2 === LIQUID_IOR;
     let n: V3 = along ? [-h.n[0], -h.n[1], -h.n[2]] : h.n;
     if (dot(ray.d, n) > 0) n = along ? [-h.g[0], -h.g[1], -h.g[2]] : h.g;
     const cosI = -dot(ray.d, n);

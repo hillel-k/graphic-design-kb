@@ -26,7 +26,8 @@ const cases = {
   'bright field': {},
   'bright, wide card': { card: 3.5 },
   'dark field': { field: 'dark' },
-  'amber liquid': { liquid: 'amber', hidden: true },
+  'amber, side cards': {},
+  'empty, no cards': { liquid: 'none', hidden: false, side: 'off' },
 };
 for (const [name, change] of Object.entries(cases)) {
   const r = await page.evaluate(async (change) => {

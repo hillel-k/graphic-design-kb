@@ -1,6 +1,6 @@
 // Known-answer tests for lib/glass/engine.ts.  Run: node scripts/glass/check-optics.mjs
 import assert from 'node:assert/strict';
-import { BOTTLE, DEFAULTS, OUTER, INNER, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
+import { BOTTLE, DEFAULTS, OPAQUE, indices, norm, reflect, OUTER, INNER, SURFACE, WET_TOP, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} vs ${b}`);
 
@@ -11,7 +11,8 @@ assert.ok(fresnel(Math.cos(critical - 1e-3), IOR, 1).F < 1, 'some light leaves b
 
 // Every ray must end somewhere: nothing leaks through a seam of the profile.
 let worst = 0;
-const sc = scene(DEFAULTS);
+const EMPTY = { ...DEFAULTS, side: 'off', liquid: 'none', hidden: false };
+const sc = scene(EMPTY);
 for (let y = 0.05; y < 9; y += 0.05) {
   for (let x = -3.05; x <= 3.05; x += 0.05) {
     const { o, d } = cameraRay(x, y);
@@ -59,15 +60,57 @@ function flat(u, half) {
   const ang = Math.atan2(u, CAM);
   return go([0, CAM], [Math.sin(ang), -Math.cos(ang)], 'air', 1, 0);
 }
-const set = scene(DEFAULTS), wall = BOTTLE.filter((s) => s.r0 === s.r1 && (s.r0 === 3 || s.r0 === 2.75));
+const set = scene(EMPTY), wall = BOTTLE.filter((s) => s.r0 === s.r1 && (s.r0 === 3 || s.r0 === 2.75));
 for (const x of [0, 1.5, 2.4, 2.7, 2.85, 2.94]) {
   const { o, d } = cameraRay(x, 5.5); // camera height: the ray stays horizontal
-  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, DEFAULTS.card * 3 * (80 / 60)), 1e-6, `2D agreement at x=${x}`);
+  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, EMPTY.card * 3 * (80 / 60)), 1e-6, `2D agreement at x=${x}`);
 }
 
 // Liquid: straight through the middle, the colour must follow Beer-Lambert over the 5.5 cm of liquid.
 const amber = scene({ ...DEFAULTS, liquid: 'amber' });
 const main = trace([0, 4, 60], [0, 0, -1], amber).radiance;
 near(main[2] / main[0], Math.exp(-(0.24 - 0.012) * 5.5), 0.02, 'absorption through the liquid');
+
+// The liquid's surface faces up: a ray falling on it bends towards the vertical.
+const surface = BOTTLE.filter((s) => s.type === SURFACE);
+for (const r of [0, 1, 1.7]) {
+  const h = hitBottle([r, 9, 0], [0, -1, 0], surface, 1e-6, true);
+  assert.ok(h && h.g[1] > 0 && h.n[1] > 0, `surface normal points up at r=${r}`);
+}
+// The meniscus climbs from the flat surface and ends on the glass.
+const ends = surface.flatMap((s) => [[s.r0, s.y0], [s.r1, s.y1]]);
+const top = ends.reduce((a, b) => (b[1] > a[1] ? b : a));
+near(top[1], WET_TOP, 1e-6, 'meniscus height');
+near(hitBottle([0, top[1], 0], [1, 0, 0]).t, top[0], 1e-9, 'meniscus meets the inner wall');
+for (const [r, y] of ends) assert.ok(r <= hitBottle([0, y, 0], [1, 0, 0]).t + 1e-9, 'the liquid never enters the glass');
+
+// Priority and topology: along any ray, the medium left at one surface must be the medium
+// met at the next. A gap, an overlap, a flipped normal or a wrong rule breaks the chain.
+let seed = 1;
+const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const refract = (d, n, eta, cosI, cosT) => norm([0, 1, 2].map((i) => eta * d[i] + (eta * cosI - cosT) * n[i]));
+let checked = 0, broken = 0;
+for (let ray = 0; ray < 40000; ray++) {
+  let { o, d } = cameraRay(random() * 6 - 3, ray % 2 ? random() * 9 : 7.4 + random() * 0.9); // half at the fill line
+  let medium = 1;
+  for (let bounce = 0; bounce < 30; bounce++) {
+    const h = hitBottle(o, d, BOTTLE, 1e-6, true);
+    if (!h || h.type === OPAQUE) break;
+    const p = [0, 1, 2].map((i) => o[i] + d[i] * h.t);
+    const along = d[0] * h.g[0] + d[1] * h.g[1] + d[2] * h.g[2] > 0;
+    const [n1, n2] = indices(h, p[1], along, true);
+    checked++;
+    if (n1 !== medium) { broken++; break; }
+    let n = along ? h.n.map((v) => -v) : h.n;
+    if (d[0] * n[0] + d[1] * n[1] + d[2] * n[2] > 0) n = along ? h.g.map((v) => -v) : h.g;
+    const cosI = -(d[0] * n[0] + d[1] * n[1] + d[2] * n[2]);
+    const { F, cosT } = fresnel(cosI, n1, n2);
+    if (random() < F) d = reflect(d, n);
+    else { d = refract(d, n, n1 / n2, cosI, cosT); medium = n2; }
+    o = p;
+  }
+}
+console.log(`medium continuity: ${broken} breaks in ${checked} surface hits`);
+assert.ok(broken / checked < 2e-4, 'media are continuous');
 
 console.log('optics checks passed');

@@ -2,10 +2,10 @@
  * WebGL2 version of lib/glass/engine.ts, one ray tree per pixel.
  * scripts/glass/check-render.mjs compares its pixels with the TypeScript engine.
  */
-import { BOTTLE, CAMERA, CAP, FILL, INNER, IOR, LIQUID_IOR, OPAQUE, OUTER, ROOM, type Scene, type Quad } from '../../lib/glass/engine';
+import { BOTTLE, CAMERA, CAP, INNER, IOR, LIQUID_IOR, OPAQUE, OUTER, ROOM, WET_TOP, type Scene, type Quad } from '../../lib/glass/engine';
 
 const NS = BOTTLE.length;
-const NQ = 7;
+const NQ = 8;
 const BUDGET = 96; // ray segments per pixel
 const STACK = 16; // branches waiting to be followed
 export const CUTOFF = 0.001; // branches carrying less light than this are dropped
@@ -133,7 +133,7 @@ vec3 trace(vec3 ro, vec3 rd) {
       vec3 p = o + d * t;
       bool along = dot(d, g) > 0.0;
       // Indices on the side the ray comes from and on the side it is heading to.
-      float cavity = uLiquid && p.y < ${FILL} ? ${LIQUID_IOR} : 1.0;
+      float cavity = uLiquid && p.y < ${WET_TOP} ? ${LIQUID_IOR} : 1.0;
       float n1, n2, wetFar;
       if (type > 2.5) {
         n1 = along ? ${LIQUID_IOR} : 1.0;
