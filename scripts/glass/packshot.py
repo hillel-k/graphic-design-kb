@@ -1,5 +1,7 @@
 """A catalogue packshot of the Ronde 100 ml in Cycles: capped, filled, labelled, eye level on white.
-The label and brand are invented. A faint reflection is added afterwards, as retouching. Units cm.
+The label and brand are invented. Nothing is retouched after the render. Units cm.
+Simplified: the liquid is coloured at its contact with the glass instead of through its depth,
+and there is no pump or dip tube.
 
 pip install bpy numpy pillow   then   python scripts/glass/packshot.py out.png width samples
 """
@@ -54,9 +56,24 @@ def tube(name, r, y0, y1, a0, a1, m, caps=False, steps=96, uv=False):
                 layer.data[li].uv = ((v // 2) / steps, v % 2)
     ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob); return ob
 
-# Cap: polished silver, a little wider than the collar, as tall as a third of the body.
-cap = tube('cap', 1.32, 10.16, 14.4, 0, 2 * math.pi, mat('lacquer', 'pbr', color=(0.004, 0.004, 0.004), rough=0.06), caps=True)
-bev = cap.modifiers.new('bevel', 'BEVEL'); bev.width = 0.08; bev.segments = 3; bev.limit_method = 'ANGLE'
+# Cap: black lacquer, hollow, resting on the shoulder with the glass collar inside it.
+import bmesh
+profile = [(0, 12.8), (1.1, 12.8), (1.1, 10.16), (1.32, 10.16), (1.32, 14.4), (0, 14.4)]
+N = 96
+bm = bmesh.new()
+rings = [[bm.verts.new((r * math.sin(2 * math.pi * i / N), y, r * math.cos(2 * math.pi * i / N))) for i in range(N)] for r, y in profile]
+for a_, b_ in zip(rings, rings[1:]):
+    for i in range(N):
+        bm.faces.new((a_[i], a_[(i + 1) % N], b_[(i + 1) % N], b_[i])).smooth = True
+bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+for e in bm.edges:
+    if len(e.link_faces) == 2 and e.calc_face_angle(0) > 0.5:
+        e.smooth = False
+me = bpy.data.meshes.new('cap'); bm.to_mesh(me); bm.free()
+me.materials.append(mat('lacquer', 'pbr', color=(0.004, 0.004, 0.004), rough=0.06))
+cap = bpy.data.objects.new('cap', me); scene.collection.objects.link(cap)
+bev = cap.modifiers.new('bevel', 'BEVEL'); bev.width = 0.06; bev.segments = 3; bev.limit_method = 'ANGLE'
 
 # Label: an invented one, wrapped on the front of the glass.
 art = Image.new('RGB', (900, 1000), (9, 9, 9)); d = ImageDraw.Draw(art)
@@ -88,6 +105,12 @@ for side, strength in ((-1, 2.2), (1, 1.2)):
     u = np.array((math.cos(t), 0, -side * math.sin(t))) * 4
     v = np.array((0, 14, 0))
     mesh(f'soft{side}', [tuple(c + a * u + b * v) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [[0, 1, 2, 3]], mat(f'soft{side}', 'emit', strength=strength))
+# The table: lit white acrylic, with the gloss of its surface.
+table = mat('table', 'pbr', color=(0, 0, 0), rough=0.02)
+tb = table.node_tree.nodes['Principled BSDF']
+tb.inputs['Emission Color'].default_value = (1, 1, 1, 1); tb.inputs['Emission Strength'].default_value = 1.1
+tb.inputs['IOR'].default_value = 1.49
+mesh('table', [(-45, -0.003, 20), (45, -0.003, 20), (45, -0.003, -20), (-45, -0.003, -20)], [[0, 1, 2, 3]], table)
 world = bpy.data.worlds.new('room'); scene.world = world; world.use_nodes = True
 bg = world.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (1, 1, 1, 1); bg.inputs['Strength'].default_value = 0.12
 
@@ -101,13 +124,4 @@ scene.view_settings.view_transform = 'Standard'
 r.image_settings.file_format = 'PNG'; r.filepath = DEST + '.raw.png'
 bpy.ops.render.render(write_still=True)
 
-# Retouch, as catalogue shots usually get: a faint reflection fading out under the foot.
-im = Image.open(r.filepath).convert('RGB')
-H = im.height; foot = round(H / 2 + (CAM_Y / HALF_H) * H / 2)
-x0, x1 = round(PW / 2 - 2.3 / (HALF_H * 0.8) * PW / 2), round(PW / 2 + 2.3 / (HALF_H * 0.8) * PW / 2)
-strip = im.crop((x0, foot - (H - foot), x1, foot)).transpose(Image.FLIP_TOP_BOTTOM)
-fade = Image.new('L', strip.size)
-for y in range(strip.height):
-    ImageDraw.Draw(fade).line([0, y, strip.width, y], fill=int(70 * max(0, 1 - y / (strip.height * 0.85)) ** 2))
-im.paste(strip, (x0, foot), fade)
-im.save(DEST)
+os.replace(r.filepath, DEST)  # nothing is added or painted after the render
