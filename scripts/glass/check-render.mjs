@@ -26,15 +26,14 @@ const cases = {
   'bright field': {},
   'bright, wide card': { card: 3.5 },
   'dark field': { field: 'dark' },
-  'black strips': { card: 5, side: 'black', sideAngle: 70 },
-  'softbox': { field: 'dark', face: true, faceSize: 9 },
+  'amber liquid': { liquid: 'amber', hidden: true },
 };
 for (const [name, change] of Object.entries(cases)) {
   const r = await page.evaluate(async (change) => {
     const E = await import('/engine.js'), G = await import('/gl.js');
     const canvas = document.querySelector('canvas');
     window.renderer ??= G.createRenderer(canvas);
-    const set = E.quads({ ...E.DEFAULTS, ...change }), view = { x: 0, y: E.CAMERA.y, halfH: E.FRAME.halfH };
+    const set = E.scene({ ...E.DEFAULTS, ...change }), view = { x: 0, y: E.CAMERA.y, halfH: E.FRAME.halfH };
     await new Promise((done) => window.renderer.render(set, view, 1, done));
     const gl = canvas.getContext('webgl2'), w = canvas.width, h = canvas.height;
     const px = new Uint8Array(w * h * 4);
@@ -44,7 +43,7 @@ for (const [name, change] of Object.entries(cases)) {
     for (let j = 1; j < h; j += 3) for (let i = 1; i < w; i += 3) {
       const k = (2 * view.halfH) / h;
       const { o, d } = E.cameraRay(view.x + (i + 0.5 - w / 2) * k, view.y + (j + 0.5 - h / 2) * k);
-      diffs.push(Math.abs(srgb(E.trace(o, d, set, { cutoff: 0.003, maxBounce: 40 }).radiance) - px[(j * w + i) * 4]));
+      diffs.push(Math.abs(srgb(E.trace(o, d, set, { cutoff: G.CUTOFF, maxBounce: 48 }).radiance[0]) - px[(j * w + i) * 4]));
     }
     diffs.sort((a, b) => a - b);
     return { n: diffs.length, mean: diffs.reduce((a, b) => a + b, 0) / diffs.length, p99: diffs[Math.floor(diffs.length * 0.99)], off: diffs.filter((d) => d > 8).length / diffs.length };

@@ -11,18 +11,17 @@ W, H, SAMPLES, AROUND = 240, 300, 1024, 360
 CASES = {
     'bright field': {},
     'dark field': {'field': 'dark'},
-    'black strips': {'card': 5, 'side': 'black', 'sideAngle': 70},
 }
 
 NODE = """
 import * as E from './lib/glass/engine.ts';
 const out = {};
 for (const [name, change] of Object.entries(JSON.parse(process.argv[1]))) {
-  const set = E.quads({ ...E.DEFAULTS, ...change }), image = [];
+  const set = E.scene({ ...E.DEFAULTS, ...change }), image = [];
   for (let j = 0; j < %d; j++) for (let i = 0; i < %d; i++) {
     const k = (2 * E.FRAME.halfH) / %d;
     const { o, d } = E.cameraRay((i + 0.5 - %d / 2) * k, E.CAMERA.y + (j + 0.5 - %d / 2) * k);
-    image.push(E.trace(o, d, set, { cutoff: 0.001, maxBounce: 48 }).radiance);
+    image.push(E.trace(o, d, set, { cutoff: 0.001, maxBounce: 48 }).radiance[0]);
   }
   out[name] = { set, image };
 }
@@ -32,7 +31,15 @@ console.log(JSON.stringify({ out, bottle: E.BOTTLE, ior: E.IOR, room: E.ROOM, ca
 data = json.loads(subprocess.run(['node', '--input-type=module', '-e', NODE, json.dumps(CASES)], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout)
 
-def material(name, emit=None):
+def seen(tree, socket, emit, ground):
+    """The camera sees a clean ground around the bottle; every other ray sees the card."""
+    path, mix = tree.nodes.new('ShaderNodeLightPath'), tree.nodes.new('ShaderNodeMix')
+    mix.inputs['A'].default_value = emit
+    mix.inputs['B'].default_value = emit if ground is None else ground
+    tree.links.new(path.outputs['Is Camera Ray'], mix.inputs['Factor'])
+    tree.links.new(mix.outputs['Result'], socket)
+
+def material(name, emit=None, ground=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nodes = m.node_tree.nodes
@@ -45,7 +52,7 @@ def material(name, emit=None):
         s.inputs['Color'].default_value = (1, 1, 1, 1)
     else:
         s = nodes.new('ShaderNodeEmission')
-        s.inputs['Strength'].default_value = emit
+        seen(m.node_tree, s.inputs['Strength'], emit, ground)
     m.node_tree.links.new(s.outputs[0], out.inputs['Surface'])
     return m
 
@@ -63,6 +70,8 @@ def mesh(name, verts, faces, mat, normals=None):
 def bottle():
     glass, cap = material('glass'), material('cap', data['cap'])
     for n, s in enumerate(data['bottle']):
+        if s['type'] == 3:  # the liquid's surface: the check renders the empty bottle
+            continue
         flip = s['type'] == 1  # Cycles wants normals pointing out of the glass
         verts, faces, normals = [], [], []
         ends = [(s['r0'], s['y0'], s['n0r'], s['n0y']), (s['r1'], s['y1'], s['n1r'], s['n1y'])]
@@ -88,20 +97,21 @@ def bottle():
                 normals.append(tuple(-c for c in v) if flip else v)
         mesh(f'seg{n}', verts, faces, cap if s['type'] == 2 else glass, normals)
 
-def render(name, quads):
+def render(name, set_):
+    quads, ground = set_['quads'], set_['ground']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     bottle()
     for n, q in enumerate(quads):
         c, u, v = (np.array(q[k]) for k in ('c', 'u', 'v'))
         mesh(f'card{n}', [tuple(c + a * u + b * v) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
-             [[0, 1, 2, 3]], material(f'card{n}', q['emit']))
+             [[0, 1, 2, 3]], material(f'card{n}', q['emit'], ground))
     world = bpy.data.worlds.new('room')
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes['Background']
     bg.inputs['Color'].default_value = (1, 1, 1, 1)
-    bg.inputs['Strength'].default_value = data['room']
+    seen(world.node_tree, bg.inputs['Strength'], data['room'], ground)
     cam = bpy.data.cameras.new('cam')
     cam.sensor_fit = 'VERTICAL'
     cam.angle_y = 2 * math.atan(data['halfH'] / data['camera']['z'])

@@ -4,12 +4,18 @@
  * same rules; scripts/glass/ checks this file against known optics, the shader and Cycles.
  *
  * Modelled: Snell, unpolarised Fresnel, total internal reflection, real wall and base
- * thickness. Not modelled: colour dispersion, polarisation, absorption, flare, a table.
+ * thickness, a liquid that bends light and absorbs colour. Not modelled: colour dispersion,
+ * polarisation, a meniscus, flare, a table.
+ *
+ * One departure from a real set, on purpose: around the bottle the camera sees a clean
+ * ground, as in a finished packshot. The glass itself still sees every card.
  */
 
 export type V3 = [number, number, number];
 
 export const IOR = 1.5;
+export const LIQUID_IOR = 1.36; // perfume is mostly alcohol
+export const FILL = 6.8; // liquid level, on the straight part of the wall
 export const ROOM = 0.012; // radiance of everything that is not a card
 export const CAP = 0.02; // the opaque black cap
 
@@ -23,6 +29,7 @@ const BOTTLE_HALF = { w: 3, h: 5.5 };
 export const OUTER = 0; // air outside, glass inside
 export const INNER = 1; // glass outside, air cavity inside
 export const OPAQUE = 2;
+export const SURFACE = 3; // top of the liquid, skipped when the bottle is empty
 
 export interface Seg {
   r0: number; y0: number; r1: number; y1: number;
@@ -52,21 +59,25 @@ function arc(type: number, cr: number, cy: number, a: number, b: number, from: n
 
 export const BOTTLE: Seg[] = [
   ...line(OUTER, 0, 0, 2.6, 0),
-  ...arc(OUTER, 2.6, 0.4, 0.4, 0.4, -90, 0, 4),
+  ...arc(OUTER, 2.6, 0.4, 0.4, 0.4, -90, 0, 10),
   ...line(OUTER, 3, 0.4, 3, 7),
-  ...arc(OUTER, 1.2, 7, 1.8, 1.4, 0, 90, 8),
+  ...arc(OUTER, 1.2, 7, 1.8, 1.4, 0, 90, 24),
   ...line(OUTER, 1.2, 8.4, 0.9, 8.4),
   ...line(OUTER, 0.9, 8.4, 0.9, 9.6),
   ...line(INNER, 0, 1.2, 2.25, 1.2),
-  ...arc(INNER, 2.25, 1.7, 0.5, 0.5, -90, 0, 4),
+  ...arc(INNER, 2.25, 1.7, 0.5, 0.5, -90, 0, 10),
   ...line(INNER, 2.75, 1.7, 2.75, 7),
-  ...arc(INNER, 1.2, 7, 1.55, 1.15, 0, 90, 8),
+  ...arc(INNER, 1.2, 7, 1.55, 1.15, 0, 90, 24),
   ...line(INNER, 1.2, 8.15, 0.65, 8.15),
   ...line(INNER, 0.65, 8.15, 0.65, 9.6),
   ...line(OPAQUE, 0, 9.2, 1.25, 9.2),
   ...line(OPAQUE, 1.25, 9.2, 1.25, 11),
   ...line(OPAQUE, 1.25, 11, 0, 11),
+  ...line(SURFACE, 0, FILL, 2.75, FILL),
 ];
+
+/* Light lost per cm of liquid, in red, green and blue. */
+export const LIQUIDS = { none: null, clear: [0, 0, 0], amber: [0.012, 0.075, 0.24] } as const;
 
 /* ---------- the set: flat rectangular cards ---------- */
 
@@ -77,11 +88,16 @@ export interface Params {
   sideAngle: number; // degrees around the bottle, 0 = behind, 90 = beside, 180 = camera
   face: boolean;
   faceSize: number; // cm
+  liquid: keyof typeof LIQUIDS;
+  hidden: boolean; // a card cut to sit behind the liquid only
 }
 
-export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'off', sideAngle: 75, face: false, faceSize: 6 };
+export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'off', sideAngle: 75, face: false, faceSize: 6, liquid: 'none', hidden: false };
 
 export interface Quad { name: string; c: V3; u: V3; v: V3; emit: number }
+
+/* Half width of the hidden card: found by tracing, see scripts/glass/check-optics.mjs. */
+export const HIDDEN = { halfW: 1.2, z: -3.6, y0: 0.9, y1: FILL + 0.4 };
 
 export function quads(p: Params): Quad[] {
   const bright = p.field === 'bright';
@@ -107,8 +123,17 @@ export function quads(p: Params): Quad[] {
     const h = p.faceSize / 2, a = Math.SQRT1_2;
     q.push({ name: 'front softbox', c: [-11, 9, 11], u: [h * a, 0, h * a], v: [h * 0.12, h * 0.976, -h * 0.12], emit: 1 });
   }
+  if (p.liquid !== 'none' && p.hidden) {
+    q.push({ name: 'hidden card', c: [0, (HIDDEN.y0 + HIDDEN.y1) / 2, HIDDEN.z], u: [HIDDEN.halfW, 0, 0], v: [0, (HIDDEN.y1 - HIDDEN.y0) / 2, 0], emit: 0.9 });
+  }
   return q;
 }
+
+/* What the camera sees past the bottle. */
+export const groundTone = (p: Params) => (p.field === 'bright' ? 0.9 : ROOM);
+
+export interface Scene { quads: Quad[]; liquid: readonly [number, number, number] | null; ground: number }
+export const scene = (p: Params): Scene => ({ quads: quads(p), liquid: LIQUIDS[p.liquid], ground: groundTone(p) });
 
 /* ---------- ray tracing ---------- */
 
@@ -118,9 +143,10 @@ export const norm = (a: V3): V3 => { const l = Math.hypot(...a); return [a[0] / 
 
 export interface Hit { t: number; n: V3; g: V3; type: number }
 
-export function hitBottle(o: V3, d: V3, segs: Seg[] = BOTTLE, eps = 1e-6): Hit | null {
+export function hitBottle(o: V3, d: V3, segs: Seg[] = BOTTLE, eps = 1e-6, filled = false): Hit | null {
   let best: Hit | null = null;
   for (const s of segs) {
+    if (s.type === SURFACE && !filled) continue;
     const flat = Math.abs(s.y1 - s.y0) < 1e-6;
     let ts: number[];
     if (flat) {
@@ -185,38 +211,56 @@ export function fresnel(cosI: number, n1: number, n2: number) {
 
 export function reflect(d: V3, n: V3): V3 { return add(d, n, -2 * dot(d, n)); }
 
-export interface Path { weight: number; end: string; emit: number; points: V3[] }
+export interface Path { weight: number; end: string; points: V3[] }
 
-export function trace(o: V3, d: V3, set: Quad[], opt: { cutoff?: number; maxBounce?: number; segs?: Seg[] } = {}) {
-  const { cutoff = 0.002, maxBounce = 24, segs = BOTTLE } = opt;
+/* Radiance seen along one ray, as [red, green, blue]. */
+export function trace(o: V3, d: V3, sc: Scene, opt: { cutoff?: number; maxBounce?: number; segs?: Seg[] } = {}) {
+  const { cutoff = 0.001, maxBounce = 24, segs = BOTTLE } = opt;
   const paths: Path[] = [];
-  let radiance = 0, dropped = 0;
-  const stack = [{ o, d, w: 1, depth: 0, points: [o] }];
+  const radiance: V3 = [0, 0, 0];
+  let dropped = 0;
+  const stack = [{ o, d, w: [1, 1, 1] as V3, depth: 0, wet: false, points: [o] }];
+  const strength = (w: V3) => (w[0] + w[1] + w[2]) / 3;
   while (stack.length) {
     const ray = stack.pop()!;
-    const h = hitBottle(ray.o, ray.d, segs);
+    const h = hitBottle(ray.o, ray.d, segs, 1e-6, sc.liquid != null);
+    const w: V3 = [...ray.w];
+    if (h && ray.wet) for (let c = 0; c < 3; c++) w[c] *= Math.exp(-sc.liquid![c] * h.t);
     if (!h || h.type === OPAQUE) {
-      const env = h ? { t: h.t, emit: CAP, name: 'black cap' } : hitSet(ray.o, ray.d, set);
-      radiance += ray.w * env.emit;
+      const env = h ? { t: h.t, emit: CAP, name: 'black cap' }
+        : ray.depth === 0 ? { t: CAMERA.z - BACK_Z, emit: sc.ground, name: 'clean ground' }
+        : hitSet(ray.o, ray.d, sc.quads);
+      for (let c = 0; c < 3; c++) radiance[c] += w[c] * env.emit;
       const end = add(ray.o, ray.d, Number.isFinite(env.t) ? env.t : 30);
-      paths.push({ weight: ray.w, end: env.name, emit: env.emit, points: [...ray.points, end] });
+      paths.push({ weight: strength(w), end: env.name, points: [...ray.points, end] });
       continue;
     }
     const p = add(ray.o, ray.d, h.t);
     const along = dot(ray.d, h.g) > 0; // travelling along the profile normal
-    // OUTER normal points into air, INNER normal points into glass.
-    const fromGlass = h.type === OUTER ? along : !along;
+    // Indices on the side the ray comes from and on the side it is heading to.
+    const cavity = sc.liquid && p[1] < FILL ? LIQUID_IOR : 1;
+    let n1: number, n2: number, wetFar: boolean;
+    if (h.type === SURFACE) {
+      [n1, n2] = along ? [LIQUID_IOR, 1] : [1, LIQUID_IOR];
+      wetFar = !along;
+    } else {
+      // OUTER normal points into air, INNER normal points into glass.
+      const fromGlass = h.type === OUTER ? along : !along;
+      const other = h.type === OUTER ? 1 : cavity;
+      [n1, n2] = fromGlass ? [IOR, other] : [other, IOR];
+      wetFar = h.type === INNER && fromGlass && cavity > 1;
+    }
     let n: V3 = along ? [-h.n[0], -h.n[1], -h.n[2]] : h.n;
     if (dot(ray.d, n) > 0) n = along ? [-h.g[0], -h.g[1], -h.g[2]] : h.g;
-    const n1 = fromGlass ? IOR : 1, n2 = fromGlass ? 1 : IOR;
     const cosI = -dot(ray.d, n);
     const { F, cosT } = fresnel(cosI, n1, n2);
-    const push = (dir: V3, w: number) => {
-      if (w < cutoff || ray.depth >= maxBounce) { dropped += w; return; }
-      stack.push({ o: p, d: dir, w, depth: ray.depth + 1, points: [...ray.points, p] });
+    const push = (dir: V3, share: number, wet: boolean) => {
+      const next: V3 = [w[0] * share, w[1] * share, w[2] * share];
+      if (Math.max(...next) < cutoff || ray.depth >= maxBounce) { dropped += strength(next); return; }
+      stack.push({ o: p, d: dir, w: next, depth: ray.depth + 1, wet, points: [...ray.points, p] });
     };
-    push(reflect(ray.d, n), ray.w * F);
-    if (F < 1) push(norm(add([ray.d[0] * (n1 / n2), ray.d[1] * (n1 / n2), ray.d[2] * (n1 / n2)], n, (n1 / n2) * cosI - cosT)), ray.w * (1 - F));
+    push(reflect(ray.d, n), F, ray.wet);
+    if (F < 1) push(norm(add([ray.d[0] * (n1 / n2), ray.d[1] * (n1 / n2), ray.d[2] * (n1 / n2)], n, (n1 / n2) * cosI - cosT)), 1 - F, wetFar);
   }
   paths.sort((a, b) => b.weight - a.weight);
   return { radiance, paths, dropped };
