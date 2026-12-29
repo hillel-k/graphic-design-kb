@@ -70,6 +70,7 @@ import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, 
 
 import { DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, LiquidCard, RoundMetal, BoxFamilies, TextureRake } from './photo-diagrams';
 import { GlassLab } from './glass-lab';
+import { GlassBasics } from './glass-basics';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -203,6 +204,7 @@ export function getMDXComponents(components?: MDXComponents) {
     WorkProbe,
     SaturatedChips,
     GlassLab,
+    GlassBasics,
     DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, LiquidCard, RoundMetal, BoxFamilies, TextureRake,
     ...components,
   } satisfies MDXComponents;
