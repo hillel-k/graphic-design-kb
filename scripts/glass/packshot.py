@@ -55,7 +55,7 @@ def tube(name, r, y0, y1, a0, a1, m, caps=False, steps=96, uv=False):
     ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob); return ob
 
 # Cap: polished silver, a little wider than the collar, as tall as a third of the body.
-cap = tube('cap', 1.38, 10.85, 15.0, 0, 2 * math.pi, mat('lacquer', 'pbr', color=(0.004, 0.004, 0.004), rough=0.06), caps=True)
+cap = tube('cap', 1.32, 10.16, 14.4, 0, 2 * math.pi, mat('lacquer', 'pbr', color=(0.004, 0.004, 0.004), rough=0.06), caps=True)
 bev = cap.modifiers.new('bevel', 'BEVEL'); bev.width = 0.08; bev.segments = 3; bev.limit_method = 'ANGLE'
 
 # Label: an invented one, wrapped on the front of the glass.
@@ -81,7 +81,7 @@ hw, hh = view(-20)
 plane('light', -hw * 1.07, hw * 1.07, CAM_Y - hh * 1.3, CAM_Y + hh * 1.3, -20, mat('bg', 'emit', strength=1.25))
 plane('surround', -60, 60, -60, 80, -20.2, mat('dim', 'pbr', color=(0.06,) * 3, rough=1))
 # Card for the liquid (ch. 7): inside the silhouette, right behind the bottle.
-plane('hidden', -1.85, 1.85, 0.7, 9.3, -2.3, mat('hidden', 'emit', strength=1.05))
+plane('hidden', -2.22, 2.22, 0.02, 9.8, -2.3, mat('hidden', 'emit', strength=1.05))
 # Two tall soft sources at the front sides: they light the label and cap and draw highlights.
 for side, strength in ((-1, 2.2), (1, 1.2)):
     t = math.radians(48); c = np.array((side * 26 * math.sin(t), 9, 26 * math.cos(t)))
