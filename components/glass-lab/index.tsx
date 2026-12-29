@@ -19,12 +19,12 @@ const PROBE = { x: -2.85, y: 4.5 };
 
 function Choice<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (v: V) => void }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="w-20 shrink-0 text-[12px] font-semibold">{label}</span>
-      <div className="flex min-w-0 flex-1 gap-1">
+      <div className="flex flex-1 gap-1">
         {options.map(([v, l]) => (
           <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={v === value}
-            className={`min-w-0 flex-auto rounded-md border px-1 py-1 text-[12px] font-semibold ${v === value ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
+            className={`flex-auto rounded-md border px-1.5 py-1 text-[12px] font-semibold ${v === value ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
             {l}
           </button>
         ))}
