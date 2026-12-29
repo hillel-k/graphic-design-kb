@@ -15,7 +15,7 @@ export type V3 = [number, number, number];
 
 export const IOR = 1.5;
 export const LIQUID_IOR = 1.36; // perfume is mostly alcohol
-export const FILL = 9.5; // liquid level: near the top of the body, just under the shoulder
+export const FILL = 9.15; // liquid level: near the top of the body, just under the shoulder
 export const ROOM = 0.004; // radiance of everything that is not a card
 export const CAP = 0.02; // the opaque black cap
 
@@ -78,6 +78,8 @@ const C = (r: number, y: number, q: number, from: number, to: number, steps: num
 
 const INNER_R = R(49.27) - WALL;
 const CORNER = 0.15; // inner floor corner, from the drawing
+// Blown glass rounds off the inside of the shoulder. Radius and height are our estimate.
+const SHOULDER = 0.5, SHOULDER_Y = Y(218.76) - 0.3;
 
 /* Makes each segment start exactly where the one before ends: a hairline gap lets rays leak. */
 function join(segs: Seg[]): Seg[] {
@@ -110,9 +112,9 @@ const SHELL: Seg[] = join([
   ...line(OUTER, R(12.8), Y(276.89), BORE, Y(276.89)),
   ...line(INNER, 0, FLOOR, INNER_R - CORNER, FLOOR),
   ...arc(INNER, INNER_R - CORNER, FLOOR + CORNER, CORNER, CORNER, -90, 0, 5),
-  ...line(INNER, INNER_R, FLOOR + CORNER, INNER_R, Y(218.76)),
-  ...arc(INNER, INNER_R - 0.08, Y(218.76), 0.08, 0.08, 0, 80.1, 4),
-  ...line(INNER, INNER_R - 0.08 + 0.08 * 0.172, Y(218.76) + 0.08 * 0.985, R(24.63) - WALL, Y(226.77) - WALL),
+  ...line(INNER, INNER_R, FLOOR + CORNER, INNER_R, SHOULDER_Y),
+  ...arc(INNER, INNER_R - SHOULDER, SHOULDER_Y, SHOULDER, SHOULDER, 0, 80.1, 10),
+  ...line(INNER, INNER_R - SHOULDER + SHOULDER * 0.172, SHOULDER_Y + SHOULDER * 0.985, R(24.63) - WALL, Y(226.77) - WALL),
   ...line(INNER, R(24.63) - WALL, Y(226.77) - WALL, R(24.63) - WALL, Y(241.19) - WALL),
   ...line(INNER, R(24.63) - WALL, Y(241.19) - WALL, BORE, Y(242.09) - WALL),
   ...line(INNER, BORE, Y(242.09) - WALL, BORE, Y(276.89)),
