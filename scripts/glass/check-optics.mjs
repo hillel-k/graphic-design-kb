@@ -1,6 +1,6 @@
 // Known-answer tests for lib/glass/engine.ts.  Run: node scripts/glass/check-optics.mjs
 import assert from 'node:assert/strict';
-import { BOTTLE, DEFAULTS, shadingNormal, WALL, glassVolume, OPAQUE, indices, norm, reflect, OUTER, INNER, SURFACE, WET_TOP, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
+import { BOTTLE, DEFAULTS, ROOM, FRAME, shadingNormal, WALL, glassVolume, OPAQUE, indices, norm, reflect, OUTER, INNER, SURFACE, WET_TOP, IOR, fresnel, hitBottle, scene, trace, cameraRay } from '../../lib/glass/engine.ts';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} vs ${b}`);
 
@@ -42,9 +42,9 @@ function flat(u, half) {
       for (const t of [-b - Math.sqrt(q), -b + Math.sqrt(q)]) if (t > 1e-6 && (!best || t < best.t)) { best = { t, r }; break; }
     }
     if (!best) {
-      if (d[1] >= 0) return w * 0.012;
+      if (d[1] >= 0) return w * ROOM;
       const x = p[0] + (d[0] * (-BG + 0.05 - p[1])) / d[1];
-      return w * (Math.abs(x) < half ? 0.9 : 0.012);
+      return w * (Math.abs(x) < half ? 0.9 : ROOM);
     }
     const h = [p[0] + d[0] * best.t, p[1] + d[1] * best.t];
     let n = [h[0] / best.r, h[1] / best.r], c = d[0] * n[0] + d[1] * n[1];
@@ -64,7 +64,7 @@ function flat(u, half) {
 const set = scene(EMPTY), wall = BOTTLE.filter((s) => Math.abs(s.r0 - s.r1) < 1e-9 && s.y1 - s.y0 > 7);
 for (const x of [0, 1, 1.7, 1.95, 2.05, 2.12]) {
   const { o, d } = cameraRay(x, 6.5); // camera height: the ray stays horizontal
-  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, EMPTY.card * 2.17 * (80 / 60)), 1e-6, `2D agreement at x=${x}`);
+  near(trace(o, d, set, { segs: wall }).radiance[0], flat(x, EMPTY.card * FRAME.halfH * FRAME.aspect * (79.95 / 60)), 1e-6, `2D agreement at x=${x}`);
 }
 
 // Liquid: straight through the middle, the colour must follow Beer-Lambert over the liquid's width.

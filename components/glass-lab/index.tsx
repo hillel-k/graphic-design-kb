@@ -2,7 +2,7 @@
 
 /*
  * The glass lab: one locked set, seen as a ray-traced camera picture and as a 3D diagram.
- * The flacon, the backdrop, the card for the liquid and two side cards.
+ * The empty flacon and the book's bright-field and dark-field set-ups.
  */
 import * as React from 'react';
 import { CAMERA, DEFAULTS, FRAME, scene, type Params } from '../../lib/glass/engine';
@@ -73,16 +73,14 @@ export function GlassLab() {
       {failed && <p className="m-0 px-3 text-[12px] font-semibold">This browser cannot run the 3D render (WebGL 2 with float buffers is missing). The diagram still works.</p>}
       <div className="mx-auto max-w-[520px] space-y-2 p-3">
         <Choice label="Lighting" value={p.field} onChange={(v) => change('field', v)} options={[['bright', 'Bright field'], ['dark', 'Dark field']]} />
-        <Choice label="Bottle" value={p.liquid} onChange={(v) => change('liquid', v)} options={[['none', 'Empty'], ['amber', 'Filled']]} />
-        {p.liquid !== 'none' && <Choice label="Card behind" value={p.hidden ? 'on' : 'off'} onChange={(v) => change('hidden', v === 'on')} options={[['off', 'Off'], ['on', 'On']]} />}
         <Choice label="Side cards" value={p.side} onChange={(v) => change('side', v)} options={[['off', 'None'], ['white', 'White'], ['black', 'Black']]} />
         <label className="block">
-          <span className="flex justify-between text-[12px] font-semibold"><span>{bright ? 'White card size' : 'Black card size'}</span><span className="tabular-nums text-fd-muted-foreground">{p.card.toFixed(2)} × bottle</span></span>
-          <input type="range" min={1} max={6} step={0.05} value={p.card} onChange={(e) => change('card', Number(e.target.value))} className="h-8 w-full accent-fd-foreground" />
+          <span className="flex justify-between text-[12px] font-semibold"><span>{bright ? 'White card size' : 'Black card size'}</span><span className="tabular-nums text-fd-muted-foreground">{p.card.toFixed(2)} × camera view</span></span>
+          <input type="range" min={0.5} max={2} step={0.05} value={p.card} onChange={(e) => change('card', Number(e.target.value))} className="h-8 w-full accent-fd-foreground" />
         </label>
       </div>
       <figcaption className="border-t border-fd-border px-3 py-2 text-[12px] leading-snug text-fd-muted-foreground">
-        A simulation of Alglass's Ronde Bouillotte 100 ml, its outline taken from the maker's drawing; wall thickness, bore and cap are our estimates, and the screw thread is left off. The card behind a filled bottle follows Light: Science and Magic, ch. 7: the shape of the bottle, right behind it, not showing past the glass. Around the bottle the ground is left clean, as in a finished packshot, while the glass still reflects and bends the cards shown on the right. Drag the diagram sideways to turn your view.
+        A simulation of Alglass's Ronde Bouillotte 100 ml, its outline taken from the maker's drawing; wall thickness and bore are our estimates, and the screw thread and cap are left off. Around the bottle the ground is left clean, as in a finished packshot, while the glass still reflects and bends the cards shown on the right. Drag the diagram sideways to turn your view.
       </figcaption>
     </figure>
   );

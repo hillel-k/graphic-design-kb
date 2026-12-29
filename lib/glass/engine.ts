@@ -16,13 +16,12 @@ export type V3 = [number, number, number];
 export const IOR = 1.5;
 export const LIQUID_IOR = 1.36; // perfume is mostly alcohol
 export const FILL = 9.5; // liquid level: near the top of the body, just under the shoulder
-export const ROOM = 0.012; // radiance of everything that is not a card
+export const ROOM = 0.004; // radiance of everything that is not a card
 export const CAP = 0.02; // the opaque black cap
 
 export const CAMERA = { y: 6.5, z: 60 };
 export const FRAME = { halfH: 7.6, aspect: 4 / 5 }; // at the bottle's plane, z = 0
 export const BACK_Z = -20;
-const BOTTLE_HALF = { w: 2.17, h: 6.5 };
 
 /* ---------- the bottle: a profile revolved around the y axis ---------- */
 
@@ -63,8 +62,8 @@ function arc(type: number, cr: number, cy: number, a: number, b: number, from: n
  * Outer profile, inner floor and the hollow under the base are the vector lines of its drawing,
  * in the drawing's points (radius from the axis, height from the foot), scaled to those sizes.
  * Not on the drawing, so ours: WALL (solved so the glass weighs 104 g at 2.5 g/cm3), the
- * inside of the shoulder (follows the outside), the neck bore and the cap. The screw thread
- * is left off.
+ * inside of the shoulder (follows the outside) and the neck bore. The screw thread and the
+ * cap are left off.
  */
 export const WALL = 0.247;
 export const BORE = 0.4;
@@ -117,9 +116,6 @@ const SHELL: Seg[] = join([
   ...line(INNER, R(24.63) - WALL, Y(226.77) - WALL, R(24.63) - WALL, Y(241.19) - WALL),
   ...line(INNER, R(24.63) - WALL, Y(241.19) - WALL, BORE, Y(242.09) - WALL),
   ...line(INNER, BORE, Y(242.09) - WALL, BORE, Y(276.89)),
-  ...line(OPAQUE, 0, 11.35, 1, 11.35),
-  ...line(OPAQUE, 1, 11.35, 1, 13),
-  ...line(OPAQUE, 1, 13, 0, 13),
 ]);
 
 /* Glass volume in cm3: the outer and inner profiles turned about the axis. */
@@ -167,7 +163,7 @@ export const LIQUIDS = { none: null, clear: [0, 0, 0], amber: [0.012, 0.075, 0.2
 
 export interface Params {
   field: 'bright' | 'dark';
-  card: number; // card size, in multiples of the bottle as seen on the backdrop
+  card: number; // size of the middle card on the backdrop; 1 = exactly the camera's view
   side: 'off' | 'black' | 'white';
   sideAngle: number; // degrees around the bottle, 0 = behind, 90 = beside, 180 = camera
   face: boolean;
@@ -177,7 +173,12 @@ export interface Params {
   top: boolean; // a lit card above the bottle, outside the frame
 }
 
-export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'white', sideAngle: 125, face: false, faceSize: 6, liquid: 'amber', hidden: true, top: false };
+/*
+ * The two set-ups are the book's (Light: Science and Magic, ch. 7). Bright field: a lit
+ * background that exactly fills the camera's view, black around it. Dark field: a very
+ * large light with a black card over it that just fills the view. Nothing else.
+ */
+export const DEFAULTS: Params = { field: 'bright', card: 1, side: 'off', sideAngle: 125, face: false, faceSize: 6, liquid: 'none', hidden: false, top: false };
 
 export interface Quad { name: string; c: V3; u: V3; v: V3; emit: number }
 
@@ -190,10 +191,11 @@ export const HIDDEN = { halfW: 2.17, z: -2.27, y0: 0.1, y1: FILL };
 
 export function quads(p: Params): Quad[] {
   const bright = p.field === 'bright';
-  const k = (CAMERA.z - BACK_Z) / CAMERA.z; // bottle size projected on the backdrop
+  // Half height of the camera's view where the middle card hangs.
+  const view = FRAME.halfH * (CAMERA.z - BACK_Z - 0.05) / CAMERA.z;
   const q: Quad[] = [
     { name: bright ? 'black surround' : 'large light', c: [0, CAMERA.y, BACK_Z], u: [60, 0, 0], v: [0, 60, 0], emit: bright ? ROOM : 0.9 },
-    { name: bright ? 'white card' : 'black card', c: [0, CAMERA.y, BACK_Z + 0.05], u: [p.card * BOTTLE_HALF.w * k, 0, 0], v: [0, p.card * BOTTLE_HALF.h * k, 0], emit: bright ? 0.9 : ROOM },
+    { name: bright ? 'white card' : 'black card', c: [0, CAMERA.y, BACK_Z + 0.05], u: [p.card * view * FRAME.aspect, 0, 0], v: [0, p.card * view, 0], emit: bright ? 0.9 : ROOM },
   ];
   if (p.side !== 'off') {
     const t = (p.sideAngle * Math.PI) / 180, R = 14;

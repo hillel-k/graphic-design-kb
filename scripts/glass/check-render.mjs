@@ -24,9 +24,9 @@ await page.goto('http://lab/');
 
 const cases = {
   'bright field': {},
-  'bright, wide card': { card: 3.5 },
+  'bright, wide card': { card: 1.6 },
   'dark field': { field: 'dark' },
-  'amber, side cards': {},
+  'amber, side cards': { liquid: 'amber', hidden: true },
   'empty, no cards': { liquid: 'none', hidden: false, side: 'off' },
 };
 for (const [name, change] of Object.entries(cases)) {
