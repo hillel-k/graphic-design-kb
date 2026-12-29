@@ -236,31 +236,6 @@ export function GoboPlan() {
   );
 }
 
-export function GlassFields() {
-  const [mode, setMode] = React.useState<'bright' | 'dark'>('bright');
-  const bright = mode === 'bright';
-  return (
-    <Frame title="Bright field or dark field (top view)" note="The sides of a round glass mirror what is at the limit of its family of angles (marked L). Those two places decide the edge line (ch. 7, figs. 7.3–7.7).">
-      <Toggle options={[['bright', 'Bright field: dark edges'], ['dark', 'Dark field: bright edges']]} value={mode} onChange={setMode} />
-      <Svg h={230} label={bright ? 'White background no wider than the frame; black at the limits L' : 'Black card inside a large light; light at the limits L'}>
-        <rect x="30" y="20" width="280" height="14" fill={bright ? '#111' : LIGHT} stroke="currentColor" strokeOpacity="0.5" />
-        <rect x="100" y="20" width="140" height="14" fill={bright ? '#f8fafc' : '#111'} stroke="currentColor" strokeOpacity="0.5" />
-        <T x={170} y={14}>{bright ? 'white, only as wide as the frame' : 'black card, only as wide as the frame'}</T>
-        <line x1="170" y1="200" x2="100" y2="34" stroke={CAM} strokeDasharray="4 3" />
-        <line x1="170" y1="200" x2="240" y2="34" stroke={CAM} strokeDasharray="4 3" />
-        <line x1="143" y1="135" x2="55" y2="34" stroke={LIGHT} strokeWidth="1.5" />
-        <line x1="197" y1="135" x2="285" y2="34" stroke={LIGHT} strokeWidth="1.5" />
-        <T x={52} y={52}>L</T>
-        <T x={290} y={52}>L</T>
-        <circle cx="170" cy="135" r="27" fill="none" stroke={bright ? 'currentColor' : LIGHT} strokeWidth="4" />
-        <T x={170} y={139}>glass</T>
-        <Camera x={170} y={200} />
-        <T x={170} y={224}>camera</T>
-      </Svg>
-    </Frame>
-  );
-}
-
 export function LiquidCard() {
   return (
     <Frame title="The hidden card that keeps a liquid bright (top view)" note="A card cut to the bottle’s shadow sits behind it, lit on its own, never showing past the glass edges (ch. 7, figs. 7.22–7.23).">

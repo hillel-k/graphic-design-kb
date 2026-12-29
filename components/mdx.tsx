@@ -68,7 +68,8 @@ import { SaliencyCompare } from './saliency-compare';
 import { PageQuiz } from './page-quiz';
 import { GuessReveal, DisplayPipelineDiagram, GamutDiagram, CodeToLightDiagram, PackshotLumaStrip, LumaHistogramDiagram, RealImageRow, SpotMeter, LightTimesReflectance, SaturatedChips, WorkProbe } from './luminance-diagrams';
 
-import { DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, GlassFields, LiquidCard, RoundMetal, BoxFamilies, TextureRake } from './photo-diagrams';
+import { DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, LiquidCard, RoundMetal, BoxFamilies, TextureRake } from './photo-diagrams';
+import { GlassLab } from './glass-lab';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -201,7 +202,8 @@ export function getMDXComponents(components?: MDXComponents) {
     LightTimesReflectance,
     WorkProbe,
     SaturatedChips,
-    DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, GlassFields, LiquidCard, RoundMetal, BoxFamilies, TextureRake,
+    GlassLab,
+    DecisionPath, ThreeReflections, FamilyOfAnglesLab, ShadowSizeLab, ShapeLightPlan, GoboPlan, LiquidCard, RoundMetal, BoxFamilies, TextureRake,
     ...components,
   } satisfies MDXComponents;
 }

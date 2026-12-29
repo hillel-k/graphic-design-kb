@@ -1,0 +1,229 @@
+/*
+ * Geometric-optics model of a glass bottle in a still-life set. Units: cm.
+ * Pure functions, no DOM. The WebGL shader (components/glass-lab/shader.ts) follows the
+ * same rules; scripts/glass/ checks this file against known optics, the shader and Cycles.
+ *
+ * Modelled: Snell, unpolarised Fresnel, total internal reflection, real wall and base
+ * thickness. Not modelled: colour dispersion, polarisation, absorption, flare, a table.
+ */
+
+export type V3 = [number, number, number];
+
+export const IOR = 1.5;
+export const ROOM = 0.012; // radiance of everything that is not a card
+export const CAP = 0.02; // the opaque black cap
+
+export const CAMERA = { y: 5.5, z: 60 };
+export const FRAME = { halfH: 7, aspect: 4 / 5 }; // at the bottle's plane, z = 0
+export const BACK_Z = -20;
+const BOTTLE_HALF = { w: 3, h: 5.5 };
+
+/* ---------- the bottle: a profile revolved around the y axis ---------- */
+
+export const OUTER = 0; // air outside, glass inside
+export const INNER = 1; // glass outside, air cavity inside
+export const OPAQUE = 2;
+
+export interface Seg {
+  r0: number; y0: number; r1: number; y1: number;
+  /* profile-plane normals (radial, up) at both ends; they point away from the axis or down */
+  n0r: number; n0y: number; n1r: number; n1y: number;
+  type: number;
+}
+
+function line(type: number, r0: number, y0: number, r1: number, y1: number): Seg[] {
+  const l = Math.hypot(r1 - r0, y1 - y0);
+  const nr = (y1 - y0) / l, ny = -(r1 - r0) / l;
+  return [{ r0, y0, r1, y1, n0r: nr, n0y: ny, n1r: nr, n1y: ny, type }];
+}
+
+/* Quarter ellipse with smooth normals. Angles in degrees. */
+function arc(type: number, cr: number, cy: number, a: number, b: number, from: number, to: number, steps: number): Seg[] {
+  const at = (deg: number) => {
+    const t = (deg * Math.PI) / 180;
+    const nr = Math.cos(t) / a, ny = Math.sin(t) / b, l = Math.hypot(nr, ny);
+    return { r: cr + a * Math.cos(t), y: cy + b * Math.sin(t), nr: nr / l, ny: ny / l };
+  };
+  return Array.from({ length: steps }, (_, i) => {
+    const p = at(from + ((to - from) * i) / steps), q = at(from + ((to - from) * (i + 1)) / steps);
+    return { r0: p.r, y0: p.y, r1: q.r, y1: q.y, n0r: p.nr, n0y: p.ny, n1r: q.nr, n1y: q.ny, type };
+  });
+}
+
+export const BOTTLE: Seg[] = [
+  ...line(OUTER, 0, 0, 2.6, 0),
+  ...arc(OUTER, 2.6, 0.4, 0.4, 0.4, -90, 0, 4),
+  ...line(OUTER, 3, 0.4, 3, 7),
+  ...arc(OUTER, 1.2, 7, 1.8, 1.4, 0, 90, 8),
+  ...line(OUTER, 1.2, 8.4, 0.9, 8.4),
+  ...line(OUTER, 0.9, 8.4, 0.9, 9.6),
+  ...line(INNER, 0, 1.2, 2.25, 1.2),
+  ...arc(INNER, 2.25, 1.7, 0.5, 0.5, -90, 0, 4),
+  ...line(INNER, 2.75, 1.7, 2.75, 7),
+  ...arc(INNER, 1.2, 7, 1.55, 1.15, 0, 90, 8),
+  ...line(INNER, 1.2, 8.15, 0.65, 8.15),
+  ...line(INNER, 0.65, 8.15, 0.65, 9.6),
+  ...line(OPAQUE, 0, 9.2, 1.25, 9.2),
+  ...line(OPAQUE, 1.25, 9.2, 1.25, 11),
+  ...line(OPAQUE, 1.25, 11, 0, 11),
+];
+
+/* ---------- the set: flat rectangular cards ---------- */
+
+export interface Params {
+  field: 'bright' | 'dark';
+  card: number; // card size, in multiples of the bottle as seen on the backdrop
+  side: 'off' | 'black' | 'white';
+  sideAngle: number; // degrees around the bottle, 0 = behind, 90 = beside, 180 = camera
+  face: boolean;
+  faceSize: number; // cm
+}
+
+export const DEFAULTS: Params = { field: 'bright', card: 1.2, side: 'off', sideAngle: 75, face: false, faceSize: 6 };
+
+export interface Quad { name: string; c: V3; u: V3; v: V3; emit: number }
+
+export function quads(p: Params): Quad[] {
+  const bright = p.field === 'bright';
+  const k = (CAMERA.z - BACK_Z) / CAMERA.z; // bottle size projected on the backdrop
+  const q: Quad[] = [
+    { name: bright ? 'black surround' : 'large light', c: [0, CAMERA.y, BACK_Z], u: [60, 0, 0], v: [0, 60, 0], emit: bright ? ROOM : 0.9 },
+    { name: bright ? 'white card' : 'black card', c: [0, CAMERA.y, BACK_Z + 0.05], u: [p.card * BOTTLE_HALF.w * k, 0, 0], v: [0, p.card * BOTTLE_HALF.h * k, 0], emit: bright ? 0.9 : ROOM },
+  ];
+  if (p.side !== 'off') {
+    const t = (p.sideAngle * Math.PI) / 180, R = 14;
+    for (const s of [-1, 1]) {
+      q.push({
+        name: `${s < 0 ? 'left' : 'right'} ${p.side} strip`,
+        c: [s * R * Math.sin(t), CAMERA.y, -R * Math.cos(t)],
+        u: [1.5 * Math.cos(t), 0, s * 1.5 * Math.sin(t)],
+        v: [0, 8, 0],
+        emit: p.side === 'white' ? 0.9 : 0,
+      });
+    }
+  }
+  if (p.face) {
+    // A square softbox front-left and above, facing the middle of the bottle.
+    const h = p.faceSize / 2, a = Math.SQRT1_2;
+    q.push({ name: 'front softbox', c: [-11, 9, 11], u: [h * a, 0, h * a], v: [h * 0.12, h * 0.976, -h * 0.12], emit: 1 });
+  }
+  return q;
+}
+
+/* ---------- ray tracing ---------- */
+
+const add = (a: V3, b: V3, s = 1): V3 => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const norm = (a: V3): V3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
+
+export interface Hit { t: number; n: V3; g: V3; type: number }
+
+export function hitBottle(o: V3, d: V3, segs: Seg[] = BOTTLE, eps = 1e-6): Hit | null {
+  let best: Hit | null = null;
+  for (const s of segs) {
+    const flat = Math.abs(s.y1 - s.y0) < 1e-6;
+    let ts: number[];
+    if (flat) {
+      ts = Math.abs(d[1]) < 1e-12 ? [] : [(s.y0 - o[1]) / d[1]];
+    } else {
+      const k = (s.r1 - s.r0) / (s.y1 - s.y0), e = s.r0 + k * (o[1] - s.y0), f = k * d[1];
+      const a = d[0] * d[0] + d[2] * d[2] - f * f;
+      const b = o[0] * d[0] + o[2] * d[2] - e * f;
+      const c = o[0] * o[0] + o[2] * o[2] - e * e;
+      const h = b * b - a * c;
+      if (h < 0) continue;
+      const q = -(b + (b < 0 ? -1 : 1) * Math.sqrt(h));
+      ts = [q / a, c / q];
+    }
+    for (const t of ts) {
+      if (!(t > eps) || (best && t >= best.t)) continue;
+      const x = o[0] + d[0] * t, y = o[1] + d[1] * t, z = o[2] + d[2] * t;
+      const r = Math.hypot(x, z);
+      let u: number;
+      if (flat) {
+        u = (r - s.r0) / (s.r1 - s.r0);
+      } else {
+        u = (y - s.y0) / (s.y1 - s.y0);
+        const k = (s.r1 - s.r0) / (s.y1 - s.y0);
+        if (s.r0 + k * (y - s.y0) < 0) continue;
+      }
+      if (u < -1e-5 || u > 1 + 1e-5) continue;
+      const cx = r > 1e-9 ? x / r : 0, cz = r > 1e-9 ? z / r : 0;
+      const nr = s.n0r + (s.n1r - s.n0r) * u, ny = s.n0y + (s.n1y - s.n0y) * u;
+      const l = Math.hypot(s.r1 - s.r0, s.y1 - s.y0), gr = (s.y1 - s.y0) / l, gy = -(s.r1 - s.r0) / l;
+      best = { t, n: norm([cx * nr, ny, cz * nr]), g: [cx * gr, gy, cz * gr], type: s.type };
+    }
+  }
+  return best;
+}
+
+export function hitSet(o: V3, d: V3, set: Quad[]): { t: number; emit: number; name: string } {
+  let t = Infinity, emit = ROOM, name = 'dim room';
+  for (const q of set) {
+    const n: V3 = [q.u[1] * q.v[2] - q.u[2] * q.v[1], q.u[2] * q.v[0] - q.u[0] * q.v[2], q.u[0] * q.v[1] - q.u[1] * q.v[0]];
+    const den = dot(d, n);
+    if (Math.abs(den) < 1e-12) continue;
+    const s = dot(add(q.c, o, -1), n) / den;
+    if (!(s > 1e-6) || s >= t) continue;
+    const p = add(add(o, d, s), q.c, -1);
+    if (Math.abs(dot(p, q.u)) <= dot(q.u, q.u) && Math.abs(dot(p, q.v)) <= dot(q.v, q.v)) {
+      t = s; emit = q.emit; name = q.name;
+    }
+  }
+  return { t, emit, name };
+}
+
+/* Unpolarised Fresnel reflectance; returns 1 under total internal reflection. */
+export function fresnel(cosI: number, n1: number, n2: number) {
+  const eta = n1 / n2, k = 1 - eta * eta * (1 - cosI * cosI);
+  if (k <= 0) return { F: 1, cosT: 0 };
+  const cosT = Math.sqrt(k);
+  const rs = (n1 * cosI - n2 * cosT) / (n1 * cosI + n2 * cosT);
+  const rp = (n2 * cosI - n1 * cosT) / (n2 * cosI + n1 * cosT);
+  return { F: (rs * rs + rp * rp) / 2, cosT };
+}
+
+export function reflect(d: V3, n: V3): V3 { return add(d, n, -2 * dot(d, n)); }
+
+export interface Path { weight: number; end: string; emit: number; points: V3[] }
+
+export function trace(o: V3, d: V3, set: Quad[], opt: { cutoff?: number; maxBounce?: number; segs?: Seg[] } = {}) {
+  const { cutoff = 0.002, maxBounce = 24, segs = BOTTLE } = opt;
+  const paths: Path[] = [];
+  let radiance = 0, dropped = 0;
+  const stack = [{ o, d, w: 1, depth: 0, points: [o] }];
+  while (stack.length) {
+    const ray = stack.pop()!;
+    const h = hitBottle(ray.o, ray.d, segs);
+    if (!h || h.type === OPAQUE) {
+      const env = h ? { t: h.t, emit: CAP, name: 'black cap' } : hitSet(ray.o, ray.d, set);
+      radiance += ray.w * env.emit;
+      const end = add(ray.o, ray.d, Number.isFinite(env.t) ? env.t : 30);
+      paths.push({ weight: ray.w, end: env.name, emit: env.emit, points: [...ray.points, end] });
+      continue;
+    }
+    const p = add(ray.o, ray.d, h.t);
+    const along = dot(ray.d, h.g) > 0; // travelling along the profile normal
+    // OUTER normal points into air, INNER normal points into glass.
+    const fromGlass = h.type === OUTER ? along : !along;
+    let n: V3 = along ? [-h.n[0], -h.n[1], -h.n[2]] : h.n;
+    if (dot(ray.d, n) > 0) n = along ? [-h.g[0], -h.g[1], -h.g[2]] : h.g;
+    const n1 = fromGlass ? IOR : 1, n2 = fromGlass ? 1 : IOR;
+    const cosI = -dot(ray.d, n);
+    const { F, cosT } = fresnel(cosI, n1, n2);
+    const push = (dir: V3, w: number) => {
+      if (w < cutoff || ray.depth >= maxBounce) { dropped += w; return; }
+      stack.push({ o: p, d: dir, w, depth: ray.depth + 1, points: [...ray.points, p] });
+    };
+    push(reflect(ray.d, n), ray.w * F);
+    if (F < 1) push(norm(add([ray.d[0] * (n1 / n2), ray.d[1] * (n1 / n2), ray.d[2] * (n1 / n2)], n, (n1 / n2) * cosI - cosT)), ray.w * (1 - F));
+  }
+  paths.sort((a, b) => b.weight - a.weight);
+  return { radiance, paths, dropped };
+}
+
+/* Ray from the camera through the point (x, y) of the bottle's plane z = 0. */
+export function cameraRay(x: number, y: number): { o: V3; d: V3 } {
+  const o: V3 = [0, CAMERA.y, CAMERA.z];
+  return { o, d: norm([x, y - CAMERA.y, -CAMERA.z]) };
+}
