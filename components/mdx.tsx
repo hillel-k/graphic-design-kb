@@ -98,16 +98,19 @@ export function DocFigure({
   caption,
   credit = 'AI-generated editorial visual · Graphic Design KB',
   aspect = 'video',
+  variants,
 }: {
   src: string;
   alt: string;
   caption?: string;
   credit?: string;
   aspect?: 'video' | 'natural';
+  variants?: string[];
 }) {
   return (
     <ZoomableFigure
       src={prefixSrc(src) || src}
+      variants={variants?.map((v) => prefixSrc(v) || v)}
       alt={alt}
       caption={caption}
       credit={credit}

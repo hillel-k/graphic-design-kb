@@ -3,6 +3,7 @@
 import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
+import { Choice, Press, Range } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const url = (s: string) => `${BASE}${s}`;
@@ -37,10 +38,8 @@ export function SquintSlider({ items, title }: { items: { src: string; alt: stri
   return (
     <VisualDiagramFrame title={title} subtitle="Drag the slider to squint. 2% is the setting used for the maps below." defaultMobileZoom="fit" wideSvgMode={false}>
       {items.length > 1 ? (
-        <div className="mx-auto mb-2 flex max-w-[360px] gap-1.5">
-          {items.map((it, i) => (
-            <button key={it.label} type="button" onClick={() => setIdx(i)} aria-pressed={idx === i} className={`rounded-md border px-2.5 py-0.5 text-[11px] font-medium ${idx === i ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`}>{it.label}</button>
-          ))}
+        <div className="mx-auto mb-2 max-w-[360px]">
+          <Choice options={items.map((it, i) => [i, it.label] as const)} value={idx} onChange={setIdx} />
         </div>
       ) : null}
       <div className="mx-auto w-full overflow-hidden rounded-lg border border-fd-border" style={{ maxWidth: 360, containerType: 'inline-size' }}>
@@ -50,9 +49,9 @@ export function SquintSlider({ items, title }: { items: { src: string; alt: stri
       <div className="mx-auto mt-3 max-w-[360px] space-y-2 text-[11px] text-fd-muted-foreground">
         <label className="block">
           Squint (blur radius): <span className="font-mono text-fd-foreground">{pct.toFixed(1)}% of the image width</span>
-          <input type="range" min={0} max={4} step={0.1} value={pct} onChange={(e) => setPct(parseFloat(e.target.value))} className="mt-1 block w-full" aria-label="Squint amount" />
+          <Range min={0} max={4} step={0.1} value={pct} onChange={setPct} className="mt-1" aria-label="Squint amount" />
         </label>
-        <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>{grey ? 'Light only (grey)' : 'Colour on'}</button>
+        <Press on={grey} onChange={() => setGrey((g) => !g)}>{grey ? 'Light only (grey)' : 'Colour on'}</Press>
       </div>
     </VisualDiagramFrame>
   );
@@ -98,7 +97,7 @@ export function GreyImage({ src, alt, w, h, pins, title, subtitle }: { src: stri
         ))}
       </div>
       <div className="mt-2">
-        <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</button>
+        <Press on={grey} onChange={() => setGrey((g) => !g)}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</Press>
       </div>
     </VisualDiagramFrame>
   );

@@ -2,6 +2,7 @@
 
 import { RotateCcw } from 'lucide-react';
 import React from 'react';
+import { Press, Range } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 type RGB = [number, number, number];
@@ -17,9 +18,9 @@ const Card = ({ title, children }: { title: string; children: React.ReactNode })
 );
 
 const Btn = ({ on, onClick, children }: { on?: boolean; onClick: () => void; children: React.ReactNode }) => (
-  <button type="button" onClick={onClick} aria-pressed={on} className={`shrink-0 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-medium ${on ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'}`}>
+  <Press on={!!on} onChange={onClick} className="shrink-0 whitespace-nowrap !text-[11px]">
     {children}
-  </button>
+  </Press>
 );
 
 /** One patch colour on two different grounds. Slide to join the patches with a bridge of the same colour. */
@@ -38,7 +39,7 @@ export function SameOrDifferent({ title, patch, grounds, patchName = 'patch' }: 
       </div>
       <label className="mt-2 block text-[11px] text-fd-muted-foreground">
         Join the two {patchName}s with a bridge of the same colour
-        <input type="range" min={0} max={1} step={0.01} value={join} onChange={(e) => setJoin(parseFloat(e.target.value))} className="mt-1 block w-full" aria-label="Bridge between the patches" />
+        <Range min={0} max={1} step={0.01} value={join} onChange={setJoin} className="mt-1" aria-label="Bridge between the patches" />
       </label>
       <div className="mt-2 flex items-center gap-2 text-[11px] text-fd-muted-foreground">
         <Btn on={vals} onClick={() => setVals((v) => !v)}>{vals ? 'Hide pixel values' : 'Show pixel values'}</Btn>
@@ -205,7 +206,7 @@ export function GazeGuess({ src, alt, w, h, saliency, model, title }: { src: str
         {reveal && <button type="button" onClick={() => { setTaps([]); setReveal(false); }} className="rounded-md border border-fd-border bg-fd-background px-3 py-1 text-[12px] font-semibold text-fd-foreground hover:border-fd-foreground/40"><RotateCcw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Try again</button>}
         {reveal && (
           <label className="flex items-center gap-2">Saliency overlay
-            <input type="range" min={0} max={1} step={0.05} value={op} onChange={(e) => setOp(parseFloat(e.target.value))} aria-label="Overlay strength" />
+            <Range min={0} max={1} step={0.05} value={op} onChange={setOp} className="!w-32" aria-label="Overlay strength" />
           </label>
         )}
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import briefs from '@/lib/briefs.json';
 import { ZoomableImage } from './lightbox';
+import { Choice } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const KEY = 'reverse-brief-v1';
@@ -110,18 +111,7 @@ export function BriefGame() {
 
   return (
     <div className="mt-4 grid gap-4">
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label="How to play">
-        {(
-          [
-            ['think', 'Just the brief'],
-            ['write', 'Write my idea'],
-          ] as const
-        ).map(([m, label]) => (
-          <button key={m} type="button" aria-pressed={s.mode === m} onClick={() => setS((v) => ({ ...v, mode: m }))} className={`${btn} aria-pressed:bg-fd-primary aria-pressed:text-fd-primary-foreground`}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <Choice aria-label="How to play" options={[['think', 'Just the brief'], ['write', 'Write my idea']] as const} value={s.mode} onChange={(m) => setS((v) => ({ ...v, mode: m }))} />
 
       <p className="text-xs text-fd-muted-foreground">
         Brief {at + 1} of {briefs.length} · {s.done.filter((k) => briefs.some((x) => x.key === k)).length} revealed{s.done.includes(b.key) ? ' · you have seen this one' : ''}

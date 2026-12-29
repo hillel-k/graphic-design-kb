@@ -2,9 +2,9 @@
 
 import { ArrowRight, Lightbulb, Minus, Plus, RotateCcw, Star, X } from 'lucide-react';
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { encode, freshOrder, LIN, loadPixels, lstar, markSeen, PICTURES } from '@/lib/game';
 import { useBackToClose } from '@/lib/use-back-to-close';
+import { Choice, FullScreen, Range } from './controls';
 
 const ROUNDS = 8;
 const STORE = 'game-balance-v1';
@@ -223,7 +223,8 @@ export function ValueBalanceGame() {
   const [view, setView] = React.useState<View>('original');
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState(false);
-  const canvas = React.useRef<HTMLCanvasElement | null>(null);
+  // State, not a ref: the panel mounts a step after the game opens, and painting must wait for it.
+  const [canvas, setCanvas] = React.useState<HTMLCanvasElement | null>(null);
   const out = React.useRef<{ q: Q; canvas: HTMLCanvasElement; img: ImageData } | null>(null);
 
   const q = queue?.[i];
@@ -255,7 +256,7 @@ export function ValueBalanceGame() {
   const showMask = !!result && view === 'mask';
   const outline = found && !result && (blind || !moved);
   React.useEffect(() => {
-    const el = canvas.current;
+    const el = canvas;
     if (!open || !q || !el) return;
     const ctx = el.getContext('2d')!;
     if (out.current?.q !== q || out.current.canvas !== el) {
@@ -265,7 +266,7 @@ export function ValueBalanceGame() {
     }
     paint(ctx, q, out.current.img, net, showMask);
     if (outline) trace(ctx, q.mask);
-  }, [open, q, net, showMask, outline]);
+  }, [canvas, open, q, net, showMask, outline]);
 
   const fresh = () => { setTaps([]); setFound(false); setFix(0); setMoved(false); setView('original'); };
 
@@ -369,8 +370,8 @@ export function ValueBalanceGame() {
         <button type="button" className="mt-1 min-h-11 text-[12px] text-fd-muted-foreground underline" onClick={() => { if (window.confirm('Erase your scores for this game on this device?')) { try { localStorage.removeItem(STORE); } catch {} setRuns([]); setLevel(1); setQueue(null); } }}>Erase my scores</button>
       )}
 
-      {open && queue && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Value balance game" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {open && queue && (
+        <FullScreen aria-label="Value balance game" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-1">
             <button type="button" onClick={() => setOpen(false)} aria-label="Close the game" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
             <div className="min-w-0 flex-1">
@@ -388,7 +389,7 @@ export function ValueBalanceGame() {
             <div className="flex min-h-0 flex-1 flex-col md:flex-row">
               <div className="flex min-h-0 flex-1 items-center justify-center p-2" style={{ containerType: 'size' }}>
                 <div className="relative overflow-hidden rounded-lg" style={{ aspectRatio: `${q.w} / ${q.h}`, width: `min(100cqw, calc(100cqh * ${q.w / q.h}))` }}>
-                  <canvas key={i} ref={canvas} width={q.w} height={q.h} onClick={tap} role="img" aria-label={credit.credit} className={`block h-full w-full ${found ? '' : 'cursor-crosshair'}`} />
+                  <canvas key={i} ref={setCanvas} width={q.w} height={q.h} onClick={tap} role="img" aria-label={credit.credit} className={`block h-full w-full ${found ? '' : 'cursor-crosshair'}`} />
                   {!result && taps.map((t, k) => (
                     <X key={k} aria-hidden className="pointer-events-none absolute size-6 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-[0_0_2px_#000]" style={{ left: `${t.x * 100}%`, top: `${t.y * 100}%` }} />
                   ))}
@@ -409,7 +410,7 @@ export function ValueBalanceGame() {
                       </div>
                       <div className="mt-1 flex items-center gap-2">
                         <button type="button" aria-label="Darker" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => move(fix - 0.1)}><Minus className="size-4" aria-hidden /></button>
-                        <input type="range" aria-label="Exposure of the selection, in stops" min={-MAX} max={MAX} step={0.1} value={fix} onChange={(e) => move(Number(e.target.value))} className="h-11 min-w-0 flex-1" />
+                        <Range aria-label="Exposure of the selection, in stops" min={-MAX} max={MAX} step={0.1} value={fix} onChange={move} className="min-w-0 flex-1 !py-4" />
                         <button type="button" aria-label="Lighter" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => move(fix + 0.1)}><Plus className="size-4" aria-hidden /></button>
                       </div>
                       <button type="button" className={`mt-1 w-full ${primary}`} disabled={!moved} onClick={check}>{moved ? 'Check' : 'Move the slider'}</button>
@@ -425,11 +426,7 @@ export function ValueBalanceGame() {
                         <span className="kb-pop shrink-0 font-semibold tabular-nums">+{result.score}</span>
                       </div>
                       <p className="mt-0.5 text-[12.5px] text-fd-muted-foreground">It was {Math.abs(q.err).toFixed(1)} stops too {q.err > 0 ? 'light' : 'dark'}.</p>
-                      <div className="mt-1.5 flex gap-1" role="group" aria-label="Compare">
-                        {([['original', 'Original'], ['yours', 'Yours'], ['start', 'Before'], ['mask', 'Mask']] as const).map(([v, label]) => (
-                          <button key={v} type="button" aria-pressed={view === v} className={`flex-1 !px-1 ${ghost} ${view === v ? '!border-fd-foreground' : ''}`} onClick={() => setView(v)}>{label}</button>
-                        ))}
-                      </div>
+                      <Choice className="mt-1.5" aria-label="Compare" options={[['original', 'Original'], ['yours', 'Yours'], ['start', 'Before'], ['mask', 'Mask']] as const} value={view} onChange={setView} />
                       {streak >= 2 && <Tip>{result.wrong >= 2 ? FIND_TIPS[streak % 2] : FIX_TIPS[streak % 2]}</Tip>}
                     </>
                   )}
@@ -459,8 +456,7 @@ export function ValueBalanceGame() {
               </div>
             </div>
           )}
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </div>
   );

@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { CHECKPOINT, PICTURES } from '@/lib/game';
 import { useBackToClose } from '@/lib/use-back-to-close';
 import { LEVELS, loadPic, makeSpots, Picture } from './luminance-game';
+import { FullScreen, Range } from './controls';
 
 const STORE = 'game-checkpoint-v1';
 type Loaded = Awaited<ReturnType<typeof loadPic>>;
@@ -92,8 +92,8 @@ export function Checkpoint() {
           </tbody>
         </table>
       )}
-      {open && q && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Checkpoint" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {open && q && (
+        <FullScreen onEscape={() => window.history.back()} aria-label="Checkpoint" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-1">
             <button type="button" aria-label="Close" className="flex size-11 items-center justify-center" onClick={() => window.history.back()}><X className="size-5" aria-hidden /></button>
             <span className="text-[13px] font-medium">Checkpoint · {i + 1} of 10 · answers stay hidden</span>
@@ -111,7 +111,7 @@ export function Checkpoint() {
                 <div className="text-center text-[28px] font-semibold tabular-nums">{value}</div>
                 <div className="flex items-center gap-2">
                   <button type="button" aria-label="Lower" className={button} onClick={() => { setValue(Math.max(0, value - 1)); setMoved(true); }}>−</button>
-                  <input type="range" aria-label="Your estimate" min={0} max={100} value={value} onChange={(e) => { setValue(Number(e.target.value)); setMoved(true); }} className="h-11 min-w-0 flex-1" />
+                  <Range aria-label="Your estimate" min={0} max={100} value={value} onChange={(v) => { setValue(v); setMoved(true); }} className="min-w-0 flex-1 !py-4" />
                   <button type="button" aria-label="Higher" className={button} onClick={() => { setValue(Math.min(100, value + 1)); setMoved(true); }}>+</button>
                 </div>
                 <button type="button" className={`mt-2 w-full ${button}`} disabled={!moved} onClick={() => answer(value)}>{moved ? 'Next' : 'Set your guess'}</button>
@@ -119,8 +119,7 @@ export function Checkpoint() {
             )}
             <p className="mt-2 text-[11px] text-fd-muted-foreground">{PICTURES[q.pic.i].credit}{PICTURES[q.pic.i].page && <> · <a className="underline" href={PICTURES[q.pic.i].page} target="_blank" rel="noreferrer">source</a></>}</p>
           </div>
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </div>
   );

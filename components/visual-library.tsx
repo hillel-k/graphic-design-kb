@@ -4,6 +4,7 @@ import { useState } from 'react';
 import data from '@/lib/visual-library.json';
 import { CampaignNote } from './campaigns';
 import { ZoomableImage } from './lightbox';
+import { Choice, Pick } from './controls';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Item = (typeof data)[number];
@@ -50,35 +51,11 @@ export function VisualLibrary() {
 
   return (
     <div className="not-prose">
-      <div className="flex flex-wrap gap-2">
-        {tags.map((t) => (
-          <button
-            key={t}
-            type="button"
-            aria-pressed={!brand && t === tag}
-            onClick={() => {
-              setTag(t);
-              setBrand('');
-            }}
-            className="rounded-full border border-fd-border px-3 py-1 text-sm aria-pressed:bg-fd-primary aria-pressed:text-fd-primary-foreground"
-          >
-            {t}
-          </button>
-        ))}
+      <Choice wrap options={tags.map((t) => [t, t] as const)} value={brand ? null : tag} onChange={(t) => { setTag(t); setBrand(''); }} />
+      <div className="mt-3 flex items-center gap-2 text-sm">
+        Or by brand
+        <Pick aria-label="Brand" all="—" options={brands} value={brand} onChange={setBrand} />
       </div>
-      <label className="mt-3 block text-sm">
-        Or by brand{' '}
-        <select
-          value={brand}
-          onChange={(e) => setBrand(e.target.value)}
-          className="rounded-md border border-fd-border bg-fd-background px-2 py-1"
-        >
-          <option value="">—</option>
-          {brands.map((b) => (
-            <option key={b}>{b}</option>
-          ))}
-        </select>
-      </label>
       <p className="my-3 text-sm text-fd-muted-foreground">
         {items.length} of {data.length} pictures
       </p>

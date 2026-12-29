@@ -2,8 +2,8 @@
 
 import { ArrowRight, Check, Lightbulb, Minus, MoveRight, Plus, RotateCcw, Star, X } from 'lucide-react';
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { encode, freshOrder, LIN, loadPixels, lstar, markSeen, PICTURES } from '@/lib/game';
+import { Choice, FullScreen, Range } from './controls';
 
 const ROUNDS = 10;
 const STORE = 'game-luminance-v1';
@@ -561,8 +561,8 @@ export function LuminanceGame() {
         <button type="button" className="mt-3 text-[12px] text-fd-muted-foreground underline" onClick={() => { if (window.confirm('Erase all your scores on this device?')) { try { localStorage.removeItem(STORE); } catch {} setRuns([]); setLevel(1); setQueue(null); } }}>Erase my scores</button>
       )}
 
-      {open && queue && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Luminance game" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {open && queue && (
+        <FullScreen aria-label="Luminance game" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
             <button type="button" onClick={close} aria-label="Close the game" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
             <div className="min-w-0 flex-1">
@@ -596,7 +596,7 @@ export function LuminanceGame() {
                         <div className="mt-2 text-center text-[28px] font-semibold tabular-nums">{value}</div>
                         <div className="flex items-center gap-2">
                           <button type="button" aria-label="Lower" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(-1)}><Minus className="size-4" aria-hidden /></button>
-                          <input type="range" aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(e) => { setValue(Number(e.target.value)); setMoved(true); }} onPointerUp={() => setMoved(true)} className="h-11 min-w-0 flex-1" />
+                          <div className="min-w-0 flex-1" onPointerUp={() => setMoved(true)}><Range aria-label="Your estimate" min={0} max={L.kind === 'guess' ? 100 : 6} step={L.kind === 'guess' ? 1 : 0.5} value={value} onChange={(v) => { setValue(v); setMoved(true); }} className="!py-4" /></div>
                           <button type="button" aria-label="Higher" className={`size-11 shrink-0 !p-0 ${ghost}`} onClick={() => nudge(1)}><Plus className="size-4" aria-hidden /></button>
                         </div>
                         <button type="button" className={`mt-2 w-full ${primary}`} disabled={!moved} onClick={() => submit(value)}>{moved ? 'Check' : 'Set your guess'}</button>
@@ -614,11 +614,7 @@ export function LuminanceGame() {
                       {combo >= 3 && <div className="kb-pop mt-1.5 text-center text-[13px] font-semibold text-amber-500">{combo} in a row!</div>}
                       {L.kind !== 'compare' && <Gauge guess={result.guess} truth={result.truth} max={L.kind === 'guess' ? 100 : 6} />}
                       {!result.right && streak >= 2 && <Tip>{tipFor(L, streak - 2)}</Tip>}
-                      <div className="mt-2 flex gap-2" role="group" aria-label="Look again">
-                        {(L.grey ? ([['grey', 'Picture'], ['alone', 'Spot alone']] as const) : ([['colour', 'Colour'], ['grey', 'Grey'], ['alone', 'Spot alone']] as const)).map(([v, label]) => (
-                          <button key={v} type="button" aria-pressed={view === v} className={`flex-1 !px-2 ${ghost} ${view === v ? '!border-fd-foreground' : ''}`} onClick={() => setView(v)}>{label}</button>
-                        ))}
-                      </div>
+                      <Choice className="mt-2" aria-label="Look again" options={L.grey ? ([['grey', 'Picture'], ['alone', 'Spot alone']] as const) : ([['colour', 'Colour'], ['grey', 'Grey'], ['alone', 'Spot alone']] as const)} value={view} onChange={setView} />
                       <Swatches spots={q.spots} greys={view === 'grey' || L.grey} />
                     </>
                   )}
@@ -661,8 +657,7 @@ export function LuminanceGame() {
               </div>
             </div>
           )}
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </div>
   );

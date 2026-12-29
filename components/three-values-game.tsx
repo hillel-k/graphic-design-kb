@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { Star, X } from 'lucide-react';
 import { encode, freshOrder, LIN, loadPixels, lstar, markSeen, PICTURES } from '@/lib/game';
 import { useBackToClose } from '@/lib/use-back-to-close';
+import { FullScreen } from './controls';
 
 const ROUNDS = 8;
 const STORE = 'game-values-v1';
@@ -117,7 +117,8 @@ export function ThreeValuesGame() {
   const [tally, setTally] = React.useState({ right: 0, all: 0 });
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState(false);
-  const canvas = React.useRef<HTMLCanvasElement>(null);
+  // State, not a ref: the panel mounts a step after the game opens, and painting must wait for it.
+  const [canvas, setCanvas] = React.useState<HTMLCanvasElement | null>(null);
   const q = qs?.[i];
   const lv = LEVELS[level - 1];
   const done = !!qs && i >= qs.length;
@@ -127,8 +128,8 @@ export function ThreeValuesGame() {
   }, []);
   useBackToClose(open, () => setOpen(false));
   React.useEffect(() => {
-    if (open && q && canvas.current) paint(canvas.current, q, map ? q.three : lv.grey ? q.grey : q.colour);
-  }, [open, q, map, lv.grey]);
+    if (open && q && canvas) paint(canvas, q, map ? q.three : lv.grey ? q.grey : q.colour);
+  }, [canvas, open, q, map, lv.grey]);
 
   const start = async (n: number) => {
     setBusy(true); setError(false); setLevel(n);
@@ -175,8 +176,8 @@ export function ThreeValuesGame() {
       {busy && <p className="text-[13px]">Preparing the pictures…</p>}
       {error && <p className="text-[13px] text-rose-600">The pictures did not load. Try again.</p>}
 
-      {open && qs && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Three Values" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {open && qs && (
+        <FullScreen onEscape={() => window.history.back()} aria-label="Three Values" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-1">
             <button type="button" aria-label="Close" className="flex size-11 items-center justify-center" onClick={() => window.history.back()}><X className="size-5" aria-hidden /></button>
             <span className="flex-1 text-[13px] font-medium">Level {level}{!done && ` · ${i + 1} of ${ROUNDS}`}</span>
@@ -185,7 +186,7 @@ export function ThreeValuesGame() {
           {q && !done ? (
             <>
               <div className="flex min-h-0 flex-1 items-center justify-center p-2">
-                <canvas key={i} ref={canvas} width={q.w} height={q.h} role="img" aria-label={PICTURES[q.i].credit} className="max-h-full max-w-full rounded-lg" />
+                <canvas key={i} ref={setCanvas} width={q.w} height={q.h} role="img" aria-label={PICTURES[q.i].credit} className="max-h-full max-w-full rounded-lg" />
               </div>
               <div className="max-h-[55%] shrink-0 overflow-y-auto border-t border-fd-border p-3">
                 <div className="text-[15px] font-semibold">{checked ? 'Here are the values.' : 'Is each object mostly dark, mid or light?'}</div>
@@ -220,8 +221,7 @@ export function ThreeValuesGame() {
               <button type="button" className={`${button} mt-2 w-full`} onClick={() => window.history.back()}>Choose a level</button>
             </div>
           )}
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </div>
   );

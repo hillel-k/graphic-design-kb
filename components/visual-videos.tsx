@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import data from '@/lib/visual-videos.json';
 import { CampaignNote } from './campaigns';
+import { Pick } from './controls';
 
 type Video = (typeof data)[number];
 
@@ -69,19 +70,10 @@ export function VisualVideos() {
 
   return (
     <div className="not-prose">
-      <label className="block text-sm">
-        Brand{' '}
-        <select
-          value={brand}
-          onChange={(e) => setBrand(e.target.value)}
-          className="rounded-md border border-fd-border bg-fd-background px-2 py-1"
-        >
-          <option value="">All</option>
-          {brands.map((b) => (
-            <option key={b}>{b}</option>
-          ))}
-        </select>
-      </label>
+      <div className="flex items-center gap-2 text-sm">
+        Brand
+        <Pick aria-label="Brand" all="All" options={brands} value={brand} onChange={setBrand} />
+      </div>
       <p className="my-3 text-sm text-fd-muted-foreground">{items.length} videos</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {items.map((v) => (

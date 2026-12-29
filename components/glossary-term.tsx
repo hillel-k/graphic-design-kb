@@ -1,57 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useState } from 'react';
 import { GLOSSARY } from '../lib/glossary-data';
 import { useBackToClose } from '../lib/use-back-to-close';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 export function GlossaryTerm({ id, children }: { id: string; children?: React.ReactNode }) {
   const entry = GLOSSARY[id];
   const [open, setOpen] = useState(false);
-  const btn = useRef<HTMLButtonElement>(null);
-  const sheet = useRef<HTMLDivElement>(null);
 
   useBackToClose(open, () => setOpen(false));
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: Event) => {
-      const t = e.target as Node;
-      if (sheet.current?.contains(t) || btn.current?.contains(t)) return;
-      setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   if (!entry) return <>{children}</>;
   const q = encodeURIComponent(`${entry.term} graphic design`);
 
   return (
     <>
-      <button
-        ref={btn}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="cursor-help border-b border-dotted border-fd-muted-foreground bg-transparent p-0 font-[inherit] text-inherit hover:border-fd-foreground"
-      >
-        {children}
-      </button>
-      {open &&
-        createPortal(
-          <div
-            ref={sheet}
-            role="dialog"
-            aria-label={`Definition: ${entry.term}`}
-            className="fixed inset-x-0 bottom-0 z-[100] max-h-[70dvh] overflow-y-auto rounded-t-2xl border border-fd-border bg-fd-popover p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm text-fd-popover-foreground shadow-2xl sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-[24rem] sm:rounded-2xl"
-          >
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger className="cursor-help border-b border-dotted border-fd-muted-foreground bg-transparent p-0 font-[inherit] text-inherit hover:border-fd-foreground">
+          {children}
+        </PopoverTrigger>
+        <PopoverContent aria-label={`Definition: ${entry.term}`} sideOffset={8} className="block max-h-[min(70dvh,var(--available-height))] w-[min(24rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl p-4 text-sm font-normal">
             <div className="mb-2 flex items-start justify-between gap-3">
               <div className="text-base font-semibold">{entry.term}</div>
               <button
@@ -88,9 +58,8 @@ export function GlossaryTerm({ id, children }: { id: string; children?: React.Re
                 Full glossary
               </Link>
             </div>
-          </div>,
-          document.body,
-        )}
+        </PopoverContent>
+      </Popover>
     </>
   );
 }

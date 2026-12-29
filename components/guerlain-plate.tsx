@@ -2,6 +2,7 @@
 
 import React, { useContext, useState } from 'react';
 import { DiagramLightboxContext, VisualDiagramFrame } from './visual-diagrams';
+import { Choice } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const MONO = 'ui-monospace, monospace';
@@ -196,23 +197,7 @@ export function GuerlainConstructionPlate({ src, alt }: { src: string; alt: stri
       wideSvgMode={false}
       controls={controls}
     >
-      <div className="mb-3 flex flex-wrap gap-1.5">
-        {VIEWS.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            onClick={() => setView(v.id)}
-            aria-pressed={view === v.id}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-              view === v.id
-                ? 'border-fd-foreground bg-fd-foreground text-fd-background'
-                : 'border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground'
-            }`}
-          >
-            {v.label}
-          </button>
-        ))}
-      </div>
+      <Choice wrap className="mb-3" options={VIEWS.map((v) => [v.id, v.label] as const)} value={view} onChange={setView} />
       <div className="flex justify-center overflow-hidden rounded-lg border border-fd-border bg-fd-muted/25">
         <div className="relative inline-block max-w-full overflow-hidden">
           <img

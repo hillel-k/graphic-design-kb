@@ -8,22 +8,16 @@ import * as React from 'react';
 import { CAMERA, DEFAULTS, FRAME, scene, type Params } from '../../lib/glass/engine';
 import { createRenderer } from './gl';
 import { SceneView } from './scene-view';
+import { Choice, Range } from '../controls';
 
 const VIEW = { x: 0, y: CAMERA.y, halfH: FRAME.halfH };
 const SAMPLES = 40; // per pixel along edges and fine detail
 
-function Choice<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (v: V) => void }) {
+function Row<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (v: V) => void }) {
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="w-20 shrink-0 text-[12px] font-semibold">{label}</span>
-      <div className="flex flex-1 gap-1">
-        {options.map(([v, text]) => (
-          <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={v === value}
-            className={`flex-1 rounded-md border px-1.5 py-1 text-[12px] font-semibold ${v === value ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
-            {text}
-          </button>
-        ))}
-      </div>
+      <Choice className="flex-1" options={options} value={value} onChange={onChange} aria-label={label} />
     </div>
   );
 }
@@ -85,11 +79,11 @@ export function GlassLab() {
       </div>
       {failed && <p className="m-0 px-3 text-[12px] font-semibold">This browser cannot run the 3D render (WebGL 2 with float buffers is missing). The diagram still works.</p>}
       <div className="mx-auto max-w-[520px] space-y-2 p-3">
-        <Choice label="Lighting" value={p.field} onChange={(v) => change('field', v)} options={[['bright', 'Bright field'], ['dark', 'Dark field']]} />
-        <Choice label="Side cards" value={p.side} onChange={(v) => change('side', v)} options={[['off', 'None'], ['white', 'White'], ['black', 'Black']]} />
+        <Row label="Lighting" value={p.field} onChange={(v) => change('field', v)} options={[['bright', 'Bright field'], ['dark', 'Dark field']]} />
+        <Row label="Side cards" value={p.side} onChange={(v) => change('side', v)} options={[['off', 'None'], ['white', 'White'], ['black', 'Black']]} />
         <label className="block">
           <span className="flex justify-between text-[12px] font-semibold"><span>{bright ? 'White card size' : 'Black card size'}</span><span className="tabular-nums text-fd-muted-foreground">{p.card.toFixed(2)} × camera view</span></span>
-          <input type="range" min={0.5} max={2} step={0.05} value={p.card} onChange={(e) => change('card', Number(e.target.value))} className="h-8 w-full accent-fd-foreground" />
+          <Range min={0.5} max={2} step={0.05} value={p.card} onChange={(v) => change('card', v)} aria-label="Card size" />
         </label>
       </div>
       <figcaption className="border-t border-fd-border px-3 py-2 text-[12px] leading-snug text-fd-muted-foreground">

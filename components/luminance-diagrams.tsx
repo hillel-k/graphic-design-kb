@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
 import { MarkedImage } from './marked-image';
+import { Choice, Press, Range } from './controls';
 
 const FONT = 'ui-sans-serif, system-ui, sans-serif';
 const MONO = 'ui-monospace, monospace';
@@ -386,12 +387,7 @@ export function SpotMeter() {
   return (
     <VisualDiagramFrame title="Spot Meter: Read the Light in a Real Packshot" subtitle="Tap or click two spots. You get the code values, the lightness, the Zone, and the light a screen would emit." defaultMobileZoom="fit" wideSvgMode={false}>
       <div className="mb-2 flex gap-1.5">
-        {(Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).map((k) => (
-          <button key={k} type="button" onClick={() => setWhich(k)} aria-pressed={which === k}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${which === k ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`}>
-            {PHOTOS[k].label}
-          </button>
-        ))}
+        <Choice wrap className="!w-auto" options={(Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).map((k) => [k, PHOTOS[k].label] as const)} value={which} onChange={setWhich} />
         <button type="button" onClick={() => setProbes([])} className="rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground">Clear</button>
       </div>
       <div className="grid gap-3 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
@@ -446,7 +442,7 @@ export function LightTimesReflectance() {
   const slider = (v: number, set: (n: number) => void, label: string) => (
     <label className="block text-[11px] text-fd-muted-foreground">
       {label}: <span className="font-mono text-fd-foreground">{Math.round(v).toLocaleString('en-US')} lux</span>
-      <input type="range" min={1} max={5} step={0.01} value={Math.log10(v)} onChange={(e) => set(Math.pow(10, parseFloat(e.target.value)))} className="mt-1 block w-full" />
+      <Range min={1} max={5} step={0.01} value={Math.log10(v)} onChange={(x) => set(Math.pow(10, x))} className="mt-1" aria-label={label} />
     </label>
   );
   const swatch = (c: number, n: number, name: string) => (
@@ -470,9 +466,7 @@ export function LightTimesReflectance() {
           {slider(black, setBlack, 'Light on the BLACK card')}
           <div className="flex items-center gap-2 text-[11px] text-fd-muted-foreground">
             Camera exposes for:
-            {(['white', 'black'] as const).map((m) => (
-              <button key={m} type="button" onClick={() => setMeter(m)} aria-pressed={meter === m} className={`rounded-md border px-2 py-0.5 font-medium ${meter === m ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>the {m} card</button>
-            ))}
+            <Choice wrap className="!w-auto" options={[['white', 'the white card'], ['black', 'the black card']] as const} value={meter} onChange={setMeter} />
           </div>
         </div>
         <div className="flex gap-3">
@@ -583,7 +577,7 @@ export function WorkProbe({ work, title, subtitle }: { work: 'heda' | 'adams'; t
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-fd-muted-foreground">
-        <button type="button" onClick={() => setGrey((g) => !g)} aria-pressed={grey} className={`rounded-md border px-2 py-0.5 font-medium ${grey ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</button>
+        <Press on={grey} onChange={() => setGrey((g) => !g)}>{grey ? 'Showing: grey (light only)' : 'Show in grey (light only)'}</Press>
         <button type="button" onClick={() => setReveal(true)} disabled={reveal} className={`rounded-md border px-2 py-0.5 font-medium ${reveal ? 'border-fd-border bg-fd-muted/40 opacity-60' : 'border-fd-foreground bg-fd-foreground text-fd-background'}`}>{reveal ? 'Measurements shown' : 'Reveal the measurements'}</button>
         <span>Tap a numbered spot or a row. Bars: longer = brighter. Each stop (st) = half the light, so "−2 st" is a quarter of the brightest. Tags: matte = scatters the light, shiny = mirrors the light source, see-through = passes light.</span>
       </div>

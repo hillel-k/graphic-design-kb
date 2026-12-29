@@ -5,6 +5,7 @@
  * it with (cm, y up, the camera looks toward -z). Drag sideways to turn it.
  */
 import * as React from 'react';
+import { Choice } from './controls';
 
 export type Piece = 'lamp' | 'under' | 'cards' | 'front';
 type V3 = [number, number, number];
@@ -144,14 +145,11 @@ export function BasicsSet({ back, glossy, under, cards, front, focus }: { back: 
           </g>
         ))}
       </svg>
-      <div className="flex gap-1">
-        {VIEWS.map(([name, y, p]) => (
-          <button key={name} type="button" onClick={() => setAngles([y, p])} aria-pressed={yaw === y && pitch === p}
-            className={`min-h-8 flex-1 rounded-md border text-[12px] font-semibold ${yaw === y && pitch === p ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
-            {name}
-          </button>
-        ))}
-      </div>
+      <Choice
+        options={VIEWS.map(([name]) => [name, name] as const)}
+        value={VIEWS.find(([, y, p]) => yaw === y && pitch === p)?.[0] ?? null}
+        onChange={(picked) => { const [, y, p] = VIEWS.find(([name]) => name === picked)!; setAngles([y, p]); }}
+      />
       <p className="m-0 text-[11px] leading-snug text-fd-muted-foreground">Drag to turn. Dashed and struck out means off. Camera and softboxes are drawn closer than they stand.</p>
     </div>
   );

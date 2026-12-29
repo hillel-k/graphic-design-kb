@@ -7,6 +7,7 @@
  */
 
 import * as React from 'react';
+import { Choice, Range } from './controls';
 
 const LIGHT = '#f59e0b';
 const CAM = '#38bdf8';
@@ -48,21 +49,14 @@ function Slider({ label, value, min, max, onChange }: { label: string; value: nu
   return (
     <label className="mt-2 flex items-center gap-2 text-[12px]">
       <span className="w-28 shrink-0 font-semibold">{label}</span>
-      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="min-w-0 flex-1 accent-fd-foreground" />
+      <Range min={min} max={max} value={value} onChange={onChange} aria-label={label} className="min-w-0 flex-1" />
     </label>
   );
 }
 
 function Toggle<V extends string>({ options, value, onChange }: { options: [V, string][]; value: V; onChange: (v: V) => void }) {
   return (
-    <div className="mb-2 flex flex-wrap gap-1.5">
-      {options.map(([v, l]) => (
-        <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={v === value}
-          className={`rounded-md border px-2.5 py-1 text-[12px] font-semibold ${v === value ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`}>
-          {l}
-        </button>
-      ))}
-    </div>
+    <Choice wrap className="mb-2" options={options} value={value} onChange={onChange} />
   );
 }
 

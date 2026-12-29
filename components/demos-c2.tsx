@@ -3,13 +3,14 @@
 import { RotateCcw } from 'lucide-react';
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
+import { Press } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const Btn = ({ on, onClick, children, disabled }: { on?: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) => (
-  <button type="button" disabled={disabled} onClick={onClick} aria-pressed={on} className={`rounded-md border px-2.5 py-1 text-[11.5px] font-medium ${on ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-foreground'}`}>
+  <Press on={!!on} disabled={disabled} onChange={onClick} className="disabled:!opacity-100">
     {children}
-  </button>
+  </Press>
 );
 
 const RevealBtn = ({ done, onClick, label = 'Reveal' }: { done: boolean; onClick: () => void; label?: string }) => (

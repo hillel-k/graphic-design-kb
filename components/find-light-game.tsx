@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { PICTURES } from '@/lib/game';
 import { useBackToClose } from '@/lib/use-back-to-close';
 import data from '@/lib/light-rounds.json';
+import { Choice, FullScreen, Range } from './controls';
 
 const STORE = 'game-light-v1';
 const base = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/game/light`;
@@ -69,8 +69,8 @@ export function FindLightGame() {
       <button type="button" className={`${primary} min-h-12 w-full`} onClick={start}>Play 5 pictures</button>
       {best !== null && <p className="mt-2 text-[13px]">Best: {best} of 10.</p>}
 
-      {open && rounds.length > 0 && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Find the Light" className="fixed inset-x-0 top-0 flex h-dvh touch-manipulation flex-col bg-fd-background text-fd-foreground" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {open && rounds.length > 0 && (
+        <FullScreen onEscape={() => window.history.back()} aria-label="Find the Light" style={{ zIndex: 1000, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-1">
             <button type="button" aria-label="Close" className="flex size-11 items-center justify-center" onClick={() => window.history.back()}><X className="size-5" aria-hidden /></button>
             <span className="flex-1 text-[13px] font-medium">{done ? 'Done' : `${i + 1} of ${rounds.length} · ${r.lesson}`}</span>
@@ -88,11 +88,7 @@ export function FindLightGame() {
                 </div>
               </div>
               <div className="max-h-[52%] shrink-0 overflow-y-auto border-t border-fd-border p-3">
-                <div className="grid grid-cols-3 gap-2">
-                  <button type="button" className={view === 'orig' ? primary : button} aria-pressed={view === 'orig'} onClick={() => setView('orig')}>Before</button>
-                  <button type="button" className={view === 'lit' ? primary : button} aria-pressed={view === 'lit'} onClick={() => setView('lit')}>With light</button>
-                  <button type="button" className={view === 'light' ? primary : button} aria-pressed={view === 'light'} disabled={!checked} onClick={() => setView('light')}>Light alone</button>
-                </div>
+                <Choice options={[['orig', 'Before'], ['lit', 'With light'], ['light', 'Light alone', !checked]] as const} value={view} onChange={setView} />
                 <div className="mt-3 text-[15px] font-semibold">Where does the added light come from?</div>
                 <div className="mt-1 grid grid-cols-3 gap-2">
                   {SIDES.map((s) => (
@@ -104,7 +100,7 @@ export function FindLightGame() {
                   <span className="text-[15px] font-semibold">The new light: how many stops more on A than B?</span>
                   <span className="shrink-0 text-[18px] font-semibold tabular-nums">{value.toFixed(2)} <span className="text-[12px] font-normal">stops</span></span>
                 </div>
-                <input type="range" aria-label="Stops between A and B" min={-5} max={5} step={0.25} value={value} disabled={checked} onChange={(e) => { setValue(Number(e.target.value)); setMoved(true); }} className="h-11 w-full" />
+                <Range aria-label="Stops between A and B" min={-5} max={5} step={0.25} value={value} disabled={checked} onChange={(v) => { setValue(v); setMoved(true); }} className="!py-4" />
                 {checked ? (
                   <div className="text-[13px] leading-relaxed">
                     <p><strong>{sideRight ? 'Direction: yes.' : `Direction: it was ${NAMES[r.v.side].toLowerCase()}.`}</strong> {r.cues[r.v.side]}</p>
@@ -125,8 +121,7 @@ export function FindLightGame() {
               <button type="button" className={`${button} mt-2 w-full`} onClick={() => window.history.back()}>Close</button>
             </div>
           )}
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </div>
   );

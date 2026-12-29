@@ -2,9 +2,9 @@
 
 import { ArrowRight, Check, Maximize2, RotateCcw, X } from 'lucide-react';
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { LightboxModal } from './lightbox';
 import { MarkLegend, Marks, type Mark } from './marked-image';
+import { Choice, FullScreen } from './controls';
 
 type Box = { x: number; y: number; w: number; h: number; label?: string; dashed?: boolean };
 type Img = { src: string; alt: string; w: number; h: number; boxes?: Box[]; overlay?: string; overlayAfter?: string; marks?: Mark[]; grey?: boolean; maxWidth?: number; after?: string };
@@ -41,11 +41,7 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
         {answered && !edited && im.marks && <Marks marks={im.marks} />}
         {answered && im.after && (
           <div className="absolute inset-x-0 bottom-2 flex justify-center">
-            <div className="flex gap-1 rounded-md border border-fd-border bg-fd-background p-1 text-[13px] font-medium shadow">
-              {[['Before', true], ['After (our edit)', false]].map(([label, v]) => (
-                <button key={String(label)} type="button" aria-pressed={before === v} onClick={() => setBefore(v as boolean)} className={`rounded-sm px-3 py-1.5 ${before === v ? 'bg-fd-foreground text-fd-background' : 'text-fd-foreground'}`}>{label}</button>
-              ))}
-            </div>
+            <Choice className="!w-auto bg-fd-background shadow" options={[[true, 'Before'], [false, 'After (our edit)']] as const} value={before} onChange={setBefore} />
           </div>
         )}
         {!edited && !(answered && im.marks) && im.boxes?.map((b, k) => {
@@ -111,7 +107,6 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('.kb-viewer')) window.history.back(); };
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
-    panel.current?.focus();
     return () => {
       document.body.style.overflow = before;
       window.removeEventListener('popstate', onPop);
@@ -185,8 +180,8 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
   return (
     <>
       {card}
-      {createPortal(
-        <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="fixed inset-x-0 top-0 flex h-dvh flex-col bg-fd-background text-fd-foreground outline-none" style={{ zIndex: 1000 }}>
+      {(
+        <FullScreen ref={panel} initialFocus={panel} tabIndex={-1} aria-label={title}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
             <button type="button" onClick={close} aria-label="Close the quiz" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
             <div className="flex flex-1 gap-1" aria-hidden>
@@ -247,8 +242,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
               )}
             </div>
           )}
-        </div>,
-        document.body,
+        </FullScreen>
       )}
     </>
   );

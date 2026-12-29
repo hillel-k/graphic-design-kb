@@ -6,6 +6,7 @@
  */
 import * as React from 'react';
 import { BasicsSet, type Piece } from './glass-basics-set';
+import { Choice, Press } from './controls';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const dir = `${basePath}/images/photography/glass`;
@@ -36,21 +37,14 @@ function Switch<V extends string | boolean>({ label, options, value, onChange, o
   label: string; options: [V, string][]; value: V; onChange: (v: V) => void; off?: boolean;
   adds?: { on: boolean; can: boolean; toggle: () => void };
 }) {
-  const button = (on: boolean) => `min-h-8 rounded-md border px-1.5 text-[12px] font-semibold disabled:opacity-40 ${on ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background'}`;
   return (
     <div className="flex flex-wrap items-center gap-1">
       <span className="w-full text-[12px] font-semibold sm:w-28">{label}</span>
-      <div className="flex min-w-0 flex-1 gap-1">
-        {options.map(([v, text]) => (
-          <button key={text} type="button" disabled={off} onClick={() => onChange(v)} aria-pressed={v === value} className={`flex-1 ${button(v === value)}`}>
-            {text}
-          </button>
-        ))}
-      </div>
+      <Choice className="min-w-0 flex-1" disabled={off} options={options} value={value} onChange={onChange} aria-label={label} />
       {adds ? (
-        <button type="button" disabled={!adds.can} onClick={adds.toggle} aria-pressed={adds.on} aria-label={`Show what ${label.toLowerCase()} adds`} className={`w-20 ${button(adds.on)}`}>
+        <Press on={adds.on} disabled={!adds.can} onChange={adds.toggle} aria-label={`Show what ${label.toLowerCase()} adds`} className="w-20">
           Adds?
-        </button>
+        </Press>
       ) : <span className="w-20" />}
     </div>
   );

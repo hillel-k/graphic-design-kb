@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Checkbox } from './ui/checkbox';
 
 export interface ChecklistGroup {
   heading: string;
@@ -99,12 +100,7 @@ export function InteractiveChecklist({
               return (
                 <li key={id} className="m-0 p-0">
                   <label className="flex cursor-pointer items-start gap-3 px-4 py-3 text-sm transition-colors hover:bg-fd-muted/40">
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => toggle(id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-fd-primary"
-                    />
+                    <Checkbox checked={isChecked} onCheckedChange={() => toggle(id)} className="mt-0.5 cursor-pointer" />
                     <span
                       className={
                         isChecked

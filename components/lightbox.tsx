@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 import { Layers, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { OVERLAYS, renderOverlay, type OverlayId } from '@/lib/image-overlays';
 import { useBackToClose } from '@/lib/use-back-to-close';
@@ -16,6 +17,9 @@ export function LightboxModal({
   title,
   controls,
   footer,
+  picKey,
+  onSwipe,
+  pager,
   children,
 }: {
   open: boolean;
@@ -23,6 +27,12 @@ export function LightboxModal({
   title?: string;
   controls?: React.ReactNode;
   footer?: React.ReactNode;
+  /** Changes when the picture inside is swapped. */
+  picKey?: string;
+  /** Called with 1 or -1 when the unzoomed picture is swiped sideways, or an arrow key is pressed. */
+  onSwipe?: (step: number) => void;
+  /** Always shown, above the footer. */
+  pager?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const [mounted, setMounted] = useState(false);
@@ -30,6 +40,7 @@ export function LightboxModal({
   const [shown, setShown] = useState(false);
   const [hint, setHint] = useState(false);
   const [moving, setMoving] = useState(false);
+  const [slide, setSlide] = useState(0); // how far the picture follows a sideways swipe
   // Analysis view of the picture; only offered when the viewer holds a single picture.
   const [overlay, setOverlay] = useState<{ id: OverlayId; url?: string }>({ id: 'none' });
   const [menu, setMenu] = useState(false);
@@ -38,7 +49,7 @@ export function LightboxModal({
   const stage = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const fingers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef({ x: 0, y: 0, moved: false, dragDown: 0 });
+  const gesture = useRef({ x: 0, y: 0, moved: false, dragDown: 0, swipe: 0 });
   const lastTap = useRef({ t: 0, x: 0, y: 0 });
   const tapTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -60,6 +71,8 @@ export function LightboxModal({
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onSwipe?.(-1);
+      if (e.key === 'ArrowRight') onSwipe?.(1);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
@@ -69,13 +82,19 @@ export function LightboxModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, onClose]);
+  }, [open, onClose, onSwipe]);
 
   useEffect(() => {
     const box = content.current;
     const found = open && box && box.children.length === 1 ? box.querySelector(':scope > img') : null;
     setPicture(found as HTMLImageElement | null);
   }, [open, mounted]);
+
+  // An analysis view or a zoom belongs to one picture: drop both when it is swapped.
+  useEffect(() => {
+    setOverlay({ id: 'none' });
+    setView({ s: 1, x: 0, y: 0 });
+  }, [picKey]);
 
   if (!mounted || !open) return null;
 
@@ -112,8 +131,12 @@ export function LightboxModal({
   const onPointerDown = (e: React.PointerEvent) => {
     if (interactive(e.target)) return;
     fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (fingers.current.size === 1) gesture.current = { x: e.clientX, y: e.clientY, moved: false, dragDown: 0 };
-    else gesture.current.moved = true;
+    if (fingers.current.size === 1) gesture.current = { x: e.clientX, y: e.clientY, moved: false, dragDown: 0, swipe: 0 };
+    else {
+      gesture.current.moved = true;
+      gesture.current.swipe = 0;
+      setSlide(0);
+    }
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -124,6 +147,8 @@ export function LightboxModal({
     if (!g.moved) {
       g.moved = true;
       clearTimeout(tapTimer.current);
+      // The first movement decides: sideways turns the page, otherwise it pans or closes.
+      if (onSwipe && view.s === 1 && fingers.current.size === 1 && Math.abs(e.clientX - g.x) > Math.abs(e.clientY - g.y)) g.swipe = 1;
     }
     stage.current?.setPointerCapture(e.pointerId);
     setMoving(true);
@@ -136,6 +161,9 @@ export function LightboxModal({
       const a = mid(before);
       const b = mid(after);
       zoomAt(span(after) / (span(before) || 1), fromCentre(a.x, a.y), b.x - a.x, b.y - a.y);
+    } else if (g.swipe) {
+      g.swipe = e.clientX - g.x || 1;
+      setSlide(g.swipe);
     } else {
       g.dragDown = e.clientY - g.y;
       zoomAt(1, undefined, e.clientX - last.x, e.clientY - last.y);
@@ -146,6 +174,12 @@ export function LightboxModal({
     if (!fingers.current.delete(e.pointerId) || fingers.current.size) return;
     setMoving(false);
     const g = gesture.current;
+    if (g.swipe) {
+      if (e.type !== 'pointercancel' && Math.abs(g.swipe) > 50) onSwipe?.(g.swipe < 0 ? 1 : -1);
+      g.swipe = 0;
+      setSlide(0);
+      return;
+    }
     if (g.moved) {
       // Swiping down on an unzoomed picture that fits the screen closes it.
       const fits = (content.current?.offsetHeight ?? 0) <= (stage.current?.clientHeight ?? 0);
@@ -188,7 +222,7 @@ export function LightboxModal({
           ref={content}
           className="relative w-full max-w-5xl shrink-0"
           style={{
-            transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,
+            transform: `translate(${view.x + slide}px, ${view.y}px) scale(${view.s})`,
             transition: moving ? 'none' : 'transform 160ms ease-out',
           }}
         >
@@ -209,10 +243,19 @@ export function LightboxModal({
         </button>
       </div>
 
-      <div className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-end gap-2 transition-opacity ${fade}`}>
-        <div className={`mr-3 flex flex-col gap-2 ${shown ? 'pointer-events-auto' : ''}`}>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-end gap-2">
+        <div className="mr-3 flex flex-col gap-2">
+          <div className={`flex flex-col gap-2 transition-opacity ${fade}`}>
+            <button type="button" onClick={() => zoomAt(1.6)} disabled={view.s >= MAX_ZOOM} aria-label="Zoom in" className={round}>
+              <Plus className="size-5" aria-hidden />
+            </button>
+            <button type="button" onClick={() => zoomAt(1 / 1.6)} disabled={view.s <= 1} aria-label="Zoom out" className={round}>
+              <Minus className="size-5" aria-hidden />
+            </button>
+          </div>
+          {/* The analysis views stay on screen: they are not worth hunting for. */}
           {picture && (
-            <div className="relative flex justify-end">
+            <div className="pointer-events-auto relative flex justify-end">
               {menu && (
                 <div className="absolute right-14 bottom-0 flex flex-col gap-1 rounded-xl border border-white/20 bg-zinc-900/95 p-1">
                   {OVERLAYS.map((o) => (
@@ -227,17 +270,13 @@ export function LightboxModal({
               </button>
             </div>
           )}
-          <button type="button" onClick={() => zoomAt(1.6)} disabled={view.s >= MAX_ZOOM} aria-label="Zoom in" className={round}>
-            <Plus className="size-5" aria-hidden />
-          </button>
-          <button type="button" onClick={() => zoomAt(1 / 1.6)} disabled={view.s <= 1} aria-label="Zoom out" className={round}>
-            <Minus className="size-5" aria-hidden />
-          </button>
         </div>
-        <div className="w-full bg-zinc-950/80 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[12px] leading-snug text-zinc-300">
+        <div className={`w-full bg-zinc-950/80 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[12px] leading-snug text-zinc-300 transition-opacity ${fade}`}>
           {footer || title}
         </div>
       </div>
+
+      {pager && <div className={`absolute inset-x-0 flex justify-center transition-[bottom] ${shown ? 'bottom-20' : 'bottom-16'}`}>{pager}</div>}
 
       {overlay.id !== 'none' && (
         <div className="pointer-events-none absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-white">
@@ -247,11 +286,24 @@ export function LightboxModal({
 
       {hint && !shown && (
         <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center">
-          <span className="rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-zinc-100">Pinch to zoom · tap for controls</span>
+          <span className="rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-zinc-100">{onSwipe ? 'Swipe for other versions · pinch to zoom' : 'Pinch to zoom · tap for controls'}</span>
         </div>
       )}
     </div>,
     document.body,
+  );
+}
+
+/** One dot per version; the current one is longer. */
+function Dots({ count, at, onPick }: { count: number; at: number; onPick: (i: number) => void }) {
+  return (
+    <div className="flex justify-center">
+      {Array.from({ length: count }, (_, i) => (
+        <button key={i} type="button" onClick={() => onPick(i)} aria-label={`Version ${i + 1} of ${count}`} aria-current={i === at} className="group/dot flex h-8 items-center px-1">
+          <span className="block h-2 w-2 rounded-full bg-white/40 transition-all group-aria-[current=true]/dot:w-5 group-aria-[current=true]/dot:bg-white" />
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -261,37 +313,78 @@ export function ZoomableFigure({
   caption,
   credit,
   aspect = 'video',
+  variants = [],
 }: {
   src: string;
   alt: string;
   caption?: string;
   credit?: string;
   aspect?: 'video' | 'natural';
+  /** Other crops and versions of the same shot, shown with a slider in the enlarged view. */
+  variants?: string[];
 }) {
   const [open, setOpen] = useState(false);
+  const [at, setAt] = useState(0);
+  const all = [src, ...variants];
+  const close = useCallback(() => setOpen(false), []);
+  const count = variants.length + 1;
+  const swipe = useCallback((step: number) => setAt((i) => Math.min(count - 1, Math.max(0, i + step))), [count]);
+  const [carousel, setCarousel] = useState<CarouselApi>();
+
+  // The page carousel and the full-screen view show the same version.
+  useEffect(() => {
+    if (!carousel) return;
+    const read = () => setAt(carousel.selectedScrollSnap());
+    carousel.on('select', read);
+    return () => void carousel.off('select', read);
+  }, [carousel]);
+  useEffect(() => {
+    if (carousel && carousel.selectedScrollSnap() !== at) carousel.scrollTo(at, true);
+  }, [carousel, at]);
 
   const imgClassName =
     aspect === 'natural'
       ? 'm-0 block max-h-[460px] w-full bg-fd-muted/25 object-contain'
       : 'm-0 block aspect-video w-full object-cover';
+  const arrow = 'hidden border-white/20 bg-zinc-950/70 text-white hover:bg-zinc-900 hover:text-white disabled:opacity-0 dark:bg-zinc-950/70 [@media(pointer:fine)]:inline-flex';
 
   return (
     <>
       <figure className="group my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={`Expand visual: ${caption || alt}`}
-          className="relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
-        >
-          <img src={src} alt={alt} loading="lazy" className={imgClassName} />
-          <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
-            <Maximize2 className="h-3 w-3" />
-            Zoom
-          </span>
-        </button>
+        {variants.length ? (
+          <Carousel setApi={setCarousel} className="bg-black">
+            <CarouselContent>
+              {all.map((u, i) => (
+                <CarouselItem key={u}>
+                  <button type="button" tabIndex={i === at ? 0 : -1} onClick={() => setOpen(true)} aria-label={`Expand visual: ${caption || alt}, version ${i + 1} of ${count}`} className="block aspect-square max-h-[460px] w-full cursor-zoom-in">
+                    <img src={u} alt={alt} loading="lazy" decoding="async" draggable={false} className="m-0 block h-full w-full object-contain" />
+                  </button>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[12px] font-medium text-white tabular-nums">
+              {at + 1} / {count}
+            </span>
+            <CarouselPrevious className={`${arrow} left-2.5`} />
+            <CarouselNext className={`${arrow} right-2.5`} />
+            <Dots count={count} at={at} onPick={setAt} />
+          </Carousel>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`Expand visual: ${caption || alt}`}
+            className="relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
+          >
+            <img src={src} alt={alt} loading="lazy" decoding="async" className={imgClassName} />
+            <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
+              <Maximize2 className="h-3 w-3" />
+              Zoom
+            </span>
+          </button>
+        )}
         {(caption || credit) && (
-          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
+          <figcaption className="!m-0 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
             {caption && <span className="font-medium text-fd-foreground/85">{caption}</span>}
             {credit && <span className="opacity-75">Credit: {credit}</span>}
           </figcaption>
@@ -300,8 +393,11 @@ export function ZoomableFigure({
 
       <LightboxModal
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={close}
         title={caption || alt}
+        picKey={all[at]}
+        onSwipe={variants.length ? swipe : undefined}
+        pager={variants.length ? <Dots count={count} at={at} onPick={setAt} /> : undefined}
         footer={
           caption ? (
             <span>
@@ -314,7 +410,7 @@ export function ZoomableFigure({
         }
       >
         <img
-          src={src}
+          src={all[at]}
           alt={alt}
           className="mx-auto block max-h-[100dvh] w-full object-contain"
         />

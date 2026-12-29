@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
+import { Choice } from './controls';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -24,24 +25,15 @@ export function SaliencyCompare() {
   const avail = MODELS.filter((m) => m.id !== 'simple' || I.simple);
   const m = avail.find((x) => x.id === model) ? model : 'orig';
   const src = m === 'orig' ? I.src : m === 'simple' ? (I.simple as string) : `/images/visual/saliency/${img}-${m}.png`;
-  const btn = (on: boolean) => `rounded-md border px-2.5 py-1 text-[11px] font-medium ${on ? 'border-fd-foreground bg-fd-foreground text-fd-background' : 'border-fd-border bg-fd-background text-fd-muted-foreground'}`;
   return (
     <VisualDiagramFrame title="Same picture, three attention models: one historical, two trained" subtitle="Switch between the original and what each model predicts. Bright = more likely to be looked at." defaultMobileZoom="fit" wideSvgMode={false}>
-      <div className="mb-2 flex flex-wrap gap-1.5">
-        {Object.entries(IMAGES).map(([k, v]) => (
-          <button key={k} type="button" aria-pressed={img === k} onClick={() => setImg(k as keyof typeof IMAGES)} className={btn(img === k)}>{v.label}</button>
-        ))}
-      </div>
+      <Choice wrap className="mb-2" options={Object.entries(IMAGES).map(([k, v]) => [k as keyof typeof IMAGES, v.label] as const)} value={img} onChange={setImg} />
       <div className="relative mx-auto w-full overflow-hidden rounded-lg border border-fd-border" style={{ aspectRatio: `${I.w} / ${I.h}`, maxWidth: 520 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {m === 'simple' && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`${BASE}${I.src}`} alt="" className="absolute inset-0 h-full w-full" />}
         <img src={`${BASE}${src}`} alt={`${I.label}: ${m}`} className="absolute inset-0 h-full w-full" />
       </div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {avail.map((x) => (
-          <button key={x.id} type="button" aria-pressed={m === x.id} onClick={() => setModel(x.id)} className={btn(m === x.id)}>{x.label}</button>
-        ))}
-      </div>
+      <Choice wrap className="mt-2" options={avail.map((x) => [x.id, x.label] as const)} value={m} onChange={setModel} />
       <p className="mt-2 rounded-lg border border-fd-border bg-fd-muted/40 p-2.5 text-[12px] leading-snug text-fd-foreground">{MODELS.find((x) => x.id === m)?.note}</p>
     </VisualDiagramFrame>
   );
