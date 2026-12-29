@@ -167,7 +167,7 @@ def upright(name, cx, cz, width, y0, y1, yaw, mat):
 
 view = lambda z: (HALF_H * 0.8 * (CAM_Z - z) / CAM_Z, HALF_H * (CAM_Z - z) / CAM_Z)
 hw, hh = view(-20)
-upright('backdrop light', 0, -20, 2.14 * hw, 0, CAM_Y + hh * 1.3, 0, material('backdrop', emit=1.25))
+upright('backdrop light', 0, -20, 3.2 * hw, 0, CAM_Y + hh * 1.3, 0, material('backdrop', emit=1.1))
 table = material('lit white acrylic', color=(0, 0, 0), rough=0.02)
 tb = table.node_tree.nodes['Principled BSDF']
 tb.inputs['Emission Color'].default_value = (1, 1, 1, 1)
@@ -216,6 +216,8 @@ def render(cam, path, w, h, samples):
 if not os.environ.get('SET_ONLY'):
     render(shot, os.path.join(OUT, 'packshot.png'), WIDTH, WIDTH * 5 // 4, SAMPLES)
 
+if os.environ.get('SHOT_ONLY'):
+    sys.exit()
 # The set seen from the side, rendered from the same scene, then names written over it.
 scene.view_settings.exposure = -1.3
 render(look, os.path.join(OUT, 'scene.png'), 1600, 1100, 32)
