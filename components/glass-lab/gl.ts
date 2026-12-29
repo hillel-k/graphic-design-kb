@@ -214,7 +214,6 @@ export interface View { x: number; y: number; halfH: number }
 
 /* Sub-pixel offsets, evenly spread (R2 sequence). The first sample is the pixel centre. */
 const jitter = (n: number): [number, number] => [((0.5 + n * 0.7548776662) % 1) - 0.5, ((0.5 + n * 0.5698402909) % 1) - 0.5];
-const BANDS = 6;
 
 export function createRenderer(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
@@ -258,7 +257,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
   let raf = 0;
   return {
     /* Draws in horizontal bands, one per frame, so a slow phone never freezes. */
-    render({ quads: set, liquid, ground }: Scene, view: View, samples: number, done?: () => void) {
+    render({ quads: set, liquid, ground }: Scene, view: View, samples: number, done?: () => void, split = 6) {
       cancelAnimationFrame(raf);
       const w = canvas.width, h = canvas.height;
       if (sized !== `${w}x${h}`) {
@@ -288,7 +287,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
       let sample = 0, band = 0;
       const step = () => {
         // Later samples skip most pixels, so they take bigger bites.
-        const bands = sample === 0 ? BANDS : 2;
+        const bands = sample === 0 ? split : Math.ceil(split / 3);
         const y = Math.floor((band * h) / bands);
         gl.bindFramebuffer(gl.FRAMEBUFFER, target);
         gl.useProgram(prog);

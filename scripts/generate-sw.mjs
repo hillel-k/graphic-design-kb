@@ -74,13 +74,17 @@ const PRECACHE_URLS = ${JSON.stringify(precacheUrls, null, 2)};
 
 async function precacheAll() {
   const cache = await caches.open(CACHE_NAME);
-  await Promise.allSettled(
-    PRECACHE_URLS.map(async (url) => {
-      try {
-        const res = await fetch(url, { cache: 'reload' });
-        if (res.ok) await cache.put(url, res);
-      } catch {
-        // Ignore transient individual failures during background precache
+  // Four at a time: asking for a thousand files at once stalls a phone.
+  const queue = [...PRECACHE_URLS];
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      for (let url = queue.shift(); url; url = queue.shift()) {
+        try {
+          const res = await fetch(url, { cache: 'reload' });
+          if (res.ok) await cache.put(url, res);
+        } catch {
+          // Ignore transient individual failures during background precache
+        }
       }
     })
   );
