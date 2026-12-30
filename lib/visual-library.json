@@ -117,7 +117,8 @@
    "Texture",
    "Metal & gold",
    "Glass & liquid",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 14
  },
@@ -202,7 +203,8 @@
    "Still life",
    "Colour field",
    "Glass & liquid",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 32
  },
@@ -226,7 +228,8 @@
   "tags": [
    "Still life",
    "Glass & liquid",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 35
  },
@@ -502,7 +505,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000333.000012459.html",
   "tags": [
    "Texture",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 147
  },
@@ -562,7 +566,8 @@
    "Still life",
    "Colour field",
    "Glass & liquid",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 156
  },
@@ -691,7 +696,8 @@
    "Still life",
    "Colour field",
    "Metal & gold",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 198
  },
@@ -704,7 +710,8 @@
    "Still life",
    "Colour field",
    "Metal & gold",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 200
  },
@@ -715,7 +722,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000184.000025416.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 201
  },
@@ -750,7 +758,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 208
  },
@@ -761,7 +770,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000176.000025416.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 210
  },
@@ -809,7 +819,8 @@
    "Still life",
    "Colour field",
    "Metal & gold",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 220
  },
@@ -832,7 +843,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000169.000025416.html",
   "tags": [
    "Still life",
-   "Tech & proof"
+   "Tech & proof",
+   "3D / CGI"
   ],
   "n": 223
  },
@@ -844,7 +856,8 @@
   "tags": [
    "Still life",
    "Ice & water",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 224
  },
@@ -1026,7 +1039,8 @@
    "Colour field",
    "Glass & liquid",
    "Tech & proof",
-   "Ice & water"
+   "Ice & water",
+   "3D / CGI"
   ],
   "n": 285
  },
@@ -1094,7 +1108,8 @@
   "tags": [
    "Still life",
    "Colour field",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 343
  },
@@ -1296,7 +1311,8 @@
   "date": "2026-08-19",
   "page": "https://prtimes.com/main/html/rd/p/000000427.000002434.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1026
  },
@@ -1675,7 +1691,8 @@
   "date": "2026-11-04",
   "page": "https://prtimes.com/main/html/rd/p/000000084.000090819.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1119
  },
@@ -2181,7 +2198,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000058.000043300.html",
   "tags": [
    "Still life",
-   "Metal & gold"
+   "Metal & gold",
+   "3D / CGI"
   ],
   "n": 1365
  },
@@ -2193,7 +2211,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Gift sets"
+   "Gift sets",
+   "3D / CGI"
   ],
   "n": 1366
  },
@@ -2205,7 +2224,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Gift sets"
+   "Gift sets",
+   "3D / CGI"
   ],
   "n": 1367
  },
@@ -2251,7 +2271,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000051.000043300.html",
   "tags": [
    "Still life",
-   "Light on light"
+   "Light on light",
+   "3D / CGI"
   ],
   "n": 1374
  },
@@ -2275,7 +2296,8 @@
   "tags": [
    "Still life",
    "Dark on dark",
-   "Cream & powder"
+   "Cream & powder",
+   "3D / CGI"
   ],
   "n": 1376
  },
@@ -2287,7 +2309,8 @@
   "tags": [
    "Graphic",
    "Glass & liquid",
-   "Tech & proof"
+   "Tech & proof",
+   "3D / CGI"
   ],
   "n": 1377
  },
@@ -2298,7 +2321,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000049.000043300.html",
   "tags": [
    "Still life",
-   "Gift sets"
+   "Gift sets",
+   "3D / CGI"
   ],
   "n": 1379
  },
@@ -2330,7 +2354,8 @@
   "tags": [
    "Still life",
    "Dark on dark",
-   "Metal & gold"
+   "Metal & gold",
+   "3D / CGI"
   ],
   "n": 1384
  },
@@ -2365,7 +2390,8 @@
   "tags": [
    "Still life",
    "Colour field",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 1387
  },
@@ -2386,7 +2412,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000042.000043300.html",
   "tags": [
    "Still life",
-   "Metal & gold"
+   "Metal & gold",
+   "3D / CGI"
   ],
   "n": 1395
  },
@@ -2654,7 +2681,8 @@
   "tags": [
    "Still life",
    "Tech & proof",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 1462
  },
@@ -2755,7 +2783,8 @@
   "tags": [
    "Texture",
    "Glass & liquid",
-   "Tech & proof"
+   "Tech & proof",
+   "3D / CGI"
   ],
   "n": 1519
  },
@@ -2767,7 +2796,8 @@
   "tags": [
    "Texture",
    "Glass & liquid",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 1520
  },
@@ -2777,7 +2807,8 @@
   "date": "2025-09-24",
   "page": "https://prtimes.com/main/html/rd/p/000000103.000004359.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1521
  },
@@ -2867,7 +2898,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000016.000013399.html",
   "tags": [
    "Still life",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 1564
  },
@@ -3296,7 +3328,8 @@
   "date": "2026-09-24",
   "page": "https://prtimes.com/main/html/rd/p/000000098.000076967.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1827
  },
@@ -3306,7 +3339,8 @@
   "date": "2026-09-24",
   "page": "https://prtimes.com/main/html/rd/p/000000098.000076967.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1828
  },
@@ -3446,7 +3480,8 @@
   "tags": [
    "Still life",
    "Partner & prop",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 1866
  },
@@ -3663,7 +3698,8 @@
   "date": "2026-05-25",
   "page": "https://prtimes.com/main/html/rd/p/000000091.000070412.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 1905
  },
@@ -3710,7 +3746,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000083.000070412.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 1914
  },
@@ -3721,7 +3758,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000083.000070412.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 1915
  },
@@ -3732,7 +3770,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000000083.000070412.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 1916
  },
@@ -3788,7 +3827,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 1969
  },
@@ -3800,7 +3840,8 @@
   "tags": [
    "Still life",
    "Dark on dark",
-   "Metal & gold"
+   "Metal & gold",
+   "3D / CGI"
   ],
   "n": 1970
  },
@@ -3914,7 +3955,8 @@
    "Still life",
    "Metal & gold",
    "Glass & liquid",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 2026
  },
@@ -4057,7 +4099,8 @@
   "date": "2026-11-11",
   "page": "https://prtimes.com/main/html/rd/p/000000343.000012459.html",
   "tags": [
-   "Store & event"
+   "Store & event",
+   "3D / CGI"
   ],
   "n": 2069
  },
@@ -4610,7 +4653,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 2168
  },
@@ -4655,7 +4699,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 2172
  },
@@ -4666,7 +4711,8 @@
   "page": "https://prtimes.jp/main/html/rd/p/000003143.000005794.html",
   "tags": [
    "Still life",
-   "Light on light"
+   "Light on light",
+   "3D / CGI"
   ],
   "n": 2173
  },
@@ -4678,7 +4724,8 @@
   "tags": [
    "Still life",
    "Colour field",
-   "Ice & water"
+   "Ice & water",
+   "3D / CGI"
   ],
   "n": 2174
  },
@@ -4904,7 +4951,8 @@
   "page": "https://www.coty.com/news/an-aura-takes-hold-coty-s-jawhara-collection-captivates-consumers-with-premium-fragrance-artistry",
   "tags": [
    "Still life",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 2194
  },
@@ -4928,7 +4976,8 @@
   "tags": [
    "Still life",
    "Colour field",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 2196
  },
@@ -5009,7 +5058,8 @@
   "tags": [
    "Texture",
    "Glass & liquid",
-   "Ice & water"
+   "Ice & water",
+   "3D / CGI"
   ],
   "n": 2203
  },
@@ -5738,7 +5788,8 @@
   "tags": [
    "Still life",
    "Metal & gold",
-   "Glass & liquid"
+   "Glass & liquid",
+   "3D / CGI"
   ],
   "n": 2267
  },
@@ -5807,7 +5858,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000003118.000005794.html",
   "tags": [
    "Still life",
-   "Light on light"
+   "Light on light",
+   "3D / CGI"
   ],
   "n": 2273
  },
@@ -6050,7 +6102,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000002670.000005794.html",
   "tags": [
    "Model",
-   "Colour field"
+   "Colour field",
+   "3D / CGI"
   ],
   "n": 2295
  },
@@ -6118,7 +6171,8 @@
   "page": "https://prtimes.com/main/html/rd/p/000002753.000005794.html",
   "tags": [
    "Still life",
-   "Partner & prop"
+   "Partner & prop",
+   "3D / CGI"
   ],
   "n": 2301
  },

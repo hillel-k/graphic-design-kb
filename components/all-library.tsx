@@ -7,7 +7,7 @@ import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
 import { FilterBar, type Picked } from './filter-bar-lazy';
-import { FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
+import { CGI, FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
 import { PostCard, ShortCard } from './social-posts';
 import { Card } from './visual-library';
 import { VideoCard } from './visual-videos';
@@ -17,7 +17,7 @@ const brandName = new Map(campaigns.map((c) => [c.slug, c.brand]));
 const used = new Set(pictures.flatMap((d) => d.tags));
 const shots: string[] = SHOT_TYPES.filter((t) => used.has(t));
 const films: string[] = [...FILM_TYPES];
-const tags = [...new Set([...used, IRL])].filter((t) => !shots.includes(t)).sort();
+const tags = [...new Set([...used, IRL, CGI])].filter((t) => !shots.includes(t)).sort();
 
 type Entry = { key: string; kind: 'picture' | 'film'; brand: string; date: string; tags: string[]; node: () => React.ReactNode };
 

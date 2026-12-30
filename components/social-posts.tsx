@@ -89,8 +89,8 @@ export function ShortCard({ s }: { s: Short }) {
   );
 }
 
-export function CampaignShorts({ brand, campaign }: { brand: string; campaign: string }) {
-  const list = shorts.filter((s) => s.brand === brand && s.campaign === campaign);
+export function CampaignShorts({ brand, campaign, only }: { brand: string; campaign: string; only?: string[] }) {
+  const list = shorts.filter((s) => s.brand === brand && s.campaign === campaign && (!only || only.includes(s.yt)));
   if (!list.length) return null;
   return (
     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">

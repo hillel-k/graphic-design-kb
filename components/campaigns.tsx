@@ -5,7 +5,7 @@ import campaigns from '@/lib/campaigns.json';
 import { BrandAccounts, CampaignPosts, CampaignShorts } from './social-posts';
 import { Shots } from './visual-library';
 import { VideoShots } from './visual-videos';
-import { picturesOf, TypeFilter, useType } from './campaign-filter';
+import { filmsOf, picturesOf, TypeFilter, useType } from './campaign-filter';
 
 function sourceLabel(page: string) {
   if (page.includes('prtimes.')) return 'Read the press release (Japanese)';
@@ -18,8 +18,8 @@ export function Campaigns({ brand }: { brand: string }) {
   const [type, setType] = useType();
   const releases = campaigns
     .filter((c) => c.slug === brand)
-    .map((c) => ({ ...c, shown: picturesOf(c, type) }))
-    .filter((c) => !type || (type === 'film' ? c.videos.length : c.shown.length));
+    .map((c) => ({ ...c, shown: picturesOf(c, type), films: filmsOf(c, type) }))
+    .filter((c) => !type || c.shown.length || c.films.videos.length || c.films.shorts.length);
 
   return (
     <div className="not-prose space-y-10">
@@ -39,13 +39,10 @@ export function Campaigns({ brand }: { brand: string }) {
             </a>
           </p>
           {c.shown.length > 0 && <Shots n={c.shown} link={false} />}
-          {(!type || type === 'film') && (
-            <>
-              {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
-              <CampaignShorts brand={brand} campaign={c.id} />
-              <CampaignPosts brand={brand} campaign={c.id} />
-            </>
-          )}
+          {c.films.videos.length > 0 && <VideoShots ids={c.films.videos} link={false} />}
+          <CampaignShorts brand={brand} campaign={c.id} only={c.films.shorts} />
+          {/* Social posts have no type, so they only show when nothing narrower than "films" is picked. */}
+          {(!type || type === 'film') && <CampaignPosts brand={brand} campaign={c.id} />}
         </section>
       ))}
     </div>

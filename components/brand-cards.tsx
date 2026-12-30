@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import library from '@/lib/visual-library.json';
-import videos from '@/lib/visual-videos.json';
-import { picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
+import { filmsOf, picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
 import { LetterRail } from './letter-rail';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -27,8 +26,10 @@ function cover(slug: string, type: TypeId) {
   if (shots.length) return shots.slice(0, 4);
   // Films only: use a frame from each.
   return releases
-    .flatMap((c) => c.videos)
-    .filter((id) => videos.some((v) => v.yt === id))
+    .flatMap((c) => {
+      const films = filmsOf(c, type);
+      return [...films.videos, ...films.shorts];
+    })
     .slice(0, 4)
     .map((id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
 }
@@ -39,9 +40,11 @@ const names = [...new Map(campaigns.map((c) => [c.slug, c.brand]))].sort((a, b) 
 /** The brands that have something of the chosen type. */
 function brandsFor(type: TypeId) {
   return names.flatMap(([slug, name]) => {
-    let releases = campaigns.filter((c) => c.slug === slug);
-    if (type === 'film') releases = releases.filter((c) => c.videos.length);
-    else if (type) releases = releases.filter((c) => picturesOf(c, type).length);
+    const films = (c: (typeof campaigns)[number]) => {
+      const f = filmsOf(c, type);
+      return f.videos.length + f.shorts.length;
+    };
+    const releases = campaigns.filter((c) => c.slug === slug && (!type || picturesOf(c, type).length || films(c)));
     if (!releases.length) return [];
     return [{
       slug,
@@ -49,7 +52,7 @@ function brandsFor(type: TypeId) {
       letter: name[0].toUpperCase(),
       releases: releases.length,
       pictures: releases.reduce((sum, c) => sum + picturesOf(c, type).length, 0),
-      films: type && type !== 'film' ? 0 : releases.reduce((sum, c) => sum + c.videos.length, 0),
+      films: releases.reduce((sum, c) => sum + films(c), 0),
       shots: cover(slug, type),
     }];
   });
