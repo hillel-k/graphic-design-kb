@@ -7,13 +7,16 @@ import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
 import { FilterBar, type Picked } from './filter-bar-lazy';
+import { SHOT_TYPES } from '@/lib/picture-types';
 import { PostCard, ShortCard } from './social-posts';
 import { Card } from './visual-library';
 import { VideoCard } from './visual-videos';
 
 const STEP = 24;
 const brandName = new Map(campaigns.map((c) => [c.slug, c.brand]));
-const tags = [...new Set(pictures.flatMap((d) => d.tags))].sort();
+const used = new Set(pictures.flatMap((d) => d.tags));
+const shots: string[] = SHOT_TYPES.filter((t) => used.has(t));
+const tags = [...used].filter((t) => !shots.includes(t)).sort();
 
 type Entry = { key: string; kind: 'picture' | 'film'; brand: string; date: string; tags: string[]; node: () => React.ReactNode };
 
@@ -31,7 +34,8 @@ const years = [...new Set(entries.map((e) => e.date.slice(0, 4)))].sort().revers
 
 const choices = [
   { id: 'show', label: 'Show', options: ['Pictures', 'Films'] },
-  { id: 'type', label: 'Type of picture', options: tags },
+  { id: 'type', label: 'Shot type', options: shots },
+  { id: 'tag', label: 'Tag', options: tags },
   { id: 'brand', label: 'Brand', options: brands },
   { id: 'year', label: 'Year', options: years },
 ];
@@ -39,7 +43,7 @@ const choices = [
 export function AllLibrary() {
   const [picked, setPicked] = useState<Picked>({});
   const [limit, setLimit] = useState(STEP);
-  const { show, type, brand, year } = picked;
+  const { show, type, tag, brand, year } = picked;
 
   // Links elsewhere on the site can ask for the films only.
   useEffect(() => {
@@ -56,6 +60,7 @@ export function AllLibrary() {
     (e) =>
       (!show || e.kind === (show === 'Films' ? 'film' : 'picture')) &&
       (!type || e.tags.includes(type)) &&
+      (!tag || e.tags.includes(tag)) &&
       (!brand || e.brand === brand) &&
       (!year || e.date.startsWith(year)),
   );
@@ -63,7 +68,7 @@ export function AllLibrary() {
   return (
     <div className="not-prose space-y-3">
       <FilterBar choices={choices} value={picked} onChange={change} results={`${found.length} of ${entries.length}`} />
-      {type && <p className="text-xs text-fd-muted-foreground">Films are not sorted by type, so a type shows pictures only.</p>}
+      {(type || tag) && <p className="text-xs text-fd-muted-foreground">Films are not sorted, so a shot type or tag shows pictures only.</p>}
       {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a filter.</p>}
       <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
         {found.slice(0, limit).map((e) => (

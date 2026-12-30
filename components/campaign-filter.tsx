@@ -3,15 +3,18 @@
 /* Filtering the campaigns by what is in the picture, using the visual library's tags. */
 import { useEffect, useMemo, useState } from 'react';
 import library from '@/lib/visual-library.json';
+import { IRL } from '@/lib/picture-types';
 import { FilterBar } from './filter-bar-lazy';
 
 export const TYPES = [
   { id: '', label: 'All', tag: null },
   { id: 'packshot', label: 'Packshot', tag: 'Packshot' },
-  { id: 'people', label: 'People', tag: 'People & gesture' },
-  { id: 'mood', label: 'Mood & scene', tag: 'Scene & campaign' },
-  { id: 'staging', label: 'Set & staging', tag: 'Set & staging' },
-  { id: 'store', label: 'In store', tag: 'In store' },
+  { id: 'still', label: 'Still life', tag: 'Still life' },
+  { id: 'model', label: 'Model', tag: 'Model' },
+  { id: 'texture', label: 'Texture', tag: 'Texture' },
+  { id: 'store', label: 'Store & event', tag: 'Store & event' },
+  { id: 'graphic', label: 'Graphic', tag: 'Graphic' },
+  { id: 'irl', label: IRL, tag: IRL },
   { id: 'gifts', label: 'Gift sets', tag: 'Gift sets' },
   { id: 'film', label: 'Films', tag: null },
 ] as const;
