@@ -6,8 +6,7 @@ import shorts from '@/lib/campaign-shorts.json';
 import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
-import { Choice, Pick } from './controls';
-import { FilterGroup, FilterSheet } from './filter-sheet';
+import { FilterBar, type Picked } from './filter-bar-lazy';
 import { PostCard, ShortCard } from './social-posts';
 import { Card } from './visual-library';
 import { VideoCard } from './visual-videos';
@@ -30,53 +29,36 @@ const entries: Entry[] = [
 const brands = [...new Set(entries.map((e) => e.brand))].sort((a, b) => a.localeCompare(b, 'en'));
 const years = [...new Set(entries.map((e) => e.date.slice(0, 4)))].sort().reverse();
 
+const choices = [
+  { id: 'show', label: 'Show', options: ['Pictures', 'Films'] },
+  { id: 'type', label: 'Type of picture', options: tags },
+  { id: 'brand', label: 'Brand', options: brands },
+  { id: 'year', label: 'Year', options: years },
+];
+
 export function AllLibrary() {
-  const [kind, setKind] = useState<'' | Entry['kind']>('');
-  const [tag, setTag] = useState('');
-  const [brand, setBrand] = useState('');
-  const [year, setYear] = useState('');
+  const [picked, setPicked] = useState<Picked>({});
   const [limit, setLimit] = useState(STEP);
+  const { show, type, brand, year } = picked;
+
   /** Any change of filter starts the list again from the top. */
-  const set = <T,>(setter: (v: T) => void) => (v: T) => {
-    setter(v);
+  const change = (next: Picked) => {
+    setPicked(next);
     setLimit(STEP);
   };
 
   const found = entries.filter(
-    (e) => (!kind || e.kind === kind) && (!tag || e.tags.includes(tag)) && (!brand || e.brand === brand) && (!year || e.date.startsWith(year)),
+    (e) =>
+      (!show || e.kind === (show === 'Films' ? 'film' : 'picture')) &&
+      (!type || e.tags.includes(type)) &&
+      (!brand || e.brand === brand) &&
+      (!year || e.date.startsWith(year)),
   );
-
-  const active = [
-    { label: kind === 'film' ? 'Films' : kind && 'Pictures', clear: () => set(setKind)('') },
-    { label: tag, clear: () => set(setTag)('') },
-    { label: brand, clear: () => set(setBrand)('') },
-    { label: year, clear: () => set(setYear)('') },
-  ].filter((a) => a.label);
-  const reset = () => {
-    setKind('');
-    setTag('');
-    setBrand('');
-    set(setYear)('');
-  };
 
   return (
     <div className="not-prose space-y-3">
-      <FilterSheet active={active} results={`${found.length} of ${entries.length}`} onReset={reset}>
-        <FilterGroup label="Show">
-          <Choice aria-label="Pictures or films" options={[['', 'Everything'], ['picture', 'Pictures'], ['film', 'Films']] as const} value={kind} onChange={set((k: '' | Entry['kind']) => { setKind(k); if (k === 'film') setTag(''); })} />
-        </FilterGroup>
-        {kind !== 'film' && (
-          <FilterGroup label="Type of picture (films are not sorted)">
-            <Choice wrap aria-label="Type of picture" options={[['', 'All types'] as const, ...tags.map((t) => [t, t] as const)]} value={tag} onChange={set(setTag)} />
-          </FilterGroup>
-        )}
-        <FilterGroup label="Brand and year">
-          <div className="flex flex-wrap gap-2">
-            <Pick aria-label="Brand" all="All brands" options={brands} value={brand} onChange={set(setBrand)} />
-            <Pick aria-label="Year" all="All years" options={years} value={year} onChange={set(setYear)} />
-          </div>
-        </FilterGroup>
-      </FilterSheet>
+      <FilterBar choices={choices} value={picked} onChange={change} results={`${found.length} of ${entries.length}`} />
+      {type && <p className="text-xs text-fd-muted-foreground">Films are not sorted by type, so a type shows pictures only.</p>}
       {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a filter.</p>}
       <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
         {found.slice(0, limit).map((e) => (
