@@ -485,7 +485,7 @@
 
 [[redirects]]
   from = "/visual/resources/video-library"
-  to = "/reference/visual-library#videos"
+  to = "/reference/library?show=films"
   status = 301
 
 [[redirects]]
@@ -495,11 +495,17 @@
 
 [[redirects]]
   from = "/visual/resources/visual-library"
-  to = "/reference/visual-library"
+  to = "/reference/library"
   status = 301
 
 # The game is its own section, not a reading page
 [[redirects]]
   from = "/visual/12-drills/luminance-game"
   to = "/games/read-the-light"
+  status = 301
+
+# The Visual library was merged into the Library
+[[redirects]]
+  from = "/reference/visual-library"
+  to = "/reference/library"
   status = 301

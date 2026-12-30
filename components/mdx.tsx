@@ -4,11 +4,11 @@ import type { MDXComponents } from 'mdx/types';
 import type { ImgHTMLAttributes } from 'react';
 import { InteractiveChecklist } from './interactive-checklist';
 import { ZoomableFigure, ZoomableImage } from './lightbox';
-import { Shots, VisualLibrary } from './visual-library';
+import { Shots } from './visual-library';
 import { Campaigns } from '@/components/campaigns';
 import { BrandCards } from '@/components/brand-cards';
 import { AllLibrary } from '@/components/all-library';
-import { VideoShots, VisualVideos } from './visual-videos';
+import { VideoShots } from './visual-videos';
 import {
   ColorSwatchPalette,
   OverprintDiagram,
@@ -129,8 +129,6 @@ export function getMDXComponents(components?: MDXComponents) {
     img: MdxImage,
     DocFigure,
     Shots,
-    VisualLibrary,
-    VisualVideos,
     VideoShots,
     Campaigns,
     BrandCards,

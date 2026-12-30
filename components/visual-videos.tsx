@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import data from '@/lib/visual-videos.json';
 import { CampaignNote } from './campaigns';
-import { Pick } from './controls';
 
 type Video = (typeof data)[number];
 
@@ -58,28 +57,6 @@ export function VideoShots({ ids, link = true }: { ids: string[]; link?: boolean
       {items.map((v) => (
         <VideoCard key={v.yt} v={v} link={link} />
       ))}
-    </div>
-  );
-}
-
-/** Videos embedded in brands' press releases. Loads YouTube only when tapped. */
-export function VisualVideos() {
-  const brands = [...new Set(data.map((d) => d.brand))].sort();
-  const [brand, setBrand] = useState('');
-  const items = data.filter((d) => !brand || d.brand === brand);
-
-  return (
-    <div className="not-prose">
-      <div className="flex items-center gap-2 text-sm">
-        Brand
-        <Pick aria-label="Brand" all="All" options={brands} value={brand} onChange={setBrand} />
-      </div>
-      <p className="my-3 text-sm text-fd-muted-foreground">{items.length} videos</p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {items.map((v) => (
-          <VideoCard key={v.yt} v={v} />
-        ))}
-      </div>
     </div>
   );
 }

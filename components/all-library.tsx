@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import shorts from '@/lib/campaign-shorts.json';
 import pictures from '@/lib/visual-library.json';
@@ -40,6 +40,11 @@ export function AllLibrary() {
   const [picked, setPicked] = useState<Picked>({});
   const [limit, setLimit] = useState(STEP);
   const { show, type, brand, year } = picked;
+
+  // Links elsewhere on the site can ask for the films only.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('show') === 'films') setPicked({ show: 'Films' });
+  }, []);
 
   /** Any change of filter starts the list again from the top. */
   const change = (next: Picked) => {
