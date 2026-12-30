@@ -8,7 +8,7 @@ import { Pick } from './controls';
 type Video = (typeof data)[number];
 
 /** One video. Loads YouTube only when tapped. */
-function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
+export function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 min-w-0">

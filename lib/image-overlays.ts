@@ -5,6 +5,18 @@ export const OVERLAYS = [
   { id: 'values', label: 'Values' },
   { id: 'squint', label: 'Squint' },
   { id: 'notan', label: 'Notan' },
+  { id: 'falsecolor', label: 'False colour' },
+] as const;
+
+/** Light bands of the false-colour view, in nits on a 100-nit SDR display (gamma 2.4). */
+export const NITS_BANDS = [
+  { label: '< 0.5', below: 0.5, rgb: [24, 24, 60] },
+  { label: '0.5–2', below: 2, rgb: [37, 60, 140] },
+  { label: '2–10', below: 10, rgb: [40, 140, 170] },
+  { label: '10–30', below: 30, rgb: [90, 180, 90] },
+  { label: '30–60', below: 60, rgb: [230, 200, 60] },
+  { label: '60–90', below: 90, rgb: [240, 130, 50] },
+  { label: '> 90', below: Infinity, rgb: [235, 60, 60] },
 ] as const;
 
 export type OverlayId = (typeof OVERLAYS)[number]['id'];
@@ -55,7 +67,14 @@ export function renderOverlay(img: HTMLImageElement, id: Exclude<OverlayId, 'non
     px[i * 4 + 3] = 255;
   };
 
-  if (id === 'values') {
+  if (id === 'falsecolor') {
+    const linear = Float32Array.from({ length: 256 }, (_, v) => Math.pow(v / 255, 2.4));
+    for (let i = 0; i < n; i++) {
+      const nits = 100 * (0.2126 * linear[px[i * 4]] + 0.7152 * linear[px[i * 4 + 1]] + 0.0722 * linear[px[i * 4 + 2]]);
+      const [r, g, b] = NITS_BANDS.find((band) => nits < band.below)!.rgb;
+      put(i, r, g, b);
+    }
+  } else if (id === 'values') {
     for (let i = 0; i < n; i++) put(i, luma[i], luma[i], luma[i]);
   } else if (id === 'squint') {
     const soft = blur(luma, w, h, Math.max(1, Math.round(short * 0.015)));

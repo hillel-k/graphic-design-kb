@@ -7,6 +7,7 @@ import { ZoomableFigure, ZoomableImage } from './lightbox';
 import { Shots, VisualLibrary } from './visual-library';
 import { Campaigns } from '@/components/campaigns';
 import { BrandCards } from '@/components/brand-cards';
+import { AllLibrary } from '@/components/all-library';
 import { VideoShots, VisualVideos } from './visual-videos';
 import {
   ColorSwatchPalette,
@@ -133,6 +134,7 @@ export function getMDXComponents(components?: MDXComponents) {
     VideoShots,
     Campaigns,
     BrandCards,
+    AllLibrary,
     ColorSwatchPalette,
     OverprintDiagram,
     BleedTrimDiagram,

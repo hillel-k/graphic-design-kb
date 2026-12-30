@@ -13,7 +13,7 @@ const embed = (p: Post) =>
     : `https://platform.twitter.com/embed/Tweet.html?id=${p.post}`;
 
 /** One social post. Nothing loads from the platform until tapped. */
-function PostCard({ p }: { p: Post }) {
+export function PostCard({ p }: { p: Post }) {
   const [open, setOpen] = useState(false);
   return (
     <figure className="m-0 mt-4 max-w-sm">
@@ -46,7 +46,7 @@ function PostCard({ p }: { p: Post }) {
 type Short = (typeof shorts)[number];
 
 /** One vertical film from the brand's YouTube channel. Plays when tapped. */
-function ShortCard({ s }: { s: Short }) {
+export function ShortCard({ s }: { s: Short }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 min-w-0">

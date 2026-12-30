@@ -9,7 +9,7 @@ import { Choice, Pick } from './controls';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Item = (typeof data)[number];
 
-function Card({ item, link = true }: { item: Item; link?: boolean }) {
+export function Card({ item, link = true }: { item: Item; link?: boolean }) {
   return (
     <figure className="m-0 min-w-0">
       <div className="[&>button]:my-0">

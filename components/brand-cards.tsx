@@ -1,7 +1,12 @@
+'use client';
+
 import Link from 'next/link';
+import { useMemo } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
+import { picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
+import { LetterRail } from './letter-rail';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -13,12 +18,14 @@ const OWN: Record<string, string[]> = {
 const picture = new Map(library.map((d) => [d.n, `${BASE}/images/library/${d.id}.jxl`]));
 
 /** Up to four pictures: one from each release first, newest first, then the rest. */
-function cover(slug: string) {
+function cover(slug: string, type: TypeId) {
   const releases = campaigns.filter((c) => c.slug === slug);
-  const numbers = [...releases.flatMap((c) => c.pics.slice(0, 1)), ...releases.flatMap((c) => c.pics.slice(1))];
-  const shots = [...(OWN[slug] ?? []).map((p) => BASE + p), ...numbers.map((n) => picture.get(n))].filter((s): s is string => Boolean(s));
+  const each = releases.map((c) => picturesOf(c, type));
+  const numbers = [...each.flatMap((p) => p.slice(0, 1)), ...each.flatMap((p) => p.slice(1))];
+  const own = type ? [] : (OWN[slug] ?? []);
+  const shots = [...own.map((p) => BASE + p), ...numbers.map((n) => picture.get(n))].filter((s): s is string => Boolean(s));
   if (shots.length) return shots.slice(0, 4);
-  // A brand with films only: use a frame from each.
+  // Films only: use a frame from each.
   return releases
     .flatMap((c) => c.videos)
     .filter((id) => videos.some((v) => v.yt === id))
@@ -26,29 +33,44 @@ function cover(slug: string) {
     .map((id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
 }
 
-const brands = [...new Map(campaigns.map((c) => [c.slug, c.brand]))]
-  .map(([slug, name]) => {
-    const releases = campaigns.filter((c) => c.slug === slug);
-    return {
+const count = (n: number, word: string) => (n ? `${n} ${word}${n > 1 ? 's' : ''}` : null);
+const names = [...new Map(campaigns.map((c) => [c.slug, c.brand]))].sort((a, b) => a[1].localeCompare(b[1], 'en'));
+
+/** The brands that have something of the chosen type. */
+function brandsFor(type: TypeId) {
+  return names.flatMap(([slug, name]) => {
+    let releases = campaigns.filter((c) => c.slug === slug);
+    if (type === 'film') releases = releases.filter((c) => c.videos.length);
+    else if (type) releases = releases.filter((c) => picturesOf(c, type).length);
+    if (!releases.length) return [];
+    return [{
       slug,
       name,
+      letter: name[0].toUpperCase(),
       releases: releases.length,
-      pictures: releases.reduce((sum, c) => sum + c.pics.length, 0),
-      films: releases.reduce((sum, c) => sum + c.videos.length, 0),
-      shots: cover(slug),
-    };
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-
-const count = (n: number, word: string) => (n ? `${n} ${word}${n > 1 ? 's' : ''}` : null);
+      pictures: releases.reduce((sum, c) => sum + picturesOf(c, type).length, 0),
+      films: type && type !== 'film' ? 0 : releases.reduce((sum, c) => sum + c.videos.length, 0),
+      shots: cover(slug, type),
+    }];
+  });
+}
 
 /** One card per brand, its cover made from the pictures inside. */
 export function BrandCards() {
+  const [type, setType] = useType();
+  const brands = useMemo(() => brandsFor(type), [type]);
+  const letters = [...new Set(brands.map((b) => b.letter))];
+  const jump = (letter: string) => document.getElementById(`brands-${letter}`)?.scrollIntoView({ block: 'start' });
+
   return (
-    <div className="not-prose my-6">
+    <div className="not-prose my-6 max-sm:pr-5">
+      <div className="mb-3">
+        <TypeFilter value={type} onChange={setType} results={`${brands.length} brands`} />
+      </div>
+      <LetterRail letters={letters} onPick={jump} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {brands.map((b) => (
-          <Link key={b.slug} href={`/reference/campaigns/${b.slug}`} className="group min-w-0 overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/40">
+        {brands.map((b, i) => (
+          <Link key={b.slug} prefetch={false} id={brands[i - 1]?.letter === b.letter ? undefined : `brands-${b.letter}`} href={`/reference/campaigns/${b.slug}${type ? `?type=${type}` : ''}`} className="scroll-mt-24 group min-w-0 overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/40">
             {/* One picture fills the cover, two sit side by side, three put the first one large. */}
             <div className={`grid aspect-[4/3] gap-px bg-fd-border ${b.shots.length > 1 ? 'grid-cols-2' : ''} ${b.shots.length > 2 ? 'grid-rows-2' : 'grid-rows-1'}`}>
               {b.shots.length === 0 && <span className="flex items-center justify-center bg-fd-muted text-[11px] text-fd-muted-foreground">No pictures yet</span>}

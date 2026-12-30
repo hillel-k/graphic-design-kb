@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 import { Layers, Maximize2, Minus, Plus, X } from 'lucide-react';
-import { OVERLAYS, renderOverlay, type OverlayId } from '@/lib/image-overlays';
+import { NITS_BANDS, OVERLAYS, renderOverlay, type OverlayId } from '@/lib/image-overlays';
 import { useBackToClose } from '@/lib/use-back-to-close';
 
 const MAX_ZOOM = 6;
@@ -199,7 +199,7 @@ export function LightboxModal({
     }
   };
 
-  const fade = shown ? 'opacity-100' : 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100';
+  const fade = shown ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100';
   const round = 'inline-flex size-12 items-center justify-center rounded-full border border-white/20 bg-zinc-900/85 text-white active:bg-zinc-700 disabled:opacity-40';
 
   return createPortal(
@@ -271,12 +271,24 @@ export function LightboxModal({
             </div>
           )}
         </div>
+        {/* In the same column as the buttons, so the dots can never cover them. */}
+        {pager && <div className="pointer-events-auto max-w-full self-center px-3">{pager}</div>}
         <div className={`w-full bg-zinc-950/80 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[12px] leading-snug text-zinc-300 transition-opacity ${fade}`}>
           {footer || title}
         </div>
       </div>
 
-      {pager && <div className={`absolute inset-x-0 flex justify-center transition-[bottom] ${shown ? 'bottom-20' : 'bottom-16'}`}>{pager}</div>}
+      {overlay.id === 'falsecolor' && (
+        <div className="pointer-events-none absolute left-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+2.5rem)] flex flex-col gap-1 rounded-xl bg-zinc-900/85 px-3 py-2 text-[12px] text-white">
+          <span className="font-semibold">Nits on a 100-nit screen</span>
+          {NITS_BANDS.map((b) => (
+            <span key={b.label} className="flex items-center gap-2">
+              <span className="size-3 rounded-sm" style={{ background: `rgb(${b.rgb.join(',')})` }} />
+              {b.label}
+            </span>
+          ))}
+        </div>
+      )}
 
       {overlay.id !== 'none' && (
         <div className="pointer-events-none absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-white">
@@ -297,7 +309,7 @@ export function LightboxModal({
 /** One dot per version; the current one is longer. */
 function Dots({ count, at, onPick }: { count: number; at: number; onPick: (i: number) => void }) {
   return (
-    <div className="flex justify-center">
+    <div className="flex flex-wrap justify-center">
       {Array.from({ length: count }, (_, i) => (
         <button key={i} type="button" onClick={() => onPick(i)} aria-label={`Version ${i + 1} of ${count}`} aria-current={i === at} className="group/dot flex h-8 items-center px-1">
           <span className="block h-2 w-2 rounded-full bg-white/40 transition-all group-aria-[current=true]/dot:w-5 group-aria-[current=true]/dot:bg-white" />
@@ -442,6 +454,7 @@ export function ZoomableImage({
           src={src}
           alt={alt || ''}
           loading="lazy"
+          decoding="async"
           className={`m-0 block w-full object-cover ${className || ''}`}
         />
         <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs">
@@ -450,17 +463,12 @@ export function ZoomableImage({
         </span>
       </button>
 
-      <LightboxModal
-        open={open}
-        onClose={() => setOpen(false)}
-        title={alt || 'Image'}
-      >
-        <img
-          src={src}
-          alt={alt || ''}
-          className="mx-auto block max-h-[100dvh] w-full object-contain"
-        />
-      </LightboxModal>
+      {/* Only built when asked for: a library page holds hundreds of these. */}
+      {open && (
+        <LightboxModal open onClose={() => setOpen(false)} title={alt || 'Image'}>
+          <img src={src} alt={alt || ''} className="mx-auto block max-h-[100dvh] w-full object-contain" />
+        </LightboxModal>
+      )}
     </>
   );
 }

@@ -5,6 +5,7 @@ import campaigns from '@/lib/campaigns.json';
 import { BrandAccounts, CampaignPosts, CampaignShorts } from './social-posts';
 import { Shots } from './visual-library';
 import { VideoShots } from './visual-videos';
+import { picturesOf, TypeFilter, useType } from './campaign-filter';
 
 function sourceLabel(page: string) {
   if (page.includes('prtimes.')) return 'Read the press release (Japanese)';
@@ -14,29 +15,39 @@ function sourceLabel(page: string) {
 
 /** One brand's releases, newest first. */
 export function Campaigns({ brand }: { brand: string }) {
+  const [type, setType] = useType();
+  const releases = campaigns
+    .filter((c) => c.slug === brand)
+    .map((c) => ({ ...c, shown: picturesOf(c, type) }))
+    .filter((c) => !type || (type === 'film' ? c.videos.length : c.shown.length));
+
   return (
     <div className="not-prose space-y-10">
+      <TypeFilter value={type} onChange={setType} results={`${releases.length} release${releases.length === 1 ? '' : 's'}`} />
       <BrandAccounts brand={brand} />
-      {campaigns
-        .filter((c) => c.slug === brand)
-        .map((c) => (
-          <section key={c.id} id={c.id} className="scroll-mt-20">
-            <p className="text-xs text-fd-muted-foreground">
-              {c.type} · {c.date}
-            </p>
-            <h2 className="text-lg font-semibold">{c.name}</h2>
-            <p className="mt-1">{c.idea}</p>
-            <p className="mt-1 text-sm">
-              <a href={c.page} target="_blank" rel="noreferrer" className="underline">
-                {sourceLabel(c.page)}
-              </a>
-            </p>
-            {c.pics.length > 0 && <Shots n={c.pics} link={false} />}
-            {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
-            <CampaignShorts brand={brand} campaign={c.id} />
-            <CampaignPosts brand={brand} campaign={c.id} />
-          </section>
-        ))}
+      {releases.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing of this type for this brand.</p>}
+      {releases.map((c) => (
+        <section key={c.id} id={c.id} className="scroll-mt-20">
+          <p className="text-xs text-fd-muted-foreground">
+            {c.type} · {c.date}
+          </p>
+          <h2 className="text-lg font-semibold">{c.name}</h2>
+          <p className="mt-1">{c.idea}</p>
+          <p className="mt-1 text-sm">
+            <a href={c.page} target="_blank" rel="noreferrer" className="underline">
+              {sourceLabel(c.page)}
+            </a>
+          </p>
+          {c.shown.length > 0 && <Shots n={c.shown} link={false} />}
+          {(!type || type === 'film') && (
+            <>
+              {c.videos.length > 0 && <VideoShots ids={c.videos} link={false} />}
+              <CampaignShorts brand={brand} campaign={c.id} />
+              <CampaignPosts brand={brand} campaign={c.id} />
+            </>
+          )}
+        </section>
+      ))}
     </div>
   );
 }
@@ -47,7 +58,7 @@ export function CampaignNote({ page, full }: { page: string; full?: boolean }) {
   if (!c) return null;
   return (
     <span className="block">
-      <Link href={`/reference/campaigns/${c.slug}#${c.id}`} className="font-medium text-fd-foreground underline">
+      <Link prefetch={false} href={`/reference/campaigns/${c.slug}#${c.id}`} className="font-medium text-fd-foreground underline">
         {c.name}
       </Link>
       {full && <span className="block">{c.idea}</span>}
