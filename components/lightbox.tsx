@@ -396,7 +396,7 @@ export function ZoomableFigure({
           </button>
         )}
         {(caption || credit) && (
-          <figcaption className="!m-0 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
+          <figcaption className="!m-0 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground [overflow-wrap:anywhere]">
             {caption && <span className="font-medium text-fd-foreground/85">{caption}</span>}
             {credit && <span className="opacity-75">Credit: {credit}</span>}
           </figcaption>

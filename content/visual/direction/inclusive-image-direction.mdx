@@ -1,30 +1,156 @@
 ---
 title: "Inclusive Image Direction"
-description: "Accessibility beyond colour-vision deficiency."
+description: "Accessibility beyond colour-vision deficiency: contrast on copy and claims, alt text, motion, and the representation of skin tones, for luxury cosmetics."
 ---
-
-<Callout type="warn" title="Planned page: stub">
-  Scaffolded from the gap analysis of the Visual Direction sommaire. Write it from the outline below.
-</Callout>
 
 **Module:** 10 · Critique & Judgement
 
-## Why it matters
+An image that only works for one kind of viewer is a weaker image. Decide these four things at direction stage, when they cost little: **contrast, words that replace the picture, motion, and who is pictured, in what light**.
 
-An image that only reads for one kind of viewer is a weaker image.
+The technical source is [WCAG 2.2](https://www.w3.org/TR/WCAG22/), a standard for **web content**. It does not govern printed packs or posters; there, treat its numbers as a useful floor (our reading). In the EU, the [European Accessibility Act](https://eur-lex.europa.eu/eli/dir/2019/882/oj) covers e-commerce services provided to consumers after 28 June 2025, so check obligations with legal.
 
-## Canonical references to read first
+---
 
-- WCAG contrast guidance
-- Alt text as semiotic translation
-- Motion-sensitivity guidance
+## 1. Contrast: tiny copy, claims, light on dark
 
-## Questions this page must answer
+WCAG [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) (level AA) asks for:
 
-- How do contrast ratios relate to the KB's ΔL budgets?
-- How do you write alt text for a product image?
-- What changes for motion?
+- **4.5:1** for text and images of text.
+- **3:1** for large text: at least 18 pt, or 14 pt bold.
+- No requirement for a logo or brand name, pure decoration, or incidental text inside a photograph.
+- [3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) for interface controls and meaningful graphics.
 
-## Luxury cosmetics lens
+So lettering on a bottle in a packshot is exempt. The line **you** set over the campaign image is not.
 
-Light-on-dark label text, tiny claims copy, and shade names.
+<DocFigure src="/images/visual/direction/inclusive-image-direction/burberry-brit-copy.jpg" alt="Burberry Brit campaign banner: white wordmark and a small white collection line over pale stone, with a model and lipsticks on the right" caption="White copy on pale stone. The small line “2026 London Neutrals Collection” measures roughly 1.5:1 to 2.6:1 on the press file (our estimate, from JPEG pixels), under 4.5:1. The wordmark itself is exempt as a brand name." credit="© Burberry · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000040.000156470.html) · private study" aspect="natural" />
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/armani-prisma-flash.jpg" alt="Armani prisma flash key visual: a model in purple sunglasses with small white product copy at the bottom over the shadow of the neck" caption="White on deep shadow measures about 13:1 (our estimate), so contrast passes. The claim lines are still very hard to read on a phone. A ratio says nothing about size or thin strokes." credit="© Armani beauty · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000174.000031444.html) · private study" aspect="natural" />
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/armani-crema-nera-box.jpg" alt="Armani Crema Nera black jar beside its dark grey box with white product name and a black volume marking" caption="On the box, the white product name reads; the black “50 ml” on dark grey nearly disappears, about 2:1 by our estimate. This is print, so WCAG does not bind it, but a shopper still has to read it." credit="© Armani beauty · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000166.000031444.html) · private study" aspect="natural" />
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/pola-ba-black.jpg" alt="Five glossy black POLA B.A containers with faint grey logos on a black background" caption="Black on black with a faint logo is a deliberate code, and logos are exempt. Do not carry the same grey into shade names, directions or claims." credit="© POLA · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000763.000036737.html) · private study" aspect="natural" />
+
+### How contrast ratios relate to ΔL budgets
+
+This KB talks in **ΔL** steps between touching areas (see [Value keys and contrast budgets](/visual/04-tonal-physics-and-color/value-keys-and-contrast-budgets)). WCAG uses a ratio of relative luminance, (L1 + 0.05) / (L2 + 0.05). The two are not interchangeable: the same ΔL gives different ratios at different places on the scale.
+
+**Our calculation**, in CIELAB L*, from the WCAG formula:
+
+| Background | Text needed for 4.5:1 | L* gap | For 3:1 | L* gap |
+| :--- | :--- | :--- | :--- | :--- |
+| White (L* 100) | L* 50 or darker | about 50 | L* 62 or darker | about 38 |
+| Black (L* 0) | L* 49 or lighter | about 49 | L* 38 or lighter | about 38 |
+| Mid grey (L* 50) | white gives 4.48:1, just short; black gives 4.7:1 | 50 | white or black | 50 |
+
+A step of ΔL* 15, enough to separate two masses in an image, gives only about **1.5:1** (L* 95 against 80). Use ΔL to build the picture and the ratio to check the words.
+
+Over a photograph, measure the **worst** patch behind the letters, not the average. Then, if it fails, move the copy, darken that area in the lighting or retouch, or add a quiet panel.
+
+---
+
+## 2. Claims and shade names
+
+- **Set them as live text** on web where possible. WCAG [1.4.5](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html) (AA) prefers real text to pictures of text, logos excepted. Live text can be resized, translated and read aloud.
+- **Never identify a shade by colour alone.** WCAG [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) (A). Put the name or number beside each swatch, and in the swatch button's accessible name.
+- **Describe the shade in words** (our reading): “Shade 04, warm rose brown, satin” helps more than “shade 04” or a poetic name alone.
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/burberry-eye-quad.jpg" alt="Open gold Burberry palette with four eyeshadows: a matte light terracotta, a shimmering copper, a dark plum and a brick brown" caption="Four shades and no names or numbers in the picture. Fine for a packshot, but the page around it has to say each one in words." credit="© Burberry · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000041.000156470.html) · private study" aspect="natural" />
+
+---
+
+## 3. Alt text: translate the image's job
+
+Alt text is not a caption and not a keyword list. The W3C [decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) asks, in short:
+
+1. Does the image contain words found nowhere else? Include them.
+2. Is it a link or button? Say where it goes or what it does.
+3. Does it add meaning? Describe that meaning briefly.
+4. Is it pure decoration? Use empty alt: `alt=""`.
+
+For an image meant to give an impression, W3C says the [text should convey that impression](https://www.w3.org/WAI/tutorials/images/informative/), and that the author's purpose decides whether it is informative or decorative.
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/guerlain-heure-bleue-iris.jpg" alt="A blonde woman seen from behind, looking over her shoulder among tall blue irises under a sky turning from dusk to night" caption="Guerlain L'Heure Bleue visual. Its job is the mood of a time of day, so the alt text should carry that, not list flowers." credit="© Guerlain · press release image via PR TIMES (prtimes.com/main/html/rd/p/000000350.000018096.html) · private study" aspect="natural" />
+
+Our examples for this picture:
+
+| Where it sits | Alt text |
+| :--- | :--- |
+| Campaign hero | “L'Heure Bleue: a woman looks back over her shoulder among blue irises as dusk turns to night.” |
+| Link to the product page | “Discover the L'Heure Bleue hair mist and body lotion” |
+| Beside a paragraph that already says all of it | `alt=""` |
+| Weak | “Guerlain beautiful luxury perfume woman flowers image” |
+
+**For a packshot:** brand, product, format, size and shade if they are not already in the text beside it.
+
+**For people:** mention skin tone, age or disability when the page is about it (a shade on skin, a casting story), and use the same level of detail for everyone (our reading).
+
+Ask for the alt line in the brief. The person who knows why the picture was made writes it best.
+
+---
+
+## 4. Motion
+
+| Rule | What it says | Level |
+| :--- | :--- | :--- |
+| [2.2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Motion that starts by itself, lasts over five seconds and sits beside other content needs a way to pause, stop or hide it, unless essential. | A |
+| [2.3.1 Three Flashes](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) | Nothing flashes more than three times a second, unless below the flash thresholds. | A |
+| [1.2.2 Captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html) | Prerecorded audio in video is captioned. | A |
+| [2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) | Motion triggered by interaction can be switched off, unless essential. W3C warns of nausea and migraine. | AAA |
+
+Known vestibular triggers include zooming and scaling, spinning, parallax and moving 2D planes in 3D ([WebKit](https://webkit.org/blog/7551/responsive-design-for-motion/)). Sites can read the visitor's `prefers-reduced-motion` setting.
+
+What changes in direction (our reading):
+
+- Every film and animated hero has a **still frame that works alone**. That is the reduced-motion version.
+- No claim appears only in motion or only in sound.
+- Sparkle and strobe on gold, lacquer or liquid get checked against the flash rule.
+- Slow push-ins and parallax are choices with a cost, not free polish.
+- Video that needs what is on screen to be understood may also need [audio description](https://www.w3.org/WAI/media/av/description/).
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/jo-malone-film-frames.jpg" alt="Three frames from a Jo Malone London film: a man beside a bed with the brand name over it, a French bulldog on the bed, the man close up, each with a tiny Japanese subtitle" caption="Three frames from Jo Malone London's Cypress & Grapevine film with Tom Hardy, Japanese release. The subtitles carry the dialogue, but they are very small and sit on the picture: check them at phone width." credit="© Jo Malone London · frames from the brand's YouTube video (youtube.com/watch?v=z7r22Wje4x8) · private study" aspect="natural" />
+
+---
+
+## 5. Skin tones and representation
+
+Camera tools were not neutral. Google writes that [historic bias in camera technology](https://blog.google/products-and-platforms/devices/pixel/image-equity-real-tone-pixel-6-photos/) overlooked people of colour, names over-brightening and desaturating skin as failures, and found stray light washed out darker skin more (a company describing its own product).
+
+The [Monk Skin Tone Scale](https://blog.google/innovation-and-ai/products/monk-skin-tone-scale/) is a 10-shade scale by sociologist Dr. Ellis Monk, released openly by Google in 2022 to test tools and build more representative datasets.
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/google-monk-skin-tone.jpg" alt="A woman with dark curly hair resting her chin on her hand, a selection square on her cheek and a vertical column of ten skin tone swatches on the right" caption="Google's skin tone research visual with the ten Monk tones. Use a scale like this to check the spread of a casting or shade board. It is not a foundation match." credit="© Google · skintone.google · private study" aspect="natural" />
+
+Direction (our reading):
+
+- **Cast the range you sell.** If shades run deep, deep skin appears in the hero work, not only in the swatch row.
+- **Light each person**, not one setup adjusted afterwards. Judge exposure, separation from the background and specular highlights on every face.
+- **Keep the undertone.** Check the grade does not turn deep skin grey or orange, or push all skin toward one warm average.
+- **Keep texture, age and difference** where they are real, and say so in the [retouch brief](/visual/direction/writing-a-retouch-brief).
+- **Watch roles, not only presence.** Who holds the product, who is in focus, who is the background: see [Representation and the gaze](/visual/08-visual-culture-and-iconology/representation-and-the-gaze).
+
+Representation can also be generated, which is not the same as hiring people.
+
+<DocFigure src="/images/visual/direction/inclusive-image-direction/dove-the-code-real-beauty.jpg" alt="Three AI-generated women: one using a wheelchair on a city street, one in a café, one older with grey hair and freckles" caption="These three women do not exist. They are AI output shown in Dove's film The Code (2024). Dove itself pledged not to use AI to create or distort women's images." credit="© Dove / Unilever · stills via NewBeauty (newbeauty.com/dove-promises-no-ai-ads) · private study" aspect="natural" />
+
+Disclosure and limits for generated people: [Directing Generative Imagery](/visual/direction/directing-generative-imagery).
+
+---
+
+## Checklist
+
+- [ ] Copy over images measured at its worst patch: 4.5:1, or 3:1 if large.
+- [ ] Claims and legal lines readable at phone width, not only passing a ratio.
+- [ ] Shade names and numbers in text, never colour alone.
+- [ ] Alt text written from the image's job; decoration has empty alt.
+- [ ] Autoplay can be paused; no flashing; video captioned.
+- [ ] A still version exists for reduced motion.
+- [ ] Casting and shade board checked for range, and each face lit for itself.
+- [ ] Legal asked which accessibility duties apply to this page and market.
+
+## Related
+
+- [Directing Generative Imagery](/visual/direction/directing-generative-imagery)
+- [Writing a retouch brief](/visual/direction/writing-a-retouch-brief)
+- [Perception, contrast and irradiation](/visual/04-tonal-physics-and-color/perception-contrast-irradiation)
+- [Value keys and contrast budgets](/visual/04-tonal-physics-and-color/value-keys-and-contrast-budgets)
+- [Representation and the gaze](/visual/08-visual-culture-and-iconology/representation-and-the-gaze)
+- [Temporal pacing and motion continuity](/visual/06-motion-and-campaigns/temporal-pacing-and-motion-continuity)
