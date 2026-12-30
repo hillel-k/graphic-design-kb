@@ -1,7 +1,7 @@
 'use client';
 
 /* The site's filter: ReUI's shadcn "Filters", one value per attribute. Loaded only on pages that filter. */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ListFilter } from 'lucide-react';
 import { Filters } from './reui/filters/filters';
 import { createFilterQuery } from './reui/filters/filters-query';
@@ -40,6 +40,15 @@ export default function FilterBar({ choices, value, onChange, results }: {
 }) {
   const [query, setQuery] = useState(() => toQuery(value));
 
+  // The button sits above the list. Once that place has scrolled away, a phone keeps it at the bottom left.
+  const place = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting && e.boundingClientRect.top < 0));
+    seen.observe(place.current!);
+    return () => seen.disconnect();
+  }, []);
+
   // Follow a value set from outside, such as the one in the address.
   useEffect(() => {
     setQuery((q) => (same(toPicked(q), value) ? q : toQuery(value)));
@@ -65,15 +74,14 @@ export default function FilterBar({ choices, value, onChange, results }: {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div ref={place} className="flex min-h-11 flex-wrap items-center gap-2">
       <Filters
         fields={fields}
         query={query}
         onQueryChange={change}
         showClear
         trigger={
-          // On a phone the button floats at the bottom left, within reach of the thumb.
-          <Button variant="outline" className="min-h-11 rounded-full px-4 max-sm:fixed max-sm:bottom-[max(1rem,env(safe-area-inset-bottom))] max-sm:left-4 max-sm:z-30 max-sm:bg-fd-card max-sm:shadow-lg">
+          <Button variant="outline" className={`min-h-11 rounded-full bg-fd-card px-4 ${away ? 'max-sm:fixed max-sm:bottom-[max(1rem,env(safe-area-inset-bottom))] max-sm:left-4 max-sm:z-30 max-sm:shadow-lg' : ''}`}>
             <ListFilter className="size-4" aria-hidden />
             Filter
           </Button>
