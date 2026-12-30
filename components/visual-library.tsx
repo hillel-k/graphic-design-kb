@@ -20,7 +20,7 @@ export function Card({ item, link = true }: { item: Item; link?: boolean }) {
       <figcaption className="mt-1 text-xs text-fd-muted-foreground">
         © {item.brand} · {item.date.slice(0, 4)} ·{' '}
         <a href={item.page} target="_blank" rel="noreferrer" className="underline">
-          press release
+          {item.page.includes('prtimes.') ? 'press release' : 'source'}
         </a>
         {link && <CampaignNote page={item.page} />}
       </figcaption>

@@ -1,5 +1,37 @@
 [
  {
+  "id": "2026-12-28-champs-elysees",
+  "brand": "Tiffany & Co.",
+  "slug": "tiffany-co",
+  "date": "2026-12-28",
+  "type": "Store",
+  "name": "Champs-Élysées store",
+  "idea": "A Paris address that sets New York identity against Parisian craft.",
+  "page": "https://www.lvmh.com/en/news-lvmh/tiffany--co-brings-paris-and-new-york-into-dialogue-on-the-champs-elysees",
+  "pics": [
+   2673,
+   2674
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-23-holiday-facades",
+  "brand": "Dior",
+  "slug": "dior",
+  "date": "2026-12-23",
+  "type": "Holiday",
+  "name": "Christmas façades from Les couleurs de la nuit",
+  "idea": "Sylvain Chomet's animated film carried onto the flagship fronts.",
+  "page": "https://www.lvmh.com/en/news-lvmh/dior-imagines-a-christmas-straight-out-of-a-fairy-tale",
+  "pics": [
+   2675,
+   2676,
+   2677,
+   2678
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-12-22-nars-yearly-beauty-awards",
   "brand": "NARS",
   "slug": "nars",
@@ -210,6 +242,24 @@
   "videos": []
  },
  {
+  "id": "2026-12-15-les-fetes",
+  "brand": "Celine",
+  "slug": "celine",
+  "date": "2026-12-15",
+  "type": "Holiday",
+  "name": "Les Fêtes",
+  "idea": "Games at holiday gatherings: still lifes with dice and cards, photographed by Christian Colomer.",
+  "page": "https://www.lvmh.com/en/news-lvmh/celine-the-spirit-of-the-game-for-the-festive-season",
+  "pics": [
+   2679,
+   2680,
+   2681,
+   2682,
+   2683
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-12-14-holiday-pop-up-osaka-dec-2026",
   "brand": "Bulgari",
   "slug": "bulgari",
@@ -220,6 +270,29 @@
   "page": "https://prtimes.com/main/html/rd/p/000001909.000005631.html",
   "pics": [
    1334
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-11-fendi-holiday",
+  "brand": "Fendi",
+  "slug": "fendi",
+  "date": "2026-12-11",
+  "type": "Holiday",
+  "name": "Fendi Holiday",
+  "idea": "Roman celebrations lit and laid out like classical painting, photographed by Elina Kechicheva.",
+  "page": "https://www.lvmh.com/en/news-lvmh/fendi-holiday-maria-grazia-chiuri-celebrates-the-festive-season-through-a-roman-lens",
+  "pics": [
+   2684,
+   2685,
+   2686,
+   2687,
+   2688,
+   2689,
+   2690,
+   2691,
+   2692,
+   2693
   ],
   "videos": []
  },
@@ -580,6 +653,24 @@
   "page": "https://prtimes.com/main/html/rd/p/000003242.000005794.html",
   "pics": [
    2258
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-25-reverso-classic-monoface",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-11-25",
+  "type": "New launch",
+  "name": "Reverso Classic Monoface Small Seconds, pink gold",
+  "idea": "A new pink gold Reverso, shown with a period advertisement.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-reverso-classic-monoface-small-seconds-in-pink-gold/",
+  "pics": [
+   2582,
+   2583,
+   2584,
+   2585,
+   2586
   ],
   "videos": []
  },
@@ -1299,6 +1390,22 @@
   "videos": []
  },
  {
+  "id": "2026-10-19-master-ultra-thin-moon",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-10-19",
+  "type": "New launch",
+  "name": "Master Ultra Thin Moon, pink gold",
+  "idea": "A moon-phase dress watch in pink gold.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-master-ultra-thin-moon-pink-gold/",
+  "pics": [
+   2587,
+   2588,
+   2589
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-10-16-lip-maestro-n-oct-2026",
   "brand": "Armani Beauty",
   "slug": "armani-beauty",
@@ -1412,6 +1519,42 @@
   "idea": "Find the angel that matches you today.",
   "page": "https://prtimes.com/main/html/rd/p/000000191.000032312.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2026-10-15-year-of-the-goat",
+  "brand": "IWC Schaffhausen",
+  "slug": "iwc",
+  "date": "2026-10-15",
+  "type": "Limited edition",
+  "name": "Year of the Goat chronograph",
+  "idea": "A limited chronograph for the lunar Year of the Goat.",
+  "page": "https://press.iwc.com/iwc-welcomes-the-year-of-the-goat-with-limited-edition-chronograph-en/",
+  "pics": [
+   2650,
+   2651,
+   2652,
+   2653
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-10-13-calibre-101-chain",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-10-13",
+  "type": "New launch",
+  "name": "Calibre 101 Chain",
+  "idea": "A jewellery watch built around the small Calibre 101 movement.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-calibre-101-chain/",
+  "pics": [
+   2590,
+   2591,
+   2592,
+   2593,
+   2594,
+   2595
+  ],
   "videos": []
  },
  {
@@ -1728,6 +1871,20 @@
   "videos": []
  },
  {
+  "id": "2026-09-24-art-of-colour",
+  "brand": "Graff",
+  "slug": "graff",
+  "date": "2026-09-24",
+  "type": "Campaign or film",
+  "name": "The art of colour",
+  "idea": "A high jewellery campaign about colour.",
+  "page": "https://press.graff.com/graff-celebrates-the-art-of-colour-in-latest-high-jewellery-campaign/?lang=eng",
+  "pics": [
+   2670
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-18-dog-grooming-experience-daikanyama",
   "brand": "Jo Malone London",
   "slug": "jo-malone-london",
@@ -1861,6 +2018,27 @@
   "videos": []
  },
  {
+  "id": "2026-09-15-ingenieur-50th",
+  "brand": "IWC Schaffhausen",
+  "slug": "iwc",
+  "date": "2026-09-15",
+  "type": "Limited edition",
+  "name": "Ingenieur Automatic, 50th anniversary",
+  "idea": "Fifty years of Gérald Genta's Ingenieur SL.",
+  "page": "https://press.iwc.com/ingenieur-automatic-50th-anniversary-en/",
+  "pics": [
+   2654,
+   2655,
+   2656,
+   2657,
+   2658,
+   2659,
+   2660,
+   2661
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-14-auruboros-public-art-new-york-sept-2026",
   "brand": "Bulgari",
   "slug": "bulgari",
@@ -1946,6 +2124,46 @@
   "pics": [
    1017,
    1019
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-09-duometre-grande-sonnerie",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-09-09",
+  "type": "New launch",
+  "name": "Duometre Grande Complication à Grande Sonnerie",
+  "idea": "A grande sonnerie, shown whole and in the workshop.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-duometre-grande-complication-a-grande-sonnerie/",
+  "pics": [
+   2596,
+   2597,
+   2598,
+   2599,
+   2600,
+   2601,
+   2602,
+   2603
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-09-master-hybris-artistica-945",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-09-09",
+  "type": "New launch",
+  "name": "Master Hybris Artistica Calibre 945",
+  "idea": "A minute repeater with a celestial dial, shown whole and in the workshop.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-master-hybris-artistica-calibre-945-minute-repeater/",
+  "pics": [
+   2604,
+   2605,
+   2606,
+   2607,
+   2608,
+   2609
   ],
   "videos": []
  },
@@ -2036,6 +2254,31 @@
   "videos": []
  },
  {
+  "id": "2026-09-02-robert-pattinson",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-09-02",
+  "type": "Ambassador",
+  "name": "Robert Pattinson",
+  "idea": "Portraits of the actor wearing the watches.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-robert-pattinson/",
+  "pics": [
+   2610,
+   2611,
+   2612,
+   2613,
+   2614,
+   2615,
+   2616,
+   2617,
+   2618,
+   2619,
+   2620,
+   2621
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-01-holiday-2026-glow-bigger-gift-better",
   "brand": "Clarins",
   "slug": "clarins",
@@ -2061,6 +2304,21 @@
   "page": "https://prtimes.com/main/html/rd/p/000000086.000081674.html",
   "pics": [
    1051
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-01-bridal",
+  "brand": "Graff",
+  "slug": "graff",
+  "date": "2026-09-01",
+  "type": "Campaign or film",
+  "name": "Bridal campaign",
+  "idea": "Graff calls them \"the most romantic jewels in the world\".",
+  "page": "https://press.graff.com/graff-presents-the-most-romantic-jewels-in-the-world-in-new-bridal-campaign/?lang=eng",
+  "pics": [
+   2671,
+   2672
   ],
   "videos": []
  },
@@ -2156,6 +2414,31 @@
   "videos": []
  },
  {
+  "id": "2026-08-28-reverso-turner-series",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-08-28",
+  "type": "Limited edition",
+  "name": "Reverso Tribute Enamel, Turner series",
+  "idea": "Paintings of Venice reproduced in enamel on the back of the case.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-reverso-tribute-enamel-turner-series/",
+  "pics": [
+   2622,
+   2623,
+   2624,
+   2625,
+   2626,
+   2627,
+   2628,
+   2629,
+   2630,
+   2631,
+   2632,
+   2633
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-27-serum-silk-foundation-sept-2026",
   "brand": "Bobbi Brown",
   "slug": "bobbi-brown",
@@ -2198,6 +2481,27 @@
    2138,
    2139,
    2140
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-27-f1-team-watch",
+  "brand": "IWC Schaffhausen",
+  "slug": "iwc",
+  "date": "2026-08-27",
+  "type": "New launch",
+  "name": "F1 team watch, purple dial",
+  "idea": "A purple-dial team watch, a tribute to the Singapore Grand Prix.",
+  "page": "https://press.iwc.com/iwc-unveils-new-f1-team-watch-with-purple-dial-tribute-to-the-singapore-grand-prix-en/",
+  "pics": [
+   2662,
+   2663,
+   2664,
+   2665,
+   2666,
+   2667,
+   2668,
+   2669
   ],
   "videos": []
  },
@@ -2561,6 +2865,25 @@
   "videos": []
  },
  {
+  "id": "2026-07-20-rendez-vous",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-07-20",
+  "type": "New launch",
+  "name": "Rendez-Vous Night & Day and Hour-Minute",
+  "idea": "Two Rendez-Vous watches, shown with a period advertisement.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-the-rendez-vous-jewellery-night--day-and-rendez-vous-hour-minute/",
+  "pics": [
+   2634,
+   2635,
+   2636,
+   2637,
+   2638,
+   2639
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-07-10-genifique-ultimate-campaign-with-akari-takaishi",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -2631,6 +2954,25 @@
   "page": "https://prtimes.com/main/html/rd/p/000000172.000025416.html",
   "pics": [
    218
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-07-07-iu",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-07-07",
+  "type": "Ambassador",
+  "name": "IU",
+  "idea": "Portraits of the singer and actor wearing the watches.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-iu/",
+  "pics": [
+   2640,
+   2641,
+   2642,
+   2643,
+   2644,
+   2645
   ],
   "videos": []
  },
@@ -2716,6 +3058,23 @@
   "page": "https://prtimes.com/main/html/rd/p/000000183.000032312.html",
   "pics": [
    1417
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-22-polaris-date",
+  "brand": "Jaeger-LeCoultre",
+  "slug": "jaeger-lecoultre",
+  "date": "2026-06-22",
+  "type": "New launch",
+  "name": "Polaris Date",
+  "idea": "A blue-dial sports watch.",
+  "page": "https://press.jaeger-lecoultre.com/introducing-polaris-date/",
+  "pics": [
+   2646,
+   2647,
+   2648,
+   2649
   ],
   "videos": []
  },
