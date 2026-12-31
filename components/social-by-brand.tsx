@@ -10,7 +10,7 @@ import language from '@/lib/social-language.json';
 import socialTags from '@/lib/social-tags.json';
 import socialSlides from '@/lib/social-slides.json';
 import { PostSlides } from './post-slides';
-import { ChevronDown } from 'lucide-react';
+import { ArrowUpDown, ChevronDown } from 'lucide-react';
 import { LoadMore } from './load-more';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { Button } from './ui/button';
@@ -180,8 +180,8 @@ export function SocialByBrand() {
     const open = searchable.filter((e) => matches(e, { ...picked, [id]: [] }, asked));
     return (
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant={on.length ? 'default' : 'outline'} />}>
-          {on.length === 1 ? on[0] : on.length ? `${label} · ${on.length}` : label}
+        <DropdownMenuTrigger render={<Button variant={on.length ? 'secondary' : 'outline'} className={`h-10 gap-2 px-3 ${on.length ? 'min-w-0 shrink' : ''}`} />}>
+          <span className="truncate">{on.length === 1 ? on[0] : on.length ? `${label} · ${on.length}` : label}</span>
           <ChevronDown aria-hidden />
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-60">
@@ -204,7 +204,7 @@ export function SocialByBrand() {
   const meanings = [...language.made, ...language.moves].filter((m) => [...(picked.made ?? []), ...(picked.move ?? [])].includes(m.name));
 
   return (
-    <div className="not-prose my-6 space-y-3">
+    <div className="not-prose my-4 space-y-4">
       <LibrarySearch
         groups={groups}
         entries={searchable}
@@ -214,28 +214,32 @@ export function SocialByBrand() {
         results={`${posts.length} posts · ${found.length} of ${entries.length} pictures and videos`}
         placeholder="making of guerlain, carousel…"
         label="Search social posts"
+        own={['made', 'move']}
+        tools={
+          <div className="flex items-center gap-2">
+          {menu('made', 'Made as', language.made)}
+          {menu('move', 'What it does', language.moves)}
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" className="ms-auto h-10 min-w-10 gap-2 px-3 text-fd-muted-foreground" />} aria-label={`Sort: ${sort}`}>
+                  {/* On a phone the icon alone keeps the row on one line. */}
+                  <ArrowUpDown aria-hidden />
+                  <span className="max-sm:hidden">{sort}</span>
+                </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-36">
+              <DropdownMenuRadioGroup value={sort}>
+                {SORTS.map((o) => (
+                  <DropdownMenuRadioItem key={o} value={o} onClick={() => order(o)} closeOnClick className="min-h-9">
+                    {o}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        }
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {menu('made', 'Made as', language.made)}
-        {menu('move', 'What it does', language.moves)}
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" className="ms-auto" />} aria-label={`Sort: ${sort}`}>
-            {sort}
-            <ChevronDown aria-hidden />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-36">
-            <DropdownMenuRadioGroup value={sort}>
-              {SORTS.map((o) => (
-                <DropdownMenuRadioItem key={o} value={o} onClick={() => order(o)} closeOnClick className="min-h-9">
-                  {o}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
       {meanings.map((m) => (
-        <p key={m.name} className="text-sm">
+        <p key={m.name} className="text-xs text-fd-muted-foreground">
           <strong>{m.name}.</strong> {m.what}
         </p>
       ))}

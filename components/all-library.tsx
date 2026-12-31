@@ -94,7 +94,7 @@ export function AllLibrary() {
   const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
 
   return (
-    <div className="not-prose space-y-3">
+    <div className="not-prose my-4 space-y-4">
       <LibrarySearch groups={groups} entries={searchable} picked={picked} query={query} onChange={change} results={`${found.length} of ${entries.length}`} />
       {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a word or a filter.</p>}
       <Masonry>

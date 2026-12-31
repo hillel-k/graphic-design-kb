@@ -1,7 +1,7 @@
 'use client';
 
 /* One search box for the Library: type loosely ("packshot blue"), or browse menu › value. */
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronRight, Search, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from './ui/command';
@@ -34,7 +34,7 @@ export function matches(e: Searchable, picked: Picked, query: string) {
   );
 }
 
-export default function LibrarySearch({ groups, entries, picked, query, onChange, results, placeholder = 'packshot blue, dark model…', label = 'Search the library' }: {
+export default function LibrarySearch({ groups, entries, picked, query, onChange, results, placeholder = 'packshot blue, dark model…', label = 'Search the library', tools, own = [] }: {
   groups: Group[];
   entries: Searchable[];
   picked: Picked;
@@ -43,6 +43,10 @@ export default function LibrarySearch({ groups, entries, picked, query, onChange
   results: string;
   placeholder?: string;
   label?: string;
+  /** Controls set on their own row, between the box and the count. */
+  tools?: ReactNode;
+  /** Groups whose choice already shows on one of those controls, so they get no chip. */
+  own?: string[];
 }) {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState('');
@@ -114,12 +118,13 @@ export default function LibrarySearch({ groups, entries, picked, query, onChange
     </CommandItem>
   );
 
-  const chips = groups.flatMap((g) => (picked[g.id] ?? []).map((v) => ({ g, v })));
+  const chosen = groups.flatMap((g) => (picked[g.id] ?? []).map((v) => ({ g, v })));
+  const chips = chosen.filter(({ g }) => !own.includes(g.id));
 
   return (
     <div ref={box} className="space-y-2" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       {/* The words filter here, not inside Command: it only lists what it is given. */}
-      <Command shouldFilter={false} label={label} className="h-auto border border-fd-border **:data-[slot=input-group]:h-11!">
+      <Command shouldFilter={false} label={label} className="h-auto border border-fd-border p-0 **:data-[slot=command-input-wrapper]:p-0 **:data-[slot=input-group]:h-11! **:data-[slot=input-group]:border-0 **:data-[slot=input-group]:bg-transparent">
         <CommandInput
           ref={input}
           value={query}
@@ -162,19 +167,21 @@ export default function LibrarySearch({ groups, entries, picked, query, onChange
         )}
       </Command>
 
-      <div className="flex flex-wrap items-center gap-2">
+      {tools}
+
+      {/* The count and what narrows it, small and quiet under the controls. */}
+      <div className="flex min-h-8 flex-wrap items-center gap-2 text-xs text-fd-muted-foreground">
+        <span className="tabular-nums">{results}</span>
         {chips.map(({ g, v }) => (
-          <Button key={`${g.id}:${v}`} variant="outline" onClick={() => toggle(g, v)} aria-label={`Remove ${g.label}: ${v}`} className="min-h-9 rounded-full">
+          <Button key={`${g.id}:${v}`} variant="secondary" onClick={() => toggle(g, v)} aria-label={`Remove ${g.label}: ${v}`} className="h-8 gap-1 rounded-full px-3 text-xs">
             <span className="text-fd-muted-foreground">{g.label}</span>
-            <ChevronRight className="size-3 text-fd-muted-foreground" aria-hidden />
             {v}
-            <X className="size-3.5 text-fd-muted-foreground" aria-hidden />
+            <X className="size-3 text-fd-muted-foreground" aria-hidden />
           </Button>
         ))}
-        <span className="text-sm text-fd-muted-foreground">{results}</span>
-        {(query || chips.length > 0) && (
-          <Button variant="link" onClick={() => onChange({}, '')} className="ms-auto min-h-9">
-            Clear
+        {(query || chosen.length > 0) && (
+          <Button variant="link" onClick={() => onChange({}, '')} className="ms-auto h-8 px-0 text-xs">
+            Clear all
           </Button>
         )}
       </div>

@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Maximize2, Play, Volume2, VolumeX } from 'lucide-react';
 import { AspectRatio } from './ui/aspect-ratio';
+import { Picture } from './picture';
+import { Skeleton } from './ui/skeleton';
 import { Button } from './ui/button';
 import { Slider } from './ui/slider';
 import { useOneAtATime } from './use-one-at-a-time';
@@ -109,9 +111,9 @@ export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title
                 onLoadedMetadata={(e) => setLength(e.currentTarget.duration)}
               />
             )}
+            {bare && !length && <Skeleton aria-hidden className="pointer-events-none absolute inset-0 rounded-none" />}
             {!started && !bare && poster && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Picture
                 src={poster}
                 alt=""
                 loading="lazy"

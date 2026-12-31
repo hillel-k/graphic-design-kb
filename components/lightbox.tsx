@@ -1,5 +1,6 @@
 'use client';
 
+import { Picture } from './picture';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
@@ -450,7 +451,7 @@ export function ZoomableImage({
         aria-label={`Expand image: ${alt || 'illustration'}`}
         className="group relative my-6 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-fd-border text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
       >
-        <img
+        <Picture
           src={src}
           alt={alt || ''}
           loading="lazy"
