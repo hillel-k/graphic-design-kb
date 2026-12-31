@@ -34,13 +34,15 @@ export function matches(e: Searchable, picked: Picked, query: string) {
   );
 }
 
-export default function LibrarySearch({ groups, entries, picked, query, onChange, results }: {
+export default function LibrarySearch({ groups, entries, picked, query, onChange, results, placeholder = 'packshot blue, dark model…', label = 'Search the library' }: {
   groups: Group[];
   entries: Searchable[];
   picked: Picked;
   query: string;
   onChange: (picked: Picked, query: string) => void;
   results: string;
+  placeholder?: string;
+  label?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState('');
@@ -117,7 +119,7 @@ export default function LibrarySearch({ groups, entries, picked, query, onChange
   return (
     <div ref={box} className="space-y-2" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       {/* The words filter here, not inside Command: it only lists what it is given. */}
-      <Command shouldFilter={false} label="Search the library" className="h-auto border border-fd-border **:data-[slot=input-group]:h-11!">
+      <Command shouldFilter={false} label={label} className="h-auto border border-fd-border **:data-[slot=input-group]:h-11!">
         <CommandInput
           ref={input}
           value={query}
@@ -127,7 +129,7 @@ export default function LibrarySearch({ groups, entries, picked, query, onChange
           }}
           onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
-          placeholder="packshot blue, dark model…"
+          placeholder={placeholder}
           enterKeyHint="search"
           className="text-base"
         />

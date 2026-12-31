@@ -1,0 +1,22 @@
+{
+ "made": [
+  {"name": "Campaign asset", "what": "Studio pictures and films of a launch. The same material could run in print or in a shop."},
+  {"name": "Made for the feed", "what": "Shot or cut for social: behind the scenes, craft, how-to, loops, teasers."},
+  {"name": "Creator or friend", "what": "A named person carries the post: creator, muse, ambassador or guest artist."},
+  {"name": "Event coverage", "what": "Reporting from a launch, a dinner, an exhibition or a trip."}
+ ],
+ "moves": [
+  {"name": "Product hero", "what": "The pack alone, lit and staged. No face.", "examples": ["guerlain/2026-11-04-instagram/8a745117dc", "guerlain/2026-11-28-instagram/6df7b16ab4", "DecVVblIsgk"]},
+  {"name": "Texture & ingredient", "what": "So close that the product stops being an object: cream, oil, a drop, a raw material.", "examples": ["la-prairie/2026-12-01-instagram/69d4d452a7", "la-prairie/2026-11-11-instagram/f528f0acab", "guerlain/2026-12-03-instagram/a916561b69"]},
+  {"name": "Hands on skin", "what": "A gesture shows how it feels or how it is used.", "examples": ["la-prairie/2026-11-09-instagram/ed68cb5dcf", "la-prairie/2026-11-26-instagram/693648a781", "DgNh1ARCC9L-4"]},
+  {"name": "Face & product", "what": "A model or ambassador holds the product by the face.", "examples": ["la-prairie/2026-12-12-instagram/9e331c8bbd", "guerlain/2026-12-28-instagram/a29ae34d9c", "guerlain/2026-10-24-instagram/8574d041ea"]},
+  {"name": "How-to & talk", "what": "Someone explains or shows the steps, with words on screen.", "examples": ["De7EHuVxp6U", "DhkdJlEo63N", "DfuemKSxwYu"]},
+  {"name": "Making of", "what": "Hands of artisans, sets, subtitled voices: how it was made.", "examples": ["guerlain/2026-11-30-instagram/ea17418578", "guerlain/2026-11-07-instagram/e1d0ea936d", "Deyp11zR8O5"]},
+  {"name": "Film & story", "what": "A small narrative: puppet, stop-motion, a short film.", "examples": ["Dgu3ps4IjFc", "DfRMFbEz31X", "DgxdFWzowY1"]},
+  {"name": "Place & world", "what": "Somewhere, with little or no product: a city, a spa, a forest, a set table.", "examples": ["guerlain/2026-11-15-instagram/bd6b3d655b", "la-prairie/2026-11-28-instagram/fc798eb840", "DhdF8qFkerY-2"]},
+  {"name": "Guests", "what": "People photographed at the brand's event, one to a frame.", "examples": ["guerlain/2026-10-16-instagram/e23518e195", "guerlain/2026-10-29-instagram/4cfb826819", "guerlain/2026-10-16-instagram/76258e12cc"]},
+  {"name": "Gifting", "what": "Boxes, ribbons, sets and gift worlds.", "examples": ["la-prairie/2026-12-06-instagram/9a07410f04", "guerlain/2026-11-04-instagram/fe49488060", "DgF0_OAo9QA"]},
+  {"name": "Creator diary", "what": "A named creator in their own day or evening, the product in passing.", "examples": ["la-prairie/2026-11-07-instagram/396eb73d4a", "la-prairie/2026-11-18-instagram/d46bc744f7", "la-prairie/2026-12-27-instagram/253d463f9b"]},
+  {"name": "Teaser", "what": "Announces something still to come.", "examples": ["DfNpvS6RE9M", "De1k3BuILRb", "guerlain/2026-11-14-instagram/d1c8e75d67"]}
+ ]
+}

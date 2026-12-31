@@ -9,7 +9,7 @@ import { Campaigns } from '@/components/campaigns';
 import { BrandCards } from '@/components/brand-cards';
 import { AllLibrary } from '@/components/all-library';
 import { ReferenceHub } from '@/components/reference-hub';
-import { SocialByBrand } from '@/components/social-by-brand';
+import { SocialByBrand, SocialWords } from '@/components/social-by-brand';
 import { VideoShots } from './visual-videos';
 import {
   ColorSwatchPalette,
@@ -137,6 +137,7 @@ export function getMDXComponents(components?: MDXComponents) {
     AllLibrary,
     ReferenceHub,
     SocialByBrand,
+    SocialWords,
     ColorSwatchPalette,
     OverprintDiagram,
     BleedTrimDiagram,

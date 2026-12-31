@@ -10,7 +10,7 @@ type Picture = (typeof library)[number];
 const VISUAL = [
   { href: '/reference/library', title: 'Library', text: 'Search every picture and film' },
   { href: '/reference/campaigns', title: 'Campaigns', text: 'Releases and their ideas, by brand' },
-  { href: '/reference/social', title: 'Social', text: 'What brands post, by brand' },
+  { href: '/reference/social', title: 'Social', text: 'What brands post, and how' },
   { href: '/reference/campaign-lexicon', title: 'Visual lexicon', text: 'What each kind of visual is called, EN / FR' },
 ];
 

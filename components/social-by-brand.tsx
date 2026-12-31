@@ -1,11 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
 import shorts from '@/lib/campaign-shorts.json';
 import posts from '@/lib/social-posts.json';
 import campaigns from '@/lib/campaigns.json';
+import language from '@/lib/social-language.json';
+import socialTags from '@/lib/social-tags.json';
+import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { Button } from './ui/button';
 import { BrandAccounts, PostCard, ShortCard } from './social-posts';
 import { Card } from './visual-library';
@@ -15,92 +18,177 @@ const STEP = 24;
 const names = new Map(campaigns.map((c) => [c.slug, c.brand]));
 const slugs = new Map(campaigns.map((c) => [c.brand, c.slug]));
 
-type Kind = 'Pictures' | 'Videos';
-type Entry = { key: string; brand: string; date: string; kind: Kind; node: () => React.ReactNode };
+type Entry = { key: string; brand: string; date: string; made: string; move: string; format: string[]; node: () => React.ReactNode };
+
+/** By picture id or video id: how it was made, what it does, its formats. */
+const tagged = socialTags as unknown as Record<string, [string, string, string[]] | undefined>;
+const sorted = (key: string) => {
+  const [made = '', move = '', format = []] = tagged[key] ?? [];
+  return { made, move, format };
+};
+
+/** Vertical films are sorted from the film type they already carry. */
+const BY_FILM_TYPE: Record<string, [string, string]> = {
+  'Tutorial': ['Made for the feed', 'How-to & talk'],
+  'Interview & talk': ['Made for the feed', 'How-to & talk'],
+  'Behind the scenes': ['Made for the feed', 'Making of'],
+  'Show & event': ['Event coverage', 'Place & world'],
+  'Product film': ['Campaign asset', 'Product hero'],
+  'Campaign film': ['Campaign asset', 'Film & story'],
+};
 
 /** What brands published on social media: tagged pictures and videos, vertical films and posts. Newest first. */
 const entries: Entry[] = [
   ...library
     .filter((d) => d.tags.includes('Social'))
-    .map((d) => ({ key: d.id, brand: d.brand, date: d.date, kind: 'Pictures' as const, node: () => <Card item={d} /> })),
+    .map((d) => ({ key: d.id, brand: d.brand, date: d.date, ...sorted(d.id), node: () => <Card item={d} /> })),
   ...videos
     .filter((v) => v.tags.includes('Social'))
-    .map((v) => ({ key: v.yt, brand: v.brand, date: v.date, kind: 'Videos' as const, node: () => <VideoCard v={v} /> })),
+    .map((v) => ({ key: v.yt, brand: v.brand, date: v.date, ...sorted(v.yt), node: () => <VideoCard v={v} /> })),
   // A short's campaign id starts with the release date.
-  ...shorts.map((s) => ({ key: s.yt, brand: names.get(s.brand) ?? s.channel, date: s.campaign.slice(0, 10), kind: 'Videos' as const, node: () => <ShortCard s={s} /> })),
-  ...posts.map((p) => ({ key: p.post, brand: names.get(p.brand) ?? p.account, date: p.date, kind: 'Videos' as const, node: () => <PostCard p={p} /> })),
+  ...shorts.map((s) => {
+    const [made = '', move = ''] = BY_FILM_TYPE[s.tags[0]] ?? [];
+    return { key: s.yt, brand: names.get(s.brand) ?? s.channel, date: s.campaign.slice(0, 10), made, move, format: ['Vertical film'], node: () => <ShortCard s={s} /> };
+  }),
+  ...posts.map((p) => ({ key: p.post, brand: names.get(p.brand) ?? p.account, date: p.date, made: '', move: '', format: ['TikTok or X post'], node: () => <PostCard p={p} /> })),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
-/** Brands with the most first. */
-const brands = [...new Set(entries.map((e) => e.brand))]
-  .map((name) => ({ name, count: entries.filter((e) => e.brand === name).length }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'));
+const groups = [
+  { id: 'made', label: 'Made as', options: language.made.map((m) => m.name) },
+  { id: 'move', label: 'What it does', options: language.moves.map((m) => m.name) },
+  { id: 'format', label: 'Format', options: ['Single post', 'Carousel', 'Video under 8 s', 'Video 8 to 30 s', 'Video over 30 s', 'Words on screen', 'Vertical film', 'TikTok or X post'] },
+  { id: 'brand', label: 'Brand', options: [...new Set(entries.map((e) => e.brand))].sort((a, b) => a.localeCompare(b, 'en')) },
+];
+
+const searchable = entries.map((e) => {
+  const values: Record<string, string[]> = { made: [e.made], move: [e.move], format: e.format, brand: [e.brand] };
+  return { ...e, values, text: fold([...Object.values(values).flat(), e.date.slice(0, 4)].join(' | ')) };
+});
+
+/** The names kept in the address, so a selection can be shared. */
+const IN_ADDRESS = ['made', 'move', 'format', 'brand'];
 
 export function SocialByBrand() {
-  const [brand, setBrand] = useState(brands[0]?.name ?? '');
-  const [kind, setKind] = useState<Kind | ''>('');
+  const [picked, setPicked] = useState<Picked>({});
+  const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(STEP);
+  const asked = useDeferredValue(query);
 
-  // ?brand= keeps a chosen brand in the address, so it can be shared.
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get('brand');
-    const found = brands.find((b) => slugs.get(b.name) === asked);
-    if (found) setBrand(found.name);
+    const url = new URLSearchParams(window.location.search);
+    const found: Picked = {};
+    for (const id of IN_ADDRESS) {
+      const value = url.get(id);
+      const group = groups.find((g) => g.id === id)!;
+      const option = group.options.find((o) => o === value || (id === 'brand' && slugs.get(o) === value));
+      if (option) found[id] = [option];
+    }
+    setPicked(found);
   }, []);
 
-  const pick = (name: string) => {
-    setBrand(name);
-    setKind('');
+  const change = (next: Picked, typed: string) => {
+    setPicked(next);
+    setQuery(typed);
     setLimit(STEP);
     const url = new URL(window.location.href);
-    url.searchParams.set('brand', slugs.get(name) ?? '');
+    for (const id of IN_ADDRESS) {
+      const [value, more] = next[id] ?? [];
+      if (value && !more) url.searchParams.set(id, id === 'brand' ? (slugs.get(value) ?? value) : value);
+      else url.searchParams.delete(id);
+    }
     window.history.replaceState(null, '', url);
   };
 
-  const own = entries.filter((e) => e.brand === brand);
-  const shown = own.filter((e) => !kind || e.kind === kind);
-  const count = (k: Kind) => own.filter((e) => e.kind === k).length;
+  const toggle = (id: string, value: string) => {
+    const now = picked[id] ?? [];
+    change({ ...picked, [id]: now.includes(value) ? now.filter((x) => x !== value) : [...now, value] }, query);
+  };
+
+  const found = searchable.filter((e) => matches(e, picked, asked));
+  const brand = picked.brand?.length === 1 ? picked.brand[0] : '';
+
+  /** The make-up of what is shown, as buttons that narrow it. */
+  const mix = (id: 'made' | 'move', label: string, items: { name: string; what: string }[]) => (
+    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
+      <span className="w-full text-xs font-semibold text-fd-muted-foreground">{label}</span>
+      {items.map((m) => {
+        const n = found.filter((e) => e[id] === m.name).length;
+        const on = picked[id]?.includes(m.name) ?? false;
+        if (!n && !on) return null;
+        return (
+          <Button key={m.name} size="sm" variant={on ? 'default' : 'outline'} aria-pressed={on} title={m.what} onClick={() => toggle(id, m.name)}>
+            {m.name} <span className="tabular-nums opacity-60">{Math.round((100 * n) / (found.length || 1))}%</span>
+          </Button>
+        );
+      })}
+    </div>
+  );
+
+  const meanings = [...language.made, ...language.moves].filter((m) => [...(picked.made ?? []), ...(picked.move ?? [])].includes(m.name));
 
   return (
-    <div className="not-prose my-6 space-y-4">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Brand">
-        {brands.map((b) => (
-          <Button key={b.name} size="sm" variant={b.name === brand ? 'default' : 'outline'} aria-pressed={b.name === brand} onClick={() => pick(b.name)}>
-            {b.name} <span className="opacity-60">{b.count}</span>
-          </Button>
-        ))}
-      </div>
-      <BrandAccounts brand={slugs.get(brand) ?? ''} />
-      {count('Pictures') > 0 && count('Videos') > 0 && (
-        <div className="flex gap-2" role="group" aria-label="Kind">
-          {(['', 'Pictures', 'Videos'] as const).map((k) => (
-            <Button
-              key={k}
-              size="sm"
-              variant={k === kind ? 'secondary' : 'ghost'}
-              aria-pressed={k === kind}
-              onClick={() => {
-                setKind(k);
-                setLimit(STEP);
-              }}
-            >
-              {k ? `${k} ${count(k)}` : 'All'}
-            </Button>
-          ))}
-        </div>
-      )}
+    <div className="not-prose my-6 space-y-3">
+      <LibrarySearch
+        groups={groups}
+        entries={searchable}
+        picked={picked}
+        query={query}
+        onChange={change}
+        results={`${found.length} of ${entries.length}`}
+        placeholder="making of guerlain, carousel…"
+        label="Search social posts"
+      />
+      {mix('made', 'Made as', language.made)}
+      {mix('move', 'What it does', language.moves)}
+      {meanings.map((m) => (
+        <p key={m.name} className="text-sm">
+          <strong>{m.name}.</strong> {m.what}
+        </p>
+      ))}
+      {brand && <BrandAccounts brand={slugs.get(brand) ?? ''} />}
+      {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a word or a filter.</p>}
       <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
-        {shown.slice(0, limit).map((e) => (
+        {found.slice(0, limit).map((e) => (
           <div key={e.key} className="min-w-0">
             {e.node()}
+            {e.move && (
+              <p className="mt-0.5 text-xs font-medium">
+                {e.move} · <span className="text-fd-muted-foreground">{e.made}</span>
+              </p>
+            )}
           </div>
         ))}
       </div>
-      {shown.length > limit && (
+      {found.length > limit && (
         <Button variant="outline" className="min-h-11 w-full" onClick={() => setLimit((n) => n + STEP)}>
-          Show more ({shown.length - limit} left)
+          Show more ({found.length - limit} left)
         </Button>
       )}
+    </div>
+  );
+}
+
+/** The vocabulary: each thing a post can do, with three examples. */
+export function SocialWords() {
+  return (
+    <div className="not-prose my-4 space-y-6">
+      {language.moves.map((m) => (
+        <section key={m.name}>
+          <p className="text-sm">
+            <strong>{m.name}.</strong> {m.what}{' '}
+            <a href={`?move=${encodeURIComponent(m.name)}`} className="underline">
+              See all {entries.filter((e) => e.move === m.name).length}
+            </a>
+          </p>
+          <div className="mt-2 grid grid-cols-3 items-start gap-2">
+            {m.examples.map((key) => (
+              <div key={key} className="min-w-0">
+                {entries.find((e) => e.key === key)?.node()}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
