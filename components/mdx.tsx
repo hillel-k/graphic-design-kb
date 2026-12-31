@@ -8,6 +8,7 @@ import { Shots } from './visual-library';
 import { Campaigns } from '@/components/campaigns';
 import { BrandCards } from '@/components/brand-cards';
 import { AllLibrary } from '@/components/all-library';
+import { ReferenceHub } from '@/components/reference-hub';
 import { VideoShots } from './visual-videos';
 import {
   ColorSwatchPalette,
@@ -133,6 +134,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Campaigns,
     BrandCards,
     AllLibrary,
+    ReferenceHub,
     ColorSwatchPalette,
     OverprintDiagram,
     BleedTrimDiagram,

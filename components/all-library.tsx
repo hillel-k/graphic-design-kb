@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import shorts from '@/lib/campaign-shorts.json';
+import colours from '@/lib/picture-colours.json';
 import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
-import { FilterBar, type Picked } from './filter-bar-lazy';
+import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { CGI, FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
 import { PostCard, ShortCard } from './social-posts';
 import { Card } from './visual-library';
@@ -33,45 +34,67 @@ const entries: Entry[] = [
 const brands = [...new Set(entries.map((e) => e.brand))].sort((a, b) => a.localeCompare(b, 'en'));
 const years = [...new Set(entries.map((e) => e.date.slice(0, 4)))].sort().reverse();
 
-const choices = [
-  { id: 'show', label: 'Show', options: ['Pictures', 'Films'] },
+/** Measured from each picture's pixels by scripts/colour-tags.mjs; films have none. */
+const measured = colours as Record<string, { colours: string[]; moods: string[] } | undefined>;
+const MOODS = ['Dark', 'Bright', 'Warm', 'Cool'];
+const COLOURS = ['White', 'Black', 'Grey', 'Beige', 'Brown', 'Red', 'Pink', 'Orange', 'Gold & yellow', 'Green', 'Blue', 'Purple'];
+const releaseName = new Map(campaigns.map((c) => [c.page, c.name]));
+const pageOf = new Map(pictures.map((d) => [d.id, d.page]));
+
+const groups = [
   { id: 'type', label: 'Shot type', options: shots },
-  { id: 'film', label: 'Film type', options: films },
+  { id: 'mood', label: 'Mood', options: MOODS },
+  { id: 'colour', label: 'Colour', options: COLOURS },
   { id: 'tag', label: 'Tag', options: tags },
+  { id: 'film', label: 'Film type', options: films },
   { id: 'brand', label: 'Brand', options: brands },
   { id: 'year', label: 'Year', options: years },
+  { id: 'show', label: 'Show', options: ['Pictures', 'Films'] },
 ];
+
+/** Each entry with its value in every menu, and the words it can be found by. */
+const searchable = entries.map((e) => {
+  const values: Record<string, string[]> = {
+    type: e.tags.filter((t) => shots.includes(t)),
+    mood: measured[e.key]?.moods ?? [],
+    colour: measured[e.key]?.colours ?? [],
+    tag: e.tags.filter((t) => tags.includes(t)),
+    film: e.tags.filter((t) => films.includes(t)),
+    brand: [e.brand],
+    year: [e.date.slice(0, 4)],
+    show: [e.kind === 'film' ? 'Films' : 'Pictures'],
+  };
+  const name = releaseName.get(pageOf.get(e.key) ?? '') ?? '';
+  // A menu's name also finds everything that has a value in it, so typing "mood" empties nothing.
+  const menus = groups.filter((g) => values[g.id].length).map((g) => g.label);
+  return { ...e, values, text: fold([...menus, ...Object.values(values).flat(), ...e.tags, name].join(' | ')) };
+});
 
 export function AllLibrary() {
   const [picked, setPicked] = useState<Picked>({});
+  const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(STEP);
-  const { show, type, film, tag, brand, year } = picked;
+  // The box stays quick to type in while the list catches up.
+  const asked = useDeferredValue(query);
 
   // Links elsewhere on the site can ask for the films only.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('show') === 'films') setPicked({ show: 'Films' });
+    if (new URLSearchParams(window.location.search).get('show') === 'films') setPicked({ show: ['Films'] });
   }, []);
 
-  /** Any change of filter starts the list again from the top. */
-  const change = (next: Picked) => {
+  /** Any change of search starts the list again from the top. */
+  const change = (next: Picked, typed: string) => {
     setPicked(next);
+    setQuery(typed);
     setLimit(STEP);
   };
 
-  const found = entries.filter(
-    (e) =>
-      (!show || e.kind === (show === 'Films' ? 'film' : 'picture')) &&
-      (!type || e.tags.includes(type)) &&
-      (!film || e.tags.includes(film)) &&
-      (!tag || e.tags.includes(tag)) &&
-      (!brand || e.brand === brand) &&
-      (!year || e.date.startsWith(year)),
-  );
+  const found = searchable.filter((e) => matches(e, picked, asked));
 
   return (
     <div className="not-prose space-y-3">
-      <FilterBar choices={choices} value={picked} onChange={change} results={`${found.length} of ${entries.length}`} />
-      {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a filter.</p>}
+      <LibrarySearch groups={groups} entries={searchable} picked={picked} query={query} onChange={change} results={`${found.length} of ${entries.length}`} />
+      {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a word or a filter.</p>}
       <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
         {found.slice(0, limit).map((e) => (
           <div key={e.key} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_240px]">
