@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import library from '@/lib/visual-library.json';
+import videos from '@/lib/visual-videos.json';
 import { filmsOf, picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
 import { LetterRail } from './letter-rail';
 
@@ -15,6 +16,9 @@ const OWN: Record<string, string[]> = {
 };
 
 const picture = new Map(library.map((d) => [d.n, `${BASE}/images/library/${d.id}.jxl`]));
+
+// Films that are files on a brand's own site carry their own still.
+const posters = new Map((videos as { yt: string; poster?: string }[]).map((v) => [v.yt, v.poster]));
 
 /** Up to four pictures: one from each release first, newest first, then the rest. */
 function cover(slug: string, type: TypeId) {
@@ -31,7 +35,7 @@ function cover(slug: string, type: TypeId) {
       return [...films.videos, ...films.shorts];
     })
     .slice(0, 4)
-    .map((id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+    .map((id) => posters.get(id) ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
 }
 
 const count = (n: number, word: string) => (n ? `${n} ${word}${n > 1 ? 's' : ''}` : null);

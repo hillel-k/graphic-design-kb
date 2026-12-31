@@ -4,14 +4,24 @@ import { useState } from 'react';
 import data from '@/lib/visual-videos.json';
 import { CampaignNote } from './campaigns';
 
-type Video = (typeof data)[number];
+// Films are YouTube ids, unless `src` gives a video file on the brand's own site.
+type Video = (typeof data)[number] & { src?: string; poster?: string };
 
 /** One video. Loads YouTube only when tapped. */
 export function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 min-w-0">
-      {playing ? (
+      {v.src ? (
+        <video
+          className="aspect-video w-full rounded-lg border border-fd-border bg-zinc-950"
+          src={v.src}
+          poster={v.poster}
+          controls
+          playsInline
+          preload="none"
+        />
+      ) : playing ? (
         <iframe
           className="aspect-video w-full rounded-lg border border-fd-border"
           src={`https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&playsinline=1`}
@@ -41,7 +51,7 @@ export function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
       <figcaption className="mt-1 text-xs text-fd-muted-foreground">
         © {v.brand} · {v.date} ·{' '}
         <a href={v.page} target="_blank" rel="noreferrer" className="underline">
-          press release
+          {v.page.includes('prtimes.') ? 'press release' : 'source'}
         </a>
         {link && <CampaignNote page={v.page} full />}
       </figcaption>

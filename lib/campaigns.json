@@ -1,5 +1,129 @@
 [
  {
+  "id": "2026-12-31-residences",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-12-31",
+  "type": "Store",
+  "name": "Residences and counters",
+  "idea": "The brand’s own treatment houses and retail corners.",
+  "page": "https://www.biologique-recherche.com/pages/our-residences",
+  "pics": [
+   4383,
+   4384,
+   4385,
+   4386,
+   4387,
+   4388,
+   4389,
+   4390,
+   4391,
+   4392,
+   4393,
+   4394,
+   4395,
+   4396,
+   4405,
+   4406,
+   4407,
+   4408,
+   4409,
+   4410,
+   4424,
+   4432,
+   4433,
+   4434,
+   4435,
+   4465
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-31-world",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-12-31",
+  "type": "Campaign or film",
+  "name": "Brand imagery",
+  "idea": "Pictures from the method, about and skin concern pages.",
+  "page": "https://www.biologique-recherche.com/pages/about-us",
+  "pics": [
+   4397,
+   4398,
+   4399,
+   4400,
+   4401,
+   4402,
+   4403,
+   4404,
+   4415,
+   4416,
+   4417,
+   4418,
+   4419,
+   4420,
+   4421,
+   4422,
+   4423
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-31-holiday",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-12-31",
+  "type": "Holiday",
+  "name": "Holiday season",
+  "idea": "Gift boxes marked with a midnight-blue pompom.",
+  "page": "https://www.biologique-recherche.com/pages/holiday-season",
+  "pics": [
+   4436,
+   4437,
+   4438,
+   4439,
+   4440,
+   4441,
+   4442,
+   4443,
+   4444,
+   4445,
+   4446,
+   4447,
+   4448,
+   4449,
+   4450,
+   4451
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-31-treatments",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-12-31",
+  "type": "Event",
+  "name": "Treatments",
+  "idea": "Hands, masks and instruments in the treatment room.",
+  "page": "https://www.biologique-recherche.com/pages/book-a-treatment",
+  "pics": [
+   4452,
+   4453,
+   4454,
+   4455,
+   4456,
+   4457,
+   4458,
+   4459,
+   4460,
+   4461,
+   4462,
+   4463,
+   4464
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-12-28-champs-elysees",
   "brand": "Tiffany & Co.",
   "slug": "tiffany-co",
@@ -118,6 +242,40 @@
   "pics": [
    2106,
    2107
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-21-the-night-renewal-set",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-12-21",
+  "type": "Limited edition",
+  "name": "The Night Renewal Set",
+  "idea": "A three-step night routine.",
+  "page": "https://augustinusbader.com/products/the-night-renewal-set",
+  "pics": [
+   3293,
+   3294,
+   3295
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-21-the-head-to-toe-essentials",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-12-21",
+  "type": "Limited edition",
+  "name": "Head to Toe Essentials",
+  "idea": "Four full sizes for the whole body.",
+  "page": "https://augustinusbader.com/products/the-head-to-toe-essentials",
+  "pics": [
+   3234,
+   3235,
+   3236,
+   3237,
+   3238
   ],
   "videos": []
  },
@@ -309,6 +467,24 @@
    2349,
    2350,
    2351
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-12-10-osaka-swiss-pristine",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-12-10",
+  "type": "Event",
+  "name": "Swiss Pristine trial week, Osaka",
+  "idea": "The new glacier-inspired line, tried texture by texture, with the Cashmere lip care.",
+  "page": "https://prtimes.com/main/html/rd/p/000000043.000156423.html",
+  "pics": [
+   2694,
+   2695,
+   2696,
+   2697,
+   2698
   ],
   "videos": []
  },
@@ -568,6 +744,23 @@
   "pics": [
    1723,
    1724
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-11-27-cashmere-lip-care",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-11-27",
+  "type": "New launch",
+  "name": "Cashmere Lip Care",
+  "idea": "Cashmere's softness, translated into a lip balm.",
+  "page": "https://prtimes.com/main/html/rd/p/000000042.000156423.html",
+  "pics": [
+   2699,
+   2700,
+   2701,
+   2702
   ],
   "videos": []
  },
@@ -994,6 +1187,21 @@
   "videos": []
  },
  {
+  "id": "2026-11-06-hankyu-umeda-reopening",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-11-06",
+  "type": "Store",
+  "name": "Hankyu Umeda counter reopens",
+  "idea": "A longevity-themed floor with its own treatment room.",
+  "page": "https://prtimes.com/main/html/rd/p/000000041.000156423.html",
+  "pics": [
+   2703,
+   2704
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-11-05-margiela-holiday-2026-november",
   "brand": "Maison Margiela",
   "slug": "maison-margiela",
@@ -1196,6 +1404,21 @@
   "videos": []
  },
  {
+  "id": "2026-10-30-yokohama-takashimaya",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-10-30",
+  "type": "Store",
+  "name": "New counter, Yokohama Takashimaya",
+  "idea": "The house's Montreux origin, opened with a starter kit.",
+  "page": "https://prtimes.com/main/html/rd/p/000000040.000156423.html",
+  "pics": [
+   2705,
+   2706
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-10-29-baignoire-watch-with-clou-de-paris",
   "brand": "Cartier",
   "slug": "cartier",
@@ -1249,6 +1472,24 @@
   "pics": [
    1885,
    1886
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-10-26-festive-kits-2026",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-10-26",
+  "type": "Holiday",
+  "name": "Festive kits 2026",
+  "idea": "Two gift rituals: Swiss Pristine repair and Skin Caviar firmness.",
+  "page": "https://prtimes.com/main/html/rd/p/000000039.000156423.html",
+  "pics": [
+   2707,
+   2708,
+   2709,
+   2710,
+   2711
   ],
   "videos": []
  },
@@ -1586,6 +1827,21 @@
   "videos": []
  },
  {
+  "id": "2026-10-07-vanilla-planifolia",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-10-07",
+  "type": "Campaign or film",
+  "name": "The ritual and Vanilla Planifolia",
+  "idea": "The line told through its vanilla ingredient.",
+  "page": "https://www.miamilivingmagazine.com/post/chanel-highlights-sublimage-skincare-ritual-powered-by-vanilla-planifolia",
+  "pics": [
+   4125,
+   4126
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-10-06-holiday-makeup-cinnamon-glaze",
   "brand": "Dior",
   "slug": "dior",
@@ -1613,6 +1869,18 @@
    1896,
    1897
   ],
+  "videos": []
+ },
+ {
+  "id": "2026-10-02-atelier-series",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-10-02",
+  "type": "Campaign or film",
+  "name": "Atelier Series: skin barrier repair",
+  "idea": "The science behind barrier repair, told as a film.",
+  "page": "https://www.youtube.com/channel/UCiuDD3t3PGJOO5pX5PCaTXQ/shorts",
+  "pics": [],
   "videos": []
  },
  {
@@ -1764,6 +2032,18 @@
   "videos": []
  },
  {
+  "id": "2026-09-30-online-store",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-09-30",
+  "type": "News",
+  "name": "Official online store (Japan)",
+  "idea": "The Skin Caviar world, available from home.",
+  "page": "https://prtimes.com/main/html/rd/p/000000038.000156423.html",
+  "pics": [],
+  "videos": []
+ },
+ {
   "id": "2026-09-29-the-roadster-watch-returns",
   "brand": "Cartier",
   "slug": "cartier",
@@ -1881,6 +2161,20 @@
   "page": "https://press.graff.com/graff-celebrates-the-art-of-colour-in-latest-high-jewellery-campaign/?lang=eng",
   "pics": [
    2670
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-20-holiday-2026",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-09-20",
+  "type": "Holiday",
+  "name": "Holiday 2026: Le Concentré Radiance",
+  "idea": "A limited Sublimage item in the holiday collection.",
+  "page": "https://www.fashionsnap.com/article/chanel-holiday-26/",
+  "pics": [
+   4120
   ],
   "videos": []
  },
@@ -2003,6 +2297,22 @@
   "videos": []
  },
  {
+  "id": "2026-09-16-the-supreme-collection-26",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-09-16",
+  "type": "Holiday",
+  "name": "The Supreme Collection",
+  "idea": "Eleven full sizes as one blue monument.",
+  "page": "https://augustinusbader.com/products/the-supreme-collection-26",
+  "pics": [
+   3425,
+   3426,
+   3427
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-15-prada-lip-jelly",
   "brand": "Prada Beauty",
   "slug": "prada-beauty",
@@ -2113,6 +2423,20 @@
   "videos": []
  },
  {
+  "id": "2026-09-11-night-ritual",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-09-11",
+  "type": "Event",
+  "name": "The night ritual in boutiques",
+  "idea": "Clients invited to try the ritual.",
+  "page": "https://www.miamilivingmagazine.com/post/chanel-invites-clients-to-discover-new-sublimage-nighttime-skincare-ritual",
+  "pics": [
+   4124
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-10-yunah-and-iroha-illit-lip-campaign",
   "brand": "Givenchy",
   "slug": "givenchy",
@@ -2168,6 +2492,21 @@
   "videos": []
  },
  {
+  "id": "2026-09-09-baume-regard",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-09-09",
+  "type": "New launch",
+  "name": "Sublimage L’Extrait Baume Regard",
+  "idea": "An overnight eye balm, paired with the night concentrate.",
+  "page": "https://www.miamilivingmagazine.com/post/chanel-expands-sublimage-skincare-line-with-new-overnight-eye-balm",
+  "pics": [
+   4122,
+   4123
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-09-08-octo-finissimo-vianney-halter-watch-film",
   "brand": "Bulgari",
   "slug": "bulgari",
@@ -2180,6 +2519,22 @@
   "videos": [
    "K9lAWwDQf0A"
   ]
+ },
+ {
+  "id": "2026-09-07-the-new-year-heroes",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-09-07",
+  "type": "Holiday",
+  "name": "New Year Heroes",
+  "idea": "Three full-size icons for a fresh start.",
+  "page": "https://augustinusbader.com/products/the-new-year-heroes",
+  "pics": [
+   3290,
+   3291,
+   3292
+  ],
+  "videos": []
  },
  {
   "id": "2026-09-04-holiday-2026-with-toga-fluid-identity",
@@ -2323,6 +2678,51 @@
   "videos": []
  },
  {
+  "id": "2026-09-01-skin-caviar-concealer-foundation",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-09-01",
+  "type": "Renewal",
+  "name": "Skin Caviar Concealer Foundation",
+  "idea": "Foundation that cares for skin: caviar science meets colour art.",
+  "page": "https://prtimes.com/main/html/rd/p/000000037.000156423.html",
+  "pics": [
+   2712,
+   2713,
+   2714
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-09-01-vivant",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-09-01",
+  "type": "Campaign or film",
+  "name": "Sérum Vivant",
+  "idea": "The house blemish serum, with its campaign visuals.",
+  "page": "https://www.biologique-recherche.com/pages/new-serum-vivant-page",
+  "pics": [
+   4127,
+   4128,
+   4129,
+   4130,
+   4131,
+   4132,
+   4133,
+   4217,
+   4218,
+   4425,
+   4426,
+   4427,
+   4428,
+   4429,
+   4430,
+   4431
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-31-lip-comfort-oil-rosy-grace",
   "brand": "Clarins",
   "slug": "clarins",
@@ -2382,6 +2782,42 @@
    2342
   ],
   "videos": []
+ },
+ {
+  "id": "2026-08-29-les-extraits-night",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-08-29",
+  "type": "Campaign or film",
+  "name": "Les Extraits: when night reveals the sublime",
+  "idea": "The night-time extracts, staged in gold light on black.",
+  "page": "https://www.youtube.com/watch?v=yaUV5dI9I_w",
+  "pics": [
+   4050,
+   4051,
+   4052
+  ],
+  "videos": [
+   "yaUV5dI9I_w",
+   "tpdN6Ri0kUk",
+   "Sq7KAk2ob04"
+  ]
+ },
+ {
+  "id": "2026-08-29-extrait-de-fascia",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-08-29",
+  "type": "Campaign or film",
+  "name": "L’Extrait de Fascia massage",
+  "idea": "A signature massage technique, shown with the product.",
+  "page": "https://www.youtube.com/watch?v=bFTC5rHQMDg",
+  "pics": [
+   4053
+  ],
+  "videos": [
+   "bFTC5rHQMDg"
+  ]
  },
  {
   "id": "2026-08-28-serum-touch-up-concealer-sept-2026",
@@ -2506,6 +2942,20 @@
   "videos": []
  },
  {
+  "id": "2026-08-27-victoria-beckham",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-27",
+  "type": "Campaign or film",
+  "name": "Victoria Beckham collaboration",
+  "idea": "Beckham's make-up, built on Bader's skincare science.",
+  "page": "https://augustinusbader.com/collections/victoria-beckham",
+  "pics": [
+   2873
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-26-le-soin-noir-autumn-set",
   "brand": "Givenchy",
   "slug": "givenchy",
@@ -2535,6 +2985,21 @@
   "videos": []
  },
  {
+  "id": "2026-08-25-daimaru-ashiya",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-08-25",
+  "type": "Store",
+  "name": "New counter, Daimaru Ashiya",
+  "idea": "A counter in a shop made for comparing brands at your own pace.",
+  "page": "https://prtimes.com/main/html/rd/p/000000036.000156423.html",
+  "pics": [
+   2715,
+   2716
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-24-l-heure-bleue-pre-launch-isetan",
   "brand": "Guerlain",
   "slug": "guerlain",
@@ -2545,6 +3010,26 @@
   "page": "https://prtimes.com/main/html/rd/p/000000344.000018096.html",
   "pics": [
    1985
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-24-the-hair-revitalizing-complex",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-24",
+  "type": "Campaign or film",
+  "name": "Hair Revitalizing Complex",
+  "idea": "Hair care from inside: capsules as the hero.",
+  "page": "https://augustinusbader.com/products/the-hair-revitalizing-complex",
+  "pics": [
+   3221,
+   3222,
+   3223,
+   3224,
+   3225,
+   3226,
+   3227
   ],
   "videos": []
  },
@@ -2605,6 +3090,27 @@
   "videos": []
  },
  {
+  "id": "2026-08-21-swiss-pristine",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-08-21",
+  "type": "New launch",
+  "name": "Swiss Pristine",
+  "idea": "Swiss glacier water and science, for the skin barrier.",
+  "page": "https://prtimes.com/main/html/rd/p/000000035.000156423.html",
+  "pics": [
+   2717,
+   2718,
+   2719,
+   2720,
+   2721,
+   2722,
+   2723,
+   2724
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-20-rouge-givenchy-satin-silk-and-hydra-balm",
   "brand": "Givenchy",
   "slug": "givenchy",
@@ -2615,6 +3121,97 @@
   "page": "https://prtimes.com/main/html/rd/p/000000425.000002434.html",
   "pics": [
    1025
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-20-the-skin",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-20",
+  "type": "Campaign or film",
+  "name": "The Skin supplement",
+  "idea": "Renewal from within: powder and sachet.",
+  "page": "https://augustinusbader.com/products/the-skin",
+  "pics": [
+   3400,
+   3401,
+   3402,
+   3403,
+   3404
+  ],
+  "videos": [
+   "33c1d3a2e55944ce8ffa5cb6cd0f9738"
+  ]
+ },
+ {
+  "id": "2026-08-20-the-starter-kit-with-the-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-20",
+  "type": "Limited edition",
+  "name": "Starter kit with The Cream",
+  "idea": "Four travel sizes in a blue mesh bag.",
+  "page": "https://augustinusbader.com/products/the-starter-kit-with-the-cream",
+  "pics": [
+   3417,
+   3418,
+   3419
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-20-our-partnerships",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-20",
+  "type": "News",
+  "name": "Expert partners",
+  "idea": "Doctors and skin specialists, photographed as portraits.",
+  "page": "https://augustinusbader.com/pages/our-partnerships",
+  "pics": [
+   3489,
+   3490,
+   3491,
+   3492,
+   3493,
+   3494,
+   3495,
+   3496,
+   3497,
+   3498,
+   3499,
+   3500,
+   3501,
+   3502,
+   3503,
+   3504,
+   3505,
+   3506,
+   3507
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-20-our-hotels-and-resorts",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-20",
+  "type": "News",
+  "name": "Hotel and spa partners",
+  "idea": "The brand placed in five-star hotels and spas.",
+  "page": "https://augustinusbader.com/pages/our-hotels-and-resorts",
+  "pics": [
+   3479,
+   3480,
+   3481,
+   3482,
+   3483,
+   3484,
+   3485,
+   3486,
+   3487,
+   3488
   ],
   "videos": []
  },
@@ -2662,6 +3259,57 @@
   ]
  },
  {
+  "id": "2026-08-19-the-lip-balm-duo",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-19",
+  "type": "Limited edition",
+  "name": "Lip Balm Duo with Sofia Coppola",
+  "idea": "A director's signature on a two-balm box.",
+  "page": "https://augustinusbader.com/products/the-lip-balm-duo",
+  "pics": [
+   3274,
+   3275,
+   3276,
+   3277,
+   3278
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-19-ab-science",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-19",
+  "type": "News",
+  "name": "AB Science",
+  "idea": "Research shown as lab, molecules and glass.",
+  "page": "https://augustinusbader.com/pages/ab-science",
+  "pics": [
+   3463,
+   3464,
+   3465,
+   3466
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-19-the-tinted-balm-trio",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-19",
+  "type": "Limited edition",
+  "name": "Tinted Balm Trio",
+  "idea": "The three shades boxed together.",
+  "page": "https://augustinusbader.com/products/the-tinted-balm-trio",
+  "pics": [
+   3447,
+   3448,
+   3449
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-18-rouge-dior-on-stage-ink-sept-2026",
   "brand": "Dior",
   "slug": "dior",
@@ -2677,6 +3325,786 @@
   "videos": []
  },
  {
+  "id": "2026-08-18-the-foundation-drops",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-18",
+  "type": "Campaign or film",
+  "name": "Victoria Beckham foundation drops",
+  "idea": "A skin-like finish, one face and one drop per shade.",
+  "page": "https://augustinusbader.com/products/the-foundation-drops",
+  "pics": [
+   3113,
+   3114,
+   3115,
+   3116,
+   3117,
+   3118,
+   3119,
+   3120,
+   3121,
+   3122,
+   3123,
+   3124,
+   3125,
+   3126,
+   3127,
+   3128,
+   3129,
+   3130,
+   3131,
+   3132,
+   3133,
+   3134,
+   3135,
+   3136,
+   3137,
+   3138,
+   3139,
+   3140,
+   3141,
+   3142,
+   3143,
+   3144,
+   3145,
+   3146,
+   3147,
+   3148,
+   3149,
+   3150,
+   3151,
+   3152,
+   3153,
+   3154,
+   3155,
+   3156,
+   3157,
+   3158,
+   3159,
+   3160,
+   3161,
+   3162,
+   3163,
+   3164,
+   3165,
+   3166,
+   3167,
+   3168,
+   3169,
+   3170,
+   3171,
+   3172,
+   3173,
+   3174,
+   3175,
+   3176,
+   3177,
+   3178,
+   3179,
+   3180,
+   3181,
+   3182,
+   3183,
+   3184,
+   3185,
+   3186,
+   3187,
+   3188,
+   3189,
+   3190,
+   3191,
+   3192
+  ],
+  "videos": [
+   "65ca1ec3bfb94ef0adf232e191d3efb5"
+  ]
+ },
+ {
+  "id": "2026-08-18-the-concealer-pen",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-18",
+  "type": "Campaign or film",
+  "name": "Victoria Beckham concealer pen",
+  "idea": "Real-skin finish, proved across a full range of skin tones.",
+  "page": "https://augustinusbader.com/products/the-concealer-pen",
+  "pics": [
+   2962,
+   2963,
+   2964,
+   2965,
+   2966,
+   2967,
+   2968,
+   2969,
+   2970,
+   2971,
+   2972,
+   2973,
+   2974,
+   2975,
+   2976,
+   2977,
+   2978,
+   2979,
+   2980,
+   2981,
+   2982,
+   2983,
+   2984,
+   2985,
+   2986,
+   2987,
+   2988,
+   2989,
+   2990,
+   2991,
+   2992,
+   2993,
+   2994,
+   2995,
+   2996,
+   2997,
+   2998,
+   2999,
+   3000,
+   3001,
+   3002,
+   3003,
+   3004,
+   3005,
+   3006,
+   3007,
+   3008,
+   3009,
+   3010,
+   3011,
+   3012,
+   3013,
+   3014,
+   3015,
+   3016,
+   3017,
+   3018,
+   3019,
+   3020,
+   3021,
+   3022,
+   3023,
+   3024
+  ],
+  "videos": [
+   "bad0aa70e1ea4ed3b0ba40abad1c3ebf"
+  ]
+ },
+ {
+  "id": "2026-08-18-accessories",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-08-18",
+  "type": "News",
+  "name": "Treatment accessories",
+  "idea": "Cryo sticks, cloths and cap.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4134,
+   4135,
+   4136,
+   4137,
+   4138,
+   4139
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-16-luniform-vanity",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-16",
+  "type": "Limited edition",
+  "name": "L/Uniform vanity case",
+  "idea": "French canvas luggage made for the ritual.",
+  "page": "https://augustinusbader.com/products/luniform-vanity",
+  "pics": [
+   2874,
+   2875,
+   2876,
+   2877
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-15-the-body-cleanser",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Campaign or film",
+  "name": "The Body Cleanser",
+  "idea": "Cleansing that leaves skin soft, shown in water and on skin.",
+  "page": "https://augustinusbader.com/products/the-body-cleanser",
+  "pics": [
+   2896,
+   2897,
+   2898,
+   2899,
+   2900,
+   2901,
+   2902
+  ],
+  "videos": [
+   "4fc3effcc13649c3a64b864078db7f24"
+  ]
+ },
+ {
+  "id": "2026-08-15-the-rich-rejuvenation-trio",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Holiday",
+  "name": "The Rich Rejuvenation Trio",
+  "idea": "Three essentials in a gift box over snowy Paris.",
+  "page": "https://augustinusbader.com/products/the-rich-rejuvenation-trio",
+  "pics": [
+   3359,
+   3360,
+   3361,
+   3362
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-15-the-ultimate-soothing-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Campaign or film",
+  "name": "The Ultimate Soothing Cream",
+  "idea": "A very rich cream for dry, irritated skin.",
+  "page": "https://augustinusbader.com/products/the-ultimate-soothing-cream",
+  "pics": [
+   3450,
+   3451,
+   3452,
+   3453,
+   3454,
+   3455,
+   3456
+  ],
+  "videos": [
+   "cab3eed04f3f4f009cd8582a4be0ff0f"
+  ]
+ },
+ {
+  "id": "2026-08-15-the-overnight-restorative-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Campaign or film",
+  "name": "The Overnight Restorative Cream",
+  "idea": "Night repair, shown at rest and in silver-banded blue.",
+  "page": "https://augustinusbader.com/products/the-overnight-restorative-cream",
+  "pics": [
+   3296,
+   3297,
+   3298,
+   3299,
+   3300,
+   3301,
+   3302,
+   3303,
+   3304,
+   3305,
+   3306,
+   3307,
+   3308,
+   3309,
+   3310,
+   3311,
+   3312
+  ],
+  "videos": [
+   "a1c1ffa890c24459aff152625f19ba98",
+   "b7b5a0a907fb4ab5b3c26e0bbe19e358",
+   "00c6e2121a5b457298b61c03be1b5da0"
+  ]
+ },
+ {
+  "id": "2026-08-15-the-solar-shield-spf-50",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Campaign or film",
+  "name": "The Solar Shield SPF 50",
+  "idea": "Body sun care, shot on sea rocks.",
+  "page": "https://augustinusbader.com/products/the-solar-shield-spf-50",
+  "pics": [
+   3405,
+   3406,
+   3407,
+   3408,
+   3409,
+   3410,
+   3411,
+   3412,
+   3413,
+   3414,
+   3415,
+   3416
+  ],
+  "videos": [
+   "1bece22c5d0b4566a7412649f209c5e3"
+  ]
+ },
+ {
+  "id": "2026-08-15-about",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "News",
+  "name": "About the brand",
+  "idea": "The founders and the science behind the brand.",
+  "page": "https://augustinusbader.com/pages/about",
+  "pics": [
+   3467,
+   3468,
+   3469,
+   3470,
+   3471
+  ],
+  "videos": [
+   "9cead497e7734befa9a03539eadf19fd",
+   "4e6ccd87709f407287085c51fe27985c"
+  ]
+ },
+ {
+  "id": "2026-08-15-the-illuminating-system-row",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Limited edition",
+  "name": "The Illuminating System",
+  "idea": "A first routine for tone, texture and light.",
+  "page": "https://augustinusbader.com/products/the-illuminating-system-row",
+  "pics": [
+   3247,
+   3248,
+   3249,
+   3250,
+   3251,
+   3252
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-15-the-club",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "News",
+  "name": "The Club",
+  "idea": "The loyalty programme.",
+  "page": "https://augustinusbader.com/pages/the-club",
+  "pics": [
+   3519,
+   3520,
+   3521
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-15-my27days",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-15",
+  "type": "Campaign or film",
+  "name": "My 27 Days",
+  "idea": "A skin-renewal challenge page.",
+  "page": "https://augustinusbader.com/pages/my27days",
+  "pics": [
+   3477,
+   3478
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-philosophy",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "Our philosophy",
+  "idea": "The body already knows how to repair itself.",
+  "page": "https://augustinusbader.com/pages/philosophy",
+  "pics": [
+   3508,
+   3509,
+   3510,
+   3511,
+   3512
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-sustainability",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "News",
+  "name": "Sustainability",
+  "idea": "Refills and responsible materials.",
+  "page": "https://augustinusbader.com/pages/sustainability",
+  "pics": [
+   3517,
+   3518
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-the-fresh-glow-kit",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Limited edition",
+  "name": "The Fresh Glow Kit",
+  "idea": "Four steps for glow in one pouch.",
+  "page": "https://augustinusbader.com/products/the-fresh-glow-kit",
+  "pics": [
+   3193,
+   3194,
+   3195,
+   3196,
+   3197,
+   3198,
+   3199,
+   3200
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-the-rich-eye-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Rich Eye Cream",
+  "idea": "Cream and a copper applicator for the eye area.",
+  "page": "https://augustinusbader.com/products/the-rich-eye-cream",
+  "pics": [
+   3352,
+   3353,
+   3354,
+   3355,
+   3356,
+   3357,
+   3358
+  ],
+  "videos": [
+   "de73014fd3034231bb82036e5dfb00ce"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-vitamin-c-serum",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Vitamin C Serum",
+  "idea": "Brightness, carried by gold-yellow.",
+  "page": "https://augustinusbader.com/products/the-vitamin-c-serum",
+  "pics": [
+   3457,
+   3458,
+   3459,
+   3460,
+   3461,
+   3462
+  ],
+  "videos": [
+   "73d2f83f82c4450d9a5217dfc7111240"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-serum",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Serum",
+  "idea": "Complexion correction in a copper bottle.",
+  "page": "https://augustinusbader.com/products/the-serum",
+  "pics": [
+   3384,
+   3385,
+   3386,
+   3387,
+   3388,
+   3389,
+   3390
+  ],
+  "videos": [
+   "dff467cbe86c497bb6efe645ec56260a"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-foaming-cleanser",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Foaming Cleanser",
+  "idea": "Cleaner, brighter skin, in water.",
+  "page": "https://augustinusbader.com/products/the-foaming-cleanser",
+  "pics": [
+   3107,
+   3108,
+   3109,
+   3110,
+   3111,
+   3112
+  ],
+  "videos": [
+   "97008a61081b4a1ba1df215f5d333755",
+   "61a69162e52a44cab436e0703ab286e9"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-rejuvenating-system-row",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Limited edition",
+  "name": "The Rejuvenating System",
+  "idea": "A complete routine for visible renewal.",
+  "page": "https://augustinusbader.com/products/the-rejuvenating-system-row",
+  "pics": [
+   3316,
+   3317,
+   3318,
+   3319
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-the-refresh-and-replenish-set",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Limited edition",
+  "name": "Refresh and Replenish Set",
+  "idea": "Cleanse, prepare, moisturise.",
+  "page": "https://augustinusbader.com/products/the-refresh-and-replenish-set",
+  "pics": [
+   3313,
+   3314,
+   3315
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-the-elixir",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Elixir",
+  "idea": "A concentrated serum, dressed in gold.",
+  "page": "https://augustinusbader.com/products/the-elixir",
+  "pics": [
+   3048,
+   3049,
+   3050,
+   3051,
+   3052,
+   3053
+  ],
+  "videos": [
+   "80fdbbca89814bf4a8775c1a219c1eaa"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-method",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "News",
+  "name": "The Method",
+  "idea": "A professional facial treatment designed by the brand.",
+  "page": "https://augustinusbader.com/pages/the-method",
+  "pics": [
+   3522,
+   3523,
+   3524,
+   3525,
+   3526
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-the-face-cream-mask",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Face Cream Mask",
+  "idea": "A rich mask that is nearly invisible once on.",
+  "page": "https://augustinusbader.com/products/the-face-cream-mask",
+  "pics": [
+   3087,
+   3088,
+   3089,
+   3090,
+   3091,
+   3092
+  ],
+  "videos": [
+   "f928c56675164614815ab8439847cc69"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-eye-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Campaign or film",
+  "name": "The Eye Cream",
+  "idea": "A firmer, brighter eye area.",
+  "page": "https://augustinusbader.com/products/the-eye-cream",
+  "pics": [
+   3060,
+   3061,
+   3062,
+   3063,
+   3064,
+   3065,
+   3066,
+   3067
+  ],
+  "videos": [
+   "9ee89db29c964e90995bc953163b105b"
+  ]
+ },
+ {
+  "id": "2026-08-14-the-luminous-hydration-collection",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-14",
+  "type": "Limited edition",
+  "name": "Luminous Hydration Collection",
+  "idea": "Four brightening essentials together.",
+  "page": "https://augustinusbader.com/products/the-luminous-hydration-collection",
+  "pics": [
+   3279,
+   3280,
+   3281,
+   3282,
+   3283
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-14-cleanse",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-08-14",
+  "type": "News",
+  "name": "Cleansers and Lotion P50",
+  "idea": "Milks, micellar water and the exfoliating P50 lotions.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4140,
+   4141,
+   4142,
+   4180,
+   4181,
+   4182,
+   4187,
+   4188,
+   4189,
+   4190,
+   4198,
+   4199,
+   4200,
+   4223,
+   4224,
+   4225,
+   4226,
+   4227,
+   4228,
+   4229,
+   4230,
+   4231,
+   4232,
+   4233,
+   4234,
+   4235,
+   4258,
+   4259,
+   4260,
+   4264,
+   4265,
+   4266,
+   4278,
+   4279,
+   4382
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-13-pouch-duo",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-13",
+  "type": "Limited edition",
+  "name": "L/Uniform pouch duo",
+  "idea": "Two canvas pouches: French craft around the formulas.",
+  "page": "https://augustinusbader.com/products/pouch-duo",
+  "pics": [
+   2884
+  ],
+  "videos": [
+   "0cb1a818d89f4fa69df7e94d35cf4bc0"
+  ]
+ },
+ {
+  "id": "2026-08-13-the-skin-lab-london",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-13",
+  "type": "Store",
+  "name": "The Skin Lab, London",
+  "idea": "The brand as a treatment room and shop.",
+  "page": "https://augustinusbader.com/pages/the-skin-lab-london",
+  "pics": [
+   3527,
+   3528,
+   3529,
+   3530,
+   3531,
+   3532,
+   3533,
+   3534
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-13-pouch-duo-travel-kit",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-13",
+  "type": "Limited edition",
+  "name": "L/Uniform travel kit",
+  "idea": "The routine packed in artisan canvas.",
+  "page": "https://augustinusbader.com/products/pouch-duo-travel-kit",
+  "pics": [
+   2885,
+   2886,
+   2887,
+   2888,
+   2889
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-08-12-absolue-m-d-line-sept-2026",
   "brand": "Lancôme",
   "slug": "lancome",
@@ -2686,6 +4114,664 @@
   "idea": "\"What if you could choose your age?\"",
   "page": "https://prtimes.com/main/html/rd/p/000000326.000012459.html",
   "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2026-08-11-the-geranium-rose-body-oil",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "Geranium Rose Body Oil",
+  "idea": "Rose red and real flowers for the scented version.",
+  "page": "https://augustinusbader.com/products/the-geranium-rose-body-oil",
+  "pics": [
+   3208,
+   3209,
+   3210,
+   3211,
+   3212,
+   3213
+  ],
+  "videos": [
+   "9da0831b61fe489fa8a2db15df241cb8"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-tinted-balm",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Tinted Balm with Sofia Coppola",
+  "idea": "Three sheer shades, shown on lips of every tone.",
+  "page": "https://augustinusbader.com/products/the-tinted-balm",
+  "pics": [
+   3428,
+   3429,
+   3430,
+   3431,
+   3432,
+   3433,
+   3434,
+   3435,
+   3436,
+   3437,
+   3438,
+   3439,
+   3440,
+   3441,
+   3442,
+   3443,
+   3444,
+   3445,
+   3446
+  ],
+  "videos": [
+   "adda5f313547488a8966ab54a1fa6075"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-rich-conditioner",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Rich Conditioner",
+  "idea": "Stronger strands, with before and after hair.",
+  "page": "https://augustinusbader.com/products/the-rich-conditioner",
+  "pics": [
+   3336,
+   3337,
+   3338,
+   3339,
+   3340,
+   3341,
+   3342,
+   3343,
+   3344,
+   3345,
+   3346,
+   3347
+  ],
+  "videos": [
+   "65f5ea7cc94b4bd698e2dbce6ec07c35"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-shampoo",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Shampoo",
+  "idea": "Thickness and shine, among clouds.",
+  "page": "https://augustinusbader.com/products/the-shampoo",
+  "pics": [
+   3391,
+   3392,
+   3393,
+   3394,
+   3395,
+   3396
+  ],
+  "videos": [
+   "fe390e3638d440e0add4d945bae6c9f8"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-cleansing-balm",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Cleansing Balm",
+  "idea": "A solid balm that melts make-up away.",
+  "page": "https://augustinusbader.com/products/the-cleansing-balm",
+  "pics": [
+   2954,
+   2955,
+   2956,
+   2957,
+   2958,
+   2959,
+   2960,
+   2961
+  ],
+  "videos": [
+   "7859491607ce474db502ecd4dc498cd1",
+   "a4994068953743a09a163f735a8eb707"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-geranium-rose-body-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "Geranium Rose Body Cream",
+  "idea": "The body cream turned rose red.",
+  "page": "https://augustinusbader.com/products/the-geranium-rose-body-cream",
+  "pics": [
+   3201,
+   3202,
+   3203,
+   3204,
+   3205,
+   3206,
+   3207
+  ],
+  "videos": [
+   "a28e78c532b54bb5809a659fb3c157ce"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-rich-shampoo",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Rich Shampoo",
+  "idea": "Fuller, shinier hair, with trial photographs.",
+  "page": "https://augustinusbader.com/products/the-rich-shampoo",
+  "pics": [
+   3363,
+   3364,
+   3365,
+   3366,
+   3367,
+   3368,
+   3369,
+   3370,
+   3371,
+   3372,
+   3373,
+   3374,
+   3375,
+   3376,
+   3377
+  ],
+  "videos": [
+   "64ec1ff684bb478d97b991813cd4013e"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Cream",
+  "idea": "The light daily moisturiser for cell renewal.",
+  "page": "https://augustinusbader.com/products/the-cream",
+  "pics": [
+   3025,
+   3026,
+   3027,
+   3028,
+   3029,
+   3030,
+   3031,
+   3032
+  ],
+  "videos": [
+   "cf287df0f0464445998263823fe6e80c"
+  ]
+ },
+ {
+  "id": "2026-08-11-bader-journal-irina-shayk-for-augustinus-bader",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Ambassador",
+  "name": "Irina Shayk for Augustinus Bader",
+  "idea": "A well-known face speaks for the award-winning cream.",
+  "page": "https://augustinusbader.com/blogs/journal/bader-journal-irina-shayk-for-augustinus-bader",
+  "pics": [
+   2872
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-11-the-hair-oil",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Hair Oil",
+  "idea": "Lightweight repair, staged with shadow and water.",
+  "page": "https://augustinusbader.com/products/the-hair-oil",
+  "pics": [
+   3214,
+   3215,
+   3216,
+   3217,
+   3218,
+   3219,
+   3220
+  ],
+  "videos": [
+   "1a2e3eb036ea4d129fee33b7e04bacbc",
+   "632fff2854274673bf58661caa2bc576"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-body-oil",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Body Oil",
+  "idea": "A fast-absorbing oil: shine and firmness on bare skin.",
+  "page": "https://augustinusbader.com/products/the-body-oil",
+  "pics": [
+   2923,
+   2924,
+   2925,
+   2926,
+   2927,
+   2928
+  ],
+  "videos": [
+   "8ef72b388fd64a63b999df0a8c8b27b2"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-scalp-treatment",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Scalp Treatment",
+  "idea": "Hair growth care, shown as a dropper ritual.",
+  "page": "https://augustinusbader.com/products/the-scalp-treatment",
+  "pics": [
+   3378,
+   3379,
+   3380,
+   3381,
+   3382,
+   3383
+  ],
+  "videos": [
+   "19fda635410440e3913648782b30e7bd"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-leave-in-hair-treatment",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "Leave-In Hair Treatment",
+  "idea": "Stronger, softer hair from one tube.",
+  "page": "https://augustinusbader.com/products/the-leave-in-hair-treatment",
+  "pics": [
+   3253,
+   3254,
+   3255,
+   3256,
+   3257,
+   3258
+  ],
+  "videos": [
+   "9ec301a9cfc24e6384a523d4e7e484e8"
+  ]
+ },
+ {
+  "id": "2026-08-11-the-signature-canvas-ab-mini-tote",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Limited edition",
+  "name": "Signature canvas mini tote",
+  "idea": "The brand carried to the beach.",
+  "page": "https://augustinusbader.com/products/the-signature-canvas-ab-mini-tote",
+  "pics": [
+   3397,
+   3398,
+   3399
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-11-the-neem-comb",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Neem Comb",
+  "idea": "A wooden comb as part of the hair ritual.",
+  "page": "https://augustinusbader.com/products/the-neem-comb",
+  "pics": [
+   3284,
+   3285,
+   3286,
+   3287,
+   3288,
+   3289
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-11-the-body-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-11",
+  "type": "Campaign or film",
+  "name": "The Body Cream",
+  "idea": "Firmer, smoother body skin, with before and after proof.",
+  "page": "https://augustinusbader.com/products/the-body-cream",
+  "pics": [
+   2903,
+   2904,
+   2905,
+   2906,
+   2907,
+   2908,
+   2909,
+   2910,
+   2911,
+   2912,
+   2913,
+   2914,
+   2915,
+   2916,
+   2917,
+   2918,
+   2919,
+   2920,
+   2921,
+   2922
+  ],
+  "videos": [
+   "b68ed50832db4407a6c68f614a2328cb"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-face-oil",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Face Oil",
+  "idea": "Golden oil as the visible ingredient.",
+  "page": "https://augustinusbader.com/products/the-face-oil",
+  "pics": [
+   3100,
+   3101,
+   3102,
+   3103,
+   3104,
+   3105,
+   3106
+  ],
+  "videos": [
+   "0d69dd6b3ca7498d8b797879b4aecdd9",
+   "2b411af2e63545aa900c512d28a9eb52"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-eye-patches",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Eye Patches",
+  "idea": "Copper patches that hydrate and brighten.",
+  "page": "https://augustinusbader.com/products/the-eye-patches",
+  "pics": [
+   3068,
+   3069,
+   3070,
+   3071,
+   3072,
+   3073,
+   3074,
+   3075
+  ],
+  "videos": [
+   "5049c796b1804442a4117d1c1924770c"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-essence",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Essence",
+  "idea": "Exfoliant, toner and essence in one clear liquid.",
+  "page": "https://augustinusbader.com/products/the-essence",
+  "pics": [
+   3054,
+   3055,
+   3056,
+   3057,
+   3058,
+   3059
+  ],
+  "videos": [
+   "8ba36df355e4417e90d5cb3aa6d53d6d"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-retinol-serum",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Retinol Serum",
+  "idea": "Renewed skin, with trial photographs.",
+  "page": "https://augustinusbader.com/products/the-retinol-serum",
+  "pics": [
+   3320,
+   3321,
+   3322,
+   3323,
+   3324,
+   3325,
+   3326,
+   3327,
+   3328,
+   3329,
+   3330,
+   3331,
+   3332,
+   3333,
+   3334,
+   3335
+  ],
+  "videos": [
+   "58c10e01842546cca5709d81572099bd"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-lip-balm",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Lip Balm",
+  "idea": "Deep conditioning for lips.",
+  "page": "https://augustinusbader.com/products/the-lip-balm",
+  "pics": [
+   3270,
+   3271,
+   3272,
+   3273
+  ],
+  "videos": [
+   "dc2ce0da8c32485a90f35591e7dbb1e7"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-light-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Light Cream",
+  "idea": "A mattifying moisturiser that feels weightless.",
+  "page": "https://augustinusbader.com/products/the-light-cream",
+  "pics": [
+   3259,
+   3260,
+   3261,
+   3262,
+   3263,
+   3264,
+   3265,
+   3266,
+   3267,
+   3268,
+   3269
+  ],
+  "videos": [
+   "0775c46956d54c1698feeb20140665d0"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-sunscreen-spf-50",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Sunscreen SPF 50",
+  "idea": "Daily face protection, in warm sun.",
+  "page": "https://augustinusbader.com/products/the-sunscreen-spf-50",
+  "pics": [
+   3421,
+   3422,
+   3423,
+   3424
+  ],
+  "videos": [
+   "7729820733f84d05834b1eadcd28d017"
+  ]
+ },
+ {
+  "id": "2026-08-10-augustinus-bader-features-in-season-four-part-one-",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "News",
+  "name": "In Emily in Paris, season four",
+  "idea": "The product appears on screen; the brand reports it as a cultural moment.",
+  "page": "https://augustinusbader.com/blogs/journal/augustinus-bader-features-in-season-four-part-one-of-emily-in-paris",
+  "pics": [
+   2870,
+   2871
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-10-the-eyebrow-and-lash-enhancing-serum",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "Eyebrow and Lash Serum",
+  "idea": "Care for brows and lashes, shown very close.",
+  "page": "https://augustinusbader.com/products/the-eyebrow-and-lash-enhancing-serum",
+  "pics": [
+   3076,
+   3077,
+   3078,
+   3079,
+   3080,
+   3081,
+   3082,
+   3083,
+   3084,
+   3085,
+   3086
+  ],
+  "videos": [
+   "149e13502c54455c93875d704bd98cd5"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-hydrogel-face-mask",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Hydrogel Face Mask",
+  "idea": "A copper mask that reads at a glance.",
+  "page": "https://augustinusbader.com/products/the-hydrogel-face-mask",
+  "pics": [
+   3239,
+   3240,
+   3241,
+   3242,
+   3243,
+   3244,
+   3245,
+   3246
+  ],
+  "videos": [
+   "679f01de749041359c2bdaa45fb1d634"
+  ]
+ },
+ {
+  "id": "2026-08-10-the-12-days-of-bader-26",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Holiday",
+  "name": "The 12 Days of Bader",
+  "idea": "An advent calendar drawn as a lit Paris facade.",
+  "page": "https://augustinusbader.com/products/the-12-days-of-bader-26",
+  "pics": [
+   2890,
+   2891,
+   2892,
+   2893,
+   2894,
+   2895
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-10-the-face-mist",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Campaign or film",
+  "name": "The Face Mist",
+  "idea": "Sky and water: hydration you can see.",
+  "page": "https://augustinusbader.com/products/the-face-mist",
+  "pics": [
+   3093,
+   3094,
+   3095,
+   3096,
+   3097,
+   3098,
+   3099
+  ],
+  "videos": [
+   "5e5c42713e96418d8000c7c035a6a87f"
+  ]
+ },
+ {
+  "id": "2026-08-10-moncler-grenoble-the-sunscreen-spf-50",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-10",
+  "type": "Limited edition",
+  "name": "Moncler Grenoble sunscreen",
+  "idea": "Sun care made for the mountain, sized for a ski pocket.",
+  "page": "https://augustinusbader.com/products/moncler-grenoble-the-sunscreen-spf-50",
+  "pics": [
+   2878,
+   2879,
+   2880,
+   2881,
+   2882,
+   2883
+  ],
   "videos": []
  },
  {
@@ -2730,6 +4816,153 @@
    2268
   ],
   "videos": []
+ },
+ {
+  "id": "2026-08-06-the-rich-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "Campaign or film",
+  "name": "The Rich Cream",
+  "idea": "The richer daily moisturiser.",
+  "page": "https://augustinusbader.com/products/the-rich-cream",
+  "pics": [
+   3348,
+   3349,
+   3350,
+   3351
+  ],
+  "videos": [
+   "ea20405b46fe41d09112f1a643caeaf7"
+  ]
+ },
+ {
+  "id": "2026-08-06-dr-idriss",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "Ambassador",
+  "name": "Dr Shereene Idriss",
+  "idea": "A dermatologist explains why she uses it.",
+  "page": "https://augustinusbader.com/pages/dr-idriss",
+  "pics": [
+   3472,
+   3473,
+   3474,
+   3475,
+   3476
+  ],
+  "videos": [
+   "a0a493b2795f4bc598f93b7acec7feca"
+  ]
+ },
+ {
+  "id": "2026-08-06-home",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "Campaign or film",
+  "name": "Home page visuals",
+  "idea": "The brand world: science-led skincare in blue and copper.",
+  "page": "https://augustinusbader.com/",
+  "pics": [
+   3535,
+   3536,
+   3537,
+   3538,
+   3539,
+   3540,
+   3541,
+   3542,
+   3543,
+   3544,
+   3545,
+   3546,
+   3547,
+   3548,
+   3549,
+   3550,
+   3551,
+   3552,
+   3553,
+   3554,
+   3555,
+   3556,
+   3557,
+   3558,
+   3559,
+   3560,
+   3561
+  ],
+  "videos": [
+   "9b78eb887d6d420eaffb64f199e82fcf",
+   "43bddfae96e14576868172fd8d34ed18",
+   "192d028d96da4044ac9044bc8ed72e18",
+   "c0a30b17b1914537b5f8c9b13fb8af36",
+   "ed403c4c72194c02998e8ea1c1c601c3",
+   "d294a90464ed4768a075ffb2a76095a4",
+   "226a8ec8bdc84bceba708dc4c466bba2",
+   "cd694f1d92eb4920b5c68a25352af21b",
+   "ec09c4dadec947859f43588e72064ae3"
+  ]
+ },
+ {
+  "id": "2026-08-06-the-discovery-duo",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "Limited edition",
+  "name": "The Discovery Duo",
+  "idea": "The Cream or The Rich Cream: two ways in.",
+  "page": "https://augustinusbader.com/products/the-discovery-duo",
+  "pics": [
+   3041,
+   3042,
+   3043,
+   3044,
+   3045,
+   3046,
+   3047
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-06-replenish",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "News",
+  "name": "Auto-replenish",
+  "idea": "The bottles as a standing routine.",
+  "page": "https://augustinusbader.com/pages/replenish",
+  "pics": [
+   3513,
+   3514,
+   3515,
+   3516
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-08-06-the-hand-treatment",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-08-06",
+  "type": "Campaign or film",
+  "name": "The Hand Treatment",
+  "idea": "Rich hand cream on stone and marble.",
+  "page": "https://augustinusbader.com/products/the-hand-treatment",
+  "pics": [
+   3228,
+   3229,
+   3230,
+   3231,
+   3232,
+   3233
+  ],
+  "videos": [
+   "4e0b641293ff47b68db973758ea6d9b9"
+  ]
  },
  {
   "id": "2026-08-05-holiday-2026-kiehl-s-holiday-night-in",
@@ -2807,6 +5040,20 @@
   "videos": []
  },
  {
+  "id": "2026-07-31-secret-of-la-prairie",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-07-31",
+  "type": "Event",
+  "name": "Secret of La Prairie tea event",
+  "idea": "The research and philosophy usually left untold.",
+  "page": "https://prtimes.com/main/html/rd/p/000000034.000156423.html",
+  "pics": [
+   2725
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-07-29-ombre-leather-reserve-autumn-2026",
   "brand": "Tom Ford Beauty",
   "slug": "tom-ford-beauty",
@@ -2851,6 +5098,25 @@
   ]
  },
  {
+  "id": "2026-07-22-isetan-beauty-weeks-2026",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-07-22",
+  "type": "Event",
+  "name": "Isetan Beauty Weeks 2026",
+  "idea": "Eye-focused treatments and an expert's touch-ups.",
+  "page": "https://prtimes.com/main/html/rd/p/000000033.000156423.html",
+  "pics": [
+   2726,
+   2727,
+   2728,
+   2729,
+   2730,
+   2731
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-07-21-supreme-cream",
   "brand": "Clé de Peau Beauté",
   "slug": "cle-de-peau-beaute",
@@ -2863,6 +5129,49 @@
    2172
   ],
   "videos": []
+ },
+ {
+  "id": "2026-07-21-how-to-films",
+  "brand": "La Mer",
+  "slug": "la-mer",
+  "date": "2026-07-21",
+  "type": "Campaign or film",
+  "name": "How-to films",
+  "idea": "One product per film: how much to take and how to put it on.",
+  "page": "https://www.youtube.com/@LaMerOfficial/videos",
+  "pics": [],
+  "videos": [
+   "eyPC-48Jzvo",
+   "l61r_Z6MZUc",
+   "6yz0xAdec34",
+   "Gb2Tkdkj8jA",
+   "EzXXaT0EM8k",
+   "RDMYaS2OYSM",
+   "V61xlDfGEjM",
+   "xwbt60_zAiI",
+   "PrQsuTISrM0",
+   "lMpOfemCoQU",
+   "iAHkf-4KxqY",
+   "9e9PfJHnUug",
+   "Ztk_3jcTLqI",
+   "iS7XH_QljXY",
+   "M5TVk3wLQPY",
+   "277QzO4lr4U",
+   "gg9tftab07g",
+   "tWrnA1narI8",
+   "v1Odil4e84E",
+   "bEy1LoX3jnk",
+   "yfMGAj5ZD8g",
+   "q6gV4ywEc1c",
+   "g6s1LFk8tU0",
+   "kvEH9D8OdaU",
+   "oM3KQVLYIJM",
+   "r6Daj-8nVvs",
+   "aHkbfXOLquw",
+   "hlkK6He5ApM",
+   "zIVfqKfcygE",
+   "WCn-TBopRuM"
+  ]
  },
  {
   "id": "2026-07-20-rendez-vous",
@@ -2880,6 +5189,20 @@
    2637,
    2638,
    2639
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-07-17-the-starter-kit-with-the-rich-cream",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-07-17",
+  "type": "Limited edition",
+  "name": "Starter kit with The Rich Cream",
+  "idea": "The mesh bag, with the richer cream.",
+  "page": "https://augustinusbader.com/products/the-starter-kit-with-the-rich-cream",
+  "pics": [
+   3420
   ],
   "videos": []
  },
@@ -2913,6 +5236,70 @@
    2345
   ],
   "videos": []
+ },
+ {
+  "id": "2026-07-10-the-cream-cleansing-gel",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-07-10",
+  "type": "Campaign or film",
+  "name": "The Cream Cleansing Gel",
+  "idea": "Removes impurities without stripping the skin.",
+  "page": "https://augustinusbader.com/products/the-cream-cleansing-gel",
+  "pics": [
+   3033,
+   3034,
+   3035,
+   3036,
+   3037,
+   3038,
+   3039,
+   3040
+  ],
+  "videos": [
+   "891169a1eb9e41069bd4f46f4716ea43",
+   "1f177fc239244ab195416853a024b5e9"
+  ]
+ },
+ {
+  "id": "2026-07-10-the-cell-rejuvenating-illuminator",
+  "brand": "Augustinus Bader",
+  "slug": "augustinus-bader",
+  "date": "2026-07-10",
+  "type": "Campaign or film",
+  "name": "The Cell Rejuvenating Illuminator",
+  "idea": "Glow from a primer, shown shade by shade on many skins.",
+  "page": "https://augustinusbader.com/products/the-cell-rejuvenating-illuminator",
+  "pics": [
+   2929,
+   2930,
+   2931,
+   2932,
+   2933,
+   2934,
+   2935,
+   2936,
+   2937,
+   2938,
+   2939,
+   2940,
+   2941,
+   2942,
+   2943,
+   2944,
+   2945,
+   2946,
+   2947,
+   2948,
+   2949,
+   2950,
+   2951,
+   2952,
+   2953
+  ],
+  "videos": [
+   "275c2df8348a4ee0a3885cfda89e83bf"
+  ]
  },
  {
   "id": "2026-07-09-lunasol-online-only-shade-sales-record",
@@ -3001,6 +5388,28 @@
   "page": "https://prtimes.com/main/html/rd/p/000000183.000023409.html",
   "pics": [
    1462
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-07-01-summer-eye-kits",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-07-01",
+  "type": "Limited edition",
+  "name": "Summer eye kits",
+  "idea": "Caviar science brought to the gaze.",
+  "page": "https://prtimes.com/main/html/rd/p/000000032.000156423.html",
+  "pics": [
+   2732,
+   2733,
+   2734,
+   2735,
+   2736,
+   2737,
+   2738,
+   2739,
+   2740
   ],
   "videos": []
  },
@@ -3110,6 +5519,64 @@
   "videos": []
  },
  {
+  "id": "2026-06-18-creams",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-06-18",
+  "type": "News",
+  "name": "Creams",
+  "idea": "Face and eye creams in the white jar system.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4143,
+   4163,
+   4164,
+   4179,
+   4183,
+   4191,
+   4192,
+   4193,
+   4201,
+   4202,
+   4203,
+   4205,
+   4207,
+   4208,
+   4236,
+   4237,
+   4238,
+   4242,
+   4243,
+   4244,
+   4246,
+   4247,
+   4248,
+   4252,
+   4280,
+   4282,
+   4283,
+   4284,
+   4289
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-17-heralbony-art-collaboration",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-06-17",
+  "type": "Campaign or film",
+  "name": "Art collaboration with Heralbony",
+  "idea": "Artists with intellectual disabilities: bold colour meets the gaze.",
+  "page": "https://prtimes.com/main/html/rd/p/000000031.000156423.html",
+  "pics": [
+   2741,
+   2742,
+   2743
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-06-10-ck-one-night-essence-july-2026",
   "brand": "Calvin Klein",
   "slug": "calvin-klein",
@@ -3122,6 +5589,18 @@
    1900,
    1901
   ],
+  "videos": []
+ },
+ {
+  "id": "2026-06-07-channel-shorts",
+  "brand": "La Mer",
+  "slug": "la-mer",
+  "date": "2026-06-07",
+  "type": "Campaign or film",
+  "name": "Vertical films from the brand’s channel",
+  "idea": "Short lifestyle and product films made for phones.",
+  "page": "https://www.youtube.com/@LaMerOfficial/shorts",
+  "pics": [],
   "videos": []
  },
  {
@@ -3209,6 +5688,18 @@
    1903,
    1904
   ],
+  "videos": []
+ },
+ {
+  "id": "2026-05-27-global-spa-award",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-05-27",
+  "type": "News",
+  "name": "Global Spa Awards 2026",
+  "idea": "Named best performance-led spa product brand.",
+  "page": "https://prtimes.com/main/html/rd/p/000000030.000156423.html",
+  "pics": [],
   "videos": []
  },
  {
@@ -3478,6 +5969,24 @@
   "videos": []
  },
  {
+  "id": "2026-04-24-skin-caviar-summer-kits",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-04-24",
+  "type": "Limited edition",
+  "name": "Skin Caviar summer kits",
+  "idea": "Contour beauty: firmness seen as three-dimensional.",
+  "page": "https://prtimes.com/main/html/rd/p/000000029.000156423.html",
+  "pics": [
+   2744,
+   2745,
+   2746,
+   2747,
+   2748
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-04-23-cypress-grapevine-additions-and-men-s-grooming",
   "brand": "Jo Malone London",
   "slug": "jo-malone-london",
@@ -3562,6 +6071,29 @@
   ]
  },
  {
+  "id": "2026-04-07-spectral",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-04-07",
+  "type": "Campaign or film",
+  "name": "Spectral serum",
+  "idea": "A new Sérum Authentique shot through prisms and pink light.",
+  "page": "https://www.biologique-recherche.com/pages/new-serum-spectral",
+  "pics": [
+   4144,
+   4145,
+   4146,
+   4147,
+   4148,
+   4149,
+   4411,
+   4412,
+   4413,
+   4414
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-04-03-prada-touch-launch-event",
   "brand": "Prada Beauty",
   "slug": "prada-beauty",
@@ -3623,6 +6155,23 @@
   "videos": []
  },
  {
+  "id": "2026-04-01-ritz-carlton-kyoto-spa",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-04-01",
+  "type": "News",
+  "name": "La Prairie Spa, Ritz-Carlton Kyoto",
+  "idea": "Swiss precision inside Kyoto's quiet sense of beauty.",
+  "page": "https://prtimes.com/main/html/rd/p/000000028.000156423.html",
+  "pics": [
+   2749,
+   2750,
+   2751,
+   2752
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-03-30-chloe-mediterranean-essences",
   "brand": "Chloé",
   "slug": "chloe",
@@ -3636,6 +6185,38 @@
    1913
   ],
   "videos": []
+ },
+ {
+  "id": "2026-03-28-le-baume",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-03-28",
+  "type": "New launch",
+  "name": "Sublimage Le Baume",
+  "idea": "The last step of the ritual.",
+  "page": "https://www.youtube.com/watch?v=IU3KIjE5AvY",
+  "pics": [
+   4054
+  ],
+  "videos": [
+   "IU3KIjE5AvY"
+  ]
+ },
+ {
+  "id": "2026-03-28-noble-active-ingredient",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-03-28",
+  "type": "Campaign or film",
+  "name": "A noble active ingredient",
+  "idea": "The ingredient, told through its flower.",
+  "page": "https://www.youtube.com/watch?v=N8Va7v_g7sY",
+  "pics": [
+   4055
+  ],
+  "videos": [
+   "N8Va7v_g7sY"
+  ]
  },
  {
   "id": "2026-03-27-idole-peach-rose-with-olivia-rodrigo",
@@ -3652,6 +6233,22 @@
   ]
  },
  {
+  "id": "2026-03-27-a-moment-so-sublime",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-03-27",
+  "type": "Campaign or film",
+  "name": "A moment so sublime",
+  "idea": "The ritual as a quiet moment in low light.",
+  "page": "https://www.youtube.com/watch?v=0eSp2jccAHI",
+  "pics": [
+   4056
+  ],
+  "videos": [
+   "0eSp2jccAHI"
+  ]
+ },
+ {
   "id": "2026-03-26-sisley-lip-and-cheek-mousse",
   "brand": "Sisley",
   "slug": "sisley",
@@ -3663,6 +6260,141 @@
   "pics": [
    1498,
    1499
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-25-serums",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-03-25",
+  "type": "News",
+  "name": "Serums and fluids",
+  "idea": "Targeted serums, fluids, gels and oils.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4150,
+   4151,
+   4152,
+   4170,
+   4176,
+   4177,
+   4178,
+   4184,
+   4185,
+   4186,
+   4204,
+   4213,
+   4239,
+   4240,
+   4241,
+   4249,
+   4250,
+   4251,
+   4261,
+   4268,
+   4269,
+   4270,
+   4271,
+   4273,
+   4274,
+   4275,
+   4276,
+   4277,
+   4285,
+   4286,
+   4287,
+   4288,
+   4291,
+   4292,
+   4293,
+   4294,
+   4295,
+   4296,
+   4297,
+   4298,
+   4299,
+   4334,
+   4335,
+   4369,
+   4370,
+   4371
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-25-masks",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-03-25",
+  "type": "News",
+  "name": "Masks",
+  "idea": "Masks and patches from the treatment protocol.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4153,
+   4219,
+   4220,
+   4221,
+   4222,
+   4262,
+   4290,
+   4368,
+   4372,
+   4373,
+   4374,
+   4375,
+   4376,
+   4377,
+   4378,
+   4379
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-25-complexion",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-03-25",
+  "type": "News",
+  "name": "Tinted serum and concealer",
+  "idea": "Shades, bottles and swatches.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4154,
+   4155,
+   4156,
+   4157,
+   4158,
+   4159,
+   4160,
+   4161,
+   4162,
+   4171,
+   4172,
+   4173,
+   4174,
+   4175,
+   4304,
+   4305,
+   4306,
+   4307,
+   4308,
+   4309,
+   4310,
+   4311,
+   4312,
+   4313,
+   4314,
+   4315,
+   4316,
+   4317,
+   4318,
+   4319,
+   4320,
+   4321,
+   4322,
+   4323
   ],
   "videos": []
  },
@@ -3744,6 +6476,52 @@
   "videos": []
  },
  {
+  "id": "2026-03-16-kyoto-takashimaya-refresh",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-03-16",
+  "type": "Store",
+  "name": "Kyoto Takashimaya counter refreshed",
+  "idea": "A calmer space on a new floor.",
+  "page": "https://prtimes.com/main/html/rd/p/000000027.000156423.html",
+  "pics": [],
+  "videos": []
+ },
+ {
+  "id": "2026-03-13-white-caviar-light-infusion",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-03-13",
+  "type": "New launch",
+  "name": "White Caviar, a new chapter",
+  "idea": "Light captured, then released in the skin: brightening redefined.",
+  "page": "https://prtimes.com/main/html/rd/p/000000024.000156423.html",
+  "pics": [
+   2753,
+   2754,
+   2755,
+   2756,
+   2757,
+   2758
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-10-cashmere-body-cream",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-03-10",
+  "type": "New launch",
+  "name": "Cashmere Body Cream",
+  "idea": "Body care that feels like wearing the finest cashmere.",
+  "page": "https://prtimes.com/main/html/rd/p/000000023.000156423.html",
+  "pics": [
+   2759,
+   2760
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-03-04-beyond-wear-loose-powder",
   "brand": "Burberry Beauty",
   "slug": "burberry-beauty",
@@ -3814,6 +6592,36 @@
   "page": "https://prtimes.com/main/html/rd/p/000000074.000087989.html",
   "pics": [
    1164
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-03-02-le-baume-n",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2026-03-02",
+  "type": "New launch",
+  "name": "Sublimage Le Baume N",
+  "idea": "A cream for skin turned sensitive for a time.",
+  "page": "https://www.fashionsnap.com/article/2026-03-03/chanel-coco-mademoiselle-sublimage/",
+  "pics": [
+   4095,
+   4096,
+   4097,
+   4098,
+   4099,
+   4100,
+   4101,
+   4102,
+   4103,
+   4104,
+   4105,
+   4106,
+   4107,
+   4108,
+   4109,
+   4110,
+   4111
   ],
   "videos": []
  },
@@ -3962,6 +6770,27 @@
   "videos": []
  },
  {
+  "id": "2026-02-12-spring-eye-campaign-2026",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-02-12",
+  "type": "Campaign or film",
+  "name": "Spring eye treatment campaign",
+  "idea": "A 15-minute counter ritual for spring eye concerns.",
+  "page": "https://prtimes.com/main/html/rd/p/000000022.000156423.html",
+  "pics": [
+   2761,
+   2762,
+   2763,
+   2764,
+   2765,
+   2766,
+   2767,
+   2768
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-02-04-valentino-les-cires-candles",
   "brand": "Valentino Beauty",
   "slug": "valentino-beauty",
@@ -4001,6 +6830,36 @@
   "page": "https://prtimes.com/main/html/rd/p/000000170.000032312.html",
   "pics": [
    1431
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-01-30-body-hair",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2026-01-30",
+  "type": "News",
+  "name": "Body and hair",
+  "idea": "Body care and scalp care.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4165,
+   4166,
+   4167,
+   4168,
+   4169,
+   4206,
+   4245,
+   4263,
+   4267,
+   4272,
+   4281,
+   4300,
+   4301,
+   4302,
+   4303,
+   4380,
+   4381
   ],
   "videos": []
  },
@@ -4063,6 +6922,21 @@
   "videos": []
  },
  {
+  "id": "2026-01-16-day-night-firming-coffret",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-01-16",
+  "type": "Limited edition",
+  "name": "SC Day and Night firming coffret",
+  "idea": "A newly identified caviar ingredient, staged as day and night.",
+  "page": "https://prtimes.com/main/html/rd/p/000000020.000156423.html",
+  "pics": [
+   2769,
+   2770
+  ],
+  "videos": []
+ },
+ {
   "id": "2026-01-14-burberry-her-petals-jan-2026",
   "brand": "Burberry Beauty",
   "slug": "burberry-beauty",
@@ -4074,6 +6948,22 @@
   "pics": [
    1212,
    1213
+  ],
+  "videos": []
+ },
+ {
+  "id": "2026-01-09-platinum-rare-protocol",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2026-01-09",
+  "type": "New launch",
+  "name": "Platinum Rare HR Protocol S",
+  "idea": "A 30-day programme: the old dream of timeless beauty.",
+  "page": "https://prtimes.com/main/html/rd/p/000000019.000156423.html",
+  "pics": [
+   2771,
+   2772,
+   2773
   ],
   "videos": []
  },
@@ -4164,6 +7054,98 @@
   "videos": []
  },
  {
+  "id": "2025-12-18-authentic",
+  "brand": "Biologique Recherche",
+  "slug": "biologique-recherche",
+  "date": "2025-12-18",
+  "type": "News",
+  "name": "Sérums Authentiques",
+  "idea": "Concentrated serums, each in its own colour of vial.",
+  "page": "https://www.biologique-recherche.com/collections/all",
+  "pics": [
+   4194,
+   4195,
+   4196,
+   4197,
+   4209,
+   4210,
+   4211,
+   4212,
+   4214,
+   4215,
+   4216,
+   4253,
+   4254,
+   4255,
+   4256,
+   4257,
+   4324,
+   4325,
+   4326,
+   4327,
+   4328,
+   4329,
+   4330,
+   4331,
+   4332,
+   4333,
+   4336,
+   4337,
+   4338,
+   4339,
+   4340,
+   4341,
+   4342,
+   4343,
+   4344,
+   4345,
+   4346,
+   4347,
+   4348,
+   4349,
+   4350,
+   4351,
+   4352,
+   4353,
+   4354,
+   4355,
+   4356,
+   4357,
+   4358,
+   4359,
+   4360,
+   4361,
+   4362,
+   4363,
+   4364,
+   4365,
+   4366,
+   4367
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-12-05-shibuya-hikarie-treatments",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-12-05",
+  "type": "Event",
+  "name": "Treatments at Shibuya Hikarie",
+  "idea": "A paid facial beside the holiday market.",
+  "page": "https://prtimes.com/main/html/rd/p/000000018.000156423.html",
+  "pics": [
+   2774,
+   2775,
+   2776,
+   2777,
+   2778,
+   2779,
+   2780,
+   2781
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-12-01-holiday-build-your-own-kits",
   "brand": "Shu Uemura",
   "slug": "shu-uemura",
@@ -4224,6 +7206,22 @@
   "videos": []
  },
  {
+  "id": "2025-11-19-daimaru-fukuoka-tenjin",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-11-19",
+  "type": "Store",
+  "name": "New boutique, Daimaru Fukuoka Tenjin",
+  "idea": "The Skin Caviar ritual brought to Kyushu.",
+  "page": "https://prtimes.com/main/html/rd/p/000000017.000156423.html",
+  "pics": [
+   2782,
+   2783,
+   2784
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-11-18-ipsa-with-maison-special-part-2",
   "brand": "IPSA",
   "slug": "ipsa",
@@ -4248,6 +7246,26 @@
   "page": "https://www.coty.com/news/an-aura-takes-hold-coty-s-jawhara-collection-captivates-consumers-with-premium-fragrance-artistry",
   "pics": [
    2194
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-11-12-skin-caviar-pop-up-umeda",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-11-12",
+  "type": "Event",
+  "name": "Skin Caviar pop-up, Hankyu Umeda",
+  "idea": "Firmness and radiance, with a new 30 mL Luxe Cream.",
+  "page": "https://prtimes.com/main/html/rd/p/000000016.000156423.html",
+  "pics": [
+   2785,
+   2786,
+   2787,
+   2788,
+   2789,
+   2790,
+   2791
   ],
   "videos": []
  },
@@ -4309,6 +7327,26 @@
   "videos": []
  },
  {
+  "id": "2025-10-15-holiday-2025",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-10-15",
+  "type": "Holiday",
+  "name": "Holiday 2025 festive market",
+  "idea": "Swiss craft and art-like limited collections.",
+  "page": "https://prtimes.com/main/html/rd/p/000000015.000156423.html",
+  "pics": [
+   2792,
+   2793,
+   2794,
+   2795,
+   2796,
+   2797,
+   2798
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-10-06-louboutin-spring-summer-2026-show-david-lachapel",
   "brand": "Louboutin",
   "slug": "louboutin",
@@ -4351,6 +7389,23 @@
   "videos": []
  },
  {
+  "id": "2025-10-01-keio-shinjuku",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-10-01",
+  "type": "Store",
+  "name": "New counter, Keio Shinjuku",
+  "idea": "Skin Caviar science and craft at a new counter.",
+  "page": "https://prtimes.com/main/html/rd/p/000000014.000156423.html",
+  "pics": [
+   2799,
+   2800,
+   2801,
+   2802
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-09-30-cuir-infraouge",
   "brand": "Maison Crivelli",
   "slug": "maison-crivelli",
@@ -4364,6 +7419,36 @@
    2214
   ],
   "videos": []
+ },
+ {
+  "id": "2025-09-30-holiday-2025",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2025-09-30",
+  "type": "Holiday",
+  "name": "Holiday 2025: L’Extrait de Nuit set",
+  "idea": "The night concentrate in a boxed set.",
+  "page": "https://www.fashionsnap.com/article/chanel-holiday-2025/",
+  "pics": [
+   4121
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-09-28-extrait-de-nuit-2025",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2025-09-28",
+  "type": "Campaign or film",
+  "name": "L’Extrait de Nuit",
+  "idea": "A night film built on silhouette and warm light.",
+  "page": "https://www.youtube.com/watch?v=LCUwuzKL5VM",
+  "pics": [
+   4057
+  ],
+  "videos": [
+   "LCUwuzKL5VM"
+  ]
  },
  {
   "id": "2025-09-25-crema-nera-cream-renewed-sept-2025",
@@ -4395,6 +7480,18 @@
   "videos": []
  },
  {
+  "id": "2025-09-16-salk-institute",
+  "brand": "La Mer",
+  "slug": "la-mer",
+  "date": "2025-09-16",
+  "type": "News",
+  "name": "Research partnership with the Salk Institute",
+  "idea": "Mitochondria and ageing: new science behind Miracle Broth.",
+  "page": "https://www.prnewswire.com/apac/news-releases/la-mer-doubles-down-on-miracle-broth-with-new-bioenergetics-research-platform-and-landmark-partnership-with-the-salk-institute-302557193.html",
+  "pics": [],
+  "videos": []
+ },
+ {
   "id": "2025-09-12-autumn-foundation-kit",
   "brand": "IPSA",
   "slug": "ipsa",
@@ -4420,6 +7517,20 @@
   "pics": [
    1594,
    1595
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-09-05-liquid-lift-complete-kit",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-09-05",
+  "type": "Limited edition",
+  "name": "SC Liquid Lift complete kit",
+  "idea": "One hero serum, surrounded by the collection.",
+  "page": "https://prtimes.com/main/html/rd/p/000000013.000156423.html",
+  "pics": [
+   2803
   ],
   "videos": []
  },
@@ -4455,6 +7566,41 @@
   "videos": []
  },
  {
+  "id": "2025-08-29-cushion-and-lip",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2025-08-29",
+  "type": "New launch",
+  "name": "Cushion foundation and lip treatment",
+  "idea": "The top skincare line extended to complexion and lips.",
+  "page": "https://www.fashionsnap.com/article/2025-08-29/chanel-sublimage-2025aw/",
+  "pics": [
+   4061,
+   4062,
+   4063,
+   4064,
+   4065,
+   4066,
+   4067,
+   4068,
+   4069,
+   4070,
+   4071,
+   4072,
+   4073,
+   4074,
+   4075,
+   4076,
+   4077,
+   4078,
+   4079,
+   4080,
+   4081,
+   4082
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-08-27-adidas-vibes-mists",
   "brand": "adidas",
   "slug": "adidas",
@@ -4466,6 +7612,26 @@
   "pics": [
    2195,
    2196
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-08-27-pure-gold-pop-up",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-08-27",
+  "type": "Event",
+  "name": "Pure Gold pop-up",
+  "idea": "Gold's dense lustre, staged for the new essence.",
+  "page": "https://prtimes.com/main/html/rd/p/000000012.000156423.html",
+  "pics": [
+   2804,
+   2805,
+   2806,
+   2807,
+   2808,
+   2809,
+   2810
   ],
   "videos": []
  },
@@ -4521,6 +7687,44 @@
   "page": "https://prtimes.com/main/html/rd/p/000000301.000018096.html",
   "pics": [
    18
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-08-18-pure-gold-radiance-essence",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-08-18",
+  "type": "New launch",
+  "name": "Pure Gold Radiance Essence",
+  "idea": "For mature skin in a time of change: gold and radiance.",
+  "page": "https://prtimes.com/main/html/rd/p/000000011.000156423.html",
+  "pics": [
+   2811,
+   2812,
+   2813,
+   2814,
+   2815,
+   2816,
+   2817,
+   2818,
+   2819,
+   2820
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-08-18-uv-care",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2025-08-18",
+  "type": "Renewal",
+  "name": "Sublimage UV care, renewed",
+  "idea": "The daytime UV emulsion, updated.",
+  "page": "https://www.fashionsnap.com/article/2025-08-19/chanel-ll-flash-eye-sublimage-uv/",
+  "pics": [
+   4118,
+   4119
   ],
   "videos": []
  },
@@ -4611,6 +7815,23 @@
   "videos": []
  },
  {
+  "id": "2025-07-01-eye-makeup-remover",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-07-01",
+  "type": "New launch",
+  "name": "Eye Makeup Remover",
+  "idea": "Two layers inspired by clear Swiss water.",
+  "page": "https://prtimes.com/main/html/rd/p/000000010.000156423.html",
+  "pics": [
+   2821,
+   2822,
+   2823,
+   2824
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-06-10-ecological-compound-lotus-pack-2025",
   "brand": "Sisley",
   "slug": "sisley",
@@ -4651,6 +7872,24 @@
   "videos": []
  },
  {
+  "id": "2025-06-02-heralbony-pop-up-isetan",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-06-02",
+  "type": "Event",
+  "name": "Heralbony pop-up, Isetan Shinjuku",
+  "idea": "Bold creativity and cobalt caviar blue.",
+  "page": "https://prtimes.com/main/html/rd/p/000000008.000156423.html",
+  "pics": [
+   2825,
+   2826,
+   2827,
+   2828,
+   2829
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-05-26-en-equilibre-high-jewellery",
   "brand": "Cartier",
   "slug": "cartier",
@@ -4663,6 +7902,24 @@
    2147,
    2148,
    2149
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-05-09-skin-caviar-the-mist",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-05-09",
+  "type": "New launch",
+  "name": "Skin Caviar The Mist",
+  "idea": "Caviar moisture the moment summer skin is thirsty.",
+  "page": "https://prtimes.com/main/html/rd/p/000000007.000156423.html",
+  "pics": [
+   2830,
+   2831,
+   2832,
+   2833,
+   2834
   ],
   "videos": []
  },
@@ -4695,6 +7952,27 @@
   "videos": []
  },
  {
+  "id": "2025-04-11-skin-caviar-hydro-emulsion",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-04-11",
+  "type": "New launch",
+  "name": "Skin Caviar Hydro Emulsion",
+  "idea": "A silk-smooth emulsion: the firming veil.",
+  "page": "https://prtimes.com/main/html/rd/p/000000006.000156423.html",
+  "pics": [
+   2835,
+   2836,
+   2837,
+   2838,
+   2839,
+   2840,
+   2841,
+   2842
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-04-02-safran-secret",
   "brand": "Maison Crivelli",
   "slug": "maison-crivelli",
@@ -4711,6 +7989,41 @@
   "videos": []
  },
  {
+  "id": "2025-03-25-ginza-mitsukoshi-refresh",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-03-25",
+  "type": "Store",
+  "name": "Ginza Mitsukoshi counter refreshed",
+  "idea": "Silver, grey and Swiss modern architecture.",
+  "page": "https://prtimes.com/main/html/rd/p/000000003.000156423.html",
+  "pics": [
+   2843,
+   2844
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-03-22-serum-and-masque",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2025-03-22",
+  "type": "New launch",
+  "name": "New serum, mask and eye serum",
+  "idea": "Three treatments added to the line.",
+  "page": "https://www.fashionsnap.com/article/2025-03-22/chanel-sublimage-0318/",
+  "pics": [
+   4088,
+   4089,
+   4090,
+   4091,
+   4092,
+   4093,
+   4094
+  ],
+  "videos": []
+ },
+ {
   "id": "2025-03-18-kento-kaku-for-cartier",
   "brand": "Cartier",
   "slug": "cartier",
@@ -4723,6 +8036,24 @@
    2150,
    2151,
    2152
+  ],
+  "videos": []
+ },
+ {
+  "id": "2025-03-14-isetan-beauty-week-2025",
+  "brand": "La Prairie",
+  "slug": "la-prairie",
+  "date": "2025-03-14",
+  "type": "Event",
+  "name": "Isetan Beauty Week 2025",
+  "idea": "Caviar treatments to try on eyes, face and hands.",
+  "page": "https://prtimes.com/main/html/rd/p/000000002.000156423.html",
+  "pics": [
+   2845,
+   2846,
+   2847,
+   2848,
+   2849
   ],
   "videos": []
  },
@@ -5181,6 +8512,22 @@
   "videos": []
  },
  {
+  "id": "2024-03-21-sublimage-2024",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2024-03-21",
+  "type": "Campaign or film",
+  "name": "Sublimage",
+  "idea": "A film for the whole line.",
+  "page": "https://www.youtube.com/watch?v=NHA6QWvt-NY",
+  "pics": [
+   4058
+  ],
+  "videos": [
+   "NHA6QWvt-NY"
+  ]
+ },
+ {
   "id": "2024-03-19-plant-oil-macerate-and-butter",
   "brand": "Officine Universelle Buly",
   "slug": "officine-universelle-buly",
@@ -5264,6 +8611,23 @@
   "pics": [
    2243,
    2244
+  ],
+  "videos": []
+ },
+ {
+  "id": "2024-02-19-la-lotion",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2024-02-19",
+  "type": "Renewal",
+  "name": "Sublimage La Lotion",
+  "idea": "The lotion renewed with a new ingredient.",
+  "page": "https://www.fashionsnap.com/article/2024-02-20/chanel-sublimage-lotion/",
+  "pics": [
+   4083,
+   4085,
+   4086,
+   4087
   ],
   "videos": []
  },
@@ -5357,6 +8721,20 @@
   "videos": []
  },
  {
+  "id": "2023-10-03-la-creme-yeux-2023",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2023-10-03",
+  "type": "Renewal",
+  "name": "Sublimage eye cream, renewed",
+  "idea": "The eye cream in a new form.",
+  "page": "https://www.fashionsnap.com/article/2023-10-03/chanel-sublimage-yeux/",
+  "pics": [
+   4084
+  ],
+  "videos": []
+ },
+ {
   "id": "2023-09-21-matin-lutens-body-lotion",
   "brand": "Serge Lutens",
   "slug": "serge-lutens",
@@ -5398,6 +8776,20 @@
    2229,
    2230,
    2231
+  ],
+  "videos": []
+ },
+ {
+  "id": "2023-08-28-highlighter",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2023-08-28",
+  "type": "New launch",
+  "name": "Sublimage highlighter",
+  "idea": "A champagne-coloured liquid highlighter.",
+  "page": "https://www.fashionsnap.com/article/2023-08-28/chanel-sublimage-highlighter/",
+  "pics": [
+   4117
   ],
   "videos": []
  },
@@ -5668,6 +9060,24 @@
   "videos": []
  },
  {
+  "id": "2022-10-24-les-extraits-2022",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2022-10-24",
+  "type": "New launch",
+  "name": "Sublimage L’Extrait",
+  "idea": "A concentrated treatment serum.",
+  "page": "https://www.fashionsnap.com/article/2022-10-25/chanel-sublimagelextrait/",
+  "pics": [
+   4112,
+   4113,
+   4114,
+   4115,
+   4116
+  ],
+  "videos": []
+ },
+ {
   "id": "2022-10-13-poivre-noir",
   "brand": "Serge Lutens",
   "slug": "serge-lutens",
@@ -5893,6 +9303,27 @@
   "videos": []
  },
  {
+  "id": "2021-03-05-dreamscape",
+  "brand": "La Mer",
+  "slug": "la-mer",
+  "date": "2021-03-05",
+  "type": "Campaign or film",
+  "name": "Dreamscape, with Takahiro Matsuo",
+  "idea": "The Concentrated Night Balm as the dream between sleep and waking, lit like moon phases.",
+  "page": "https://prtimes.com/main/html/rd/p/000000001.000074795.html",
+  "pics": [
+   2864,
+   2865,
+   2866,
+   2867,
+   2868,
+   2869
+  ],
+  "videos": [
+   "bK8iIqogcjE"
+  ]
+ },
+ {
   "id": "2020-12-29-spring-2021-the-morning-dew",
   "brand": "ADDICTION",
   "slug": "addiction",
@@ -5965,6 +9396,33 @@
   "videos": []
  },
  {
+  "id": "2018-03-29-healing-journey",
+  "brand": "La Mer",
+  "slug": "la-mer",
+  "date": "2018-03-29",
+  "type": "Event",
+  "name": "De La Mer Healing Journey",
+  "idea": "Four textures of moisture, walked through as a journey in a healing sea.",
+  "page": "https://prtimes.com/main/html/rd/p/000000002.000032792.html",
+  "pics": [
+   2850,
+   2851,
+   2852,
+   2853,
+   2854,
+   2855,
+   2856,
+   2857,
+   2858,
+   2859,
+   2860,
+   2861,
+   2862,
+   2863
+  ],
+  "videos": []
+ },
+ {
   "id": "2018-02-01-ck-one-worldwide-campaign",
   "brand": "Calvin Klein",
   "slug": "calvin-klein",
@@ -6033,5 +9491,37 @@
    2209
   ],
   "videos": []
+ },
+ {
+  "id": "2017-05-30-creme-yeux",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2017-05-30",
+  "type": "Campaign or film",
+  "name": "Sublimage La Crème Yeux",
+  "idea": "The eye cream, led by the gaze.",
+  "page": "https://www.youtube.com/watch?v=89rIp4Lv5sU",
+  "pics": [
+   4059
+  ],
+  "videos": [
+   "89rIp4Lv5sU"
+  ]
+ },
+ {
+  "id": "2016-03-10-skincare-ritual",
+  "brand": "Chanel",
+  "slug": "chanel",
+  "date": "2016-03-10",
+  "type": "Campaign or film",
+  "name": "The Sublimage skincare ritual",
+  "idea": "How to apply the line, step by step.",
+  "page": "https://www.youtube.com/watch?v=an_HXPohVds",
+  "pics": [
+   4060
+  ],
+  "videos": [
+   "an_HXPohVds"
+  ]
  }
 ]
