@@ -10,6 +10,7 @@ type Picture = (typeof library)[number];
 const VISUAL = [
   { href: '/reference/library', title: 'Library', text: 'Search every picture and film' },
   { href: '/reference/campaigns', title: 'Campaigns', text: 'Releases and their ideas, by brand' },
+  { href: '/reference/social', title: 'Social', text: 'What brands post, by brand' },
   { href: '/reference/campaign-lexicon', title: 'Visual lexicon', text: 'What each kind of visual is called, EN / FR' },
 ];
 
@@ -44,7 +45,10 @@ function draw(cards: number): Picture[][] {
   }
   const brands = new Set<string>();
   const one = pool.filter((p) => !brands.has(p.brand) && brands.add(p.brand));
-  return Array.from({ length: cards }, (_, k) => one.slice(k * 4, k * 4 + 4));
+  const covers = Array.from({ length: cards }, (_, k) => one.slice(k * 4, k * 4 + 4));
+  // The Social card shows social pictures only.
+  covers[VISUAL.findIndex((v) => v.href === '/reference/social')] = pool.filter((p) => p.tags.includes('Social')).slice(0, 4);
+  return covers;
 }
 
 const CARD = 'block overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/40';
@@ -78,7 +82,7 @@ export function ReferenceHub() {
               </div>
             </Link>
             <figcaption className="mt-1 min-h-4 text-[11px] leading-snug text-fd-muted-foreground">
-              {covers[k] && `© ${covers[k].map((p) => p.brand).join(', ')}, from their releases`}
+              {covers[k] && `© ${[...new Set(covers[k].map((p) => p.brand))].join(', ')}`}
             </figcaption>
           </figure>
         ))}
