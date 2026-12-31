@@ -45,6 +45,7 @@ for (const file of files) {
     rel.endsWith('.map') ||
     // Large picture library: cached when viewed, not up front
     rel.startsWith('images/library/') ||
+    rel.startsWith('videos/') ||
     rel.startsWith('images/game/') ||
     rel.startsWith('images/guerlain/') ||
     rel.startsWith('images/brief/')
@@ -122,6 +123,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Videos stream in byte ranges, which the cache cannot store
+  if (url.pathname.includes('/videos/')) return;
 
   const isStaticAsset =
     url.pathname.includes('/_next/static/') ||

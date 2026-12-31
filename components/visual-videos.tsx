@@ -4,8 +4,11 @@ import { useState } from 'react';
 import data from '@/lib/visual-videos.json';
 import { CampaignNote } from './campaigns';
 
-// Films are YouTube ids, unless `src` gives a video file on the brand's own site.
-type Video = (typeof data)[number] & { src?: string; poster?: string };
+// Films are YouTube ids, unless `src` gives a video file: a full address, or a path under public/.
+type Video = (typeof data)[number] & { src?: string; poster?: string; ratio?: string };
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const url = (path?: string) => (path?.startsWith('/') ? basePath + path : path);
 
 /** One video. Loads YouTube only when tapped. */
 export function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
@@ -15,8 +18,9 @@ export function VideoCard({ v, link = true }: { v: Video; link?: boolean }) {
       {v.src ? (
         <video
           className="aspect-video w-full rounded-lg border border-fd-border bg-zinc-950"
-          src={v.src}
-          poster={v.poster}
+          style={v.ratio ? { aspectRatio: v.ratio } : undefined}
+          src={url(v.src)}
+          poster={url(v.poster)}
           controls
           playsInline
           preload="none"
