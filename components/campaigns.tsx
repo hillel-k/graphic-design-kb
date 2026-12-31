@@ -27,7 +27,7 @@ export function Campaigns({ brand }: { brand: string }) {
       <BrandAccounts brand={brand} />
       {releases.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing of this type for this brand.</p>}
       {releases.map((c) => (
-        <section key={c.id} id={c.id} className="scroll-mt-20">
+        <section key={c.id} id={c.id} className="scroll-mt-20 [contain-intrinsic-size:auto_600px] [content-visibility:auto]">
           <p className="text-xs text-fd-muted-foreground">
             {c.type} · {c.date}
           </p>

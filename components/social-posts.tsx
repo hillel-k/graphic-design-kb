@@ -5,6 +5,7 @@ import posts from '@/lib/social-posts.json';
 import shorts from '@/lib/campaign-shorts.json';
 import accounts from '@/lib/social-accounts.json';
 import { Button } from './ui/button';
+import { useOneAtATime } from './use-one-at-a-time';
 import { VideoPlayer } from './video-player';
 
 type Post = (typeof posts)[number];
@@ -17,6 +18,7 @@ const embed = (p: Post) =>
 /** One social post. Nothing loads from the platform until tapped. */
 export function PostCard({ p }: { p: Post }) {
   const [open, setOpen] = useState(false);
+  const claim = useOneAtATime(() => setOpen(false));
   return (
     <figure className="m-0 mt-4 max-w-sm">
       {open ? (
@@ -27,7 +29,10 @@ export function PostCard({ p }: { p: Post }) {
           allow="encrypted-media; fullscreen"
         />
       ) : (
-        <Button variant="outline" onClick={() => setOpen(true)} className="h-auto w-full py-6 whitespace-normal">
+        <Button variant="outline" onClick={() => {
+          claim();
+          setOpen(true);
+        }} className="h-auto w-full py-6 whitespace-normal">
           ▶ Show the {p.platform} post by @{p.account}
         </Button>
       )}

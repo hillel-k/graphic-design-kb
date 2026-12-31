@@ -10,8 +10,6 @@ export function VisualDiagramFrame({
   title,
   subtitle,
   controls,
-  defaultMobileZoom = '1.6',
-  wideSvgMode = true,
   children,
 }: {
   title: string;

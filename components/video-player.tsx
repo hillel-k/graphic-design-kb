@@ -1,14 +1,17 @@
 'use client';
 
-/* The one video frame used everywhere: the same play button, and the same controls for files we host.
-   YouTube films keep YouTube's own controls once started. */
+/* The one video frame used everywhere. A tap plays or pauses; a file we host adds only a progress
+   line, sound and full screen. YouTube films keep YouTube's own controls. Every film starts muted. Only one plays at a time: the one before
+   goes back to its poster, so a phone never holds several decoders, and resumes where it was. */
 import { useEffect, useRef, useState } from 'react';
-import { Maximize2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { flushSync } from 'react-dom';
+import { Maximize2, Play, Volume2, VolumeX } from 'lucide-react';
 import { AspectRatio } from './ui/aspect-ratio';
 import { Button } from './ui/button';
 import { Slider } from './ui/slider';
+import { useOneAtATime } from './use-one-at-a-time';
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const ICON = 'text-white hover:bg-white/15 hover:text-white dark:hover:bg-white/15';
 
 export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title }: {
   /** A video file, or else a YouTube id. */
@@ -21,32 +24,52 @@ export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title
   ratio: number;
   title: string;
 }) {
+  const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState(0);
-  // A file without a poster shows its own first picture.
+  // A file without a poster shows its own first picture, so its video element is always there.
   const bare = Boolean(src) && !poster;
 
-  useEffect(() => {
-    if (started) video.current?.play().catch(() => {});
-  }, [started]);
+  const claim = useOneAtATime(() => {
+    video.current?.pause();
+    setStarted(false);
+    setPlaying(false);
+  });
+
+  const play = () => void video.current?.play().catch(() => {});
+
+  /** Puts the player in place and plays it inside the tap itself, which phones require. */
+  const start = () => {
+    claim();
+    flushSync(() => {
+      setStarted(true);
+      setMuted(true);
+    });
+    if (video.current && time < length) video.current.currentTime = time;
+    play();
+  };
 
   const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
+    if (!video.current?.paused) return video.current?.pause();
+    claim();
+    play();
   };
 
-  /** One film at a time on a page. */
-  const only = () => {
-    setStarted(true);
-    setPlaying(true);
-    document.querySelectorAll('video').forEach((v) => v !== video.current && v.pause());
-  };
+  // Scrolled out of sight: a file pauses, a YouTube film closes.
+  useEffect(() => {
+    if (!started) return;
+    const seen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting || document.fullscreenElement) return;
+      if (video.current) video.current.pause();
+      else setStarted(false);
+    });
+    seen.observe(box.current!);
+    return () => seen.disconnect();
+  }, [started]);
 
   // In full screen the browser's own controls take over. An iPhone has only its own player.
   const enlarge = () => {
@@ -59,12 +82,12 @@ export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title
   };
 
   return (
-    <div className="@container overflow-hidden rounded-lg border border-fd-border bg-zinc-950">
+    <div ref={box} className="@container overflow-hidden rounded-lg border border-fd-border bg-zinc-950">
       <AspectRatio ratio={ratio}>
         {youtube && started ? (
           <iframe
             className="absolute inset-0 size-full"
-            src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&mute=1&playsinline=1`}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -80,7 +103,7 @@ export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title
                 playsInline
                 muted={muted}
                 onClick={toggle}
-                onPlay={only}
+                onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setLength(e.currentTarget.duration)}
@@ -100,48 +123,42 @@ export function VideoPlayer({ src, youtube, poster, fallbackPoster, ratio, title
                 }}
               />
             )}
-            {!started && (
+            {!playing && (
               <Button
                 variant="secondary"
                 size="icon-lg"
                 aria-label={`Play ${title}`}
-                onClick={() => (bare ? toggle() : setStarted(true))}
-                className="absolute inset-0 m-auto size-12 rounded-full bg-zinc-950/75 text-white hover:bg-zinc-900 [@media(pointer:coarse)]:size-12"
+                onClick={started ? toggle : start}
+                className="absolute inset-0 m-auto size-12 rounded-full bg-zinc-950/60 text-white hover:bg-zinc-900 [@media(pointer:coarse)]:size-12"
               >
                 <Play className="size-5 fill-current" aria-hidden />
               </Button>
             )}
+            {src && started && (
+              <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-black/60 to-transparent pr-1 pl-3">
+                <Slider
+                  aria-label="Position in the video"
+                  className="min-w-0 flex-1 **:data-[slot=slider-thumb]:size-2.5 **:data-[slot=slider-thumb]:border-0 **:data-[slot=slider-track]:bg-white/30 **:data-[slot=slider-range]:bg-white data-horizontal:**:data-[slot=slider-track]:h-0.5"
+                  value={[time]}
+                  max={length || 1}
+                  step={0.1}
+                  onValueChange={(value) => {
+                    const t = Array.isArray(value) ? value[0] : value;
+                    setTime(t);
+                    if (video.current) video.current.currentTime = t;
+                  }}
+                />
+                <Button variant="ghost" size="icon-sm" className={ICON} onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Sound on' : 'Sound off'} aria-pressed={!muted}>
+                  {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+                </Button>
+                <Button variant="ghost" size="icon-sm" className={ICON} onClick={enlarge} aria-label="Full screen">
+                  <Maximize2 aria-hidden />
+                </Button>
+              </div>
+            )}
           </>
         )}
       </AspectRatio>
-      {src && started && (
-        <div className="flex items-center gap-1.5 bg-fd-card p-1.5 text-fd-foreground">
-          <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
-            {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
-          </Button>
-          <Slider
-            aria-label="Position in the video"
-            className="min-w-0 flex-1"
-            value={[time]}
-            max={length || 1}
-            step={0.1}
-            onValueChange={(value) => {
-              const t = Array.isArray(value) ? value[0] : value;
-              setTime(t);
-              if (video.current) video.current.currentTime = t;
-            }}
-          />
-          <span className="hidden text-[11px] tabular-nums text-fd-muted-foreground @xs:inline">
-            {clock(time)} / {clock(length)}
-          </span>
-          <Button variant="ghost" size="icon-sm" onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Sound on' : 'Sound off'} aria-pressed={muted}>
-            {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
-          </Button>
-          <Button variant="ghost" size="icon-sm" onClick={enlarge} aria-label="Full screen">
-            <Maximize2 aria-hidden />
-          </Button>
-        </div>
-      )}
     </div>
   );
 }

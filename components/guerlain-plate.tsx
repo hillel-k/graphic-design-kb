@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 import { DiagramLightboxContext, VisualDiagramFrame } from './visual-diagrams';
 import { Choice } from './controls';
 
@@ -82,16 +82,6 @@ function Pill({
       >
         {text}
       </text>
-    </g>
-  );
-}
-
-function Pin({ x, y, tx, ty, text, color }: { x: number; y: number; tx: number; ty: number; text: string; color: string }) {
-  return (
-    <g>
-      <line x1={x} y1={y} x2={tx} y2={ty} stroke={color} strokeWidth={4} />
-      <circle cx={x} cy={y} r={11} fill={color} stroke="#09090b" strokeWidth={3} />
-      <Pill x={tx} y={ty} text={text} color={color} />
     </g>
   );
 }

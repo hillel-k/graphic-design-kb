@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import campaigns from '@/lib/campaigns.json';
 import shorts from '@/lib/campaign-shorts.json';
 import colours from '@/lib/picture-colours.json';
@@ -91,7 +91,7 @@ export function AllLibrary() {
     setLimit(STEP);
   };
 
-  const found = searchable.filter((e) => matches(e, picked, asked));
+  const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
 
   return (
     <div className="not-prose space-y-3">

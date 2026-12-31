@@ -38,10 +38,11 @@ export function PostSlides({ slides, shape, onSlide }: { slides: { key: string; 
       opts={{ watchDrag: (_, event) => !(event.target as Element).closest('[data-slot=slider]') }}
       aria-label={`Post with ${count} slides`}
     >
+      {/* Only the slide shown and its neighbours are built; the others are out of the keyboard's reach. */}
       <CarouselContent className="ml-0 items-start">
-        {slides.map((s) => (
-          <CarouselItem key={s.key} className="pl-0">
-            {s.node}
+        {slides.map((s, i) => (
+          <CarouselItem key={s.key} className="pl-0" inert={i !== at}>
+            {Math.abs(i - at) <= 1 ? s.node : null}
           </CarouselItem>
         ))}
       </CarouselContent>

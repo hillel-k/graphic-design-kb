@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
-import { Layers, Maximize2, Minus, Plus, X } from 'lucide-react';
+import { Layers, Minus, Plus, X } from 'lucide-react';
 import { NITS_BANDS, OVERLAYS, renderOverlay, type OverlayId } from '@/lib/image-overlays';
 import { useBackToClose } from '@/lib/use-back-to-close';
 
@@ -390,10 +390,6 @@ export function ZoomableFigure({
             className="relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
           >
             <img src={src} alt={alt} loading="lazy" decoding="async" className={imgClassName} />
-            <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
-              <Maximize2 className="h-3 w-3" />
-              Zoom
-            </span>
           </button>
         )}
         {(caption || credit) && (
@@ -462,10 +458,6 @@ export function ZoomableImage({
           style={ratio ? { aspectRatio: ratio } : undefined}
           className={`m-0 block w-full object-cover ${className || ''}`}
         />
-        <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs">
-          <Maximize2 className="h-3 w-3" />
-          Zoom
-        </span>
       </button>
 
       {/* Only built when asked for: a library page holds hundreds of these. */}

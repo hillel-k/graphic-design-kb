@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { VisualDiagramFrame } from './visual-diagrams';
 
 const FONT = 'ui-sans-serif, system-ui, sans-serif';

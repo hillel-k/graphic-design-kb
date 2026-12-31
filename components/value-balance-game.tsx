@@ -2,7 +2,7 @@
 
 import { ArrowRight, Lightbulb, Minus, Plus, RotateCcw, Star, X } from 'lucide-react';
 import React from 'react';
-import { encode, freshOrder, LIN, loadPixels, lstar, markSeen, PICTURES } from '@/lib/game';
+import { encode, freshOrder, LIN, loadPixels, markSeen, PICTURES } from '@/lib/game';
 import { useBackToClose } from '@/lib/use-back-to-close';
 import { Choice, FullScreen, Range } from './controls';
 

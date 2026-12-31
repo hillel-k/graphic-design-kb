@@ -21,7 +21,6 @@ export function SceneView({ set }: { set: Quad[] }) {
     return [xr * s, -up * s, depth];
   };
   const pt = (p: V3) => project(p).slice(0, 2).map((n) => n.toFixed(1)).join(',');
-  const clamp = (v: number) => Math.max(-LIMIT, Math.min(LIMIT, v));
   const corner = (q: Quad, i: number, j: number): V3 => {
     const hu = Math.min(1, LIMIT / Math.hypot(...q.u)), hv = Math.min(1, LIMIT / Math.hypot(...q.v));
     return [0, 1, 2].map((k) => q.c[k] + i * hu * q.u[k] + j * hv * q.v[k]) as V3;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
 import shorts from '@/lib/campaign-shorts.json';
@@ -142,8 +142,8 @@ export function SocialByBrand() {
     change({ ...picked, [id]: now.includes(value) ? now.filter((x) => x !== value) : [...now, value] }, query);
   };
 
-  const found = searchable.filter((e) => matches(e, picked, asked));
-  const posts = byPost(found);
+  const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
+  const posts = useMemo(() => byPost(found), [found]);
   const brand = picked.brand?.length === 1 ? picked.brand[0] : '';
 
   /** The make-up of what is shown, as buttons that narrow it. */
