@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
 import { Checkbox } from './ui/checkbox';
+import { Progress } from './ui/progress';
 
 export interface ChecklistGroup {
   heading: string;
@@ -57,7 +60,7 @@ export function InteractiveChecklist({
   return (
     <div className="my-6 space-y-6">
       {/* Progress Bar Card */}
-      <div className="rounded-xl border border-fd-border bg-fd-card p-4">
+      <Card className="block p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="text-xs font-semibold text-fd-foreground">
@@ -67,29 +70,16 @@ export function InteractiveChecklist({
               Tick items as you verify — saved automatically in your browser (works offline).
             </div>
           </div>
-          <button
-            type="button"
-            onClick={resetAll}
-            disabled={completed === 0}
-            className="rounded-md border border-fd-border bg-fd-background px-3 py-1.5 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-accent disabled:opacity-40"
-          >
+          <Button variant="outline" size="sm" onClick={resetAll} disabled={completed === 0}>
             Reset
-          </button>
+          </Button>
         </div>
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-fd-muted">
-          <div
-            className="h-full rounded-full bg-fd-primary transition-all duration-200"
-            style={{ width: `${loaded ? pct : 0}%` }}
-          />
-        </div>
-      </div>
+        <Progress value={loaded ? pct : 0} aria-label="Items ticked" className="mt-3" />
+      </Card>
 
       {/* Checklist Groups */}
       {groups.map((group, gi) => (
-        <div
-          key={group.heading}
-          className="overflow-hidden rounded-xl border border-fd-border bg-fd-card"
-        >
+        <Card key={group.heading} className="gap-0 py-0">
           <div className="border-b border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs font-semibold text-fd-foreground">
             {group.heading}
           </div>
@@ -115,7 +105,7 @@ export function InteractiveChecklist({
               );
             })}
           </ul>
-        </div>
+        </Card>
       ))}
     </div>
   );

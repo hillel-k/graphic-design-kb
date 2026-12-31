@@ -3,6 +3,7 @@
 import { ArrowRight, Check, Maximize2, RotateCcw, X } from 'lucide-react';
 import React from 'react';
 import { LightboxModal } from './lightbox';
+import { Button } from './ui/button';
 import { MarkLegend, Marks, type Mark } from './marked-image';
 import { Choice, FullScreen } from './controls';
 
@@ -55,9 +56,9 @@ function Stage({ Q, picked, onPick }: { Q: Q; picked: number | null; onPick: (k:
           );
         })}
       </div>
-      <button type="button" onClick={() => setZoomed(true)} aria-label="Look closer at the picture" className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-md border border-fd-border bg-fd-background/90 text-fd-foreground shadow">
+      <Button variant="outline" onClick={() => setZoomed(true)} aria-label="Look closer at the picture" className="absolute right-2 bottom-2 size-11 shadow">
         <Maximize2 className="size-4" aria-hidden />
-      </button>
+      </Button>
       <LightboxModal open={zoomed} onClose={() => setZoomed(false)} title={im.alt}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={im.alt} className="mx-auto block max-h-[100dvh] w-full object-contain" style={{ filter: im.grey ? 'grayscale(1)' : 'none' }} />
@@ -142,8 +143,8 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 
-  const primary = 'inline-flex items-center justify-center gap-2 rounded-md bg-fd-foreground min-h-11 px-4 py-2.5 text-[14px] font-medium text-fd-background hover:opacity-90';
-  const ghost = 'inline-flex items-center justify-center gap-2 rounded-md border border-fd-border bg-fd-background px-4 py-2.5 text-[13px] font-medium text-fd-foreground hover:bg-fd-muted';
+  const primary = 'h-auto min-h-11 gap-2 rounded-md bg-fd-foreground px-4 py-2.5 text-[14px] text-fd-background hover:bg-fd-foreground hover:opacity-90';
+  const ghost = 'h-auto gap-2 rounded-md px-4 py-2.5 text-[13px]';
 
   const cur = run && !done ? run[i] : null;
   const Q = cur ? questions[cur.qi] : null;
@@ -168,7 +169,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       <div className="mt-1 text-[17px] font-semibold text-fd-foreground">{title}</div>
       {intro && <p className="mt-1 text-[13px] leading-snug text-fd-foreground">{intro}</p>}
       {saved !== null && <p className="mt-1 text-[12px] text-fd-muted-foreground">Your best so far: <b className="text-fd-foreground">{saved}%</b></p>}
-      <button type="button" className={`mt-3 w-full ${primary}`} onClick={play}>{run && !done ? `Resume at question ${i + 1}` : saved !== null ? 'Play again' : 'Play'}</button>
+      <Button className={`mt-3 w-full ${primary}`} onClick={play}>{run && !done ? `Resume at question ${i + 1}` : saved !== null ? 'Play again' : 'Play'}</Button>
     </div>
   );
   if (!open || run === null) return card;
@@ -183,7 +184,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
       {(
         <FullScreen ref={panel} initialFocus={panel} tabIndex={-1} aria-label={title}>
           <div className="flex shrink-0 items-center gap-3 border-b border-fd-border px-3 py-2">
-            <button type="button" onClick={close} aria-label="Close the quiz" className="flex size-11 items-center justify-center rounded-md hover:bg-fd-muted"><X className="size-5" aria-hidden /></button>
+            <Button variant="ghost" onClick={close} aria-label="Close the quiz" className="size-11"><X className="size-5" aria-hidden /></Button>
             <div className="flex flex-1 gap-1" aria-hidden>
               {run.map((_, k) => <span key={k} className={`h-1 flex-1 rounded-full ${k < i ? 'bg-fd-foreground' : k === i ? 'bg-fd-foreground/40' : 'bg-fd-muted'}`} />)}
             </div>
@@ -201,7 +202,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
                       {spots && <div className="mt-1 text-[12px] text-fd-muted-foreground">Tap a box on the picture, or a button.</div>}
                       <div className={`mt-2.5 flex gap-2 pb-3 ${short ? 'flex-row' : 'flex-col'}`}>
                         {cur.opts.map((k) => (
-                          <button key={k} type="button" data-quiz-option onClick={() => choose(k)} className={`min-h-11 rounded-md border border-fd-border bg-fd-background px-3 py-2 text-[13.5px] leading-snug hover:bg-fd-muted active:bg-fd-muted ${short ? 'flex-1 text-center font-semibold' : 'text-left'}`}>{Q.options[k]}</button>
+                          <Button key={k} variant="outline" data-quiz-option onClick={() => choose(k)} className={`h-auto min-h-11 rounded-md px-3 py-2 text-[13.5px] leading-snug whitespace-normal ${short ? 'flex-1 font-semibold' : 'justify-start text-left font-normal'}`}>{Q.options[k]}</Button>
                         ))}
                       </div>
                     </>
@@ -219,7 +220,7 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
                 </div>
                 {answered && (
                   <div className="shrink-0 border-t border-fd-border p-3">
-                    <button type="button" className={`w-full ${primary}`} onClick={next}>{i + 1 >= run.length ? 'See my result' : 'Next question'}<ArrowRight className="size-4" aria-hidden /></button>
+                    <Button className={`w-full ${primary}`} onClick={next}>{i + 1 >= run.length ? 'See my result' : 'Next question'}<ArrowRight className="size-4" aria-hidden /></Button>
                   </div>
                 )}
               </div>
@@ -231,9 +232,9 @@ export function PageQuiz({ id, title = 'Test yourself', intro, questions }: { id
               <p className="mt-2 text-[13.5px] text-fd-muted-foreground">{rank.line}</p>
               {saved !== null && !wasReplay && <p className="mt-1 text-[12px] text-fd-muted-foreground">Best so far: {saved}%</p>}
               <div className="mx-auto mt-5 flex max-w-sm flex-col gap-2">
-                <button type="button" className={primary} onClick={() => start(all)}><RotateCcw className="size-4" aria-hidden />Play again</button>
-                {missed.length > 0 && <button type="button" className={ghost} onClick={() => start(missed, true)}>Replay only my {missed.length} miss{missed.length > 1 ? 'es' : ''}</button>}
-                <button type="button" className={ghost} onClick={close}>Back to the page</button>
+                <Button className={primary} onClick={() => start(all)}><RotateCcw className="size-4" aria-hidden />Play again</Button>
+                {missed.length > 0 && <Button variant="outline" className={ghost} onClick={() => start(missed, true)}>Replay only my {missed.length} miss{missed.length > 1 ? 'es' : ''}</Button>}
+                <Button variant="outline" className={ghost} onClick={close}>Back to the page</Button>
               </div>
               {missed.length > 0 && (
                 <ul className="mx-auto mt-5 max-w-sm list-disc space-y-1 pl-5 text-left text-[12.5px]">

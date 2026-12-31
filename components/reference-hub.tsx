@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import library from '@/lib/visual-library.json';
+import { Card } from './ui/card';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 type Picture = (typeof library)[number];
@@ -51,7 +52,7 @@ function draw(cards: number): Picture[][] {
   return covers;
 }
 
-const CARD = 'block overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/40';
+const CARD = 'group block';
 
 export function ReferenceHub() {
   // Drawn after the page arrives, so each visit shows others.
@@ -65,6 +66,7 @@ export function ReferenceHub() {
         {VISUAL.map((v, k) => (
           <figure key={v.href} className="m-0">
             <Link href={v.href} className={CARD}>
+              <Card className="gap-0 py-0 transition-shadow group-hover:ring-foreground/40">
               <div className="grid grid-cols-4 gap-px bg-fd-border">
                 {[0, 1, 2, 3].map((i) => {
                   const p = covers[k]?.[i];
@@ -80,6 +82,7 @@ export function ReferenceHub() {
                 <div className="font-semibold text-fd-foreground">{v.title}</div>
                 <div className="text-sm text-fd-muted-foreground">{v.text}</div>
               </div>
+              </Card>
             </Link>
             <figcaption className="mt-1 min-h-4 text-[11px] leading-snug text-fd-muted-foreground">
               {covers[k] && `© ${[...new Set(covers[k].map((p) => p.brand))].join(', ')}`}
@@ -91,7 +94,7 @@ export function ReferenceHub() {
       {GROUPS.map((g) => (
         <section key={g.title} className="space-y-2">
           <h2 className="text-sm font-semibold text-fd-muted-foreground">{g.title}</h2>
-          <div className="divide-y divide-fd-border overflow-hidden rounded-xl border border-fd-border bg-fd-card">
+          <Card className="gap-0 divide-y divide-fd-border py-0">
             {g.links.map(([href, title, text]) => (
               <Link key={href} href={href} className="flex min-h-12 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-fd-accent/50">
                 <div className="min-w-0 flex-1">
@@ -101,7 +104,7 @@ export function ReferenceHub() {
                 <span aria-hidden className="text-xs text-fd-muted-foreground">→</span>
               </Link>
             ))}
-          </div>
+          </Card>
         </section>
       ))}
     </div>

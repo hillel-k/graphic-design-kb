@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 import { Layers, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { NITS_BANDS, OVERLAYS, renderOverlay, type OverlayId } from '@/lib/image-overlays';
@@ -200,7 +201,7 @@ export function LightboxModal({
   };
 
   const fade = shown ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100';
-  const round = 'inline-flex size-12 items-center justify-center rounded-full border border-white/20 bg-zinc-900/85 text-white active:bg-zinc-700 disabled:opacity-40';
+  const round = 'size-12 rounded-full border-white/20 bg-zinc-900/85 text-white hover:bg-zinc-800 hover:text-white active:bg-zinc-700 disabled:opacity-40';
 
   return createPortal(
     <div
@@ -238,20 +239,20 @@ export function LightboxModal({
       )}
 
       <div className={`absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] transition-opacity ${fade}`}>
-        <button type="button" onClick={onClose} aria-label="Close lightbox" className={round}>
+        <Button variant="ghost" onClick={onClose} aria-label="Close lightbox" className={round}>
           <X className="size-5" aria-hidden />
-        </button>
+        </Button>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-end gap-2">
         <div className="mr-3 flex flex-col gap-2">
           <div className={`flex flex-col gap-2 transition-opacity ${fade}`}>
-            <button type="button" onClick={() => zoomAt(1.6)} disabled={view.s >= MAX_ZOOM} aria-label="Zoom in" className={round}>
+            <Button variant="ghost" onClick={() => zoomAt(1.6)} disabled={view.s >= MAX_ZOOM} aria-label="Zoom in" className={round}>
               <Plus className="size-5" aria-hidden />
-            </button>
-            <button type="button" onClick={() => zoomAt(1 / 1.6)} disabled={view.s <= 1} aria-label="Zoom out" className={round}>
+            </Button>
+            <Button variant="ghost" onClick={() => zoomAt(1 / 1.6)} disabled={view.s <= 1} aria-label="Zoom out" className={round}>
               <Minus className="size-5" aria-hidden />
-            </button>
+            </Button>
           </div>
           {/* The analysis views stay on screen: they are not worth hunting for. */}
           {picture && (
@@ -259,15 +260,15 @@ export function LightboxModal({
               {menu && (
                 <div className="absolute right-14 bottom-0 flex flex-col gap-1 rounded-xl border border-white/20 bg-zinc-900/95 p-1">
                   {OVERLAYS.map((o) => (
-                    <button key={o.id} type="button" aria-pressed={overlay.id === o.id} onClick={() => show(o.id)} className={`min-h-11 rounded-lg px-4 text-left text-[14px] whitespace-nowrap ${overlay.id === o.id ? 'bg-white text-zinc-950' : 'text-white'}`}>
+                    <Button key={o.id} variant="ghost" aria-pressed={overlay.id === o.id} onClick={() => show(o.id)} className={`h-auto min-h-11 justify-start px-4 text-[14px] ${overlay.id === o.id ? 'bg-white text-zinc-950 hover:bg-white hover:text-zinc-950' : 'text-white hover:bg-zinc-800 hover:text-white'}`}>
                       {o.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}
-              <button type="button" onClick={() => setMenu((m) => !m)} aria-label="Analysis views" aria-expanded={menu} className={`${round} ${overlay.id !== 'none' ? '!bg-white !text-zinc-950' : ''}`}>
+              <Button variant="ghost" onClick={() => setMenu((m) => !m)} aria-label="Analysis views" aria-expanded={menu} className={`${round} ${overlay.id !== 'none' ? '!bg-white !text-zinc-950' : ''}`}>
                 <Layers className="size-5" aria-hidden />
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -435,10 +436,13 @@ export function ZoomableImage({
   src,
   alt,
   className,
+  ratio,
 }: {
   src?: string;
   alt?: string;
   className?: string;
+  /** Width over height, to keep the picture's place before it loads. */
+  ratio?: number;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -455,6 +459,7 @@ export function ZoomableImage({
           alt={alt || ''}
           loading="lazy"
           decoding="async"
+          style={ratio ? { aspectRatio: ratio } : undefined}
           className={`m-0 block w-full object-cover ${className || ''}`}
         />
         <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-zinc-950/75 px-2 py-1 text-[11px] font-medium text-zinc-100 backdrop-blur-xs">

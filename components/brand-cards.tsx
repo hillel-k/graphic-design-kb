@@ -7,6 +7,7 @@ import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
 import { filmsOf, picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
 import { LetterRail } from './letter-rail';
+import { Card } from './ui/card';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -77,7 +78,8 @@ export function BrandCards() {
       <LetterRail letters={letters} onPick={jump} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {brands.map((b, i) => (
-          <Link key={b.slug} prefetch={false} id={brands[i - 1]?.letter === b.letter ? undefined : `brands-${b.letter}`} href={`/reference/campaigns/${b.slug}${type ? `?type=${type}` : ''}`} className="scroll-mt-24 group min-w-0 overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/40">
+          <Link key={b.slug} prefetch={false} id={brands[i - 1]?.letter === b.letter ? undefined : `brands-${b.letter}`} href={`/reference/campaigns/${b.slug}${type ? `?type=${type}` : ''}`} className="scroll-mt-24 group block min-w-0">
+            <Card className="h-full gap-0 py-0 transition-shadow group-hover:ring-foreground/40">
             {/* One picture fills the cover, two sit side by side, three put the first one large. */}
             <div className={`grid aspect-[4/3] gap-px bg-fd-border ${b.shots.length > 1 ? 'grid-cols-2' : ''} ${b.shots.length > 2 ? 'grid-rows-2' : 'grid-rows-1'}`}>
               {b.shots.length === 0 && <span className="flex items-center justify-center bg-fd-muted text-[11px] text-fd-muted-foreground">No pictures yet</span>}
@@ -92,6 +94,7 @@ export function BrandCards() {
                 {[count(b.releases, 'release'), count(b.pictures, 'picture'), count(b.films, 'film')].filter(Boolean).join(' · ')}
               </div>
             </div>
+            </Card>
           </Link>
         ))}
       </div>

@@ -7,9 +7,11 @@ import colours from '@/lib/picture-colours.json';
 import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
+import { Button } from './ui/button';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { CGI, FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
 import { PostCard, ShortCard } from './social-posts';
+import { Masonry } from './masonry';
 import { Card } from './visual-library';
 import { VideoCard } from './visual-videos';
 
@@ -24,7 +26,7 @@ type Entry = { key: string; kind: 'picture' | 'film'; brand: string; date: strin
 
 /** Every picture and film kept in the data files, newest first. */
 const entries: Entry[] = [
-  ...pictures.map((d) => ({ key: d.id, kind: 'picture' as const, brand: d.brand, date: d.date, tags: d.tags, node: () => <Card item={d} /> })),
+  ...pictures.map((d) => ({ key: d.id, kind: 'picture' as const, brand: d.brand, date: d.date, tags: d.tags, node: () => <Card item={d} natural /> })),
   ...videos.map((v) => ({ key: v.yt, kind: 'film' as const, brand: v.brand, date: v.date, tags: v.tags, node: () => <VideoCard v={v} /> })),
   // A short's campaign id starts with the release date.
   ...shorts.map((s) => ({ key: s.yt, kind: 'film' as const, brand: brandName.get(s.brand) ?? s.channel, date: s.campaign.slice(0, 10), tags: s.tags, node: () => <ShortCard s={s} /> })),
@@ -95,17 +97,17 @@ export function AllLibrary() {
     <div className="not-prose space-y-3">
       <LibrarySearch groups={groups} entries={searchable} picked={picked} query={query} onChange={change} results={`${found.length} of ${entries.length}`} />
       {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a word or a filter.</p>}
-      <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
+      <Masonry>
         {found.slice(0, limit).map((e) => (
-          <div key={e.key} className="min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_240px]">
+          <div key={e.key} className="min-w-0">
             {e.node()}
           </div>
         ))}
-      </div>
+      </Masonry>
       {found.length > limit && (
-        <button type="button" onClick={() => setLimit((n) => n + STEP)} className="min-h-11 w-full rounded-lg border border-fd-border bg-fd-card text-sm font-semibold">
+        <Button variant="outline" onClick={() => setLimit((n) => n + STEP)} className="min-h-11 w-full">
           Show more ({found.length - limit} left)
-        </button>
+        </Button>
       )}
     </div>
   );

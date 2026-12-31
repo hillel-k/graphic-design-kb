@@ -4,6 +4,8 @@ import { useState } from 'react';
 import posts from '@/lib/social-posts.json';
 import shorts from '@/lib/campaign-shorts.json';
 import accounts from '@/lib/social-accounts.json';
+import { Button } from './ui/button';
+import { VideoPlayer } from './video-player';
 
 type Post = (typeof posts)[number];
 
@@ -25,13 +27,9 @@ export function PostCard({ p }: { p: Post }) {
           allow="encrypted-media; fullscreen"
         />
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="w-full rounded-lg border border-fd-border bg-fd-card px-4 py-6 text-sm"
-        >
+        <Button variant="outline" onClick={() => setOpen(true)} className="h-auto w-full py-6 whitespace-normal">
           ▶ Show the {p.platform} post by @{p.account}
-        </button>
+        </Button>
       )}
       <figcaption className="mt-1 text-xs text-fd-muted-foreground">
         {p.date} ·{' '}
@@ -47,41 +45,15 @@ type Short = (typeof shorts)[number];
 
 /** One vertical film from the brand's YouTube channel. Plays when tapped. */
 export function ShortCard({ s }: { s: Short }) {
-  const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 min-w-0">
-      {playing ? (
-        <iframe
-          className="aspect-[9/16] w-full rounded-lg border border-fd-border"
-          src={`https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&playsinline=1`}
-          title={s.title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlaying(true)}
-          aria-label={`Play ${s.title}`}
-          className="relative block w-full overflow-hidden rounded-lg border border-fd-border"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`https://i.ytimg.com/vi/${s.yt}/oardefault.jpg`}
-            onLoad={(e) => {
-              // YouTube answers a missing vertical thumbnail with a 120 px grey placeholder, not an error.
-              const img = e.currentTarget;
-              if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`;
-            }}
-            alt=""
-            loading="lazy"
-            className="aspect-[9/16] w-full bg-zinc-900 object-cover"
-          />
-          <span className="absolute inset-0 m-auto h-fit w-fit rounded-full bg-zinc-950/75 px-4 py-2 text-sm text-white">
-            ▶ Play
-          </span>
-        </button>
-      )}
+      <VideoPlayer
+        title={s.title}
+        ratio={9 / 16}
+        youtube={s.yt}
+        poster={`https://i.ytimg.com/vi/${s.yt}/oardefault.jpg`}
+        fallbackPoster={`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`}
+      />
       <figcaption className="mt-1 text-xs text-fd-muted-foreground">
         © {s.channel} · {s.title}
       </figcaption>
