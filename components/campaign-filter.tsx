@@ -1,12 +1,15 @@
 'use client';
 
 /* Filtering the campaigns by what is in the picture, using the visual library's tags. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ListFilter } from 'lucide-react';
 import shorts from '@/lib/campaign-shorts.json';
 import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
 import { CGI, FILM_TYPES, IRL } from '@/lib/picture-types';
-import { FilterBar } from './filter-bar-lazy';
+import { FilterMenu } from './filter-menu';
+import { Button } from './ui/button';
+import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from './ui/dropdown-menu';
 
 export const TYPES = [
   { id: '', label: 'All', tag: null },
@@ -68,29 +71,55 @@ export function useType() {
   return [type, choose] as const;
 }
 
+/** One type at a time, offered as two menus. */
 export function TypeFilter({ value, onChange, results }: { value: TypeId; onChange: (t: TypeId) => void; results: string }) {
   const named = TYPES.filter((t) => t.id);
-  const pictureTypes = named.filter((t) => !isFilmType(t.id));
-  const filmTypes = named.filter((t) => isFilmType(t.id));
-  // One choice at a time, offered as two lists.
-  const picked = useMemo(() => {
-    const label = TYPES.find((t) => t.id === value)!.label;
-    return { type: value && !isFilmType(value) ? label : '', film: isFilmType(value) ? label : '' };
-  }, [value]);
-  const change = (next: Record<string, string>) => {
-    const film = next.film && next.film !== picked.film;
-    const label = film ? next.film : next.type && next.type !== picked.type ? next.type : '';
-    onChange((film ? filmTypes : pictureTypes).find((t) => t.label === label)?.id ?? '');
+
+  // Once the menus have scrolled away, a phone keeps a button at the bottom left that goes back to them.
+  const row = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setAway(!e.isIntersecting && e.boundingClientRect.top < 0));
+    seen.observe(row.current!);
+    return () => seen.disconnect();
+  }, []);
+
+  const menu = (label: string, films: boolean) => {
+    const options = named.filter((t) => isFilmType(t.id) === films);
+    const on = options.find((t) => t.id === value);
+    return (
+      <FilterMenu label={label} chosen={on ? [on.label] : []}>
+        <DropdownMenuRadioGroup value={value}>
+          {options.map((t) => (
+            <DropdownMenuRadioItem key={t.id} value={t.id} onClick={() => onChange(t.id)} closeOnClick className="min-h-9">
+              {t.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </FilterMenu>
+    );
   };
+
   return (
-    <FilterBar
-      choices={[
-        { id: 'type', label: 'Type of picture', options: pictureTypes.map((t) => t.label) },
-        { id: 'film', label: 'Film type', options: filmTypes.map((t) => t.label) },
-      ]}
-      value={picked}
-      onChange={change}
-      results={results}
-    />
+    <div className="space-y-2">
+      <div ref={row} className="flex scroll-mt-20 items-center gap-2">
+        {menu('Type of picture', false)}
+        {menu('Film type', true)}
+      </div>
+      <div className="flex min-h-8 items-center gap-2 text-xs text-fd-muted-foreground">
+        <span className="tabular-nums">{results}</span>
+        {value && (
+          <Button variant="link" onClick={() => onChange('')} className="ms-auto h-8 px-0 text-xs">
+            Clear all
+          </Button>
+        )}
+      </div>
+      {away && (
+        <Button variant="outline" onClick={() => row.current?.scrollIntoView({ block: 'start' })} className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 min-h-11 rounded-full bg-fd-card px-4 shadow-lg sm:hidden">
+          <ListFilter className="size-4" aria-hidden />
+          Filter
+        </Button>
+      )}
+    </div>
   );
 }

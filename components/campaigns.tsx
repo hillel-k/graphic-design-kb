@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import campaigns from '@/lib/campaigns.json';
-import { BrandAccounts, CampaignPosts, CampaignShorts } from './social-posts';
-import { Shots } from './visual-library';
-import { VideoShots } from './visual-videos';
+import { LoadMore } from './load-more';
+import { Masonry } from './masonry';
+import { BrandAccounts, PostCard, postsOf, ShortCard, shortsOf } from './social-posts';
+import { Card, picturesBy } from './visual-library';
+import { VideoCard, videosBy } from './visual-videos';
 import { filmsOf, picturesOf, TypeFilter, useType } from './campaign-filter';
 
 function sourceLabel(page: string) {
@@ -13,21 +16,44 @@ function sourceLabel(page: string) {
   return 'Read the source page';
 }
 
+/** Releases added each time the end of the page comes near. */
+const STEP = 6;
+
 /** One brand's releases, newest first. */
 export function Campaigns({ brand }: { brand: string }) {
   const [type, setType] = useType();
+  const [limit, setLimit] = useState(STEP);
   const releases = campaigns
     .filter((c) => c.slug === brand)
     .map((c) => ({ ...c, shown: picturesOf(c, type), films: filmsOf(c, type) }))
     .filter((c) => !type || c.shown.length || c.films.videos.length || c.films.shorts.length);
 
+  // A link to one release builds the page down to it, then goes there.
+  const [target, setTarget] = useState('');
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const at = campaigns.filter((c) => c.slug === brand).findIndex((c) => c.id === id);
+    if (at < 0) return;
+    setLimit((n) => Math.max(n, at + STEP));
+    setTarget(id);
+  }, [brand]);
+  useEffect(() => {
+    if (target) document.getElementById(target)?.scrollIntoView();
+  }, [target]);
+
   return (
-    <div className="not-prose space-y-10">
-      <TypeFilter value={type} onChange={setType} results={`${releases.length} release${releases.length === 1 ? '' : 's'}`} />
+    <div className="not-prose my-4 space-y-10">
+      <TypeFilter
+        value={type}
+        onChange={(t) => {
+          setType(t);
+          setLimit(STEP);
+        }}
+        results={`${releases.length} release${releases.length === 1 ? '' : 's'}`} />
       <BrandAccounts brand={brand} />
       {releases.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing of this type for this brand.</p>}
-      {releases.map((c) => (
-        <section key={c.id} id={c.id} className="scroll-mt-20 [contain-intrinsic-size:auto_600px] [content-visibility:auto]">
+      {releases.slice(0, limit).map((c) => (
+        <section key={c.id} id={c.id} className="scroll-mt-20">
           <p className="text-xs text-fd-muted-foreground">
             {c.type} · {c.date}
           </p>
@@ -38,13 +64,24 @@ export function Campaigns({ brand }: { brand: string }) {
               {sourceLabel(c.page)}
             </a>
           </p>
-          {c.shown.length > 0 && <Shots n={c.shown} link={false} />}
-          {c.films.videos.length > 0 && <VideoShots ids={c.films.videos} link={false} />}
-          <CampaignShorts brand={brand} campaign={c.id} only={c.films.shorts} />
-          {/* Social posts have no type, so they only show when nothing narrower than "films" is picked. */}
-          {(!type || type === 'film') && <CampaignPosts brand={brand} campaign={c.id} />}
+          <div className="mt-4">
+            <Masonry>
+              {picturesBy(c.shown).map((item) => (
+                <Card key={item.id} item={item} link={false} natural />
+              ))}
+              {videosBy(c.films.videos).map((v) => (
+                <VideoCard key={v.yt} v={v} link={false} />
+              ))}
+              {shortsOf(brand, c.id, c.films.shorts).map((s) => (
+                <ShortCard key={s.yt} s={s} />
+              ))}
+              {/* Social posts have no type, so they only show when nothing narrower than "films" is picked. */}
+              {(!type || type === 'film') && postsOf(brand, c.id).map((p) => <PostCard key={p.post} p={p} />)}
+            </Masonry>
+          </div>
         </section>
       ))}
+      <LoadMore left={releases.length - limit} onMore={() => setLimit((n) => n + STEP)} />
     </div>
   );
 }

@@ -77,7 +77,7 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if ((event.target as Element).closest("[data-slot=slider]")) return
+      if ((event.target as Element).closest("[data-slot=slider], [data-fullplayer]")) return
       if (event.key === "ArrowLeft") {
         event.preventDefault()
         scrollPrev()

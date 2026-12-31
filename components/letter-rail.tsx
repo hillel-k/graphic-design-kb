@@ -31,7 +31,7 @@ export function LetterRail({ letters, onPick }: { letters: string[]; onPick: (le
         className="fixed top-1/2 right-0 z-30 flex w-7 -translate-y-1/2 touch-none select-none flex-col rounded-l-lg border border-r-0 border-fd-border bg-fd-card/90 py-1"
       >
         {letters.map((l) => (
-          <Button key={l} variant="ghost" onClick={() => onPick(l)} className="h-[clamp(14px,2.6dvh,22px)] min-h-0! rounded-none p-0 text-[11px] leading-none font-semibold">
+          <Button key={l} variant="ghost" onClick={() => onPick(l)} className="h-[clamp(14px,2.6dvh,22px)] min-h-0! rounded-none p-0 text-xs leading-none font-semibold">
             {l}
           </Button>
         ))}

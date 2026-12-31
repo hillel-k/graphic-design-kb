@@ -7,6 +7,9 @@ import colours from '@/lib/picture-colours.json';
 import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
+import { FilterMenu } from './filter-menu';
+import { SortMenu, useSort } from './sort-menu';
+import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuLabel } from './ui/dropdown-menu';
 import { LoadMore } from './load-more';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { CGI, FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
@@ -72,6 +75,28 @@ const searchable = entries.map((e) => {
   return { ...e, values, text: fold([...menus, ...Object.values(values).flat(), ...e.tags, name].join(' | ')) };
 });
 
+/** The menus on the row; the rest sit together under "More". */
+const ON_ROW = ['type', 'mood', 'colour', 'brand'];
+const IN_MORE = ['tag', 'film', 'year', 'show'];
+
+/** One group's values with how many each would show. Counted only while its menu is open. */
+function Options({ id, picked, query, onToggle }: { id: string; picked: Picked; query: string; onToggle: (id: string, value: string) => void }) {
+  const on = picked[id] ?? [];
+  // Counted without this group's own choice, so a second one can be added.
+  const open = searchable.filter((e) => matches(e, { ...picked, [id]: [] }, query));
+  const counts = new Map<string, number>();
+  for (const e of open) for (const v of e.values[id]) counts.set(v, (counts.get(v) ?? 0) + 1);
+  return groups
+    .find((g) => g.id === id)!
+    .options.filter((v) => counts.has(v) || on.includes(v))
+    .map((v) => (
+      <DropdownMenuCheckboxItem key={v} checked={on.includes(v)} onCheckedChange={() => onToggle(id, v)} className="min-h-9">
+        <span className="min-w-0 flex-1 truncate">{v}</span>
+        <span className="text-xs tabular-nums opacity-60">{counts.get(v) ?? 0}</span>
+      </DropdownMenuCheckboxItem>
+    ));
+}
+
 export function AllLibrary() {
   const [picked, setPicked] = useState<Picked>({});
   const [query, setQuery] = useState('');
@@ -79,9 +104,17 @@ export function AllLibrary() {
   // The box stays quick to type in while the list catches up.
   const asked = useDeferredValue(query);
 
-  // Links elsewhere on the site can ask for the films only.
+  // Links elsewhere on the site can ask for a filter, such as ?type=Packshot or ?show=films.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('show') === 'films') setPicked({ show: ['Films'] });
+    const url = new URLSearchParams(window.location.search);
+    const found: Picked = {};
+    for (const g of groups) {
+      // Without regard to case, so ?show=films still works.
+      const option = g.options.find((o) => o.toLowerCase() === url.get(g.id)?.toLowerCase());
+      if (option) found[g.id] = [option];
+    }
+    setPicked(found);
+    setQuery(url.get('q') ?? '');
   }, []);
 
   /** Any change of search starts the list again from the top. */
@@ -91,11 +124,53 @@ export function AllLibrary() {
     setLimit(STEP);
   };
 
-  const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
+  const { sort, seed, choose, order } = useSort();
+  const found = useMemo(
+    () => order(searchable.filter((e) => matches(e, picked, asked)), (e) => e.key, (e) => e.date),
+    // `order` only changes with these two.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [picked, asked, sort, seed],
+  );
+
+  const toggle = (id: string, value: string) => {
+    const now = picked[id] ?? [];
+    change({ ...picked, [id]: now.includes(value) ? now.filter((x) => x !== value) : [...now, value] }, query);
+  };
+  const options = (id: string) => <Options id={id} picked={picked} query={asked} onToggle={toggle} />;
+  const label = (id: string) => groups.find((g) => g.id === id)!.label;
 
   return (
     <div className="not-prose my-4 space-y-4">
-      <LibrarySearch groups={groups} entries={searchable} picked={picked} query={query} onChange={change} results={`${found.length} of ${entries.length}`} />
+      <LibrarySearch groups={groups} entries={searchable} picked={picked} query={query} onChange={change} results={`${found.length} of ${entries.length}`}
+        own={ON_ROW}
+        tools={
+          <div className="flex items-center gap-2">
+            {/* The menus slide sideways on a narrow screen; Sort stays in reach. */}
+            <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none] [&>button]:shrink-0">
+              {ON_ROW.map((id) => (
+                <FilterMenu key={id} label={label(id)} chosen={picked[id]}>
+                  {options(id)}
+                </FilterMenu>
+              ))}
+              <FilterMenu label="More" chosen={IN_MORE.flatMap((id) => picked[id] ?? [])}>
+                {IN_MORE.map((id) => (
+                  <DropdownMenuGroup key={id}>
+                    <DropdownMenuLabel>{label(id)}</DropdownMenuLabel>
+                    {options(id)}
+                  </DropdownMenuGroup>
+                ))}
+              </FilterMenu>
+            </div>
+            <SortMenu
+              value={sort}
+              onChange={(next) => {
+                choose(next);
+                setLimit(STEP);
+              }}
+            />
+          </div>
+        }
+      />
       {found.length === 0 && <p className="text-sm text-fd-muted-foreground">Nothing matches. Remove a word or a filter.</p>}
       <Masonry>
         {found.slice(0, limit).map((e) => (

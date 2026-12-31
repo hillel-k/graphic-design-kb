@@ -34,8 +34,8 @@ export function PostSlides({ slides, shape, onSlide }: { slides: { key: string; 
       setApi={setApi}
       className="@container"
       style={{ '--middle': `${50 / shape}cqw` } as React.CSSProperties}
-      // Dragging the video's position bar must not turn the slide.
-      opts={{ watchDrag: (_, event) => !(event.target as Element).closest('[data-slot=slider]') }}
+      // Dragging the video's position bar, or anything on a film in full screen, must not turn the slide.
+      opts={{ watchDrag: (_, event) => !(event.target as Element).closest('[data-slot=slider], [data-fullplayer]') }}
       aria-label={`Post with ${count} slides`}
     >
       {/* Only the slide shown and its neighbours are built; the others are out of the keyboard's reach. */}

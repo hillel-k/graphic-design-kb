@@ -1,8 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import library from '@/lib/visual-library.json';
+import { SHOT_TYPES } from '@/lib/picture-types';
+import { Picture as Img } from './picture';
 import { Card } from './ui/card';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -37,46 +36,48 @@ const GROUPS = [
   },
 ];
 
-/** Four pictures for each card, each from a different brand, none used twice. */
-function draw(cards: number): Picture[][] {
-  const pool = [...library];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  const brands = new Set<string>();
-  const one = pool.filter((p) => !brands.has(p.brand) && brands.add(p.brand));
-  const covers = Array.from({ length: cards }, (_, k) => one.slice(k * 4, k * 4 + 4));
-  // The Social card shows social pictures only.
-  covers[VISUAL.findIndex((v) => v.href === '/reference/social')] = pool.filter((p) => p.tags.includes('Social')).slice(0, 4);
-  return covers;
+const newest = [...library].sort((a, b) => b.date.localeCompare(a.date));
+
+/** The first picture seen for each value of `key`, newest first. */
+const onePer = (list: Picture[], key: (p: Picture) => string) => {
+  const seen = new Set<string>();
+  return list.filter((p) => !seen.has(key(p)) && seen.add(key(p)));
+};
+
+/** The latest four for each card. No picture shows on two cards. */
+function latest(): Record<string, Picture[]> {
+  const used = new Set<string>();
+  const take = (list: Picture[]) => {
+    const four = list.filter((p) => !used.has(p.id)).slice(0, 4);
+    for (const p of four) used.add(p.id);
+    return four;
+  };
+  const social = (p: Picture) => p.tags.includes('Social');
+  return {
+    '/reference/social': take(onePer(newest.filter(social), (p) => p.page)),
+    '/reference/campaigns': take(onePer(newest.filter((p) => !social(p)), (p) => p.page)),
+    '/reference/campaign-lexicon': take(onePer(newest.filter((p) => !used.has(p.id)), (p) => SHOT_TYPES.find((t) => p.tags.includes(t)) ?? '')),
+    '/reference/library': take(newest),
+  };
 }
 
-const CARD = 'group block';
+const covers = latest();
 
 export function ReferenceHub() {
-  // Drawn after the page arrives, so each visit shows others.
-  const [covers, setCovers] = useState<Picture[][]>([]);
-  useEffect(() => setCovers(draw(VISUAL.length)), []);
-
   return (
     <div className="not-prose space-y-8">
-      <section className="space-y-3">
+      <section className="flex flex-col gap-4">
         <h2 className="text-sm font-semibold text-fd-muted-foreground">Look at pictures</h2>
-        {VISUAL.map((v, k) => (
+        {VISUAL.map((v) => (
           <figure key={v.href} className="m-0">
-            <Link href={v.href} className={CARD}>
+            <Link href={v.href} className="group block">
               <Card className="gap-0 py-0 transition-shadow group-hover:ring-foreground/40">
               <div className="grid grid-cols-4 gap-px bg-fd-border">
-                {[0, 1, 2, 3].map((i) => {
-                  const p = covers[k]?.[i];
-                  return p ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={p.id} src={`${basePath}/images/library/${p.id}.jxl`} alt={`${p.brand}: ${p.tags.join(', ')}`} decoding="async" className="aspect-square w-full bg-white object-cover" />
-                  ) : (
-                    <div key={i} className="aspect-square bg-fd-muted" />
-                  );
-                })}
+                {covers[v.href].map((p) => (
+                  <div key={p.id} className="relative">
+                    <Img src={`${basePath}/images/library/${p.id}.jxl`} alt={`${p.brand}: ${p.tags.join(', ')}`} loading="lazy" decoding="async" className="aspect-square w-full bg-white object-cover" />
+                  </div>
+                ))}
               </div>
               <div className="px-4 py-3">
                 <div className="font-semibold text-fd-foreground">{v.title}</div>
@@ -84,9 +85,7 @@ export function ReferenceHub() {
               </div>
               </Card>
             </Link>
-            <figcaption className="mt-1 min-h-4 text-[11px] leading-snug text-fd-muted-foreground">
-              {covers[k] && `© ${[...new Set(covers[k].map((p) => p.brand))].join(', ')}`}
-            </figcaption>
+            <figcaption className="mt-1 text-xs text-fd-muted-foreground">© {[...new Set(covers[v.href].map((p) => p.brand))].join(', ')}</figcaption>
           </figure>
         ))}
       </section>
@@ -96,7 +95,7 @@ export function ReferenceHub() {
           <h2 className="text-sm font-semibold text-fd-muted-foreground">{g.title}</h2>
           <Card className="gap-0 divide-y divide-fd-border py-0">
             {g.links.map(([href, title, text]) => (
-              <Link key={href} href={href} className="flex min-h-12 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-fd-accent/50">
+              <Link key={href} href={href} className="flex min-h-12 items-center gap-3 px-4 py-2 transition-colors hover:bg-fd-accent/50">
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-fd-foreground">{title}</div>
                   <div className="text-xs text-fd-muted-foreground">{text}</div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Masonry } from './masonry';
 import data from '@/lib/visual-videos.json';
 import { CampaignNote } from './campaigns';
 import { VideoPlayer } from './video-player';
@@ -38,14 +39,17 @@ export function VideoCard({ v, link = true, frame }: { v: Video; link?: boolean;
   );
 }
 
+export const videosBy = (ids: string[]) => ids.map((id) => data.find((d) => d.yt === id)).filter((d): d is Video => Boolean(d));
+
 /** Videos picked by YouTube id, for teaching pages. */
 export function VideoShots({ ids, link = true }: { ids: string[]; link?: boolean }) {
-  const items = ids.map((id) => data.find((d) => d.yt === id)).filter((d): d is Video => Boolean(d));
   return (
-    <div className="not-prose my-4 grid gap-4 sm:grid-cols-2">
-      {items.map((v) => (
-        <VideoCard key={v.yt} v={v} link={link} />
-      ))}
+    <div className="not-prose my-4">
+      <Masonry>
+        {videosBy(ids).map((v) => (
+          <VideoCard key={v.yt} v={v} link={link} />
+        ))}
+      </Masonry>
     </div>
   );
 }

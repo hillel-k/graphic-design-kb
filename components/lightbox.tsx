@@ -1,6 +1,7 @@
 'use client';
 
 import { Picture } from './picture';
+import { PictureTags, type PictureTag } from './picture-tags';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
@@ -72,7 +73,8 @@ export function LightboxModal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      // With the tags open, Escape closes those and leaves the picture.
+      if (e.key === 'Escape' && !document.querySelector('[data-slot=popover-content]')) onClose();
       if (e.key === 'ArrowLeft') onSwipe?.(-1);
       if (e.key === 'ArrowRight') onSwipe?.(1);
     };
@@ -236,7 +238,7 @@ export function LightboxModal({
       </div>
 
       {controls && (
-        <div className="absolute inset-x-0 top-0 flex flex-wrap items-center gap-1.5 bg-fd-card/95 py-2 pl-3 pr-16 text-fd-foreground">{controls}</div>
+        <div className="absolute inset-x-0 top-0 flex flex-wrap items-center gap-1 bg-fd-card/95 py-2 pl-3 pr-16 text-fd-foreground">{controls}</div>
       )}
 
       <div className={`absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] transition-opacity ${fade}`}>
@@ -293,14 +295,14 @@ export function LightboxModal({
       )}
 
       {overlay.id !== 'none' && (
-        <div className="pointer-events-none absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-white">
+        <div className="pointer-events-none absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-full bg-zinc-900/85 px-3 py-1 text-[13px] text-white">
           {OVERLAYS.find((o) => o.id === overlay.id)?.label}
         </div>
       )}
 
       {hint && !shown && (
         <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center">
-          <span className="rounded-full bg-zinc-900/85 px-3 py-1.5 text-[13px] text-zinc-100">{onSwipe ? 'Swipe for other versions · pinch to zoom' : 'Pinch to zoom · tap for controls'}</span>
+          <span className="rounded-full bg-zinc-900/85 px-3 py-1 text-[13px] text-zinc-100">{onSwipe ? 'Swipe for other versions · pinch to zoom' : 'Pinch to zoom · tap for controls'}</span>
         </div>
       )}
     </div>,
@@ -376,11 +378,11 @@ export function ZoomableFigure({
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[12px] font-medium text-white tabular-nums">
+            <span className="pointer-events-none absolute top-2 right-2 rounded-full bg-zinc-950/70 px-2 py-1 text-[12px] font-medium text-white tabular-nums">
               {at + 1} / {count}
             </span>
-            <CarouselPrevious className={`${arrow} left-2.5`} />
-            <CarouselNext className={`${arrow} right-2.5`} />
+            <CarouselPrevious className={`${arrow} left-2`} />
+            <CarouselNext className={`${arrow} right-2`} />
             <Dots count={count} at={at} onPick={setAt} />
           </Carousel>
         ) : (
@@ -394,7 +396,7 @@ export function ZoomableFigure({
           </button>
         )}
         {(caption || credit) && (
-          <figcaption className="!m-0 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground [overflow-wrap:anywhere]">
+          <figcaption className="!m-0 flex flex-wrap items-center justify-between gap-2 border-t border-fd-border bg-fd-muted/40 px-4 py-2 text-xs text-fd-muted-foreground [overflow-wrap:anywhere]">
             {caption && <span className="font-medium text-fd-foreground/85">{caption}</span>}
             {credit && <span className="opacity-75">Credit: {credit}</span>}
           </figcaption>
@@ -434,12 +436,17 @@ export function ZoomableImage({
   alt,
   className,
   ratio,
+  caption,
+  tags,
 }: {
   src?: string;
   alt?: string;
   className?: string;
   /** Width over height, to keep the picture's place before it loads. */
   ratio?: number;
+  /** The viewer's title, when the description is not the thing to show. */
+  caption?: string;
+  tags?: PictureTag[];
 }) {
   const [open, setOpen] = useState(false);
 
@@ -463,7 +470,19 @@ export function ZoomableImage({
 
       {/* Only built when asked for: a library page holds hundreds of these. */}
       {open && (
-        <LightboxModal open onClose={() => setOpen(false)} title={alt || 'Image'}>
+        <LightboxModal
+          open
+          onClose={() => setOpen(false)}
+          title={caption || alt || 'Image'}
+          footer={
+            tags?.length ? (
+              <div className="flex items-center justify-between gap-3">
+                <span className="min-w-0">{caption || alt}</span>
+                <PictureTags tags={tags} />
+              </div>
+            ) : undefined
+          }
+        >
           <img src={src} alt={alt || ''} className="mx-auto block max-h-[100dvh] w-full object-contain" />
         </LightboxModal>
       )}

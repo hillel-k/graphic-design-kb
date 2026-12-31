@@ -5,6 +5,7 @@ import type { ImgHTMLAttributes } from 'react';
 import { InteractiveChecklist } from './interactive-checklist';
 import { ZoomableFigure, ZoomableImage } from './lightbox';
 import { Shots } from './visual-library';
+import { LibraryLink } from './library-link';
 import { Campaigns } from '@/components/campaigns';
 import { BrandCards } from '@/components/brand-cards';
 import { AllLibrary } from '@/components/all-library';
@@ -64,7 +65,6 @@ import { GuerlainConstructionPlate } from './guerlain-plate';
 import { GuerlainSlice } from './guerlain-slices';
 import { GlossaryTerm } from './glossary-term';
 import { SameOrDifferent, PolarityPair, LumaPair, ClassifyKey, GazeGuess } from './demos-a';
-import { CampaignShorts } from './social-posts';
 import { PlateRow, SquintSlider, ThreeSizes, GreyImage, TapSpots } from './demos-b';
 import { PickReveal, SortChips, RankGuess, HueBars } from './demos-c1';
 import { ChoiceQuiz, BeforeAfter, WeightGuess } from './demos-c2';
@@ -131,6 +131,7 @@ export function getMDXComponents(components?: MDXComponents) {
     img: MdxImage,
     DocFigure,
     Shots,
+    LibraryLink,
     VideoShots,
     Campaigns,
     BrandCards,
@@ -189,7 +190,6 @@ export function getMDXComponents(components?: MDXComponents) {
     ClassifyKey,
     GazeGuess,
     PlateRow,
-    CampaignShorts,
     SquintSlider,
     ThreeSizes,
     GreyImage,

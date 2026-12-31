@@ -29,12 +29,12 @@ export function GlossaryTerm({ id, children }: { id: string; children?: React.Re
                 ×
               </Button>
             </div>
-            <p className="my-1.5 leading-relaxed">{entry.def}</p>
-            <p className="my-1.5 leading-relaxed">
+            <p className="my-1 leading-relaxed">{entry.def}</p>
+            <p className="my-1 leading-relaxed">
               <span className="font-semibold">Remember: </span>
               {entry.remember}
             </p>
-            <p className="my-1.5 leading-relaxed text-fd-muted-foreground">
+            <p className="my-1 leading-relaxed text-fd-muted-foreground">
               <span className="font-semibold text-fd-foreground">Example: </span>
               {entry.example}
             </p>

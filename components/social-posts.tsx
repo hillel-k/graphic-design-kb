@@ -20,10 +20,10 @@ export function PostCard({ p }: { p: Post }) {
   const [open, setOpen] = useState(false);
   const claim = useOneAtATime(() => setOpen(false));
   return (
-    <figure className="m-0 mt-4 max-w-sm">
+    <figure className="m-0 min-w-0">
       {open ? (
         <iframe
-          className="h-[600px] w-full rounded-lg border border-fd-border bg-white"
+          className="h-[26rem] w-full rounded-lg border border-fd-border bg-white"
           src={embed(p)}
           title={`${p.platform} post by @${p.account}`}
           allow="encrypted-media; fullscreen"
@@ -66,23 +66,9 @@ export function ShortCard({ s }: { s: Short }) {
   );
 }
 
-export function CampaignShorts({ brand, campaign, only }: { brand: string; campaign: string; only?: string[] }) {
-  const list = shorts.filter((s) => s.brand === brand && s.campaign === campaign && (!only || only.includes(s.yt)));
-  if (!list.length) return null;
-  return (
-    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {list.map((s) => (
-        <ShortCard key={s.yt} s={s} />
-      ))}
-    </div>
-  );
-}
-
-export function CampaignPosts({ brand, campaign }: { brand: string; campaign: string }) {
-  return posts
-    .filter((p) => p.brand === brand && p.campaign === campaign)
-    .map((p) => <PostCard key={p.post} p={p} />);
-}
+/** A release's vertical films and social posts. */
+export const shortsOf = (brand: string, campaign: string, only: string[]) => shorts.filter((s) => s.brand === brand && s.campaign === campaign && only.includes(s.yt));
+export const postsOf = (brand: string, campaign: string) => posts.filter((p) => p.brand === brand && p.campaign === campaign);
 
 export function BrandAccounts({ brand }: { brand: string }) {
   const list = (accounts as Record<string, { url: string; label: string }[]>)[brand];

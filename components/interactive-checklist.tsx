@@ -66,7 +66,7 @@ export function InteractiveChecklist({
             <div className="text-xs font-semibold text-fd-foreground">
               Verification Progress: {loaded ? completed : 0} / {total} ({loaded ? pct : 0}%)
             </div>
-            <div className="text-[11px] text-fd-muted-foreground">
+            <div className="text-xs text-fd-muted-foreground">
               Tick items as you verify — saved automatically in your browser (works offline).
             </div>
           </div>
@@ -80,7 +80,7 @@ export function InteractiveChecklist({
       {/* Checklist Groups */}
       {groups.map((group, gi) => (
         <Card key={group.heading} className="gap-0 py-0">
-          <div className="border-b border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs font-semibold text-fd-foreground">
+          <div className="border-b border-fd-border bg-fd-muted/40 px-4 py-2 text-xs font-semibold text-fd-foreground">
             {group.heading}
           </div>
           <ul className="m-0 divide-y divide-fd-border list-none p-0">
@@ -90,7 +90,7 @@ export function InteractiveChecklist({
               return (
                 <li key={id} className="m-0 p-0">
                   <label className="flex cursor-pointer items-start gap-3 px-4 py-3 text-sm transition-colors hover:bg-fd-muted/40">
-                    <Checkbox checked={isChecked} onCheckedChange={() => toggle(id)} className="mt-0.5 cursor-pointer" />
+                    <Checkbox checked={isChecked} onCheckedChange={() => toggle(id)} className="mt-1 cursor-pointer" />
                     <span
                       className={
                         isChecked

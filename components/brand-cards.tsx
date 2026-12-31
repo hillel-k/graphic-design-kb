@@ -7,27 +7,22 @@ import library from '@/lib/visual-library.json';
 import videos from '@/lib/visual-videos.json';
 import { filmsOf, picturesOf, TypeFilter, useType, type TypeId } from './campaign-filter';
 import { LetterRail } from './letter-rail';
+import { Picture } from './picture';
 import { Card } from './ui/card';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-
-/** Pictures kept outside the library, put first on a brand's cover. */
-const OWN: Record<string, string[]> = {
-  guerlain: ['/images/guerlain/black/still-04.jpg', '/images/guerlain/black/still-01.jpg'],
-};
 
 const picture = new Map(library.map((d) => [d.n, `${BASE}/images/library/${d.id}.jxl`]));
 
 // Films that are files on a brand's own site carry their own still.
 const posters = new Map((videos as { yt: string; poster?: string }[]).map((v) => [v.yt, v.poster]));
 
-/** Up to four pictures: one from each release first, newest first, then the rest. */
+/** The latest pictures, up to four: one from each release first, newest first, then the rest. */
 function cover(slug: string, type: TypeId) {
   const releases = campaigns.filter((c) => c.slug === slug);
   const each = releases.map((c) => picturesOf(c, type));
   const numbers = [...each.flatMap((p) => p.slice(0, 1)), ...each.flatMap((p) => p.slice(1))];
-  const own = type ? [] : (OWN[slug] ?? []);
-  const shots = [...own.map((p) => BASE + p), ...numbers.map((n) => picture.get(n))].filter((s): s is string => Boolean(s));
+  const shots = numbers.map((n) => picture.get(n)).filter((s): s is string => Boolean(s));
   if (shots.length) return shots.slice(0, 4);
   // Films only: use a frame from each.
   return releases
@@ -82,15 +77,16 @@ export function BrandCards() {
             <Card className="h-full gap-0 py-0 transition-shadow group-hover:ring-foreground/40">
             {/* One picture fills the cover, two sit side by side, three put the first one large. */}
             <div className={`grid aspect-[4/3] gap-px bg-fd-border ${b.shots.length > 1 ? 'grid-cols-2' : ''} ${b.shots.length > 2 ? 'grid-rows-2' : 'grid-rows-1'}`}>
-              {b.shots.length === 0 && <span className="flex items-center justify-center bg-fd-muted text-[11px] text-fd-muted-foreground">No pictures yet</span>}
+              {b.shots.length === 0 && <span className="flex items-center justify-center bg-fd-muted text-xs text-fd-muted-foreground">No pictures yet</span>}
               {b.shots.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`h-full min-h-0 w-full bg-white object-cover ${b.shots.length === 3 && i === 0 ? 'row-span-2' : ''}`} />
+                <div key={src} className={`relative min-h-0 ${b.shots.length === 3 && i === 0 ? 'row-span-2' : ''}`}>
+                  <Picture src={src} loading="lazy" decoding="async" className="h-full w-full bg-white object-cover" />
+                </div>
               ))}
             </div>
             <div className="px-3 py-2">
               <div className="truncate text-sm font-semibold text-fd-foreground">{b.name}</div>
-              <div className="text-[11px] leading-snug text-fd-muted-foreground">
+              <div className="text-xs text-fd-muted-foreground">
                 {[count(b.releases, 'release'), count(b.pictures, 'picture'), count(b.films, 'film')].filter(Boolean).join(' · ')}
               </div>
             </div>
@@ -98,7 +94,7 @@ export function BrandCards() {
           </Link>
         ))}
       </div>
-      <p className="mt-3 text-[11px] text-fd-muted-foreground">
+      <p className="mt-3 text-xs text-fd-muted-foreground">
         Covers © the brand named on each card, taken from the releases and pages linked inside it.
       </p>
     </div>

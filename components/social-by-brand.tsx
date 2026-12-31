@@ -10,11 +10,11 @@ import language from '@/lib/social-language.json';
 import socialTags from '@/lib/social-tags.json';
 import socialSlides from '@/lib/social-slides.json';
 import { PostSlides } from './post-slides';
-import { ArrowUpDown, ChevronDown } from 'lucide-react';
 import { LoadMore } from './load-more';
+import { FilterMenu } from './filter-menu';
+import { SortMenu, useSort } from './sort-menu';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
-import { Button } from './ui/button';
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { DropdownMenuCheckboxItem } from './ui/dropdown-menu';
 import { BrandAccounts, PostCard, ShortCard } from './social-posts';
 import { Masonry } from './masonry';
 import { Card, shapeOf } from './visual-library';
@@ -72,7 +72,7 @@ function byPost(list: Entry[]) {
 
 function Sorting({ e }: { e: Entry }) {
   return e.move ? (
-    <p className="mt-0.5 text-xs font-medium">
+    <p className="mt-1 text-xs font-medium">
       {e.move} · <span className="text-fd-muted-foreground">{e.made}</span>
     </p>
   ) : null;
@@ -109,30 +109,12 @@ const searchable = entries.map((e) => {
 /** The names kept in the address, so a selection can be shared. */
 const IN_ADDRESS = ['made', 'move', 'format', 'brand'];
 
-const SORTS = ['Newest', 'Oldest', 'Random'] as const;
-type Sort = (typeof SORTS)[number];
-
-/** A repeatable shuffle: the same seed keeps each post in its place while filters change. */
-const chance = (text: string, seed: number) => {
-  let h = seed;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 2654435761);
-  return h >>> 0;
-};
-
 export function SocialByBrand() {
   const [picked, setPicked] = useState<Picked>({});
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(STEP);
   const asked = useDeferredValue(query);
-  const [sort, setSort] = useState<Sort>('Newest');
-  const [seed, setSeed] = useState(1);
-
-  /** Picking Random again shuffles again. */
-  const order = (next: Sort) => {
-    setSort(next);
-    setLimit(STEP);
-    if (next === 'Random') setSeed(Math.floor(Math.random() * 2 ** 31));
-  };
+  const { sort, seed, choose, order } = useSort();
 
   useEffect(() => {
     const url = new URLSearchParams(window.location.search);
@@ -165,12 +147,12 @@ export function SocialByBrand() {
   };
 
   const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
-  const posts = useMemo(() => {
-    const newest = byPost(found);
-    if (sort === 'Oldest') return [...newest.filter((p) => p[0].date).reverse(), ...newest.filter((p) => !p[0].date)];
-    if (sort === 'Random') return newest.sort((a, b) => chance(a[0].post, seed) - chance(b[0].post, seed));
-    return newest;
-  }, [found, sort, seed]);
+  const posts = useMemo(
+    () => order(byPost(found), (p) => p[0].post, (p) => p[0].date),
+    // `order` only changes with these two.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [found, sort, seed],
+  );
   const brand = picked.brand?.length === 1 ? picked.brand[0] : '';
 
   /** One menu of choices, each with its share of what is shown. */
@@ -179,12 +161,7 @@ export function SocialByBrand() {
     // Counted without this menu's own choice, so a second one can be added.
     const open = searchable.filter((e) => matches(e, { ...picked, [id]: [] }, asked));
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant={on.length ? 'secondary' : 'outline'} className={`h-10 gap-2 px-3 ${on.length ? 'min-w-0 shrink' : ''}`} />}>
-          <span className="truncate">{on.length === 1 ? on[0] : on.length ? `${label} · ${on.length}` : label}</span>
-          <ChevronDown aria-hidden />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-60">
+      <FilterMenu label={label} chosen={on}>
           {items.map((m) => {
             const n = open.filter((e) => e[id] === m.name).length;
             const checked = on.includes(m.name);
@@ -196,8 +173,7 @@ export function SocialByBrand() {
               </DropdownMenuCheckboxItem>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      </FilterMenu>
     );
   };
 
@@ -219,22 +195,13 @@ export function SocialByBrand() {
           <div className="flex items-center gap-2">
           {menu('made', 'Made as', language.made)}
           {menu('move', 'What it does', language.moves)}
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" className="ms-auto h-10 min-w-10 gap-2 px-3 text-fd-muted-foreground" />} aria-label={`Sort: ${sort}`}>
-                  {/* On a phone the icon alone keeps the row on one line. */}
-                  <ArrowUpDown aria-hidden />
-                  <span className="max-sm:hidden">{sort}</span>
-                </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
-              <DropdownMenuRadioGroup value={sort}>
-                {SORTS.map((o) => (
-                  <DropdownMenuRadioItem key={o} value={o} onClick={() => order(o)} closeOnClick className="min-h-9">
-                    {o}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              <SortMenu
+                value={sort}
+                onChange={(next) => {
+                  choose(next);
+                  setLimit(STEP);
+                }}
+              />
         </div>
         }
       />
