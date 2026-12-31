@@ -7,7 +7,7 @@ import colours from '@/lib/picture-colours.json';
 import pictures from '@/lib/visual-library.json';
 import posts from '@/lib/social-posts.json';
 import videos from '@/lib/visual-videos.json';
-import { Button } from './ui/button';
+import { LoadMore } from './load-more';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { CGI, FILM_TYPES, IRL, SHOT_TYPES } from '@/lib/picture-types';
 import { PostCard, ShortCard } from './social-posts';
@@ -104,11 +104,7 @@ export function AllLibrary() {
           </div>
         ))}
       </Masonry>
-      {found.length > limit && (
-        <Button variant="outline" onClick={() => setLimit((n) => n + STEP)} className="min-h-11 w-full">
-          Show more ({found.length - limit} left)
-        </Button>
-      )}
+      <LoadMore left={found.length - limit} onMore={() => setLimit((n) => n + STEP)} />
     </div>
   );
 }

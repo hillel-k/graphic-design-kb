@@ -3,21 +3,37 @@ title: "Library"
 description: "Every picture and film collected for the campaigns and lessons, with filters."
 ---
 
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+<Tabs defaultValue="wall" className="mt-0 gap-4">
+  <TabsList variant="line" className="max-w-full justify-start gap-3">
+    <TabsTrigger value="wall">Wall</TabsTrigger>
+    <TabsTrigger value="use">How to use</TabsTrigger>
+    <TabsTrigger value="sources">Sources</TabsTrigger>
+    <TabsTrigger value="other">Elsewhere</TabsTrigger>
+  </TabsList>
+  <TabsContent value="wall" keepMounted className="text-base">
+
 Type what you want in the search box, such as `packshot blue` or `dark model`, or open a menu under it. Tap a picture to zoom.
 
 <AllLibrary />
 
-**How to use it.** Choose one shot type, open two pictures, and say what differs: where the light is, what is bright, what is beside the product.
+  </TabsContent>
+  <TabsContent value="use" className="text-base">
+
+Choose one shot type, open two pictures, and say what differs: where the light is, what is bright, what is beside the product.
 
 **For films.** Before the second viewing, say what the **first shot** shows and when the **product** first appears.
 
-## Where these come from
+  </TabsContent>
+  <TabsContent value="sources" className="text-base">
 
 The pictures are from brands' own press releases on [PR TIMES](https://prtimes.com), a Japanese press release service, so they show what brands issued for the Japanese market. Watch, jewellery and some fashion pictures come from the [Jaeger-LeCoultre](https://press.jaeger-lecoultre.com), [IWC](https://press.iwc.com) and [Graff](https://press.graff.com) press rooms and [LVMH's news pages](https://www.lvmh.com/en/news-lvmh). Augustinus Bader pictures and films come from [its own site](https://augustinusbader.com), with films played from there. La Mer has few releases we could reach (its own sites refuse automated visits), so most of its material is the films on [its YouTube channel](https://www.youtube.com/@LaMerOfficial). La Mer and La Prairie pictures under 800 px were left out. Chanel Sublimage pictures are Chanel's visuals as published by [Fashionsnap](https://www.fashionsnap.com) and [Miami Living](https://www.miamilivingmagazine.com), plus stills from its YouTube films. Biologique Recherche pictures come from [its own site](https://www.biologique-recherche.com). Under each is the release it was made for; all releases, with the idea behind each, are in [Campaigns](/reference/campaigns). The pictures are copyrighted and shown for private study. The shot types and tags are ours: a vision model sorted the pictures and we spot-checked a sample, so expect some mistakes. Colour and mood (dark, bright, warm, cool) are measured from the pixels, so they describe the whole frame, not the product: a gold bottle on a white ground may count as white. Films have no colour or mood.
 
 The films are the ones found inside those releases, plus vertical films and social posts from the brands' own channels. We have not watched them: film types come from the title and a few still frames, so expect some mistakes. They need a connection.
 
-## Other places to look
+  </TabsContent>
+  <TabsContent value="other" className="text-base">
 
 | Source | What it has | From this project |
 |---|---|---|
@@ -25,3 +41,6 @@ The films are the ones found inside those releases, plus vertical films and soci
 | Brand sites: Guerlain, Dior, Hermès, Givenchy, YSL, Armani, Lancôme, Prada, Bulgari, Francis Kurkdjian, Acqua di Parma | Current campaigns | Refuse automated visits; browse them yourself |
 | Brand sites: Chanel, Cartier, Sisley, Diptyque, Byredo | Current campaigns | Home page redirects; not checked further |
 | [Art Institute of Chicago](https://www.artic.edu), [V&A](https://collections.vam.ac.uk), [The Met](https://www.metmuseum.org/art/collection) | Older advertising, bottles, still life | Search services respond; nothing added yet |
+
+  </TabsContent>
+</Tabs>

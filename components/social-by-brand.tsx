@@ -10,8 +10,11 @@ import language from '@/lib/social-language.json';
 import socialTags from '@/lib/social-tags.json';
 import socialSlides from '@/lib/social-slides.json';
 import { PostSlides } from './post-slides';
+import { ChevronDown } from 'lucide-react';
+import { LoadMore } from './load-more';
 import LibrarySearch, { fold, matches, type Picked } from './library-search';
 import { Button } from './ui/button';
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { BrandAccounts, PostCard, ShortCard } from './social-posts';
 import { Masonry } from './masonry';
 import { Card, shapeOf } from './visual-library';
@@ -106,11 +109,30 @@ const searchable = entries.map((e) => {
 /** The names kept in the address, so a selection can be shared. */
 const IN_ADDRESS = ['made', 'move', 'format', 'brand'];
 
+const SORTS = ['Newest', 'Oldest', 'Random'] as const;
+type Sort = (typeof SORTS)[number];
+
+/** A repeatable shuffle: the same seed keeps each post in its place while filters change. */
+const chance = (text: string, seed: number) => {
+  let h = seed;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 2654435761);
+  return h >>> 0;
+};
+
 export function SocialByBrand() {
   const [picked, setPicked] = useState<Picked>({});
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(STEP);
   const asked = useDeferredValue(query);
+  const [sort, setSort] = useState<Sort>('Newest');
+  const [seed, setSeed] = useState(1);
+
+  /** Picking Random again shuffles again. */
+  const order = (next: Sort) => {
+    setSort(next);
+    setLimit(STEP);
+    if (next === 'Random') setSeed(Math.floor(Math.random() * 2 ** 31));
+  };
 
   useEffect(() => {
     const url = new URLSearchParams(window.location.search);
@@ -143,25 +165,41 @@ export function SocialByBrand() {
   };
 
   const found = useMemo(() => searchable.filter((e) => matches(e, picked, asked)), [picked, asked]);
-  const posts = useMemo(() => byPost(found), [found]);
+  const posts = useMemo(() => {
+    const newest = byPost(found);
+    if (sort === 'Oldest') return [...newest.filter((p) => p[0].date).reverse(), ...newest.filter((p) => !p[0].date)];
+    if (sort === 'Random') return newest.sort((a, b) => chance(a[0].post, seed) - chance(b[0].post, seed));
+    return newest;
+  }, [found, sort, seed]);
   const brand = picked.brand?.length === 1 ? picked.brand[0] : '';
 
-  /** The make-up of what is shown, as buttons that narrow it. */
-  const mix = (id: 'made' | 'move', label: string, items: { name: string; what: string }[]) => (
-    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
-      <span className="w-full text-xs font-semibold text-fd-muted-foreground">{label}</span>
-      {items.map((m) => {
-        const n = found.filter((e) => e[id] === m.name).length;
-        const on = picked[id]?.includes(m.name) ?? false;
-        if (!n && !on) return null;
-        return (
-          <Button key={m.name} size="sm" variant={on ? 'default' : 'outline'} aria-pressed={on} title={m.what} onClick={() => toggle(id, m.name)}>
-            {m.name} <span className="tabular-nums opacity-60">{Math.round((100 * n) / (found.length || 1))}%</span>
-          </Button>
-        );
-      })}
-    </div>
-  );
+  /** One menu of choices, each with its share of what is shown. */
+  const menu = (id: 'made' | 'move', label: string, items: { name: string; what: string }[]) => {
+    const on = picked[id] ?? [];
+    // Counted without this menu's own choice, so a second one can be added.
+    const open = searchable.filter((e) => matches(e, { ...picked, [id]: [] }, asked));
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant={on.length ? 'default' : 'outline'} />}>
+          {on.length === 1 ? on[0] : on.length ? `${label} · ${on.length}` : label}
+          <ChevronDown aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-60">
+          {items.map((m) => {
+            const n = open.filter((e) => e[id] === m.name).length;
+            const checked = on.includes(m.name);
+            if (!n && !checked) return null;
+            return (
+              <DropdownMenuCheckboxItem key={m.name} checked={checked} onCheckedChange={() => toggle(id, m.name)} title={m.what} className="min-h-9">
+                <span className="min-w-0 flex-1">{m.name}</span>
+                <span className="text-xs tabular-nums opacity-60">{Math.round((100 * n) / (open.length || 1))}%</span>
+              </DropdownMenuCheckboxItem>
+            );
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  };
 
   const meanings = [...language.made, ...language.moves].filter((m) => [...(picked.made ?? []), ...(picked.move ?? [])].includes(m.name));
 
@@ -177,8 +215,25 @@ export function SocialByBrand() {
         placeholder="making of guerlain, carousel…"
         label="Search social posts"
       />
-      {mix('made', 'Made as', language.made)}
-      {mix('move', 'What it does', language.moves)}
+      <div className="flex flex-wrap items-center gap-2">
+        {menu('made', 'Made as', language.made)}
+        {menu('move', 'What it does', language.moves)}
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" className="ms-auto" />} aria-label={`Sort: ${sort}`}>
+            {sort}
+            <ChevronDown aria-hidden />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-36">
+            <DropdownMenuRadioGroup value={sort}>
+              {SORTS.map((o) => (
+                <DropdownMenuRadioItem key={o} value={o} onClick={() => order(o)} closeOnClick className="min-h-9">
+                  {o}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
       {meanings.map((m) => (
         <p key={m.name} className="text-sm">
           <strong>{m.name}.</strong> {m.what}
@@ -192,11 +247,7 @@ export function SocialByBrand() {
           <Post key={slides.map((s) => s.key).join()} slides={slides} />
         ))}
       </Masonry>
-      {posts.length > limit && (
-        <Button variant="outline" className="min-h-11 w-full" onClick={() => setLimit((n) => n + STEP)}>
-          Show more ({posts.length - limit} left)
-        </Button>
-      )}
+      <LoadMore left={posts.length - limit} onMore={() => setLimit((n) => n + STEP)} />
     </div>
   );
 }

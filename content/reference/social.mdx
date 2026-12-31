@@ -3,11 +3,23 @@ title: "Social"
 description: "What brands post, sorted by how it was made and what it does."
 ---
 
-Type a word, or tap a share below the search box to narrow. The newest comes first, and a post with several pictures is one card: swipe it or use the arrows.
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+<Tabs defaultValue="wall" className="mt-0 gap-4">
+  <TabsList variant="line" className="max-w-full justify-start gap-3">
+    <TabsTrigger value="wall">Wall</TabsTrigger>
+    <TabsTrigger value="read">Reading</TabsTrigger>
+    <TabsTrigger value="words">Words</TabsTrigger>
+    <TabsTrigger value="sources">Sources</TabsTrigger>
+  </TabsList>
+  <TabsContent value="wall" keepMounted className="text-base">
+
+Type a word, or open a menu to narrow. Sort by date or at random on the right; a post with several pictures is one card: swipe it or use the arrows.
 
 <SocialByBrand />
 
-## What we read in it
+  </TabsContent>
+  <TabsContent value="read" className="text-base">
 
 Our reading of 263 Instagram pictures and videos from two brands, about two months of Guerlain and two of La Prairie. It is not a rule for every brand.
 
@@ -18,12 +30,17 @@ Our reading of 263 Instagram pictures and videos from two brands, about two mont
 
 To read a new brand, ask of each post: who speaks, what does it do, and would it work in a magazine? If it would not, that is the part written for social.
 
-## The words
+  </TabsContent>
+  <TabsContent value="words" className="text-base">
 
 <SocialWords />
 
-## Where these come from
+  </TabsContent>
+  <TabsContent value="sources" className="text-base">
 
 Pictures and videos for La Prairie and Guerlain are from their Instagram accounts, collected on 31 December 2026; each links to its post. The other brands show the vertical films and posts from their own channels already in the [Library](/reference/library). All are copyrighted and shown for private study.
 
-The sorting is ours. Instagram pictures and videos were sorted by eye, helped by the captions, so expect some mistakes: "Campaign asset" in particular is a judgement from the look, not from the brand. Vertical films were sorted from their film type alone, without watching each one, and the TikTok and X posts are not sorted. The percentages under the search box follow whatever is shown.
+The sorting is ours. Instagram pictures and videos were sorted by eye, helped by the captions, so expect some mistakes: "Campaign asset" in particular is a judgement from the look, not from the brand. Vertical films were sorted from their film type alone, without watching each one, and the TikTok and X posts are not sorted. The percentages in the menus follow whatever is shown.
+
+  </TabsContent>
+</Tabs>
